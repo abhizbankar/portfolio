@@ -1,514 +1,289 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="Abhinav Bankar — freelance front-end developer building fast, responsive, and accessible websites." />
-  <meta name="theme-color" content="#fff7fb" />
-  <title>Abhinav Bankar — Front-end Developer</title>
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Abhinav Bankar — Front-end Developer" />
-  <meta property="og:description" content="Freelance front-end developer crafting fast, responsive, and accessible websites." />
-  <meta property="og:type" content="website" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e4edf3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17132b" media="(prefers-color-scheme: dark)">
+  <title>Freelance Full Stack Developer in Pune | Abhinav Bankar</title>
+  <meta name="description" content="Abhinav Bankar is a freelance full stack developer in Pune building websites, web apps, automation and AI agents, shipped fast and secure.">
+  <link rel="canonical" href="https://abhizbankar.com/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ffd873'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='16' font-weight='800' text-anchor='middle' fill='%232a1f3d'%3EAB%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Freelance Full Stack Developer in Pune | Abhinav Bankar">
+  <meta property="og:description" content="Abhinav Bankar is a freelance full stack developer in Pune building websites, web apps, automation and AI agents, shipped fast and secure.">
+  <meta property="og:url" content="https://abhizbankar.com/">
+  <meta property="og:image" content="https://abhizbankar.com/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Abhinav Bankar",
+    "url": "https://abhizbankar.com/",
+    "jobTitle": "Freelance Full Stack Developer",
+    "description": "Freelance full stack developer in Pune building websites, web apps, automation and AI agents.",
+    "email": "mailto:abhizbankar@gmail.com",
+    "image": "https://abhizbankar.com/images/share.jpg",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Pune",
+      "addressRegion": "Maharashtra",
+      "addressCountry": "IN"
+    },
+    "knowsAbout": [
+      "Web development",
+      "Full stack development",
+      "Web apps",
+      "Business automation",
+      "AI agents"
+    ],
+    "sameAs": [
+      "https://linkedin.com/in/abhizbankar",
+      "https://github.com/abhizbankar"
+    ]
+  }
+  </script>
+  <script>
+    // Runs before paint so night mode never flashes white.
+    let saved = null;
+    try { saved = localStorage.getItem("theme"); } catch {}
+    document.documentElement.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  </script>
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tape.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Animated background -->
-  <div class="bg-aurora" aria-hidden="true">
-    <span class="orb orb--1"></span>
-    <span class="orb orb--2"></span>
-    <span class="orb orb--3"></span>
-    <div class="grid-overlay"></div>
-  </div>
 
-  <!-- Scroll progress -->
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-
-  <!-- Navbar -->
-  <header class="nav" id="nav">
-    <div class="container nav__inner">
-      <a href="#home" class="nav__logo" aria-label="Abhinav — Home">
-        <span class="nav__logo-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M6.5 25.5 L16 6.5 L25.5 25.5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M11 18.5 H21" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
-          </svg>
+<nav class="nav">
+  <a class="brand" href="#top" aria-label="AB, Abhinav Bankar"><span class="full">Abhinav Bankar</span><span class="short">AB</span></a>
+  <div class="links">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <button class="theme" id="theme" type="button" role="switch" aria-checked="false" aria-label="Night mode" hidden>
+      <span class="track">
+        <span class="knob">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
         </span>
-        <span class="nav__logo-text">Abhinav<span class="accent">.</span></span>
-      </a>
+      </span>
+    </button>
+  </div>
+</nav>
 
-      <nav class="nav__links" id="navLinks" aria-label="Primary">
-        <a href="#about" class="nav__link">About</a>
-        <a href="#tech" class="nav__link">Tech</a>
-        <a href="#services" class="nav__link">Services</a>
-        <a href="#projects" class="nav__link">Projects</a>
-        <a href="#experience" class="nav__link">Experience</a>
-        <a href="#contact" class="btn btn--small nav__cta">Let's talk</a>
-      </nav>
-
-      <button class="nav__toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+<header class="hero" id="top">
+  <div class="hero-body">
+    <div class="hero-copy">
+      <h1>I build websites, apps, automation and AI agents.</h1>
+      <p class="lede">Freelance full stack developer in Pune. You work directly with the person writing your code, so there are no long delays.</p>
+      <p class="actions">
+        <a class="btn" href="#contact">Discuss your project</a>
+        <a class="see" href="#work">See my work</a>
+      </p>
     </div>
-  </header>
+    <div class="scene" aria-hidden="true">
+      <span class="disc d1"></span>
+      <span class="disc d2"></span>
+      <picture><source type="image/avif" srcset="images/helpdesk-dashboard-800.avif 800w, images/helpdesk-dashboard.avif 1280w" sizes="(max-width: 860px) 300px, 500px"><img class="piece p-main" src="images/helpdesk-dashboard.webp" width="1200" height="750" alt=""></picture>
+      <picture><source type="image/avif" srcset="images/take-off-results-800.avif 800w, images/take-off-results.avif 1440w" sizes="280px"><img class="piece p-top" src="images/take-off-results.webp" width="1200" height="750" alt=""></picture>
+      <picture><source type="image/avif" srcset="images/client-portal-800.avif 800w, images/client-portal.avif 1440w" sizes="280px"><img class="piece p-low" src="images/client-portal.webp" width="1200" height="750" alt=""></picture>
+      <span class="piece chip c1">📩 Email became a ticket</span>
+      <span class="piece chip c2">📊 Client report ready</span>
+      <span class="piece chip c3">📅 Teams meeting booked</span>
+    </div>
+  </div>
+</header>
 
-  <main>
-    <!-- Hero -->
-    <section class="hero" id="home">
-      <div class="container hero__inner">
-        <p class="hero__eyebrow reveal">
-          <span class="status-dot"></span> Available for freelance projects
-        </p>
-        <h1 class="hero__title reveal">Hi, I'm Abhinav Bankar.</h1>
-        <p class="hero__typed reveal">I build <span class="gradient-text" id="typed">fast websites</span></p>
-        <p class="hero__subtitle reveal">
-          A front-end developer who turns ideas and designs into fast, responsive websites that look
-          sharp on every screen. With 2.5 years of industry experience and an <strong>AI-powered
-          workflow</strong> across design, build, and deployment, I help clients ship polished,
-          high-quality web experiences — faster.
-        </p>
-        <div class="hero__actions reveal">
-          <a href="#projects" class="btn btn--primary">View my work</a>
-          <a href="#contact" class="btn btn--ghost">Get in touch</a>
+<main>
+  <section class="sheet s0">
+    <header class="s0-head">
+      <h2>What I build</h2>
+      <p class="ransom"><span>pretty</span> <span>much</span> <span class="big">everything</span></p>
+    </header>
+    <ul class="build">
+      <li class="card c-auto">
+        <div class="eg">
+          <span class="eg-tag">Example: Monday sales report</span>
+          <ol class="flow">
+            <li>📥 Orders sheet arrives</li>
+            <li>📊 Report builds itself</li>
+            <li>✅ Emailed to your team</li>
+          </ol>
         </div>
-
-        <ul class="hero__stats reveal" aria-label="Highlights">
-          <li><strong>2.5</strong><span>Years of experience</span></li>
-          <li><strong data-count="100" data-suffix="%">0</strong><span>Commitment to quality</span></li>
-          <li><strong>∞</strong><span>Passion for the craft</span></li>
-        </ul>
-      </div>
-      <a href="#about" class="hero__scroll" aria-label="Scroll down">
-        <span class="hero__scroll-mouse"></span>
-      </a>
-    </section>
-
-    <!-- About -->
-    <section class="section" id="about">
-      <div class="container">
-        <div class="section__head reveal">
-          <h2 class="section__title">About me</h2>
+        <h3>Automation</h3>
+        <p>The manual jobs your team repeats every day: reports, data entry, email and documents.</p>
+      </li>
+      <li class="card c-ai">
+        <div class="eg">
+          <span class="eg-tag">Example: customer support</span>
+          <p class="msg them">Where's my order?</p>
+          <p class="msg bot">🤖 It ships tomorrow. Want the tracking link?</p>
         </div>
-
-        <div class="about">
-          <div class="about__intro-grid reveal">
-            <p class="about__lead">
-              I turn ideas and designs into <strong>fast, responsive websites</strong> that feel
-              effortless to use — on every screen.
-            </p>
-            <div class="about__intro-side">
-              <p class="about__intro">
-                After <strong>2.5 years building enterprise apps at Capgemini</strong>, I now help
-                businesses and individuals ship clean, accessible front-ends — built to perform.
-              </p>
-              <ul class="about__meta" aria-label="At a glance">
-                <li>Front-end &amp; UI</li>
-                <li>2.5 yrs @ Capgemini</li>
-                <li>Freelance · Remote</li>
-                <li>AI-assisted delivery</li>
-              </ul>
-            </div>
+        <h3>AI agents</h3>
+        <p>Assistants that answer from your documents, and agents that sort email and update your tools.</p>
+      </li>
+      <li class="card c-web">
+        <div class="eg">
+          <span class="eg-tag">Example: a local bakery</span>
+          <div class="mini">
+            <span class="url">yourbakery.com</span>
+            <strong>Fresh bread, every morning</strong>
+            <span class="order">Order now</span>
+            <span class="menu">🥐 🍰 ☕</span>
           </div>
-
-          <p class="about__values-label reveal">How I work</p>
-          <ul class="about__values reveal" aria-label="How I work">
-            <li class="about__value">
-              <span class="about__value-ico" aria-hidden="true">⚡</span>
-              <strong>Performance-optimised builds</strong>
-              <span class="about__value-desc">Lean code and tuned assets for fast, snappy loads.</span>
-            </li>
-            <li class="about__value">
-              <span class="about__value-ico" aria-hidden="true">📱</span>
-              <strong>Responsive, mobile-first layouts</strong>
-              <span class="about__value-desc">Sharp from a 320px phone to an ultrawide display.</span>
-            </li>
-            <li class="about__value">
-              <span class="about__value-ico" aria-hidden="true">🧱</span>
-              <strong>Clean, semantic code</strong>
-              <span class="about__value-desc">Well-structured markup that stays easy to maintain.</span>
-            </li>
-            <li class="about__value">
-              <span class="about__value-ico" aria-hidden="true">✨</span>
-              <strong>Precise, design-faithful UI</strong>
-              <span class="about__value-desc">Built true to the design, down to the last detail.</span>
-            </li>
+        </div>
+        <h3>Websites</h3>
+        <p>Business sites, landing pages and portfolios you can edit yourself.</p>
+      </li>
+      <li class="card c-app">
+        <div class="eg">
+          <span class="eg-tag">Example: field team app</span>
+          <ul class="jobs-list">
+            <li>🔧 Site visit <b>10:00</b></li>
+            <li>📦 Delivery <b>14:30</b></li>
+            <li>🧾 Invoice sent <b>Done</b></li>
           </ul>
-
-          <div class="about__callout reveal">
-            <span class="about__callout-ico" aria-hidden="true">🤖</span>
-            <div class="about__callout-text">
-              <strong>AI-augmented workflow</strong>
-              <span>Shorter timelines and leaner costs, without compromising quality.</span>
-            </div>
-          </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Technologies -->
-    <section class="section" id="tech">
-      <div class="container">
-        <div class="section__head reveal">
-          <h2 class="section__title">Tech &amp; toolkit</h2>
-        </div>
-        <p class="section__lead reveal">
-          The modern stack and tools I use to design, build, and ship fast,
-          responsive, and maintainable front-ends.
-        </p>
-
-        <ul class="tech-grid">
-          <li class="tech-card reveal">
-            <span class="tech-card__icon" aria-hidden="true">&lt;/&gt;</span>
-            <span class="tech-card__name"><strong>HTML5</strong><span>Semantic structure</span></span>
-          </li>
-          <li class="tech-card reveal">
-            <span class="tech-card__icon" aria-hidden="true">#</span>
-            <span class="tech-card__name"><strong>CSS3</strong><span>Styling &amp; layout</span></span>
-          </li>
-          <li class="tech-card reveal">
-            <span class="tech-card__icon" aria-hidden="true">JS</span>
-            <span class="tech-card__name"><strong>JavaScript</strong><span>Interactivity</span></span>
-          </li>
-          <li class="tech-card reveal">
-            <span class="tech-card__icon" aria-hidden="true">TS</span>
-            <span class="tech-card__name"><strong>TypeScript</strong><span>Type-safe code</span></span>
-          </li>
-          <li class="tech-card reveal">
-            <span class="tech-card__icon" aria-hidden="true">⚛</span>
-            <span class="tech-card__name"><strong>React</strong><span>UI components</span></span>
-          </li>
-          <li class="tech-card reveal">
-            <span class="tech-card__icon" aria-hidden="true">N</span>
-            <span class="tech-card__name"><strong>Next.js</strong><span>React framework</span></span>
-          </li>
-          <li class="tech-card reveal">
-            <span class="tech-card__icon" aria-hidden="true">~</span>
-            <span class="tech-card__name"><strong>Tailwind CSS</strong><span>Utility styling</span></span>
-          </li>
-          <li class="tech-card reveal">
-            <span class="tech-card__icon" aria-hidden="true">F</span>
-            <span class="tech-card__name"><strong>Figma</strong><span>Design &amp; prototyping</span></span>
-          </li>
+        <h3>Apps</h3>
+        <p>Web apps, customer portals, dashboards and internal tools.</p>
+      </li>
+    </ul>
+    <div class="also">
+      <div class="yes">
+        <h3>Yes, that too</h3>
+        <ul class="scraps">
+          <li>Web apps</li>
+          <li>College projects</li>
+          <li>That spreadsheet everyone hates</li>
+          <li>Your 2 a.m. idea</li>
+          <li>The half-built app someone left you</li>
         </ul>
-
-        <div class="tech-groups">
-          <div class="tech-group reveal">
-            <p class="tech-group__label">Frameworks &amp; styling</p>
-            <ul class="tags">
-              <li>Vue</li><li>Sass</li><li>Framer Motion</li>
-              <li>Responsive design</li><li>Design systems</li>
-            </ul>
-          </div>
-          <div class="tech-group reveal">
-            <p class="tech-group__label">Tooling &amp; build</p>
-            <ul class="tags">
-              <li>Vite</li><li>Git</li><li>npm / pnpm</li>
-              <li>ESLint</li>
-            </ul>
-          </div>
-          <div class="tech-group reveal">
-            <p class="tech-group__label">Craft &amp; quality</p>
-            <ul class="tags">
-              <li>Accessibility</li><li>Performance</li><li>Testing (Jest / RTL)</li>
-              <li>Cross-browser</li><li>SEO</li><li>Code review</li>
-            </ul>
-          </div>
-        </div>
+        <p>If it can be built, I'll build it. Not sure if it can? Ask anyway, and I'll tell you straight.</p>
       </div>
-    </section>
-
-    <!-- Services -->
-    <section class="section" id="services">
-      <div class="container">
-        <div class="section__head reveal">
-          <h2 class="section__title">What I can build for you</h2>
-        </div>
-        <p class="section__lead reveal">
-          Whether you're launching something new or refreshing what you have, I build clean,
-          fast, and responsive front-ends tailored to your goals — powered by an
-          <strong>AI-assisted workflow</strong> that delivers quality, faster.
-        </p>
-
-        <div class="services">
-          <article class="service-card reveal">
-            <span class="service-card__icon" aria-hidden="true">🚀</span>
-            <h3>Landing Pages</h3>
-            <p>High-converting, single-page sites built to grab attention and drive action — perfect for launches, products, and campaigns.</p>
-          </article>
-          <article class="service-card reveal">
-            <span class="service-card__icon" aria-hidden="true">🌐</span>
-            <h3>Business &amp; Marketing Sites</h3>
-            <p>Multi-page responsive websites that present your brand professionally and look great on every device.</p>
-          </article>
-          <article class="service-card reveal">
-            <span class="service-card__icon" aria-hidden="true">🧑‍💼</span>
-            <h3>Portfolios &amp; Personal Sites</h3>
-            <p>Memorable personal websites — like this one — that help you stand out and make a strong first impression.</p>
-          </article>
-          <article class="service-card reveal">
-            <span class="service-card__icon" aria-hidden="true">⚙️</span>
-            <h3>Web App Interfaces</h3>
-            <p>Interactive, component-based UIs and dashboards built with modern front-end practices and clean, maintainable code.</p>
-          </article>
-        </div>
-
-        <h3 class="services__how-title reveal">My process — from brief to launch</h3>
-        <ol class="process">
-          <li class="process__step reveal">
-            <span class="process__num">1</span>
-            <h4>Discuss</h4>
-            <p>We talk through your goals, requirements, and timeline so I understand exactly what you need.</p>
-          </li>
-          <li class="process__step reveal">
-            <span class="process__num">2</span>
-            <h4>Design</h4>
-            <p>Using modern <strong>AI design tools</strong>, I explore layouts and directions quickly — so you see polished options sooner.</p>
-          </li>
-          <li class="process__step reveal">
-            <span class="process__num">3</span>
-            <h4>Build</h4>
-            <p><strong>AI-assisted coding</strong> lets me develop clean, responsive code at speed, with quality and detail kept front and center.</p>
-          </li>
-          <li class="process__step reveal">
-            <span class="process__num">4</span>
-            <h4>Deploy</h4>
-            <p>I ship and deploy with <strong>AI-powered workflows</strong> to get your site live fast — plus support if anything comes up.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Projects -->
-    <section class="section" id="projects">
-      <div class="container">
-        <div class="section__head reveal">
-          <h2 class="section__title">Projects</h2>
-        </div>
-
-        <p class="section__lead reveal">
-          A selection of projects I've hand-coded to sharpen my craft — each focused on clean,
-          responsive, and accessible front-end work. I'd love for your project to be the next one
-          featured here.
-        </p>
-
-        <div class="projects">
-          <article class="project glass reveal">
-            <div class="project__media" data-label="Personal">
-              <span class="project__glow"></span>
-            </div>
-            <div class="project__body">
-              <h3 class="project__title">Developer Portfolio</h3>
-              <p class="project__desc">
-                This very website — designed and built from scratch with plain HTML, CSS &amp; JS.
-                Fully responsive, animated, and accessible.
-              </p>
-              <ul class="tags tags--inline">
-                <li>HTML5</li><li>CSS3</li><li>JavaScript</li>
-              </ul>
-              <div class="project__links">
-                <a href="#" class="link">Source ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project project--cta glass reveal">
-            <div class="project__media project__media--cta" data-label="Available">
-              <span class="project__glow"></span>
-            </div>
-            <div class="project__body">
-              <h3 class="project__title">Your project here</h3>
-              <p class="project__desc">
-                Have a website or web app in mind? I'm taking on new freelance projects now —
-                let's turn your idea into something polished and real.
-              </p>
-              <div class="project__links">
-                <a href="#contact" class="link">Start a project ↗</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience -->
-    <section class="section" id="experience">
-      <div class="container">
-        <div class="section__head reveal">
-          <h2 class="section__title">Experience</h2>
-        </div>
-
-        <div class="xp">
-          <article class="xp-card xp-card--a reveal">
-            <span class="xp-card__num" aria-hidden="true">01</span>
-            <div class="xp-card__head">
-              <span class="xp-card__mark">C</span>
-              <span class="xp-card__date">Jan 2024 — Sep 2025</span>
-            </div>
-            <h3 class="xp-card__role">Software Associate</h3>
-            <p class="xp-card__company">Capgemini</p>
-            <p class="xp-card__desc">
-              Maintained existing websites and identified bugs across the UI — building a strong
-              foundation in real-world codebases, debugging, and front-end quality.
-            </p>
-            <ul class="xp-card__tags">
-              <li>UI Maintenance</li><li>Bug Hunting</li><li>Quality</li>
-            </ul>
-          </article>
-
-          <div class="xp-arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
-                 stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-          </div>
-
-          <article class="xp-card xp-card--b reveal">
-            <span class="xp-card__num" aria-hidden="true">02</span>
-            <div class="xp-card__head">
-              <span class="xp-card__mark">C</span>
-              <span class="xp-card__date">Oct 2025 — Jun 2026</span>
-            </div>
-            <h3 class="xp-card__role">Software Analyst</h3>
-            <p class="xp-card__company">Capgemini</p>
-            <p class="xp-card__desc">
-              Part of the development team crafting user interfaces for the internal applications
-              of a global footwear client — building and refining UIs alongside the delivery team.
-            </p>
-            <ul class="xp-card__tags">
-              <li>UI Development</li><li>Internal Apps</li><li>Global Client</li>
-            </ul>
-          </article>
-        </div>
-
-        <div class="xp-now reveal">
-          <span class="xp-now__badge" aria-hidden="true">
-            <span class="xp-now__pulse"></span>
-          </span>
-          <div class="xp-now__text">
-            <span class="xp-now__eyebrow">Available now</span>
-            <p class="xp-now__title">Freelance Front-end Developer</p>
-            <p class="xp-now__desc">
-              Working independently and taking on new client projects — let's build something
-              great together.
-            </p>
-          </div>
-          <a href="#contact" class="btn btn--primary xp-now__cta">Hire me</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="section section--contact" id="contact">
-      <div class="container">
-        <div class="contact glass reveal">
-          <div class="section__head section__head--center">
-            <h2 class="section__title">Let's work together</h2>
-          </div>
-          <p class="contact__lead">
-            Have a project in mind, a question, or just want to connect? I'm currently available
-            for freelance work and usually reply within a day.
-          </p>
-
-          <form class="contact__form" id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
-            <div class="field">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="name" placeholder="Jane Doe" required />
-              <span class="field__error" data-for="name"></span>
-            </div>
-            <div class="field">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="jane@example.com" required />
-              <span class="field__error" data-for="email"></span>
-            </div>
-            <div class="field field--full">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" rows="5" placeholder="Tell me about your project…" required></textarea>
-              <span class="field__error" data-for="message"></span>
-            </div>
-            <!-- Web3Forms config -->
-            <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY" />
-            <input type="hidden" name="subject" value="New message from your portfolio" />
-            <input type="hidden" name="from_name" value="Portfolio Contact Form" />
-            <!-- Spam honeypot (hidden from real users) -->
-            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" />
-            <button type="submit" class="btn btn--primary btn--block">Send message</button>
-            <p class="contact__note" id="formNote" role="status" aria-live="polite"></p>
-          </form>
-
-          <div class="thanks" id="formThanks" hidden>
-            <div class="thanks__ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor"
-                   stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 6L9 17l-5-5" />
-              </svg>
-            </div>
-            <h3 class="thanks__title">Thank you<span id="thanksName"></span>!</h3>
-            <p class="thanks__text">
-              Your message just landed in my inbox. I'll get back to you as soon as I can —
-              usually within a day.
-            </p>
-            <button type="button" class="btn btn--ghost btn--small" id="thanksReset">
-              Send another message
-            </button>
-          </div>
-
-          <div class="contact__socials">
-            <a href="https://github.com/abhizbankar" target="_blank" rel="noopener" class="social" aria-label="GitHub">GitHub</a>
-            <a href="https://www.linkedin.com/in/Abhinav-bankar" target="_blank" rel="noopener" class="social" aria-label="LinkedIn">LinkedIn</a>
-            <a href="mailto:abhizbankar@gmail.com" class="social" aria-label="Email">Email</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer__inner">
-      <p>© <span id="year"></span> Abhinav Bankar. All rights reserved.</p>
-      <a href="#home" class="footer__top">Back to top ↑</a>
+      <ul class="promises">
+        <li class="promise"><span>⚡</span><h3>You'll see it working early</h3><p>You get a link to the real thing while it's being built, so you're never left wondering how it's going.</p></li>
+        <li class="promise"><span>🔒</span><h3>Logins and permissions come first</h3><p>Who can sign in and who can see what gets sorted on day one. On Helpdesk, one client can't see another's tickets.</p></li>
+        <li class="promise"><span>🧯</span><h3>I started on the incident side</h3><p>I spent two years on production servers and incidents at Capgemini before I built software. I know what breaks.</p></li>
+        <li class="promise"><span>🧑‍💻</span><h3>I built Inventive's helpdesk alone</h3><p>Frontend, backend, tests and the release pipeline. It's shipped, and it was one person's work.</p></li>
+        <li class="promise"><span>✅</span><h3>2,700+ tests run on every push</h3><p>A Helpdesk release used to take 16 minutes. Now it takes under 2.</p></li>
+        <li class="promise"><span>🔌</span><h3>I've wired up your tools before</h3><p>Microsoft sign-in and Teams in Helpdesk, Excel reports in Take-off, WhatsApp updates in the client desk.</p></li>
+      </ul>
     </div>
-  </footer>
+  </section>
 
-  <!-- Mobile app-style bottom navigation -->
-  <nav class="tabbar" id="tabbar" aria-label="Mobile navigation">
-    <a href="#home" class="tab" aria-label="Home">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V21h14V9.5" />
-      </svg>
-      <span>Home</span>
-    </a>
-    <a href="#tech" class="tab" aria-label="Tech">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" />
-        <rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" />
-      </svg>
-      <span>Tech</span>
-    </a>
-    <a href="#projects" class="tab" aria-label="Projects">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 3 2 8.5 12 14l10-5.5L12 3Z" /><path d="M2 15.5 12 21l10-5.5" />
-      </svg>
-      <span>Work</span>
-    </a>
-    <a href="#experience" class="tab" aria-label="Experience">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-      </svg>
-      <span>Path</span>
-    </a>
-    <a href="#contact" class="tab" aria-label="Contact">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" />
-      </svg>
-      <span>Contact</span>
-    </a>
-  </nav>
+  <section class="sheet s1 desk" id="work">
+    <h2>Projects</h2>
+    <p class="swipe">Swipe to see all three</p>
+    <ul class="jobs">
+      <li class="job j1">
+        <div class="papers"><picture><source type="image/avif" srcset="images/helpdesk-meetings-800.avif 800w, images/helpdesk-meetings.avif 1440w" sizes="(max-width: 1200px) 300px, 340px"><img decoding="async" class="back" src="images/helpdesk-meetings.webp" width="1200" height="750" loading="lazy" alt="Helpdesk meetings screen with a button to schedule a meeting."></picture><picture><source type="image/avif" srcset="images/helpdesk-dashboard-800.avif 800w, images/helpdesk-dashboard.avif 1280w" sizes="(max-width: 1200px) 300px, 340px"><img decoding="async" class="front" src="images/helpdesk-dashboard.webp" width="1200" height="750" alt="Inventive Helpdesk dashboard showing open tickets, where work is stuck, and tickets by priority."></picture></div>
+        <div class="flap">
+          <h3>Inventive Helpdesk</h3>
+          <p class="d">Support emails turn into tickets. Clients see only their own, and meetings get booked from inside the ticket.</p>
+          <ul class="fl">
+            <li>Email to ticket</li>
+            <li>Meetings with Teams links</li>
+            <li>Live updates and notifications</li>
+            <li>Knowledge base</li>
+            <li>Sign in with Microsoft</li>
+          </ul>
+          <p class="more"><a class="case" href="case-studies.html?project=helpdesk">Read the case study</a> <a href="https://helpdesk.inventivebizsol.co.in">Check live</a></p>
+        </div>
+      </li>
+      <li class="job j2">
+        <div class="papers"><picture><source type="image/avif" srcset="images/client-assets-800.avif 800w, images/client-assets.avif 1440w" sizes="(max-width: 1200px) 300px, 340px"><img decoding="async" class="back" src="images/client-assets.webp" width="1200" height="750" loading="lazy" alt="IT asset list showing who holds each laptop and monitor."></picture><picture><source type="image/avif" srcset="images/client-portal-800.avif 800w, images/client-portal.avif 1440w" sizes="(max-width: 1200px) 300px, 340px"><img decoding="async" class="front" src="images/client-portal.webp" width="1200" height="750" loading="lazy" alt="client employee portal asking what the employee needs from IT, with their open tickets below."></picture></div>
+        <div class="flap">
+          <h3>client IT Service Desk</h3>
+          <p class="d">One IT desk for every client company. Employees say what's broken or what they need, and one team handles it.</p>
+          <ul class="fl">
+            <li>Employee self-service portal</li>
+            <li>Email to ticket</li>
+            <li>IT asset management</li>
+            <li>Knowledge base</li>
+            <li>WhatsApp updates</li>
+          </ul>
+          <p class="more"><a class="case" href="case-studies.html?project=client">Read the case study</a></p>
+        </div>
+      </li>
+      <li class="job j3">
+        <div class="papers"><picture><source type="image/avif" srcset="images/take-off-start-800.avif 800w, images/take-off-start.avif 1440w" sizes="(max-width: 1200px) 300px, 340px"><img decoding="async" class="back" src="images/take-off-start.webp" width="1200" height="750" loading="lazy" alt="Take-off start page with the three files to load."></picture><picture><source type="image/avif" srcset="images/take-off-mark-the-sides-800.avif 800w, images/take-off-mark-the-sides.avif 1440w" sizes="(max-width: 1200px) 300px, 340px"><img decoding="async" class="front" src="images/take-off-mark-the-sides.webp" width="1200" height="750" loading="lazy" alt="Support Take-off review screen, with the spec on the left, the drawing on the right, and two measured values waiting for confirmation along the bottom."></picture></div>
+        <div class="flap">
+          <h3>Support Take-off</h3>
+          <p class="d">Measuring drawings by hand eats whole shifts. This reads each drawing, works out the lengths and writes the report. If it can't prove a number, it says why.</p>
+          <ul class="fl">
+            <li>Calculates side lengths automatically</li>
+            <li>Checks each drawing against the client's spec</li>
+            <li>Writes the report in Excel</li>
+            <li>Stays on your own PC</li>
+          </ul>
+          <p class="more"><a class="case" href="case-studies.html?project=take-off">Read the case study</a></p>
+        </div>
+      </li>
+    </ul>
+    <div class="swipe-bar" aria-hidden="true" hidden></div>
+  </section>
 
-  <script src="script.js"></script>
+  <section class="sheet sp">
+    <h2>How we'd work together</h2>
+    <ol class="steps">
+      <li><h3>Tell me what you need</h3><p>Send me the goal, what already exists and where things are stuck.</p></li>
+      <li><h3>Agree scope and price</h3><p>You get a written scope and quote before any build work starts.</p></li>
+      <li><h3>Build in stages</h3><p>You see working software at each review point, not one big reveal at the end.</p></li>
+      <li><h3>Launch and handover</h3><p>I deploy it, walk your team through it and stay reachable if something needs fixing.</p></li>
+    </ol>
+  </section>
+
+  <article class="sheet s4" id="about">
+    <div>
+      <h2>About me</h2>
+      <p class="d">I'm Abhinav Bankar, a full stack developer based in Pune, India. I used to fix software. Now I build it, and I know what breaks.</p>
+      <p class="d">I work on web platforms full time at Inventive Business Solutions and take on freelance projects alongside.</p>
+    </div>
+    <figure class="photo">
+      <!-- Drop the portrait at images/photo.jpg. Until then the frame shows empty. -->
+      <img decoding="async" src="images/photo.jpg" alt="Abhinav Bankar" onerror="this.remove()">
+    </figure>
+    <div class="trail">
+      <svg class="trail-line" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M10 50C10 100 18 100 18 150S10 200 10 250 18 300 18 350 10 400 10 450 18 500 18 550"/>
+      </svg>
+      <ol>
+        <li><span>2024</span><h3>Completed my Masters in Computer Applications with 8.9 CGPA 🎓</h3></li>
+        <li><span>Jan 2024</span><h3>Joined Capgemini</h3><p>Infrastructure Engineer handling production servers and incidents for FootLocker Corporation.</p></li>
+        <li><span>Sep 2025</span><h3>Promoted to Software Analyst</h3></li>
+        <li><span>Jun 2026</span><h3>Became a full-time developer</h3><p>Shipped Inventive's support platform on my own.</p></li>
+        <li><span>Oct 2026</span><h3>Took on two more products</h3><p>client IT Service Desk and Support Take-off.</p></li>
+        <li class="x"><span>Next</span><h3>Your project</h3><p><a href="#contact">Tell me what you're building.</a></p></li>
+      </ol>
+    </div>
+  </article>
+
+  <section class="tape-zone" aria-label="Tech stack used across these projects">
+    <div class="tape tape-back" aria-hidden="true" data-items="Docker,GitHub Actions,Vitest,Playwright,Sentry,Entra ID,OpenID Connect,Microsoft Graph,WhatsApp,PyMuPDF,openpyxl"></div>
+    <div class="tape tape-front" aria-hidden="true" data-items="Next.js,React,TypeScript,Zustand,TipTap,Socket.IO,Python,Frappe,FastAPI,MariaDB,Redis"></div>
+    <p class="stack-list">Tech stack: Next.js, React, TypeScript, Zustand, TipTap, Socket.IO, Python, Frappe, FastAPI, MariaDB, Redis, Docker, GitHub Actions, Vitest, Playwright, Sentry, Entra ID, OpenID Connect, Microsoft Graph, WhatsApp, PyMuPDF, openpyxl.</p>
+  </section>
+
+  <article class="sheet s5" id="contact">
+    <h2>Tell me what you want to build.</h2>
+    <p class="d">You don't need a full plan. Share the goal and what you have so far, and I'll tell you honestly whether I can help.</p>
+    <p class="mail"><a href="mailto:abhizbankar@gmail.com?subject=Project%20enquiry">abhizbankar@gmail.com</a></p>
+    <p class="chat"><a class="btn wa" href="https://wa.me/919579915564?text=Hi%20Abhinav%2C%20I%20saw%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20project."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Message me on WhatsApp</a></p>
+    <p class="elsewhere"><a href="https://linkedin.com/in/abhizbankar">LinkedIn</a> <a href="https://github.com/abhizbankar">GitHub</a></p>
+  </article>
+</main>
+
+<script src="tape.js"></script>
+<a class="up" href="#top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous"></script>
+<script src="site.js"></script>
 </body>
 </html>
