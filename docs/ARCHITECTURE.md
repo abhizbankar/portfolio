@@ -12,7 +12,7 @@ A static site of two pages with no build step and no server code. The main idea 
 | Case studies | One paper folder per project, with tabs, screens and feature tiles | `case-studies.html`, `case-studies.js` |
 | Styling | Fonts, light and night colours, layout, phone rules, print rules | `styles.css` |
 | Tech tape | The animated police-tape tech stack on the home page | `tape.css`, `tape.js` |
-| Site behaviour | Night mode, smooth scrolling, back-to-top, swipe progress bar, reveal animations | `site.js` |
+| Site behaviour | Night mode, smooth scrolling, back-to-top, swipe progress bar, slider tabs, reveal animations | `site.js` |
 | Assets | Self-hosted fonts, product screens and `share.jpg`, the link preview | `fonts/`, `images/` |
 | Hosting rules | 30-day cache on `/images` and `/fonts`, and what stays off the public site | `vercel.json`, `.vercelignore` |
 | Search files | Search engine rules and the page list | `robots.txt`, `sitemap.xml` |

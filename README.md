@@ -13,7 +13,7 @@ It will live at `https://abhizbankar.com/` on Vercel. It is not deployed yet.
 - **About:** a short timeline of my work so far
 - **Contact:** email and WhatsApp, with no form to fill in
 - **Night mode:** follows the device, and remembers the choice
-- **Phones:** their own layouts, with swiped project folders
+- **Phones:** their own layouts, with swiped project folders, service cards and promise cards
 - **No JavaScript needed:** every section, project and screen still reads with scripts off or the animation library blocked
 
 ## Projects
