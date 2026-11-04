@@ -18,8 +18,6 @@
   --dash: rgb(42 31 61 / 0.3);
   --s0: #fff;
   --s1: #a9d4f5;
-  --s2: #ffd873;
-  --s3: #9fe3c4;
   --s4: #cdb8f2;
   --s5: #ff8f73;
   --sp: #2a1f3d;
@@ -35,8 +33,6 @@
   --dash: rgb(241 236 255 / 0.3);
   --s0: #211b3d;
   --s1: #173a5e;
-  --s2: #4d3a12;
-  --s3: #0f4a40;
   --s4: #39296f;
   --s5: #6e2b20;
   --sp: #0f0c20;
@@ -186,8 +182,6 @@ img.piece { border: 4px solid #fff; border-radius: 10px; }
 }
 .s0 { display: block; background: var(--s0); transform: rotate(0.4deg) scale(1.02); }
 .s1 { background: var(--s1); transform: rotate(-0.7deg) scale(1.02); }
-.s2 { background: var(--s2); transform: rotate(0.6deg) scale(1.02); }
-.s3 { background: var(--s3); transform: rotate(-0.5deg) scale(1.02); }
 .s4 { background: var(--s4); transform: rotate(0.5deg) scale(1.02); }
 .s5 { display: block; background: var(--s5); text-align: center; transform: rotate(-0.4deg) scale(1.02); }
 
@@ -539,7 +533,7 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
   .hero-copy, .s0-head, .yes, .cs-head, .desk > h2, .swipe, .sp > h2, .s4 h2 { text-align: center; }
   .lede, .yes > p { margin-inline: auto; }
   .actions, .s0-head, .ransom, .scraps { justify-content: center; }
-  .sheet, .s0, .s1, .s2, .s3, .sp, .s4, .s5, .tape-zone { transform: none; }
+  .sheet, .s0, .s1, .sp, .s4, .s5, .tape-zone { transform: none; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sheet { grid-template-columns: minmax(0, 1fr); }
   .build { grid-template-columns: repeat(2, minmax(0, 1fr)); }
