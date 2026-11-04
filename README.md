@@ -4,7 +4,7 @@ Personal portfolio of a freelance full stack developer in Pune: what I build, th
 
 ![The home page](Screenshots/01-home.png)
 
-It will live at `https://abhizbankar.com/` on Vercel. It is not deployed yet.
+It is live at `https://abhizbankar.com/` on Vercel.
 
 ## Features
 
