@@ -63,7 +63,7 @@ for (const pager of document.querySelectorAll(".pager")) {
 }
 
 // The page must read fine if the CDN is blocked, so nothing is hidden before GSAP runs.
-if (window.gsap) {
+if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   gsap.config({ nullTargetWarn: false });  // the case studies page has no hero
 
