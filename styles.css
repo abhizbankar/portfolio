@@ -534,6 +534,8 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
   .lede, .yes > p { margin-inline: auto; }
   .actions, .s0-head, .ransom, .scraps { justify-content: center; }
   .sheet, .s0, .s1, .sp, .s4, .s5, .tape-zone { transform: none; }
+  .s4 .d { text-align: center; text-wrap: balance; }
+  .trail { transform: none; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sheet { grid-template-columns: minmax(0, 1fr); }
   .build { grid-template-columns: repeat(2, minmax(0, 1fr)); }
