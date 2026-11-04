@@ -114,7 +114,7 @@ main { overflow-x: clip; }
 .links { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 30px); font-weight: 700; }
 .links a { padding-block: 10px; text-decoration: none; }
 
-.theme { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.theme { flex: none; display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 .theme[hidden] { display: none; }
 .track { display: block; width: 62px; height: 34px; padding: 3px; border-radius: 17px; background: rgb(42 31 61 / 0.14); }
 :root[data-theme="dark"] .track { background: rgb(241 236 255 / 0.18); }
@@ -550,11 +550,12 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
 @media (max-width: 560px) {
   h1 { font-size: clamp(2.3rem, 11vw, 3.5rem); }
   .steps { grid-template-columns: minmax(0, 1fr); }
-  .nav { gap: 8px; padding-left: 14px; }
+  /* The links join the nav row, so the five items share one even gap and Work, About and Contact sit in the middle. */
+  .nav { gap: 8px; padding-inline: 12px; }
   .brand .full { display: none; }
-  .brand { min-width: 44px; }
+  .brand { min-width: 60px; }
   .brand .short { display: inline; }
-  .links { gap: 2px; font-size: 0.95rem; }
+  .links { display: contents; font-size: 0.95rem; }
   .links a { padding: 12px 4px; }
   .scene { max-width: 340px; }
   .chip { font-size: 0.75rem; }
@@ -594,6 +595,12 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
   .btn.wa { padding-inline: 12px; }
   .sheet figure::before { width: 88px; height: 24px; margin-left: -44px; top: -11px; }
   .sheet figure img { border-width: 5px; }
+}
+
+@media (max-width: 359px) {
+  .nav { gap: 2px; padding-inline: 8px; }
+  .brand { min-width: 50px; }
+  .links a { padding-inline: 2px; }
 }
 
 /* Phones slide these so the sheets stay short, each in its own way. A mouse can't swipe, so narrow desktop windows keep the grid. */
