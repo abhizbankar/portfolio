@@ -29,7 +29,7 @@ It looks for reveal items stuck hidden, sideways scroll, broken images, failed r
 
 ## Add or change a screen
 
-Start from a lossless PNG and look at it first: it must not show a client name, token or real data. Each screen needs three files, because lower settings blur small text.
+Start from a lossless PNG in the app repo's `Screenshots/` folder and look at it first: it must not show a token or real data. Names in those screens are fictional demo data. Each screen needs three files, because lower settings blur small text.
 
 ```bash
 npm install --no-save sharp
