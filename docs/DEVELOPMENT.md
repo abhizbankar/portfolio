@@ -49,6 +49,10 @@ await sharp(src).resize({ width: 1200 }).webp({ quality: 90 }).toFile(`${out}.we
 
 `images/share.jpg` is a 1200x630 JPEG (quality 85) screenshot of the hero, with the nav hidden. Retake it if the hero changes. Use a machine with an emoji font, or the hero chips lose their emoji.
 
+## Screenshots
+
+`Screenshots/` holds every screen of the site at 1440x900, in night mode and at 390 wide on a phone. Retake a shot when its screen changes visibly. Use a machine with an emoji font, or the hero chips lose their emoji.
+
 ## Troubleshooting
 
 - **The check says `playwright-core` can't be found:** run `npm ci`.

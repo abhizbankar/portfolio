@@ -13,6 +13,7 @@ Abhinav Bankar's public portfolio, in the Paper design he picked on 2026-11-04. 
 
 - Repo root: the pages, stylesheets and scripts that go live.
 - `fonts/`, `images/`: self-hosted fonts, product screens and the link preview.
+- `Screenshots/`: every screen of the site, for the README. Not on the public site. Retake a shot when its screen changes visibly.
 - `scripts/check.mjs`: the browser check.
 - `docs/`: `ARCHITECTURE.md` (how it fits together), `DEVELOPMENT.md` (setup, running, testing, the image recipe), `DEPLOY.md` (going live), `decisions/` (why things are the way they are).
 
@@ -25,12 +26,11 @@ Abhinav Bankar's public portfolio, in the Paper design he picked on 2026-11-04. 
 
 ## Where it stands (2026-11-04)
 
-All his design and copy requests so far are done. The site is committed locally, not pushed and not deployed. `scripts/check.mjs` passes. The last Lighthouse run, on a local Vercel-like server, gave home 98 mobile and 100 desktop for performance and 100 for the case studies, with accessibility and SEO at 100. Home best practices was 96, only because `images/photo.jpg` is missing. That run was before the six promise cards and the screen viewer move, so rerun it after deploying.
+All his design and copy requests so far are done. The site is in the private GitHub repo `abhizbankar/portfolio` and is not deployed. `scripts/check.mjs` passes. The last Lighthouse run, on a local Vercel-like server, gave home 98 mobile and 100 desktop for performance and 100 for the case studies, with accessibility and SEO at 100. Home best practices was 96, only because `images/photo.jpg` is missing. That run was before the six promise cards and the screen viewer move, so rerun it after deploying.
 
 Waiting on him:
 
-- The go-ahead to push. The repo goes to `abhizbankar` as a private repo.
-- `images/photo.jpg`, his portrait.
+- Adding his portrait as `images/photo.jpg`. He confirmed the photo on 2026-11-05: `file_000000003d9482119c5f4cb80bd5480f.png` in his Windows Downloads. Crop it for the frame, then retake `Screenshots/05-about.png`.
 - Prices and a typical timeline, if he wants them on the site.
 - Confirm the wording "You get a link to the real thing while it's being built" and "two years" on the incident card.
 - The trail lists 2024 (Masters) before Jan 2024 (Capgemini). Confirm the order.
