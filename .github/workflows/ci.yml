@@ -25,7 +25,7 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
-      - run: npx playwright-core install --with-deps chromium
+      - run: npx playwright-core install --with-deps --only-shell chromium
       - name: Serve the site
         run: |
           python3 -m http.server 8123 --bind 127.0.0.1 &
