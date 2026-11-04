@@ -2,7 +2,10 @@ const root = document.documentElement;
 const themeButton = document.getElementById("theme");
 
 function showTheme() {
-  themeButton.setAttribute("aria-checked", root.dataset.theme === "dark");
+  const dark = root.dataset.theme === "dark";
+  themeButton.setAttribute("aria-checked", dark);
+  // Both tags, because each only applies to one system colour setting.
+  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => { meta.content = dark ? "#17132b" : "#e4edf3"; });
 }
 
 themeButton.hidden = false;
