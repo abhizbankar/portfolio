@@ -1,17 +1,31 @@
 # Deploying
 
-The site goes out through Vercel's GitHub integration, so there is no deploy workflow in this repo. Nothing here is live yet.
+Nothing here is live. A push never deploys: `vercel.json` turns off Vercel's Git deployments, and `.github/workflows/deploy.yml` runs by hand only, after the checks pass.
+
+The site's address is `https://abhizbankar.com/`, hosted on Vercel with no build step. `vercel.json` caches images and fonts for 30 days, so replace a file under a new name if it must change at once. `.vercelignore` keeps the docs, scripts and repo files off the public site. Canonical links, `og:` tags, the Person data in `index.html`, `robots.txt` and `sitemap.xml` all use that address. Update `lastmod` in `sitemap.xml` after real content changes.
 
 ## Checklist
 
-1. Commit and push the site.
-2. In Vercel, import the GitHub repo with framework preset "Other", no build command and no output directory.
-3. Add the domain `abhizbankar.com` in Vercel.
-4. Copy the DNS records Vercel shows into Cloudflare, with the proxy turned off.
-5. Run PageSpeed Insights on the live address.
-6. Submit `https://abhizbankar.com/sitemap.xml` to Google Search Console and Bing Webmaster Tools.
+1. In Vercel, create the project with framework preset "Other", no build command and no output directory. Add the domain.
+2. Copy the DNS records Vercel shows into Cloudflare, with the proxy turned off.
+3. Set the GitHub repo variables:
 
-`.vercelignore` keeps the docs, scripts and repo files off the public site. Check that `https://abhizbankar.com/README.md` gives a 404 after the first deploy.
+   | Variable | Value |
+   | --- | --- |
+   | `SITE_URL` | the live address with no trailing slash, like `https://example.com` |
+
+4. Set the GitHub repo secrets:
+
+   | Secret | Value |
+   | --- | --- |
+   | `VERCEL_TOKEN` | a token from your Vercel account settings |
+   | `VERCEL_ORG_ID` | the team or user ID from Vercel |
+   | `VERCEL_PROJECT_ID` | the project ID from the Vercel project settings |
+
+5. Set the repo variable `DEPLOY_ENABLED` to `true`, then run **Deploy** from the Actions tab. It runs the checks, deploys, then confirms the live `site.js` matches this commit.
+6. Check that the live `/README.md` gives a 404 and shows the site's own 404 page.
+7. Run PageSpeed Insights on the live address.
+8. Submit `/sitemap.xml` to Google Search Console and Bing Webmaster Tools.
 
 After real content changes, update `lastmod` in `sitemap.xml`.
 
@@ -21,6 +35,7 @@ In the Vercel dashboard, open **Deployments**, pick the last good one and choose
 
 ## Troubleshooting
 
+- **Deploy is skipped:** the repo variable `DEPLOY_ENABLED` isn't `true`.
 - **Images or fonts look stale:** they are cached for 30 days. Give the file a new name and update the HTML.
 - **Animations stop working after a GSAP bump:** update both `integrity` hashes on both pages.
 - **The domain shows a certificate or proxy error:** turn the Cloudflare proxy off for those records.

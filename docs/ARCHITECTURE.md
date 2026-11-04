@@ -14,7 +14,9 @@ A static site of two pages with no build step and no server code. The main idea 
 | Tech tape | The animated police-tape tech stack on the home page | `tape.css`, `tape.js` |
 | Site behaviour | Night mode, smooth scrolling, back-to-top, swipe progress bar, slider tabs, reveal animations | `site.js` |
 | Assets | Self-hosted fonts, product screens and `share.jpg`, the link preview | `fonts/`, `images/` |
-| Hosting rules | 30-day cache on `/images` and `/fonts`, and what stays off the public site | `vercel.json`, `.vercelignore` |
+| Hosting rules | 30-day cache on `/images` and `/fonts`, no deploys on push, and what stays off the public site | `vercel.json`, `.vercelignore` |
+| Deploy | Runs by hand, after the checks | `.github/workflows/deploy.yml` |
+| Not found page | Served by Vercel for any unknown address | `404.html` |
 | Search files | Search engine rules and the page list | `robots.txt`, `sitemap.xml` |
 | Browser check | Catches what can quietly break the site, at six screen widths | `scripts/check.mjs` |
 

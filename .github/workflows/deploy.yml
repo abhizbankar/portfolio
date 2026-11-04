@@ -1,0 +1,35 @@
+name: Deploy
+
+# Off by default. It runs only by hand from the Actions tab, and only when the repo variable
+# DEPLOY_ENABLED is 'true'. docs/DEPLOY.md lists every value it needs.
+# Nothing real goes in this file: the site address and keys are repo variables and secrets.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    if: vars.DEPLOY_ENABLED == 'true'
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: checks
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      SITE_URL: ${{ vars.SITE_URL }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Stop early if a required value is missing
+        run: |
+          for name in VERCEL_TOKEN VERCEL_ORG_ID VERCEL_PROJECT_ID SITE_URL; do
+            test -n "${!name}" || { echo "$name is not set"; exit 1; }
+          done
+      - run: npx vercel@65.11.0 deploy --prod --yes --token "$VERCEL_TOKEN"
+      - name: Confirm the new build is live
+        run: test "$(curl -fsS "$SITE_URL/site.js" | sha256sum)" = "$(sha256sum < site.js)"
