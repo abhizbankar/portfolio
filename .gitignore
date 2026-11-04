@@ -1,0 +1,21 @@
+# Shared project notes and skills for the coding assistant are tracked; personal settings are not
+!CLAUDE.md
+!.claude/
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Secrets: only the example env file is tracked
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Local Vercel link
+.vercel/
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+*.swp
