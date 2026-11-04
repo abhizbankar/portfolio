@@ -6,7 +6,7 @@ import { resolve } from "node:path";
 
 const { chromium } = createRequire(resolve(process.env.PLAYWRIGHT_FROM ?? "package.json"))("playwright-core");
 const BASE = process.env.BASE ?? "http://127.0.0.1:8123/";
-const REVEAL = ".card, .scraps li, .promise, .job, .steps li, .sheet figure, .trail li";
+const REVEAL = ".build, .card, .scraps li, .promise, .job, .steps li, .sheet figure, .trail li";
 const problems = [];
 const browser = await chromium.launch();
 
@@ -58,6 +58,17 @@ for (const [width, height, touch] of [[320, 568, true], [390, 844, true], [800, 
   if (offset > height) problems.push(`link to #contact at ${width}: stopped ${Math.round(offset)}px short`);
   if (!touch && (await page.locator(".jobs").evaluate((el) => el.scrollWidth > el.clientWidth))) {
     problems.push(`folders at ${width}: a mouse can't reach them all`);
+  }
+  const sliders = await page.locator(".build, .scrap-rail, .promises").evaluateAll((els) => els.map((el) => getComputedStyle(el).overflowX === "auto" && el.scrollWidth > el.clientWidth));
+  if (sliders.some((slides) => slides !== touch)) problems.push(`sliders at ${width}: expected ${touch ? "all to slide" : "none to slide"}`);
+  if (touch) {
+    const size = await page.locator(".card").nth(1).evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).a);
+    if (size < 0.98) problems.push(`fan at ${width}: an animation froze the card's tilt into its transform`);
+    for (const pager of [".deck-tabs", ".pip-row"]) {
+      await page.locator(`${pager} button`).last().tap();
+      await page.waitForTimeout(1200);
+      if (!(await page.locator(`${pager} button`).last().getAttribute("aria-current") === "true")) problems.push(`${pager} at ${width}: last tab didn't move the slider`);
+    }
   }
   await page.goto(`${BASE}case-studies.html?project=take-off`, { waitUntil: "networkidle" });
   if (!(await page.locator("#take-off").isVisible()) || (await page.locator("#helpdesk").isVisible())) {
