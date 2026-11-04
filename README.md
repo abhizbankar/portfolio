@@ -62,6 +62,7 @@ Full setup and the checks CI runs: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). H
 ```
 index.html            home page
 case-studies.html     one paper folder per project
+404.html              page for unknown addresses
 styles.css            shared styling, light and night colours, phone rules
 tape.css, tape.js     the animated tech stack tape
 site.js               night mode, smooth scrolling and reveal animations

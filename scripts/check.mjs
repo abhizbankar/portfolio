@@ -13,7 +13,7 @@ const browser = await chromium.launch();
 for (const [width, height, touch] of [[320, 568, true], [390, 844, true], [800, 900, false], [1440, 900, false], [1920, 1080, false], [2560, 1440, false]]) {
   const context = await browser.newContext({ viewport: { width, height }, isMobile: touch, hasTouch: touch });
 
-  for (const path of ["", "case-studies.html"]) {
+  for (const path of ["", "case-studies.html", "404.html"]) {
     const page = await context.newPage();
     const label = `${path || "home"} at ${width}`;
     page.on("pageerror", (error) => problems.push(`${label}: ${error.message}`));
