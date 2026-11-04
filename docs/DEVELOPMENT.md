@@ -20,7 +20,7 @@ The same commands as CI. Leave the server running and, in a second terminal:
 
 - Browser check: `npm run check`. It ends with `All checks passed.`
 
-It looks for reveal items stuck hidden, sideways scroll, broken images, failed requests, section links stopping short, folders a mouse can't reach and uneven case study buttons, at six screen widths. It needs internet, because GSAP loads from cdnjs.
+It looks for reveal items stuck hidden, sideways scroll, broken images, failed requests, section links stopping short, folders a mouse can't reach, phone sliders that don't slide or whose tabs don't work, frozen fan cards, uneven case study buttons and contact details that differ between pages, at six screen widths. It also confirms nothing stays hidden with scripts off or the CDN blocked. It needs internet, because GSAP loads from cdnjs.
 
 | Variable | Purpose | Default |
 | --- | --- | --- |

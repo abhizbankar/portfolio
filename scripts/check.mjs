@@ -1,5 +1,5 @@
 // Browser check for what can quietly break this site. Serve the folder on port 8123 first.
-// Playwright isn't a saved dependency. Install it first (see README), or point PLAYWRIGHT_FROM
+// Playwright isn't a saved dependency. Install it first (see docs/DEVELOPMENT.md), or point PLAYWRIGHT_FROM
 // at any package.json that already has it.
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
@@ -78,6 +78,24 @@ for (const [width, height, touch] of [[320, 568, true], [390, 844, true], [800, 
   if (await page.evaluate(() => scrollY) > 0) problems.push(`case study link at ${width}: page didn't open at the top`);
   await fresh.close();
 }
+
+// The page must read fine with scripts off or the CDN blocked, so nothing may stay hidden.
+const phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
+const blocked = await browser.newContext(phone);
+await blocked.route(/cdnjs/, (route) => route.abort());
+for (const [label, context] of [["CDN blocked", blocked], ["scripts off", await browser.newContext({ ...phone, javaScriptEnabled: false })]]) {
+  for (const path of ["", "case-studies.html"]) {
+    const page = await context.newPage();
+    await page.goto(BASE + path, { waitUntil: "load" });
+    const hidden = await page.locator(REVEAL).evaluateAll((els) => els.filter((el) => getComputedStyle(el).opacity !== "1").length);
+    if (hidden) problems.push(`${label} on ${path || "home"}: ${hidden} items stayed hidden`);
+    await page.close();
+  }
+}
+
+// Both pages carry their own copy of the contact details, because there is no build step.
+const contact = async (path) => (await (await fetch(BASE + path)).text()).match(/<article class="sheet s5" id="contact">[\s\S]*?<\/article>/)[0];
+if ((await contact("")) !== (await contact("case-studies.html"))) problems.push("contact details differ between the two pages");
 
 await browser.close();
 console.log(problems.join("\n") || "All checks passed.");
