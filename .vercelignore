@@ -1,0 +1,12 @@
+.claude
+.editorconfig
+.gitattributes
+.github
+.gitignore
+.node-version
+CLAUDE.md
+README.md
+docs
+package-lock.json
+package.json
+scripts
