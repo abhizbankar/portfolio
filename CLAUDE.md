@@ -24,5 +24,5 @@ Abhinav Bankar's public portfolio, in the Paper design he picked on 2026-11-04. 
 - Verify by running, and look at screenshots yourself, before saying something works.
 - His public GitHub is `abhizbankar`, and the site links there. The old public repo on `old-account` is not this repo's remote.
 - Never invent facts or numbers, and don't strengthen a claim. If a line needs a number you don't have, ask him. The confirmed numbers and client facts are in `CLAUDE.local.md` (git-ignored, on this machine only).
-- No client names, except FootLocker Corporation on the Capgemini stop, which he asked for by name. This is about the site's copy: names inside the app screenshots are fictional demo data.
+- No client names in the site's copy except those he has approved (see `CLAUDE.local.md`). Names inside the app screenshots are fictional demo data.
 - Read `docs/SITE-RULES.md` before changing the site, and update `docs/STATUS.md` when something on it changes.
