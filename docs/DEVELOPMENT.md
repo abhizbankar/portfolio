@@ -5,7 +5,7 @@
 From a fresh clone, in order. Every step is safe to repeat.
 
 1. Runtimes: Python 3 to serve the site, and Node 24.18, pinned in `.node-version`, for the browser check.
-2. Dependencies, only needed for the check: `npm ci`, then `npx playwright-core install chromium`.
+2. Dependencies, only needed for the check: `npm ci`, then `npx playwright-core install --only-shell chromium`.
 3. Confirm: run the checks below. All of them pass.
 
 There is no configuration file and no secrets.
@@ -56,6 +56,6 @@ await sharp(src).resize({ width: 1200 }).webp({ quality: 90 }).toFile(`${out}.we
 ## Troubleshooting
 
 - **The check says `playwright-core` can't be found:** run `npm ci`.
-- **The check can't find a browser:** run `npx playwright-core install chromium`.
+- **The check can't find a browser:** run `npx playwright-core install --only-shell chromium`.
 - **Every page fails in the check:** start the server first with `npm run serve`.
 - **A changed image still shows the old one on the live site:** images and fonts are cached for 30 days, so give the file a new name.
