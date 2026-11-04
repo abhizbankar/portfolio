@@ -381,15 +381,30 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
 .ransom .big { padding: 6px 18px; color: #fff; background: #d8362b; font-family: "Anton", sans-serif; font-size: clamp(2.2rem, 6vw, 4.6rem); font-weight: 400; line-height: 1.05; letter-spacing: 0.02em; text-transform: uppercase; transform: rotate(-2.5deg); }
 .also { margin-top: clamp(64px, 8vw, 96px); }
 .yes h3 { margin: 0; font-size: clamp(1.8rem, 3.4vw, 3rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
-.scraps { display: flex; flex-wrap: wrap; gap: 12px 10px; margin: 20px 0; padding: 0; list-style: none; }
-.scraps li { padding: 7px 14px; color: var(--art); font-weight: 700; background: var(--sky); box-shadow: 0 3px 6px rgb(42 31 61 / 0.24); transform: rotate(-1.6deg); }
-.scraps li:nth-child(2) { background: var(--coral); transform: rotate(1.4deg) translateY(-2px); }
-.scraps li:nth-child(3) { background: var(--butter); transform: rotate(-0.7deg); }
-.scraps li:nth-child(4) { background: var(--mint); transform: rotate(2deg); }
-.scraps li:nth-child(5) { background: var(--lilac); transform: rotate(-1.2deg) translateY(2px); }
-.yes > p { max-width: 34em; font-size: 1.15rem; }
+/* Pinking-shear strips. Each one grows so every row ends flush with the cards below. The shadow sits on the list because clip-path cuts it off an item. */
+.scraps { --pinked: polygon(7px 0, calc(100% - 7px) 0, 100% 8.33%, calc(100% - 7px) 16.67%, 100% 25.00%, calc(100% - 7px) 33.33%, 100% 41.67%, calc(100% - 7px) 50.00%, 100% 58.33%, calc(100% - 7px) 66.67%, 100% 75.00%, calc(100% - 7px) 83.33%, 100% 91.67%, calc(100% - 7px) 100%, 7px 100%, 0 91.67%, 7px 83.33%, 0 75.00%, 7px 66.67%, 0 58.33%, 7px 50.00%, 0 41.67%, 7px 33.33%, 0 25.00%, 7px 16.67%, 0 8.33%); display: flex; flex-wrap: wrap; gap: 12px 8px; margin: 22px 0; padding: 0; list-style: none; filter: drop-shadow(0 3px 3px rgb(42 31 61 / 0.24)); }
+.scraps li { flex: 1 1 auto; padding: 9px 24px; color: var(--art); font-weight: 700; text-align: center; background: var(--sky); clip-path: var(--pinked); transform: rotate(-0.8deg); }
+.scraps li:nth-child(5n+2) { background: var(--coral); transform: rotate(0.7deg); }
+.scraps li:nth-child(5n+3) { background: var(--butter); transform: rotate(-0.4deg); }
+.scraps li:nth-child(5n+4) { background: var(--mint); transform: rotate(0.9deg); }
+.scraps li:nth-child(5n) { background: var(--lilac); transform: rotate(-0.6deg); }
+/* Fixed row breaks: left to wrap, wide screens stretch two strips across a row and laptops strand one. */
+@media (min-width: 1000px) {
+  .scraps { row-gap: 6px; }
+  .scraps::before, .scraps::after { content: ""; flex-basis: 100%; }
+  .scraps::before { order: 1; }
+  .scraps::after { order: 3; }
+  .scraps li:nth-child(n+4) { order: 2; }
+  .scraps li:nth-child(n+7) { order: 4; }
+}
+@media (min-width: 1360px) {
+  .scraps::after { content: none; }
+  .scraps li:nth-child(4) { order: 0; }
+  .scraps li:nth-child(n+7) { order: 2; }
+}
+.yes > p { max-width: 52em; font-size: 1.15rem; text-wrap: balance; }
 .promises { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 36px 0 0; padding: 0; list-style: none; }
-.promise { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-content: start; gap: 2px 14px; padding: 16px 18px; border-radius: 4px; color: var(--art); background: var(--butter); box-shadow: 0 2px 0 rgb(42 31 61 / 0.14), 0 12px 20px rgb(42 31 61 / 0.18); transform: rotate(0.7deg); }
+.promise { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-content: center; gap: 2px 14px; padding: 16px 18px; border-radius: 4px; color: var(--art); background: var(--butter); box-shadow: 0 2px 0 rgb(42 31 61 / 0.14), 0 12px 20px rgb(42 31 61 / 0.18); transform: rotate(0.7deg); }
 .promise:nth-child(even) { transform: rotate(-0.7deg); }
 .promise:nth-child(2) { background: var(--mint); }
 .promise:nth-child(3) { background: var(--coral); }
@@ -558,6 +573,8 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
   .yes h3 { font-size: 1.5rem; }
   .steps li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; }
   .steps li::before { grid-row: span 2; width: 44px; height: 44px; margin: 0; font-size: 1.2rem; }
+  .scraps { gap: 10px 6px; }
+  .scraps li { padding: 8px 15px; font-size: 0.95rem; }
   .s4 .photo { width: 170px; border-width: 7px; border-bottom-width: 28px; }
   /* Rows take their own height here, so a straight dotted line replaces the curve that needs equal rows. */
   .trail-line { display: none; }
