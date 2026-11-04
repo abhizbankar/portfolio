@@ -72,6 +72,9 @@ img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+/* No selection on controls and paper decoration. Body text and the email stay copyable, in the paper's own colour. */
+a:not(.mail), button, .nav, .ransom, .scraps, .piece, .eg, .tape, .promise span, img, svg { -webkit-user-select: none; user-select: none; }
+::selection { color: #2a1f3d; background: var(--butter); }
 
 main { overflow-x: clip; }
 
