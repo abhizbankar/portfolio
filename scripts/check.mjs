@@ -17,7 +17,7 @@ for (const [width, height, touch] of [[320, 568, true], [390, 844, true], [800, 
     const page = await context.newPage();
     const label = `${path || "home"} at ${width}`;
     page.on("pageerror", (error) => problems.push(`${label}: ${error.message}`));
-    page.on("response", (r) => r.status() >= 400 && !r.url().endsWith("photo.jpg") && problems.push(`${label}: ${r.status()} ${r.url()}`));
+    page.on("response", (r) => r.status() >= 400 && problems.push(`${label}: ${r.status()} ${r.url()}`));
     await page.goto(BASE + path, { waitUntil: "networkidle" });
     await page.evaluate(async () => {
       for (let y = 0; y < document.body.scrollHeight; y += 300) {
