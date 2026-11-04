@@ -644,6 +644,8 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
   to { rotate: -4deg; scale: 0.88; }
 }
 
+.lost { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; align-content: center; justify-items: center; min-height: 100svh; }
+
 /* Reveal items wait hidden until scrolled to, which would leave a printed page or PDF empty. */
 @media print {
   .build, .card, .scraps li, .promise, .job, .steps li, .sheet figure, .trail li { opacity: 1 !important; transform: none !important; }
