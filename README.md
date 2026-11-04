@@ -1,103 +1,60 @@
-# Abhinav Bankar — Developer Portfolio
+# Abhinav Bankar, portfolio
 
-A modern, fully responsive personal portfolio built with **plain HTML, CSS, and JavaScript** — no frameworks, no build step, no dependencies. Just open it in a browser and it runs.
+Personal portfolio for a freelance full stack developer in Pune: what I build, three project case studies and how to get in touch.
 
-Designed to be bold, colorful, and smooth on both desktop and mobile. On phones it transforms into a **native app-style experience** with a fixed bottom tab bar and a slim app header.
+![The home page hero](images/share.jpg)
 
-> 🎨 Freelance front-end developer · 2.5 yrs at Capgemini · AI-powered workflow across design, build & deployment.
+It will live at `https://abhizbankar.com/` on Vercel. It is not deployed yet.
 
----
+## Features
 
-## ✨ Features
+- Read what I build, with a real-world example for each service
+- Browse three projects and open a case study for each one, with screens and feature tiles
+- Follow my work history on a short timeline
+- Get in touch by email or WhatsApp
+- Switch between light and night mode
+- Use the whole site on a phone, with its own layouts
+- Read every section with JavaScript off or the animation library blocked
 
-- **100% vanilla** — HTML5, CSS3, and modern JavaScript (no libraries or frameworks)
-- **Fully responsive** — fluid layouts with `clamp()` typography; looks great from 320px phones to large desktops
-- **Standardized spacing system** — a tokenized, fluid spacing scale (8-pt grid) drives consistent section and element rhythm across every screen size
-- **Mobile web-app layout** — a fixed, app-style **bottom tab bar** with icons + active highlighting, a slim app header, and device safe-area support
-- **Custom monogram logo** — a hand-built SVG "A" mark on a solid accent tile, with a subtle hover interaction
-- **Client-focused content** — a refined **About** section, a **Tech & toolkit** section, a **Services** section ("what I can build for you"), and a **My process** flow (Discuss → Design → Build → Deploy), with an **AI-powered workflow** highlighted throughout
-- **Clean, confident theme** — a single solid accent colour, soft neutral shadows, and a restrained palette
-- **Scroll reveal animations** — sections fade/slide in using `IntersectionObserver`
-- **Animated hero** — centered name with a typing effect that cycles through phrases + animated stat counters
-- **Sticky, scroll-aware navbar** — shrinks on scroll and accurately highlights the active section (position-based scrollspy, synced with the mobile tab bar)
-- **Smooth, performance-tuned scrolling** — `requestAnimationFrame`-throttled scroll handler, GPU-composited progress bar, and lightweight background effects
-- **Working contact form** — validated and wired to a free form-handler service, so submissions are emailed directly (no back-end), with a personalized thank-you panel
-- **Accessibility-minded** — semantic markup, `aria` labels, keyboard-friendly nav, and full `prefers-reduced-motion` support
+## Tech stack
 
----
+| Part | Built with |
+| --- | --- |
+| Pages | Plain HTML, CSS and JavaScript, with no build step |
+| Animation | GSAP 3.12.5 and ScrollTrigger, from cdnjs |
+| Fonts | Fraunces, Figtree and Anton, self-hosted |
+| Images | AVIF with a WebP fallback |
+| Hosting | Vercel |
+| Checks | Playwright, GitHub Actions |
 
-## 🧱 Tech stack
+## Getting started
 
-| Area        | Used                                        |
-| ----------- | ------------------------------------------- |
-| Markup      | HTML5 (semantic)                            |
-| Styling     | CSS3 — custom properties, grid, flexbox     |
-| Behavior    | Vanilla JavaScript (ES6+)                   |
-| Fonts       | Google Fonts — Sora & Inter                 |
-| Forms       | Free form-handler service (no back-end)     |
-| Tooling     | None required — runs as static files        |
-
----
-
-## 📁 Project structure
-
-```
-Portfolio/
-├── index.html      # All page markup & content
-├── styles.css      # Design tokens, spacing scale, layout, components, responsive + mobile app rules
-└── script.js       # Nav, tab bar, scroll reveal, scrollspy, typing, counters, form
-```
-
----
-
-## 🚀 Getting started
-
-No installation or build is needed.
-
-**Option 1 — Open directly**
-Just double-click `index.html` to open it in your browser.
-
-**Option 2 — Run a local server** (recommended for development)
+Requirements: Python 3 to serve the site, and Node 24.18 for the browser check.
 
 ```bash
-# Python 3
-python -m http.server 8000
-
-# or with Node
-npx serve
+git clone https://github.com/abhizbankar/portfolio.git
+cd portfolio
+npm run serve   # then open http://127.0.0.1:8123
 ```
 
-Then visit `http://localhost:8000`.
+Full setup and the checks CI runs: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). How it is built: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Going live: [docs/DEPLOY.md](docs/DEPLOY.md).
 
----
+## Project structure
 
-## 🛠️ Customization
+```
+index.html            home page
+case-studies.html     one paper folder per project
+styles.css            shared styling, light and night colours, phone rules
+tape.css, tape.js     the animated tech stack tape
+site.js               night mode, smooth scrolling and reveal animations
+case-studies.js       folder tabs and the screen viewer
+fonts/                self-hosted fonts
+images/               product screens and the link preview
+scripts/check.mjs     browser check at six screen widths
+vercel.json           cache rules for images and fonts
+docs/                 architecture, development notes, deploy steps and decisions
+```
 
-Everything is content-driven and easy to edit:
+## License
 
-- **Text & content** → edit the sections in `index.html` (hero, about, tech, services, projects, experience, contact)
-- **Colors & theme** → tweak the CSS custom properties under `:root` in `styles.css`
-- **Typing phrases** → edit the `words` array in `script.js`
-- **Links** → update the social links and the email address in the contact section
-- **Contact form** → connect your own form-handler endpoint (any free service works) via the form's hidden config field
-
----
-
-## 🌐 Deployment
-
-Because it's fully static, you can host it for free on:
-
-- **GitHub Pages** — push to a repo and enable Pages on the `main` branch
-- **Netlify** / **Vercel** — drag-and-drop the folder or connect the repo
-- Any static file host
-
----
-
-## 📬 Contact
-
-Interested in working together? Head to the **live site** and reach out through the contact form —
-I'm open to freelance and client projects.
-
----
-
-<p align="center">Built with ❤️ using plain HTML, CSS & JS.</p>
+Proprietary. All rights reserved.

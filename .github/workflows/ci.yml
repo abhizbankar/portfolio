@@ -1,0 +1,33 @@
+name: CI
+
+# The checks in docs/DEVELOPMENT.md, on every push. Uses no secrets.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npx playwright-core install --with-deps chromium
+      - name: Serve the site
+        run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 &
+          until curl -sf http://127.0.0.1:8123/ > /dev/null; do sleep 1; done
+      - run: npm run check
