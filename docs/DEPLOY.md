@@ -2,7 +2,7 @@
 
 The site is live, but a push never deploys: `vercel.json` turns off Vercel's Git deployments, and `.github/workflows/deploy.yml` runs by hand only, after the checks pass.
 
-The site's address is `https://abhizbankar.com/`, hosted on Vercel. Vercel runs `npm run build` and serves `dist/`, as set in `vercel.json`. `vercel.json` caches images and fonts for 30 days, so replace a file under a new name if it must change at once. `.vercelignore` keeps the docs, scripts and repo files off the public site. Canonical links, `og:` tags, the Person data in `index.html`, `robots.txt` and `sitemap.xml` all use that address. Update `lastmod` in `sitemap.xml` after real content changes.
+The site's address is `https://abhizbankar.com/`, hosted on Vercel. Vercel runs `npm run build` and serves `dist/`, as set in `vercel.json`. `vercel.json` caches images and fonts for 30 days, so replace a file under a new name if it must change at once. Only `dist/` is served, so docs, scripts and repo files stay off the public site. `.vercelignore` keeps them out of the upload. Canonical links, `og:` tags, the Person data in `src/pages/index.astro`, `robots.txt` and `sitemap.xml` all use that address. Update `lastmod` in `sitemap.xml` after real content changes.
 
 ## Checklist
 

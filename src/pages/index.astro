@@ -31,8 +31,16 @@ const schema = {
     "https://github.com/abhizbankar"
   ]
 };
+import Perks from "../components/Perks.astro";
+
+const who = [
+  ["🎓", "You're a student or graduate", "With a project or portfolio to show. Budgets can be flexible."],
+  ["💼", "You run a business or sell something", "Big or small, and you need a site or a tool."],
+  ["💡", "You have an idea", "And you don't know where to start."],
+  ["⏳", "A manual job eats your time", "Even if it never goes online."],
+];
 ---
-<Base title="Freelance Full Stack Developer in Pune | Abhinav Bankar" description="Abhinav Bankar is a freelance full stack developer in Pune building websites, web apps, automation and AI agents, shipped fast and secure." schema={schema} home>
+<Base title="Freelance Full Stack Developer in Pune | Abhinav Bankar" description="Freelance full stack developer in Pune building websites, web apps, automation and AI agents for students, small businesses and anyone with an idea." schema={schema} home>
 <Fragment slot="head">
   <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/avif" imagesrcset="/images/helpdesk-dashboard-800.avif 800w, /images/helpdesk-dashboard.avif 1440w" imagesizes="(max-width: 860px) 300px, 500px" fetchpriority="high">
@@ -40,10 +48,10 @@ const schema = {
 <header class="hero" id="top">
   <div class="hero-body">
     <div class="hero-copy">
-      <h1>I build websites, apps, automation and AI agents.</h1>
-      <p class="lede">Freelance full stack developer in Pune. You work directly with the person writing your code, so there are no long delays.</p>
+      <h1>Got an idea or something to fix? Let's build it.</h1>
+      <p class="lede">I'm Abhinav, a developer in Pune. It could be a website, an app, or a tool that takes over manual work, even on your own computer. Tell me what you need, and I'll handle it from start to finish.</p>
       <p class="actions">
-        <a class="btn" href="#contact">Discuss your project</a>
+        <a class="btn" href="#contact">Tell me what you need</a>
         <a class="see" href="#work">See my work</a>
       </p>
     </div>
@@ -61,7 +69,7 @@ const schema = {
 </header>
 
 <main>
-  <section class="sheet s0">
+  <section class="sheet s0" id="services">
     <header class="s0-head">
       <h2>What I build</h2>
       <p class="ransom"><span>pretty</span> <span>much</span> <span class="big">everything</span></p>
@@ -102,7 +110,7 @@ const schema = {
           </div>
         </div>
         <h3>Websites</h3>
-        <p>Business sites, landing pages and portfolios you can edit yourself.</p>
+        <p>Business sites, landing pages and portfolios, editable by you on request.</p>
         <a class="go" href="/services/websites-and-apps/">Find your step</a>
       </li>
       <li class="card c-app">
@@ -120,6 +128,10 @@ const schema = {
       </li>
     </ul>
     <div class="also">
+      <div class="who">
+        <h3 class="perks-head">This is for you if…</h3>
+        <Perks items={who} />
+      </div>
       <div class="yes">
         <h3>Yes, that too</h3>
         <div class="scrap-rail"><ul class="scraps">

@@ -1,4 +1,4 @@
-// Retakes everything in Screenshots/. Run `npm run build` and `npm run serve` first. Needs an emoji font, or the hero chips lose their emoji.
+// Retakes everything in Screenshots/ and the link preview. Run `npm run build` and `npm run serve` first. Needs an emoji font, or the hero chips lose their emoji.
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
 
@@ -67,5 +67,13 @@ await page.goto(`${BASE}case-studies/helpdesk/`, { waitUntil: "networkidle" });
 await page.waitForTimeout(600);
 await page.screenshot({ path: `${OUT}15-phone-case-study.png` });
 await context.close();
+
+// The link preview: the hero, without the nav.
+const [preview, hero] = await open("light", 1200, 630);
+await hero.goto(BASE, { waitUntil: "networkidle" });
+await hero.addStyleTag({ content: ".nav, .up { display: none !important; }" });
+await hero.waitForTimeout(1200);
+await hero.screenshot({ path: "public/images/share.jpg", type: "jpeg", quality: 85 });
+await preview.close();
 
 await browser.close();

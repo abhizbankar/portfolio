@@ -1,4 +1,4 @@
 ---
-const { items, id = "features" } = Astro.props;
+const { items } = Astro.props;
 ---
-<ul class="perks rail" id={id}>{items.map(([icon, title, text]) => <li><span>{icon}</span><h3>{title}</h3><p>{text}</p></li>)}</ul><div class="pager pip-row" data-track={`#${id}`} role="group" aria-label="Choose an item" hidden></div>
+<ul class="perks rail" id="features">{items.map(([icon, title, text]) => <li><span>{icon}</span><h3>{title}</h3><p>{text}</p></li>)}</ul><div class="pager pip-row" data-track="#features" role="group" aria-label="Choose an item" hidden></div>

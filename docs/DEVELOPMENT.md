@@ -26,7 +26,7 @@ The same commands as CI. Run `npm run build` and `npm run serve`, then in a seco
 
 - Browser check: `npm run check`. It ends with `All checks passed.`
 
-It runs every page. It looks for reveal items stuck hidden, sideways scroll, broken images, failed requests, section links stopping short, folders a mouse can't reach, phone sliders that don't slide or whose tabs don't work, frozen fan cards, uneven case study buttons, a tape that won't pause, nav items running past the bar, phone tabs that don't reach their card, folds that don't open, requests to any other site, and a logo or contact details that differ between pages, at seven screen widths. It also confirms nothing stays hidden with scripts off or GSAP blocked, tests the calculator and both quizzes, follows an old `?project=` link, and checks each page's title, canonical link and sitemap entry.
+It runs every page. It looks for reveal items stuck hidden, sideways scroll, broken images, failed requests, section links stopping short, folders a mouse can't reach, phone sliders that don't slide or whose tabs don't work, frozen fan cards, uneven case study buttons, a tape that won't pause, nav items running past the bar, phone tabs that don't reach their card, folds that don't open, and requests to any other site, at seven screen widths. It also confirms nothing stays hidden with scripts off or GSAP blocked, tests the calculator and both quizzes, follows an old `?project=` link, and checks each page's title, canonical link and sitemap entry.
 
 Before a release, also run Lighthouse on each page, on phone and desktop: `npx lighthouse http://127.0.0.1:8123/services/automation/ --view`, adding `--preset=desktop` for desktop. Aim for 100 on all four scores, and test any shared CSS change by eye at 390px, because `npm run check` can't see a layout that merely looks wrong.
 
@@ -59,7 +59,7 @@ await sharp(src).resize({ width: 800 }).avif(avif).toFile(`${out}-800.avif`);
 await sharp(src).resize({ width: 1200 }).webp({ quality: 90 }).toFile(`${out}.webp`);
 ```
 
-`public/images/share.jpg` is a 1200x630 JPEG (quality 85) screenshot of the hero, with the nav hidden. Retake it if the hero changes. Use a machine with an emoji font, or the hero chips lose their emoji.
+`public/images/share.jpg` is a 1200x630 JPEG (quality 85) screenshot of the hero, with the nav hidden. `npm run screenshots` retakes it. Use a machine with an emoji font, or the hero chips lose their emoji.
 
 ## Screenshots
 

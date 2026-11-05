@@ -6,14 +6,19 @@ All his design and copy requests so far are done. The site is in the private Git
 
 Waiting on him:
 
-- Say whether "51 of 72 drawing types" still holds beside the 90% accuracy figure, and whether Take-off reached its goal of more than 300 supports in a few hours.
-- Add the Vercel token and IDs from `docs/DEPLOY.md` to GitHub, so the Deploy workflow can run. The live site shows the old pages until then, including the old project name.
+- Say whether Take-off reached its goal of more than 300 supports in a few hours.
+- Optional: add the Vercel token and IDs from `docs/DEPLOY.md` to GitHub, so the Deploy button in Actions works. Until then deploys run by hand with the Vercel CLI.
 - After the first deploy, submit `/sitemap.xml` to Google Search Console and Bing Webmaster Tools, and check the security headers on the live site. They can't be tested on Vercel from here.
+- After the first deploy, set up an UptimeRobot monitor on `https://abhizbankar.com/`, with email and phone alerts.
 - Decide on Vercel Pro. The Hobby plan is for non-commercial use, and this site advertises his services.
-- The real questions clients ask. The answers under "Before you ask" on the service pages are drafts.
-- Confirm three promises on the Websites page: clients can edit their own site, every screen is checked before launch, and care plans cover backups, updates and uptime checks.
+- The real questions clients ask, when he has them. The answers under "Before you ask" on the service pages are drafts.
 - Confirm the wording "You get a link to the real thing as it's built" on the first promise card.
 
-Not done or not tested: the deploy steps in `docs/DEPLOY.md`, real phones, Safari, tapping the real WhatsApp link, live link previews and a real 4K monitor.
+Planned later, his call on when:
+
+- A blog under `/blog/`, Markdown posts in an Astro content collection, each in the sitemap. Ideas from 2026-11-05: website, web app or PWA; 5 office jobs a small tool can take over; when you don't need AI; what makes a website cost more or less (no prices); who should own the domain and logins; turning a college project into a portfolio piece; building Helpdesk alone; measuring CAD drawings offline; what fixing servers taught him. Start with 1, 2 and the Helpdesk one. Only facts he confirms.
+- His resume on the site. Check the PDF for his phone number first, which the site shows only inside the WhatsApp link.
+
+Tested here on 2026-11-05 (local build): Chromium, Firefox and WebKit (Safari's engine) at 26 sizes, phone tab bar, Services pill and slip, sliders and swipes, stress and failure cases, Lighthouse 99 to 100 on all 8 pages. Not tested: real phones (an iPhone above all), tapping the real WhatsApp link, live link previews and a real 4K monitor.
 
 Hosting: Vercel Hobby plan, his choice on 2026-11-05.

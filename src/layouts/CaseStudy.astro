@@ -60,9 +60,11 @@ document.querySelectorAll(".gallery").forEach((gallery) => {
     if (on) caption.textContent = s.querySelector("figcaption").textContent;
   });
   // Hidden screens never lazy-load, so fetch them once the page is ready, and decode before swapping so a tap never shows a blank frame.
+  let wanted;
   const open = async (screen) => {
+    wanted = screen;
     await screen.querySelector("img").decode().catch(() => {});
-    show(screen);
+    if (wanted === screen) show(screen);
   };
   addEventListener("load", () => screens.forEach((s) => { s.querySelector("img").loading = "eager"; }));
 
