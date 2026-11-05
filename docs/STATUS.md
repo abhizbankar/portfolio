@@ -4,6 +4,8 @@ Where it stands (2026-11-05)
 
 All his design and copy requests so far are done. The site is in the private GitHub repo `abhizbankar/portfolio` and is live at `https://abhizbankar.com/`. Commit `4d510e3` went live on 2026-11-05 by hand with the Vercel CLI (see `docs/DEPLOY.md`), and was checked through Vercel: all 8 pages, the 404, the slash redirect and the security headers. The contact address `hello@abhizbankar.com` forwards to his Gmail through Cloudflare.
 
+Not live yet: `5d033f5` (new "abhi." logo, back arrows, phone polish, the For you slider, Q&A and step notes, calculator limits). It passed the full check locally and in CI on 2026-11-05, but the deploy failed on Vercel's side during their incident "Build delays and degraded Vercel Dashboard performance" (`403 Reached the max retries per request limit`). Deploy it by hand once Vercel's status page is clear, then check it through Vercel.
+
 Waiting on him:
 
 - Say whether Take-off reached its goal of more than 300 supports in a few hours.
@@ -19,6 +21,6 @@ Planned later, his call on when:
 - A blog under `/blog/`, Markdown posts in an Astro content collection, each in the sitemap. Ideas from 2026-11-05: website, web app or PWA; 5 office jobs a small tool can take over; when you don't need AI; what makes a website cost more or less (no prices); who should own the domain and logins; turning a college project into a portfolio piece; building Helpdesk alone; measuring CAD drawings offline; what fixing servers taught him. Start with 1, 2 and the Helpdesk one. Only facts he confirms.
 - His resume on the site. Check the PDF for his phone number first, which the site shows only inside the WhatsApp link.
 
-Tested here on 2026-11-05 (local build): Chromium, Firefox and WebKit (Safari's engine) at 26 sizes, phone tab bar, Services pill and slip, sliders and swipes, stress and failure cases, Lighthouse 99 to 100 on all 8 pages. Not tested: real phones (an iPhone above all), tapping the real WhatsApp link, live link previews and a real 4K monitor.
+Tested here on 2026-11-05 (local build): Chromium, Firefox and WebKit (Safari's engine) at 26 sizes, phone tab bar, Services pill and slip, sliders and swipes, stress and failure cases, Lighthouse 99 to 100 on all 8 pages. After the later changes: a layout sweep of 24 sizes from 280px to 2560px in light and dark, and Chromium and WebKit stress runs (fast taps, theme and menu spam, slider tabs with resizing, live resizing, 200% text, keyboard focus, back arrow, calculator at its limits). Not tested: real phones (an iPhone above all), tapping the real WhatsApp link, live link previews and a real 4K monitor.
 
 Hosting: Vercel Hobby plan, his choice on 2026-11-05.
