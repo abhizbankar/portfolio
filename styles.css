@@ -573,7 +573,9 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
   .card h3, .promise h3, .flap h3, .steps h3 { font-size: 1.3rem; }
   .yes h3 { font-size: 1.5rem; }
   .steps li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; }
-  .steps li::before { grid-row: span 2; width: 44px; height: 44px; margin: 0; font-size: 1.2rem; }
+  .steps li::before { align-self: center; width: 44px; height: 44px; margin: 0; font-size: 1.2rem; }
+  .steps h3 { align-self: center; margin: 0; }
+  .steps p { grid-column: 2; margin-top: 6px; }
   .scraps { gap: 10px 6px; }
   .scraps li { padding: 8px 15px; font-size: 0.95rem; }
   .s4 .photo { width: 170px; border-width: 7px; border-bottom-width: 28px; }
