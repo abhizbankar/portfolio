@@ -94,7 +94,8 @@ if (window.gsap && window.ScrollTrigger) {
     ScrollTrigger.batch(reveal, {
       start: "top bottom+=44",  // items sit 44px low until revealed, so this fires as they enter the screen
       once: true,
-      onEnter: (batch) => gsap.to(batch, { opacity: 1, y: "-=44", duration: 0.7, stagger: 0.1, ease: "back.out(1.3)", clearProps: "all" }),
+      // A section link jumps past many items at once, so cap the queue or the ones on screen wait over a second.
+      onEnter: (batch) => gsap.to(batch, { opacity: 1, y: "-=44", duration: 0.7, stagger: Math.min(0.1, 0.4 / batch.length), ease: "back.out(1.3)", clearProps: "all" }),
     });
   });
 }

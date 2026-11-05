@@ -9,7 +9,7 @@ A static site of two pages with no build step and no server code. The main idea 
 | Component | Responsibility | Lives in |
 | --- | --- | --- |
 | Home page | Hero, What I build, Projects, how it works, About, tech tape, contact | `index.html` |
-| Case studies | One paper folder per project, with tabs, screens and feature tiles | `case-studies.html`, `case-studies.js` |
+| Case studies | One paper folder per project, with tabs, screens and feature tiles | `case-studies.html` |
 | Styling | Fonts, light and night colours, layout, phone rules, print rules | `styles.css` |
 | Tech tape | The animated police-tape tech stack on the home page, with a pause button | `styles.css`, `tape.js` |
 | Site behaviour | Night mode, smooth scrolling, back-to-top, swipe progress bar, slider tabs, reveal animations | `site.js` |
@@ -25,7 +25,7 @@ A static site of two pages with no build step and no server code. The main idea 
 1. A small inline script sets `data-theme` on `<html>` before paint, so night mode never flashes white.
 2. The HTML renders in full, with the plain tech list and every folder and screen in order.
 3. `tape.js` swaps the plain list for the moving tape strips.
-4. `case-studies.js` runs straight after the folders in the HTML, so they don't flash before the tabs appear. Links open a folder with `?project=helpdesk`, `client` or `take-off`.
+4. An inline script runs straight after the folders in `case-studies.html`, so they don't flash before the tabs appear. Links open a folder with `?project=helpdesk`, `service-desk` or `take-off`.
 5. GSAP and ScrollTrigger load from `vendor/`. `site.js` hides content for its reveal animations only after GSAP has loaded, and skips them for people who prefer reduced motion.
 
 Night mode colours are tokens under `:root` and `:root[data-theme="dark"]` in `styles.css`. Each screen is a `<picture>` that offers AVIF first, with WebP as the fallback.

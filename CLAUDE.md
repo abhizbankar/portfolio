@@ -1,6 +1,6 @@
 # Portfolio
 
-Abhinav Bankar's public portfolio, in the Paper design he picked on 2026-11-04. Static site: `index.html`, `case-studies.html`, `styles.css`, `tape.js`, `case-studies.js` and `site.js` (night mode, animations). No build step. GSAP 3.12.5 and ScrollTrigger are in `vendor/`, fonts in `fonts/`. The pages load nothing from other sites.
+Abhinav Bankar's public portfolio, in the Paper design he picked on 2026-11-04. Static site: `index.html`, `case-studies.html`, `styles.css`, `tape.js` and `site.js` (night mode, animations). No build step. GSAP 3.12.5 and ScrollTrigger are in `vendor/`, fonts in `fonts/`. The pages load nothing from other sites.
 
 @docs/LESSONS.md
 

@@ -424,7 +424,7 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
 .file { position: relative; margin: -8px 0 40px; padding: clamp(22px, 4vw, 52px); border-radius: 0 10px 10px 10px; color: var(--art); background: var(--folder); box-shadow: 0 14px 28px rgb(42 31 61 / 0.2); --ink: var(--art); --on-ink: #fff; --dash: rgb(42 31 61 / 0.3); }
 .file-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.gallery img { width: 100%; height: auto; border: 6px solid #fff; border-radius: 14px; box-shadow: 0 8px 16px rgb(42 31 61 / 0.22); }
+.gallery img { width: 100%; height: auto; aspect-ratio: auto 8 / 5; border: 6px solid #fff; border-radius: 14px; box-shadow: 0 8px 16px rgb(42 31 61 / 0.22); }
 .gallery figcaption, .caption { margin-top: 10px; font-size: 1rem; font-weight: 600; }
 .caption { text-align: center; }
 .viewer { display: block; }
