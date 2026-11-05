@@ -6,6 +6,7 @@ All his design and copy requests so far are done. The site is in the private Git
 
 Waiting on him:
 
+- Say whether "51 of 72 drawing types" still holds beside the 90% accuracy figure, and whether Take-off reached its goal of more than 300 supports in a few hours.
 - Add the Vercel token and IDs from `docs/DEPLOY.md` to GitHub, so the Deploy workflow can run.
 - A typical timeline, if he wants it on the site.
 - Confirm the wording "You get a link to the real thing as it's built" on the first promise card.

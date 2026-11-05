@@ -71,7 +71,7 @@ fonts/                self-hosted fonts
 vendor/               GSAP and ScrollTrigger
 images/               product screens and the link preview
 Screenshots/          every screen of the site, for this README
-scripts/check.mjs     browser check at six screen widths
+scripts/check.mjs     browser check at seven screen widths
 vercel.json           cache rules, and no deploys on push
 docs/                 architecture, development notes, deploy steps and decisions
 ```

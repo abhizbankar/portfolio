@@ -229,8 +229,8 @@ main { overflow-x: clip; }
   .nav { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
-.brand .short { display: none; }
-.brand { padding-block: 10px; font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; text-decoration: none; }
+.brand { display: block; flex: none; padding-block: 2px; }
+.logo { display: block; width: 104px; height: auto; }
 .links { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 30px); font-weight: 700; }
 .links a { padding-block: 10px; text-decoration: none; }
 
@@ -671,10 +671,11 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
   h1 { font-size: clamp(2.3rem, 11vw, 3.5rem); }
   .steps { grid-template-columns: minmax(0, 1fr); }
   /* The links join the nav row, so the five items share one even gap and Work, About and Contact sit in the middle. */
-  .nav { gap: 8px; padding-inline: 12px; }
-  .brand .full { display: none; }
-  .brand { min-width: 60px; }
-  .brand .short { display: inline; }
+  .nav { gap: 6px; padding-inline: 12px; }
+  .logo { width: 76px; }
+  /* A round button: the sliding track took more room than the links could spare. */
+  .track, :root[data-theme="dark"] .track { width: 34px; background: none; }
+  :root[data-theme="dark"] .knob { transform: none; }
   .links { display: contents; font-size: 0.95rem; }
   .links a { padding: 12px 4px; }
   .scene { max-width: 340px; }
@@ -721,8 +722,12 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
 
 @media (max-width: 359px) {
   .nav { gap: 2px; padding-inline: 8px; }
-  .brand { min-width: 50px; }
+  .logo { width: 68px; }
   .links a { padding-inline: 2px; }
+}
+@media (max-width: 300px) {
+  .logo { width: 56px; }
+  .links { font-size: 0.8rem; }
 }
 
 /* Phones slide these so the sheets stay short, each in its own way. A mouse can't swipe, so narrow desktop windows keep the grid. */
