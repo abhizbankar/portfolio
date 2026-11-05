@@ -2,6 +2,7 @@
 
 Things learned the hard way in this repo. One line each, newest first: `- YYYY-MM-DD: what to do or avoid, and why`.
 Keep it under ~50 lines; merge or remove lines that no longer apply.
+- 2026-11-05: The swipe test failed every time at 390px, and at random in CI, after the tape pause test: with nothing animating, headless Chrome stops drawing frames and ignores CDP touch swipes. Play the tape again before swipe tests, and pin down a "flaky" test by reproducing its exact steps before blaming the runner.
 - 2026-11-05: Scroll reveals ran again on a refresh or Back, so what the visitor had on screen went blank and rebuilt itself. Skip them when the navigation type is `reload` or `back_forward`; don't decide by scroll position, because Safari restores the scroll after `site.js` runs.
 - 2026-11-05: The calculator's total sat in an `auto` grid column, so the biggest numbers its fields allow pushed it off the receipt on a 320px phone. Test inputs at their max, not only the example values.
 - 2026-11-05: Astro's CSS minifier folds `animation-timeline` into the `animation` shorthand, which browsers reject, so the scroll-driven phone fan silently never ran on the live site. Set `animation-timeline` in a separate rule, and check computed `animation-name` in a browser, not just the source.

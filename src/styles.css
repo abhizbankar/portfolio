@@ -1007,7 +1007,7 @@ a:active, button:active, summary:active, .opts label:active { scale: 0.97; }
 .fold > summary { list-style: none; }
 .fold > summary::-webkit-details-marker { display: none; }
 .fold > summary h2 { display: block; }
-.fold-body, .fold .costs { margin-top: 18px; }
+.fold .costs { margin-top: 18px; }
 .ships.fold > summary h2 { margin: 0 0 6px; }
 .split h2 + .fl, .split h2 + .perks { margin-top: 18px; }
 /* In half a page, three columns squeezed the text to a word per line. */
@@ -1078,7 +1078,7 @@ a:active, button:active, summary:active, .opts label:active { scale: 0.97; }
   .tight .fold > summary h2 { margin: 0; font-size: 1.25rem; text-align: left; }
   .fold > summary::after { content: "+"; position: absolute; right: 2px; top: 50%; font: 800 1.6rem/1 "Fraunces", Georgia, serif; transform: translateY(-50%); }
   .fold[open] > summary::after { content: "\2212"; }
-  .fold-body, .fold .costs { margin-top: 8px; }
+  .fold .costs { margin-top: 8px; }
   .ships.fold { padding: 10px 14px; }
   .ships.fold > summary { color: #fff; }
   .cs-head { padding: 88px var(--gutter) 22px; }
