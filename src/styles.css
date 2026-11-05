@@ -158,11 +158,16 @@
   .tape-zone::before, .tape-zone::after { animation: none; opacity: 0.55; }
 }
 
-/* Pages fade into each other and the nav stays put. Browsers without this just change page. */
+/* The nav and tab bar stay put. The old page goes at once and the new one rises in over the same background, so two pages never show through each other. Browsers without this just change page. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.18s; }
+  ::view-transition-old(root) { animation: none; opacity: 0; }
+  ::view-transition-new(root) { animation: page-in 0.2s ease-out both; }
+  /* The see-through bars cross-faded with themselves, which pulsed them dim then bright. Show the new one at once. */
+  ::view-transition-old(site-nav), ::view-transition-old(site-dock) { display: none; }
+  ::view-transition-new(site-nav), ::view-transition-new(site-dock) { animation: none; }
 }
+@keyframes page-in { from { opacity: 0; transform: translateY(8px); } }
 
 /* Self-hosted so the page never waits on another server's stylesheet. */
 @font-face { font-family: "Fraunces"; src: url("/fonts/fraunces.woff2") format("woff2"); font-weight: 700 800; font-display: swap; }
@@ -235,7 +240,7 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 2px; 
 
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 /* No selection on controls and paper decoration. Body text and the email stay copyable, in the paper's own colour. */
-a:not(.mail), button, .nav, .dock, .slip, .ransom, .scraps, .piece, .eg, .tape, .promise span, img, svg { -webkit-user-select: none; user-select: none; }
+a:not(.mail), button, .nav, .dock, .slip, .ransom, .scraps, .piece, .eg, .tape, img, svg { -webkit-user-select: none; user-select: none; }
 ::selection { color: #2a1f3d; background: var(--butter); }
 
 main { overflow-x: clip; }
@@ -276,13 +281,22 @@ main { overflow-x: clip; }
   .nav { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
-.brand { display: block; flex: none; padding-block: 2px; }
-.logo { display: block; width: 104px; height: auto; }
+.brand { display: block; flex: none; padding-block: 2px; color: inherit; text-decoration: none; }
+/* Inner pages: a round back arrow before the logo from tablets up. Phones have it in the tab bar instead. */
+.nav .back { display: none; }
+@media (min-width: 768px) {
+  .nav .back { display: grid; flex: none; place-items: center; width: 40px; height: 40px; margin: 0 -6px 0 -10px; border-radius: 50%; color: inherit; background: rgb(42 31 61 / 0.08); }
+  :root[data-theme="dark"] .nav .back { background: rgb(241 236 255 / 0.12); }
+  .nav .back svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .nav .back + .brand { margin-right: auto; }
+}
+.logo { display: block; font: 800 1.85rem/1.1 "Fraunces", Georgia, serif; letter-spacing: -0.03em; white-space: nowrap; }
+.logo i { margin-left: 0.02em; font-style: normal; color: var(--coral); }
 .links { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 30px); font-weight: 700; }
 .links a { padding-block: 10px; text-decoration: none; }
 
 .theme { flex: none; display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
-.theme[hidden] { display: none; }
+:root:not(.js) .theme { display: none; }
 .track { display: block; width: 62px; height: 34px; padding: 3px; border-radius: 17px; background: rgb(42 31 61 / 0.14); }
 :root[data-theme="dark"] .track { background: rgb(241 236 255 / 0.18); }
 .knob { position: relative; display: block; width: 28px; height: 28px; border-radius: 50%; color: #2a1f3d; background: var(--butter); box-shadow: 0 2px 5px rgb(0 0 0 / 0.3); transition: transform 0.25s ease; }
@@ -407,24 +421,31 @@ img.piece { border: 4px solid #fff; border-radius: 10px; }
 
 /* Dark sheet so the steps read as their own moment. These really are a sequence. */
 .sp { display: block; color: #fff; background: var(--sp); transform: rotate(-0.4deg) scale(1.02); }
-.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 44px); margin: clamp(28px, 4vw, 44px) 0 0; padding: 0; list-style: none; counter-reset: step; }
-.steps li { counter-increment: step; }
+/* The steps are four paper notes on the dark sheet, numbered in order, tilting alternately. */
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 34px); margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { position: relative; counter-increment: step; padding: 24px 18px 20px; border-radius: 4px; color: var(--art); background: linear-gradient(225deg, transparent 22px, var(--c, var(--butter)) 0); filter: drop-shadow(0 12px 14px rgb(0 0 0 / 0.3)); transform: rotate(-0.8deg); }
+.steps li:nth-child(even) { transform: rotate(0.8deg); }
+.steps li:nth-child(2) { --c: var(--mint); }
+.steps li:nth-child(3) { --c: var(--sky); }
+.steps li:nth-child(4) { --c: var(--coral); }
 .steps li::before {
   content: counter(step);
   display: grid;
   place-items: center;
-  width: 54px;
-  height: 54px;
-  margin-bottom: 14px;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 12px;
   border-radius: 50%;
   color: var(--art);
-  background: var(--butter);
-  font-size: 1.5rem;
+  background: #fff;
+  box-shadow: 0 2px 4px rgb(42 31 61 / 0.2);
+  font-size: 1.3rem;
   font-weight: 800;
 }
-.steps li:nth-child(2)::before { background: var(--mint); }
-.steps li:nth-child(3)::before { background: var(--sky); }
-.steps li:nth-child(4)::before { background: var(--coral); }
+/* No tape: each note has its top corner folded down, like a used notepad page. */
+.steps li::after { content: ""; position: absolute; top: 0; right: 0; width: 31px; height: 31px; border-bottom-left-radius: 4px; background: linear-gradient(45deg, color-mix(in srgb, var(--c, var(--butter)) 70%, #000) 50%, transparent 0); }
+.steps h3 { margin: 0; font-size: 1.2rem; line-height: 1.2; }
+.steps p { margin-top: 6px; font-size: 0.97rem; line-height: 1.45; }
 
 h1, h2 { text-wrap: balance; }
 
@@ -487,7 +508,7 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
 .count i:nth-child(even) { transform: rotate(5deg); }
 .perks-head { margin: 34px 0 14px; font-size: clamp(1.5rem, 2.4vw, 2rem); }
 .perks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
-.perks li { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-content: start; gap: 2px 12px; padding: 14px; border-radius: 8px; background: rgb(255 255 255 / 0.55); }
+.perks > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-content: start; gap: 2px 12px; padding: 14px; border-radius: 8px; background: rgb(255 255 255 / 0.55); }
 .perks span { grid-row: span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; font-size: 1.3rem; box-shadow: 0 2px 5px rgb(42 31 61 / 0.14); }
 .perks h3 { margin: 0; font-family: "Fraunces", Georgia, serif; font-size: 1.1rem; line-height: 1.25; }
 .perks p { font-size: 0.97rem; line-height: 1.4; }
@@ -560,7 +581,6 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
 .ransom span:nth-child(2) { background: var(--mint); transform: rotate(2.5deg) translateY(4px); }
 .ransom .big { padding: 6px 18px; color: #fff; background: #d8362b; font-family: "Anton", sans-serif; font-size: clamp(2.2rem, 6vw, 4.6rem); font-weight: 400; line-height: 1.05; letter-spacing: 0.02em; text-transform: uppercase; transform: rotate(-2.5deg); }
 .also { margin-top: clamp(64px, 8vw, 96px); }
-.yes h3 { margin: 0; font-size: clamp(1.8rem, 3.4vw, 3rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
 /* Pinking-shear strips. Each one grows so every row ends flush with the cards below. The shadow sits on the list because clip-path cuts it off an item. */
 .scraps { --pinked: polygon(7px 0, calc(100% - 7px) 0, 100% 8.33%, calc(100% - 7px) 16.67%, 100% 25.00%, calc(100% - 7px) 33.33%, 100% 41.67%, calc(100% - 7px) 50.00%, 100% 58.33%, calc(100% - 7px) 66.67%, 100% 75.00%, calc(100% - 7px) 83.33%, 100% 91.67%, calc(100% - 7px) 100%, 7px 100%, 0 91.67%, 7px 83.33%, 0 75.00%, 7px 66.67%, 0 58.33%, 7px 50.00%, 0 41.67%, 7px 33.33%, 0 25.00%, 7px 16.67%, 0 8.33%); display: flex; flex-wrap: wrap; gap: 12px 8px; margin: 22px 0; padding: 0; list-style: none; filter: drop-shadow(0 3px 3px rgb(42 31 61 / 0.24)); }
 .scraps li { flex: 1 1 auto; padding: 9px 24px; color: var(--art); font-weight: 700; text-align: center; background: var(--sky); clip-path: var(--pinked); transform: rotate(-0.8deg); }
@@ -568,31 +588,7 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
 .scraps li:nth-child(5n+3) { background: var(--butter); transform: rotate(-0.4deg); }
 .scraps li:nth-child(5n+4) { background: var(--mint); transform: rotate(0.9deg); }
 .scraps li:nth-child(5n) { background: var(--lilac); transform: rotate(-0.6deg); }
-/* Fixed row breaks: left to wrap, wide screens stretch two strips across a row and laptops strand one. */
-@media (min-width: 1000px) {
-  .scraps { row-gap: 6px; }
-  .scraps::before, .scraps::after { content: ""; flex-basis: 100%; }
-  .scraps::before { order: 1; }
-  .scraps::after { order: 3; }
-  .scraps li:nth-child(n+4) { order: 2; }
-  .scraps li:nth-child(n+7) { order: 4; }
-}
-@media (min-width: 1360px) {
-  .scraps::after { content: none; }
-  .scraps li:nth-child(4) { order: 0; }
-  .scraps li:nth-child(n+7) { order: 2; }
-}
 .yes > p { max-width: 52em; font-size: 1.15rem; text-wrap: balance; }
-.promises { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 36px 0 0; padding: 0; list-style: none; }
-.promise { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-content: center; gap: 2px 14px; padding: 16px 18px; border-radius: 4px; color: var(--art); background: var(--butter); box-shadow: 0 2px 0 rgb(42 31 61 / 0.14), 0 12px 20px rgb(42 31 61 / 0.18); transform: rotate(0.7deg); }
-.promise:nth-child(even) { transform: rotate(-0.7deg); }
-.promise:nth-child(2) { background: var(--mint); }
-.promise:nth-child(3) { background: var(--coral); }
-.promise:nth-child(4) { background: var(--sky); }
-.promise:nth-child(5) { background: var(--lilac); }
-.promise:nth-child(6) { background: var(--mint); }
-.promise span { grid-row: span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; font-size: 1.3rem; }
-.promise h3 { margin: 0; font-size: 1.3rem; font-weight: 800; line-height: 1.2; }
 
 /* Project folders: every project in one view, with its screens pulled part way out. */
 .desk { display: block; }
@@ -645,8 +641,23 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
   .swipe { display: block; margin-top: 8px; font-weight: 700; }
   .jobs { display: flex; gap: 16px; margin: 0 calc(var(--gutter) * -1); padding: 40px var(--gutter) 30px; overflow: auto hidden; overscroll-behavior-x: contain; scroll-padding-inline: var(--gutter); scroll-snap-type: x mandatory; scrollbar-width: none; }
   .jobs::-webkit-scrollbar { display: none; }
-  .job { flex: 0 0 min(84%, 420px); scroll-snap-align: center; }
+  /* One folder per swipe, however hard the flick. */
+  .job { flex: 0 0 min(84%, 420px); scroll-snap-align: center; scroll-snap-stop: always; }
   .swipe-bar:not([hidden]) { display: block; }
+}
+/* The folders on screen sit level and the ones peeking in wait a little lower, rising as they slide in. Only the contents move, so snapping still reads the folder where it is. */
+@media (max-width: 1200px) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .job > * { animation: float linear both; }
+    .jobs > .job > * { animation-timeline: view(inline); }
+  }
+}
+/* Full and level through the middle stretch, so on tablets, where two folders fit, both stay bright. Only folders peeking in at an edge wait low. */
+/* No fade: a faded folder read as stuck or disabled. */
+@keyframes float {
+  from { translate: 0 18px; }
+  30%, 70% { translate: 0 0; }
+  to { translate: 0 18px; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .job:hover .front { transform: rotate(-1deg) translateY(-22px); }
@@ -677,11 +688,12 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
   font-weight: 800;
 }
 .trail li:nth-child(even)::before { left: 18%; background: var(--mint); }
-.trail li.x::before { content: "\2715"; width: 40px; height: 40px; margin: -20px 0 0 -20px; color: #fff; background: #d8362b; font-size: 1.1rem; }
+/* The last stop is an empty slot on the map, waiting for the visitor's project, with a button to start it. */
+.trail li.x::before { content: "+"; width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 3px dashed var(--art); color: var(--art); background: rgb(255 255 255 / 0.55); box-shadow: none; font-size: 1.35rem; }
 .trail span { font-size: 0.85rem; font-weight: 700; line-height: 1.2; opacity: 0.75; }
 .trail h3 { margin: 0; font-size: 1.05rem; line-height: 1.2; letter-spacing: -0.01em; }
 .trail p { margin-top: 2px; font-size: 0.9rem; line-height: 1.35; }
-.trail .x a { display: inline-block; margin-block: -10px; padding-block: 12px; }
+.trail .x a { display: inline-flex; align-items: center; min-height: 40px; margin-top: 6px; padding: 0 14px; border-radius: 999px; color: #fff; background: var(--art); font-size: 0.9rem; font-weight: 700; text-decoration: none; }
 
 .tape-zone {
   margin-top: -26px;
@@ -709,14 +721,13 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
 }
 
 @media (max-width: 860px) {
-  .promises { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .file-top { grid-template-columns: minmax(0, 1fr); }
   .picks { justify-content: center; }
   .screen-cap { text-align: center; }
   .perks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tabs a { flex: 1; padding-inline: 6px; }
   /* Stacked layouts centre headings and short standalone items. Paragraphs, lists and steps stay left because they read better that way. */
-  .hero-copy, .s0-head, .yes, .cs-head, .desk > h2, .swipe, .sp > h2, .s4 h2 { text-align: center; }
+  .hero-copy, .s0-head, .yes, .cs-head, .desk > h2, .swipe, .sp > h2, .s4 h2, .also > .perks-head { text-align: center; }
   .lede, .yes > p { margin-inline: auto; }
   .actions, .s0-head, .ransom, .scraps { justify-content: center; }
   .sheet, .s0, .s1, .sp, .s4, .s5, .tape-zone { transform: none; }
@@ -738,13 +749,12 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
   .steps { grid-template-columns: minmax(0, 1fr); }
   /* The links join the nav row, so the five items share one even gap and Work, About and Contact sit in the middle. */
   .nav { gap: 6px; padding-inline: 12px; }
-  .logo { width: 76px; }
+  .logo { font-size: 1.6rem; }
   .links { display: contents; font-size: 0.95rem; }
   .links a { padding: 12px 4px; }
   .scene { max-width: 340px; }
   .chip { font-size: 0.75rem; }
   .also { margin-top: 52px; }
-  .promises { grid-template-columns: minmax(0, 1fr); }
   /* Check live drops under the button here. Every folder saves that row so the three buttons stay level. */
   .flap .more { flex-wrap: wrap; align-content: flex-start; min-height: 122px; }
   .flap .case { width: 100%; text-align: center; }
@@ -755,12 +765,13 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
   /* One body size, one button size and one card heading size on phones. */
   .d, .lede, .yes > p { font-size: 1.0625rem; }
   .btn, .case, .flap .more, .flap .fl { font-size: 1rem; }
-  .card h3, .promise h3, .flap h3, .steps h3 { font-size: 1.3rem; }
-  .yes h3 { font-size: 1.5rem; }
-  .steps li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; }
-  .steps li::before { align-self: center; width: 44px; height: 44px; margin: 0; font-size: 1.2rem; }
-  .steps h3 { align-self: center; margin: 0; }
-  .steps p { grid-column: 2; margin-top: 6px; }
+  .card h3, .flap h3 { font-size: 1.3rem; }
+  /* Phones: each note puts its number beside the title, so the four stay short. */
+  .steps { gap: 22px; }
+  .steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; padding: 20px 16px 16px; }
+  .steps li::before { align-self: start; width: 40px; height: 40px; margin: 0; font-size: 1.15rem; }
+  .steps h3 { align-self: center; margin: 0; font-size: 1.15rem; }
+  .steps p { grid-column: 2; margin-top: 4px; }
   .scraps { gap: 10px 6px; }
   .scraps li { padding: 8px 15px; font-size: 0.95rem; }
   .s4 .photo { width: 170px; border-width: 7px; border-bottom-width: 28px; }
@@ -787,21 +798,21 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
 
 @media (max-width: 359px) {
   .nav { gap: 2px; padding-inline: 8px; }
-  .logo { width: 68px; }
+  .logo { font-size: 1.45rem; }
   .links a { padding-inline: 2px; }
 }
 @media (max-width: 300px) {
-  .logo { width: 56px; }
+  .logo { font-size: 1.3rem; }
   .links { font-size: 0.8rem; }
 }
 
-/* Phones slide these so the sheets stay short, each in its own way. A mouse can't swipe, so narrow desktop windows keep the grid. */
+/* Phones slide only the What I build cards, who it's for and the project folders. Everything else stacks, so the page isn't a row of sliders. A mouse can't swipe, so narrow desktop windows keep the grid. */
 @media (max-width: 560px) and (pointer: coarse) {
   .pager:not([hidden]) { display: flex; }
-  .build, .promises { position: relative; display: flex; margin-inline: calc(var(--gutter) * -1); overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .build, .who, .tasks { position: relative; display: flex; margin-inline: calc(var(--gutter) * -1); overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
   /* One swipe moves one card. --step is the card width plus its overlap or gap. */
   .stop { position: absolute; top: 0; left: calc(var(--i) * var(--step)); display: block; width: 1px; height: 1px; scroll-snap-align: start; scroll-snap-stop: always; }
-  .build::-webkit-scrollbar, .promises::-webkit-scrollbar, .scrap-rail::-webkit-scrollbar { display: none; }
+  .build::-webkit-scrollbar, .who::-webkit-scrollbar, .tasks::-webkit-scrollbar { display: none; }
 
   /* What I build: a hand of cards with named tabs. Side padding lets the first and last cards reach the centre. */
   .deck-tabs { gap: 3px; margin-top: 18px; }
@@ -816,23 +827,25 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
   .c-ai { transform: rotate(1.2deg); }
   .c-app { transform: rotate(1.7deg); }
 
-  /* Yes, that too: one ticket ribbon with tear lines. No shadow here: a filter would repaint on every scroll frame. */
-  .scrap-rail { margin: 18px calc(var(--gutter) * -1); padding: 6px var(--gutter); overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; transform: rotate(-1deg); }
-  .scraps { flex-wrap: nowrap; width: max-content; gap: 0; margin: 0; justify-content: flex-start; filter: none; clip-path: var(--pinked); }
-  .scraps li:nth-child(n) { flex: none; padding-inline: 18px; clip-path: none; transform: none; }
-  .scraps li + li { border-left: 2px dashed rgb(42 31 61 / 0.4); }
+  /* Coloured notches like folder tabs, standing on one line, with the current card's raised. The emoji stay in the buttons only for their names, so the text is hidden; each notch keeps a 44px tap area. */
+  .pip-row { position: relative; justify-content: center; width: max-content; max-width: 100%; margin-inline: auto; }
+  .pip-row::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 11px; border-bottom: 2px solid currentColor; opacity: 0.25; }
+  .pip-row button { position: relative; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; font-size: 0; --c: var(--butter); }
+  .pip-row button:nth-child(5n+2) { --c: var(--mint); }
+  .pip-row button:nth-child(5n+3) { --c: var(--coral); }
+  .pip-row button:nth-child(5n+4) { --c: var(--sky); }
+  .pip-row button:nth-child(5n) { --c: var(--lilac); }
+  .pip-row button::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 12px; height: 10px; border-radius: 4px 4px 0 0; background: var(--c); opacity: 0.55; }
+  .pip-row button[aria-current="true"]::after { height: 22px; opacity: 1; }
 
-  /* The promises: a pile of notes. Each one stops at the left edge and the next slides over it. */
-  .promises { --w: 82vw; --step: calc(var(--w) + 12px); gap: 12px; margin-top: 10px; margin-bottom: -18px; padding: 20px calc(100vw - var(--w) - var(--gutter)) 36px var(--gutter); }
-  .promise { flex: 0 0 var(--w); position: sticky; left: 0; box-shadow: 0 2px 6px rgb(42 31 61 / 0.18); }
-  .pip-row { justify-content: center; }
-  .pip-row button { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; font-size: 1.15rem; filter: grayscale(1); }
-  .pip-row button[aria-current="true"] { background: var(--butter); filter: none; }
+
 }
 /* Runs on the compositor from scroll position, so it needs no script. Browsers without it show flat cards. */
 @media (max-width: 560px) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .card { animation: fan linear both; animation-timeline: view(inline); }
+    /* The timeline sits in its own rule: the minifier folded it into the `animation` shorthand, which browsers reject, so the fan never ran. */
+    .card { animation: fan linear both; }
+    .build > .card { animation-timeline: view(inline); }
   }
 }
 @keyframes fan {
@@ -845,7 +858,7 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
 
 /* Reveal items wait hidden until scrolled to, which would leave a printed page or PDF empty. */
 @media print {
-  .build, .card, .scraps li, .promise, .job, .steps li:not(.stop), .sheet figure, .trail li:not(.stop) { opacity: 1 !important; transform: none !important; }
+  .build, .card, .scraps li, .job, .steps li, .sheet figure, .trail li { opacity: 1 !important; transform: none !important; }
   .trail-line { clip-path: none !important; }
   .nav, .up, .tabs { display: none; }
   .viewer figure, .viewer figcaption { display: block !important; }
@@ -882,10 +895,10 @@ h1, h2, h3, .stats strong { letter-spacing: -0.015em; }
 .t-ai { --tint: var(--mint); }
 .t-web { --tint: var(--lilac); }
 
-.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
 .sheet .sub { max-width: 34em; margin-top: 12px; font-size: 1.15rem; }
 .sheet > .perks, .sheet > .story, .sheet > .stats { margin-top: 28px; }
-.sheet .perks li { color: var(--art); background: #fff; box-shadow: 0 2px 5px rgb(42 31 61 / 0.14); }
+.sheet .perks > li { color: var(--art); background: #fff; box-shadow: 0 2px 5px rgb(42 31 61 / 0.14); }
 .sheet .stats li { color: var(--art); }
 .sheet .fl { font-size: 1.1rem; }
 .sheet .fl li { padding-block: 9px; }
@@ -906,7 +919,7 @@ h1, h2, h3, .stats strong { letter-spacing: -0.015em; }
 .receipt dl { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; margin: 0; }
 .receipt dd { margin: 0; font-weight: 700; }
 .receipt .total { margin-top: 14px; padding-top: 12px; border-top: 2px dashed rgb(42 31 61 / 0.3); }
-.receipt .total strong { display: block; font-family: "Fraunces", Georgia, serif; font-size: clamp(2.6rem, 6vw, 3.6rem); font-weight: 800; line-height: 1; }
+.receipt .total strong { display: block; font-family: "Fraunces", Georgia, serif; font-size: clamp(2.6rem, 6vw, 3.6rem); font-weight: 800; line-height: 1; overflow-wrap: anywhere; }
 .receipt .total span { font-weight: 700; }
 
 /* Questions on slips of paper, answered on a taped note. */
@@ -925,32 +938,44 @@ h1, h2, h3, .stats strong { letter-spacing: -0.015em; }
 .answer span { font-weight: 700; }
 .answer strong { display: block; margin: 2px 0 8px; font-family: "Fraunces", Georgia, serif; font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 800; line-height: 1.1; }
 
-/* One climb: a client finds their size on it. */
-.climb { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: end; margin: 34px 0 0; padding: 0; list-style: none; counter-reset: rung; }
-.climb li { counter-increment: rung; padding: 16px 16px 18px; border-radius: 4px; color: var(--art); background: var(--c); box-shadow: 0 2px 0 rgb(42 31 61 / 0.14), 0 10px 18px rgb(42 31 61 / 0.18); }
-.climb li:nth-child(1) { --c: var(--sky); min-height: 210px; }
-.climb li:nth-child(2) { --c: var(--mint); min-height: 250px; }
-.climb li:nth-child(3) { --c: var(--butter); min-height: 290px; }
-.climb li:nth-child(4) { --c: var(--coral); min-height: 330px; }
-.climb li:nth-child(5) { --c: var(--lilac); min-height: 370px; }
+/* Website sizes: five even cards, and a level meter on each shows how big the job is. He didn't like the uneven staircase (2026-11-05). */
+.climb { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 34px 0 0; padding: 0; list-style: none; }
+.climb li { padding: 16px 16px 18px; border-radius: 4px; color: var(--art); background: var(--c); box-shadow: 0 2px 0 rgb(42 31 61 / 0.14), 0 10px 18px rgb(42 31 61 / 0.18); }
+.climb li::before { content: ""; display: block; width: 52px; height: 10px; margin-bottom: 12px; background: linear-gradient(90deg, var(--art) calc(var(--n) * 20%), rgb(42 31 61 / 0.2) 0); -webkit-mask: repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 11px); mask: repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 11px); }
+.climb li:nth-child(1) { --c: var(--sky); --n: 1; }
+.climb li:nth-child(2) { --c: var(--mint); --n: 2; }
+.climb li:nth-child(3) { --c: var(--butter); --n: 3; }
+.climb li:nth-child(4) { --c: var(--coral); --n: 4; }
+.climb li:nth-child(5) { --c: var(--lilac); --n: 5; }
 .climb h3 { margin: 0 0 6px; font-size: 1.3rem; line-height: 1.15; }
 .climb p { font-size: 0.97rem; line-height: 1.4; }
 
-.faq { display: grid; gap: 10px; }
-.faq details { border-radius: 4px; color: var(--art); background: #fff; box-shadow: 0 3px 8px rgb(42 31 61 / 0.14); }
-.faq summary { min-height: 44px; padding: 13px 18px; font-weight: 700; cursor: pointer; }
-.faq details p { padding: 0 18px 16px; }
+/* Before you ask: one taped paper list of questions. The open one is tinted, and each has a round + that turns to a minus. */
+.asks > h2 { text-align: center; }
+.faq { position: relative; max-width: 46rem; margin: 22px auto 0; padding: 6px; border-radius: 4px; color: var(--art); background: #fff; box-shadow: 0 3px 8px rgb(42 31 61 / 0.14); }
+.faq::before { content: ""; position: absolute; top: -11px; left: 50%; width: 88px; height: 24px; margin-left: -44px; background: rgb(255 210 31 / 0.8); transform: rotate(-2deg); }
+.faq details { border-radius: 6px; }
+.faq details + details { border-top: 2px dashed rgb(42 31 61 / 0.15); }
+.faq details[open] { border-color: transparent; background: color-mix(in srgb, var(--butter) 22%, #fff); }
+.faq details[open] + details { border-color: transparent; }
+.faq summary { position: relative; display: flex; align-items: center; min-height: 52px; padding: 12px 52px 12px 14px; font: 800 1.08rem/1.3 "Fraunces", Georgia, serif; list-style: none; cursor: pointer; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 12px; top: 50%; display: grid; place-items: center; width: 28px; height: 28px; margin-top: -14px; border-radius: 50%; background: var(--butter); font: 800 1.15rem/1 "Fraunces", Georgia, serif; }
+.faq details[open] summary::after { content: "\2212"; background: #fff; }
+/* Opening is the tap feedback here, so the row doesn't press in. Questions open on their own, so the list doesn't jump. */
+.faq summary:active { scale: none; }
+.faq details p { margin: 0; padding: 0 14px 14px; line-height: 1.45; }
+.faq .costs { gap: 8px; margin: 0; padding: 0 14px 14px; }
+.faq .costs li { padding: 0; border: 0; }
+.faq .costs strong { font-size: 1rem; }
 .costs { display: grid; gap: 12px; margin-top: 18px; }
 .costs li { padding-top: 10px; border-top: 2px dashed var(--dash); }
 .costs strong { display: block; font-family: "Fraunces", Georgia, serif; font-size: 1.15rem; }
-.others { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 34px; }
 
 .file-end { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 24px; font-weight: 700; }
 
 @media (max-width: 1100px) {
   .climb { grid-template-columns: minmax(0, 1fr); }
-  .climb li:nth-child(n) { min-height: 0; margin-left: calc((var(--n) - 1) * 14px); }
-  .climb li:nth-child(1) { --n: 1; } .climb li:nth-child(2) { --n: 2; } .climb li:nth-child(3) { --n: 3; } .climb li:nth-child(4) { --n: 4; } .climb li:nth-child(5) { --n: 5; }
 }
 @media (max-width: 860px) {
   .svc-hero { padding-top: 96px; padding-bottom: 72px; }
@@ -959,7 +984,7 @@ h1, h2, h3, .stats strong { letter-spacing: -0.015em; }
   .svc-art { max-width: 340px; }
   .sb, .sm { transform: none; }
   .sheet .sub { margin-inline: auto; text-align: center; text-wrap: balance; }
-  .link-row, .others { justify-content: center; }
+  .link-row { justify-content: center; }
 }
 @media (max-width: 560px) {
   .pair { grid-template-columns: minmax(0, 1fr); }
@@ -967,13 +992,12 @@ h1, h2, h3, .stats strong { letter-spacing: -0.015em; }
   .svc-card { width: 86%; }
   .opts label { flex: 1 1 auto; }
   .opts span { padding-inline: 10px; }
-  .climb li:nth-child(n) { margin-left: calc((var(--n) - 1) * 8px); }
-  .others .case { flex: 1 1 100%; text-align: center; }
 }
 
 /* No browser tap box. Controls dim while pressed instead, so a tap still shows. */
 html { -webkit-tap-highlight-color: transparent; }
-a:active, button:active, summary:active, .opts label:active { opacity: 0.7; }
+/* A tap presses the control in slightly, like an app button. `scale` stacks with each item's own tilt. */
+a:active, button:active, summary:active, .opts label:active { scale: 0.97; }
 .opts, summary { -webkit-user-select: none; user-select: none; }
 
 /* Folded on phones only. On wider screens they read as plain sections. */
@@ -982,8 +1006,13 @@ a:active, button:active, summary:active, .opts label:active { opacity: 0.7; }
 .fold > summary h2 { display: block; }
 .fold-body, .fold .costs { margin-top: 18px; }
 .ships.fold > summary h2 { margin: 0 0 6px; }
-.perks li.stop, .steps li.stop, .climb li.stop, .trail li.stop { display: none; }
 .split h2 + .fl, .split h2 + .perks { margin-top: 18px; }
+/* In half a page, three columns squeezed the text to a word per line. */
+.split .perks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 861px) and (max-width: 1100px) {
+  .split .perks > li { grid-template-columns: minmax(0, 1fr); }
+  .split .perks > li > span { grid-row: auto; margin-bottom: 6px; }
+}
 
 @media (max-width: 560px) {
   /* Each section gets its own short form. Nothing is cut: it sits one swipe or tap away. */
@@ -994,7 +1023,7 @@ a:active, button:active, summary:active, .opts label:active { opacity: 0.7; }
   .tight .note h2 { font-size: 1.02rem; }
   .tight .files { padding-bottom: 46px; }
   .tight .lede, .tight .sheet .sub, .tight .d { margin-top: 8px; font-size: 1rem; line-height: 1.45; }
-  .svc-hero { padding: 84px var(--gutter) 46px; }
+  .svc-hero { padding: 84px var(--gutter) 64px; }  /* room under the example card, so it doesn't touch the next section */
   .svc-body { gap: 18px; }
   .actions { gap: 4px 16px; margin-top: 16px; }
   .svc-art { width: 100%; max-width: none; aspect-ratio: auto; }
@@ -1022,12 +1051,12 @@ a:active, button:active, summary:active, .opts label:active { opacity: 0.7; }
   .fields label { grid-template-columns: minmax(0, 1fr); align-content: end; gap: 4px; font-size: 0.85rem; line-height: 1.2; text-align: center; }
   .fields input { min-height: 48px; padding-inline: 2px; font-size: 1.25rem; }
   .receipt { width: 100%; transform: none; }
-  .receipt > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 14px 22px; }
+  .receipt > div { display: grid; grid-template-columns: minmax(6rem, 1fr) auto; align-items: center; gap: 12px; padding: 12px 14px 22px; }
   .receipt h3 { display: none; }
   .receipt dl { grid-template-columns: minmax(0, 1fr); gap: 0; font-size: 0.88rem; }
   .receipt dd { margin-bottom: 4px; }
   .receipt .total { margin: 0; padding: 0; border: 0; text-align: right; }
-  .receipt .total strong { font-size: 1.9rem; }
+  .receipt .total strong { font-size: 1.9rem; overflow-wrap: anywhere; }
 
   /* The answer sits above the questions, so it changes in view as they tap. */
   .quiz { gap: 16px; margin-top: 16px; }
@@ -1047,47 +1076,14 @@ a:active, button:active, summary:active, .opts label:active { opacity: 0.7; }
   .fold > summary::after { content: "+"; position: absolute; right: 2px; top: 50%; font: 800 1.6rem/1 "Fraunces", Georgia, serif; transform: translateY(-50%); }
   .fold[open] > summary::after { content: "\2212"; }
   .fold-body, .fold .costs { margin-top: 8px; }
-  .faq details { box-shadow: none; border: 2px dashed var(--dash); }
-  .faq summary { padding: 10px 12px; }
-  .faq details p { padding: 0 12px 12px; }
   .ships.fold { padding: 10px 14px; }
   .ships.fold > summary { color: #fff; }
-  .others { margin-top: 12px; }
-  .others .case { flex: 1 1 0; padding-inline: 8px; text-align: center; }
   .cs-head { padding: 88px var(--gutter) 22px; }
   .tight .perks-head { margin: 22px 0 10px; font-size: 1.35rem; }
   .file-end .case { width: 100%; text-align: center; }
   .file-end { justify-content: center; }
 }
 
-/* One card at a time. The tabs above or below show everything that's there. */
-@media (max-width: 560px) and (pointer: coarse) {
-  .rail { position: relative; display: flex; gap: 12px; margin-top: 12px; padding-block: 4px 8px; overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .rail::-webkit-scrollbar { display: none; }
-  .rail > li { flex: 0 0 100%; min-width: 0; }
-  .sheet .rail > li.stop, .file .rail > li.stop { position: absolute; top: 0; left: calc(var(--i) * (100% + 12px)); display: block; flex: none; width: 1px; height: 1px; margin: 0; padding: 0; visibility: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
-  .steps.rail > li { display: block; }
-  .steps.rail > li::before { display: none; }
-  .steps.rail h3 { font-size: 1.2rem; }
-  .steps.rail p { margin-top: 4px; }
-  .climb.rail { padding-top: 0; align-items: stretch; }
-  .climb.rail > li:nth-child(n) { min-height: 0; margin-left: 0; }
-  .pip-row { flex-wrap: wrap; margin-top: 4px; }
-  /* The climb becomes its own tabs: five rising steps. */
-  .climb-tabs { align-items: end; gap: 4px; margin-top: 14px; }
-  .climb-tabs button { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 6px 1px; border: 0; border-radius: 4px 4px 0 0; color: var(--art); font: 700 0.74rem/1.1 "Figtree", sans-serif; }
-  .climb-tabs button:nth-child(1) { height: 44px; background: var(--sky); }
-  .climb-tabs button:nth-child(2) { height: 54px; background: var(--mint); }
-  .climb-tabs button:nth-child(3) { height: 64px; background: var(--butter); }
-  .climb-tabs button:nth-child(4) { height: 74px; background: var(--coral); }
-  .climb-tabs button:nth-child(5) { height: 84px; background: var(--lilac); }
-  .climb-tabs button[aria-current="true"] { color: var(--on-ink); background: var(--ink); }
-  /* The four steps: numbered stops on one line. */
-  .num-row { position: relative; justify-content: space-between; margin-top: 14px; }
-  .num-row::before { content: ""; position: absolute; top: 50%; left: 22px; right: 22px; border-top: 3px dotted rgb(255 255 255 / 0.5); }
-  .num-row button { position: relative; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; color: var(--art); background: #fff; font: 800 1.15rem/1 "Fraunces", Georgia, serif; }
-  .num-row button[aria-current="true"] { background: var(--butter); }
-}
 
 /* Home */
 .go { display: inline-block; margin-top: 8px; padding-block: 10px; font-weight: 700; }
@@ -1098,28 +1094,7 @@ a:active, button:active, summary:active, .opts label:active { opacity: 0.7; }
   .tight .scene { max-width: 270px; }
   .tight .also { margin-top: 30px; }
   .tight .yes > p { font-size: 1rem; line-height: 1.4; }
-  /* Folder features become tags, so each folder stays one screen. */
-  .tight .flap .fl { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; font-size: 0.86rem; line-height: 1.25; }
-  .tight .flap .fl li { padding: 3px 8px; border: 0; border-radius: 3px; background: rgb(255 255 255 / 0.6); }
-  /* About: photo beside the words, not above them. */
-  .tight #about { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: start; }
-  .tight #about > div:first-child { grid-column: 2; grid-row: 1; }
-  .tight #about .photo { grid-column: 1; grid-row: 1; width: 96px; margin: 4px 0 0; border-width: 5px; border-bottom-width: 16px; }
-  .tight #about .trail { grid-column: 1 / -1; margin-top: 8px; }
-  .tight #about h2, .tight #about .d { text-align: left; }
-  .tight #about .d { font-size: 0.96rem; line-height: 1.38; }
   .tape-zone { height: 190px; }
-}
-@media (max-width: 560px) and (pointer: coarse) {
-  /* The trail: one stop at a time, with the dates as tabs. */
-  .tight .trail { padding: 16px 12px 8px; }
-  .trail ol.rail { display: flex; margin-top: 4px; }
-  .trail ol.rail::before { display: none; }
-  .trail .rail > li { padding: 2px 2px 4px; }
-  .trail .rail > li::before { display: none; }
-  .date-tabs { gap: 3px; }
-  .date-tabs button { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 2px 1px; border: 0; border-radius: 6px; color: #2a1f3d; background: rgb(255 255 255 / 0.75); font: 700 0.72rem/1.1 "Figtree", sans-serif; }
-  .date-tabs button[aria-current="true"] { color: #fff; background: #2a1f3d; }
 }
 @media (max-width: 300px) {
   .tight .stats { grid-template-columns: minmax(0, 1fr); }
@@ -1132,7 +1107,8 @@ a:active, button:active, summary:active, .opts label:active { opacity: 0.7; }
 .links .svc-btn:hover { transform: translateY(-1px); }
 body:has(.slip:popover-open) .links .svc-btn { color: var(--on-ink); background: var(--ink); }
 body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
-.links .svc-btn[hidden] { display: none; }
+/* Browsers without popovers keep the link to the services section. */
+:root:not(.pop) .svc-btn, .pop .svc-link { display: none; }
 .links .svc-btn svg { transition: transform 0.2s; width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 /* The top bar sets a slip under its right end. Phones raise it from the tab bar, further down. */
 .slip { width: min(26.25rem, calc(100vw - 24px)); }  /* grows with the text size; site.js reads it before the slip opens */
@@ -1154,11 +1130,36 @@ body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
 .slip i svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .slip strong { display: block; font: 800 1.05rem/1.2 "Fraunces", Georgia, serif; }
 .slip span { display: block; margin-top: 2px; font-size: 0.9rem; line-height: 1.3; }
-.who { margin-block: 34px 44px; }
-.who .perks { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.who .perks li { grid-template-columns: minmax(0, 1fr); justify-items: start; }
-.who .perks span { grid-row: auto; }
-@media (max-width: 1023px) { .who .perks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Night mode: a dark slip with the same tape and colours, so it doesn't glare. */
+:root[data-theme="dark"] .slip:popover-open { color: var(--ink); background: #241d42; box-shadow: 0 0 0 1px rgb(241 236 255 / 0.12), 0 14px 30px rgb(0 0 0 / 0.5); }
+:root[data-theme="dark"] .slip i { color: var(--art); }
+:root[data-theme="dark"] .slip a:hover, :root[data-theme="dark"] .slip a:focus-visible { background: color-mix(in srgb, var(--c) 22%, #241d42); }
+/* Who it's for: each kind of visitor with the jobs they bring as strips, so it's one list, not two. */
+.who { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 22px; }
+.who > li { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+.who > li > span { grid-row: auto; }
+.who .scraps { justify-content: flex-start; gap: 6px; margin: 10px 0 0; }
+.who .scraps li { flex: 0 1 auto; padding: 4px 13px; font-size: 0.86rem; }
+@media (max-width: 1023px) { .who { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .who { grid-template-columns: minmax(0, 1fr); } }
+/* Tablets: two-column cards and steps centre their content, like the headings above them and like phones. */
+@media (min-width: 561px) and (max-width: 860px) {
+  .who > li, .tasks > li { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+  .who > li > span, .tasks > li > span { grid-row: auto; }
+  .who .scraps { justify-content: center; }
+  .steps li { text-align: center; }
+  .steps li::before { margin-inline: auto; }
+}
+/* The phone slider's snap markers. Without this, the card style shows them as empty cards. */
+.who > .stop, .tasks > .stop { display: none; }
+/* Phones slide these, and the service pages' job lists, one card at a time, centred, with dot tabs. The slider itself is set up with the What I build cards. */
+@media (max-width: 560px) and (pointer: coarse) {
+  .who, .tasks { --step: calc(100% + 12px); gap: 12px; margin-inline: 0; padding-block: 4px 8px; }
+  .who > li, .tasks > li { flex: 0 0 100%; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; text-align: center; }
+  .tasks > li > span { grid-row: auto; }
+  .who .scraps { justify-content: center; }
+  .who > .stop, .tasks > .stop { display: block; flex: none; padding: 0; visibility: hidden; }
+}
 @media screen and (max-width: 767px) {
   .links a { display: none; }
   .up { bottom: calc(80px + env(safe-area-inset-bottom)); }
@@ -1180,6 +1181,11 @@ body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
   }
   .dock a, .dock button { display: grid; justify-items: center; align-content: center; gap: 2px; min-width: 0; min-height: 54px; padding: 0; border: 0; border-radius: 17px; color: inherit; background: none; font: inherit; font-size: 0.75rem; font-weight: 700; line-height: 1; text-decoration: none; cursor: pointer; }
   .dock [hidden] { display: none; }
+  /* Inner pages get a round back arrow at the left end, so it reads as going back, not as another section. */
+  .dock.inner { grid-template-columns: 52px repeat(4, minmax(0, 1fr)); }
+  .dock .back { align-self: center; width: 44px; height: 44px; min-height: 0; margin-left: 2px; border-radius: 50%; background: rgb(42 31 61 / 0.08); }
+  :root[data-theme="dark"] .dock .back { background: rgb(241 236 255 / 0.12); }
+  .dock .back svg { width: 24px; height: 24px; }
   /* The on-screen keyboard shifts fixed items on iPhones, and the bar would float over the form. */
   body:has(input[type="number"]:focus) .dock { display: none; }
   .dock svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

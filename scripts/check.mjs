@@ -6,7 +6,7 @@ import { resolve } from "node:path";
 
 const { chromium } = createRequire(resolve(process.env.PLAYWRIGHT_FROM ?? "package.json"))("playwright-core");
 const BASE = process.env.BASE ?? "http://127.0.0.1:8123/";
-const REVEAL = ".build, .card, .scraps li, .promise, .job, .steps li:not(.stop), .sheet figure, .trail li:not(.stop)";
+const REVEAL = ".build, .card, .scraps li, .job, .steps li, .sheet figure, .trail li";
 const PAGES = ["", "services/automation/", "services/websites-and-apps/", "services/ai-agents/", "case-studies/", "case-studies/helpdesk/", "case-studies/it-service-desk/", "case-studies/support-take-off/"];
 const problems = [];
 const browser = await chromium.launch();
@@ -67,20 +67,22 @@ for (const [width, height, touch] of [[320, 568, true], [360, 640, true], [390, 
   if ((await page.locator(".tape-front .tape-track").evaluate((el) => getComputedStyle(el).animationPlayState)) !== "paused") {
     problems.push(`tape at ${width}: the pause button didn't stop it`);
   }
-  const sliders = await page.locator(".build, .scrap-rail, .promises").evaluateAll((els) => els.map((el) => getComputedStyle(el).overflowX === "auto" && el.scrollWidth > el.clientWidth));
+  const sliders = await page.locator(".build, .who").evaluateAll((els) => els.map((el) => getComputedStyle(el).overflowX === "auto" && el.scrollWidth > el.clientWidth));
   if (sliders.some((slides) => slides !== touch)) problems.push(`sliders at ${width}: expected ${touch ? "all to slide" : "none to slide"}`);
+  if (await page.locator(".who > .stop:visible").count()) problems.push(`who it's for at ${width}: slider markers show as empty cards`);
   if (touch) {
     const size = await page.locator(".card").nth(1).evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).a);
     if (size < 0.98) problems.push(`fan at ${width}: an animation froze the card's tilt into its transform`);
     const cdp = await page.context().newCDPSession(page);
-    for (const track of [".build", ".promises"]) {
+    for (const track of [".build", ".who"]) {
       await page.locator(track).evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
       await page.waitForTimeout(1500);  // let the reveal finish
       const box = await page.locator(track).boundingBox();
       const y = Math.min(box.y + box.height / 2, height - 40);
       const touch = (type, x) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y }] });
-      await touch("touchStart", 300);
-      for (let x = 274; x >= 144; x -= 26) {
+      const start = Math.min(300, box.x + box.width - 10);  // For you sits inside the margins, so start on the slider itself
+      await touch("touchStart", start);
+      for (let x = start - 26; x >= start - 156; x -= 26) {
         await touch("touchMove", x);
         await page.waitForTimeout(12);
       }
@@ -90,7 +92,7 @@ for (const [width, height, touch] of [[320, 568, true], [360, 640, true], [390, 
       if (moved > 2) problems.push(`${track} at ${width}: one flick did not move exactly one card`);
     }
     await cdp.detach();
-    for (const pager of [".deck-tabs", ".pip-row"]) {
+    for (const pager of [".deck-tabs", ".who + .pip-row"]) {
       await page.locator(`${pager} button`).last().tap();
       await page.waitForTimeout(1200);
       if (!(await page.locator(`${pager} button`).last().getAttribute("aria-current") === "true")) problems.push(`${pager} at ${width}: last tab didn't move the slider`);
@@ -109,7 +111,7 @@ for (const [width, height, touch] of [[320, 568, true], [360, 640, true], [390, 
     for (const path of PAGES) {
       await page.goto(BASE + path, { waitUntil: "networkidle" });
       for (const pager of await page.locator(".pager").all()) {
-        if (!(await pager.evaluate((el) => document.querySelector(el.dataset.track).classList.contains("rail")))) continue;
+        if (!(await pager.evaluate((el) => document.querySelector(el.dataset.track).matches(".tasks")))) continue;
         const last = pager.locator("button").last();
         await last.scrollIntoViewIfNeeded();
         await page.waitForTimeout(900);  // let the reveal finish
@@ -125,7 +127,7 @@ for (const [width, height, touch] of [[320, 568, true], [360, 640, true], [390, 
       }
       const tiny = await page.locator(".sheet figure:not(.photo) img").evaluateAll((imgs) => imgs.filter((img) => img.getBoundingClientRect().width < 180).length);
       if (tiny) problems.push(`${path || "home"} at ${width}: ${tiny} screens shrank too small to read`);
-      const unmatched = await page.locator(".rail").evaluateAll((rails) => rails.filter((rail) => !document.querySelector(`.pager[data-track="#${rail.id}"]`)).length);
+      const unmatched = await page.locator(".tasks").evaluateAll((lists) => lists.filter(() => !document.querySelector('.pager[data-track=".tasks"]')).length);
       if (unmatched) problems.push(`${path || "home"} at ${width}: ${unmatched} sliders have no tabs`);
       for (const fold of await page.locator("details.fold").all()) {
         if (await fold.evaluate((el) => el.open)) problems.push(`${path} at ${width}: a fold starts open`);
@@ -160,12 +162,29 @@ for (const [label, context] of [["GSAP blocked", blocked], ["scripts off", await
   }
 }
 
+// The back arrow returns to the page the visitor came from on this site. Home has none.
+{
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  page.on("pageerror", (error) => problems.push(`back arrow: ${error.message}`));
+  await page.goto(BASE, { waitUntil: "networkidle" });
+  if (await page.locator(".dock .back").count()) problems.push("back arrow: home should not have one");
+  await page.goto(`${BASE}case-studies/`, { waitUntil: "networkidle" });
+  await page.locator(".jobs a.case:visible").first().click();
+  await page.waitForURL(/\/case-studies\/.+\//).catch(() => {});
+  await page.locator(".dock a[href='#contact']").click();  // an in-page link adds a history entry the arrow must step past
+  await page.waitForURL(/#contact$/).catch(() => {});
+  await page.locator(".dock .back").click();
+  await page.waitForURL(`${BASE}case-studies/`, { timeout: 5000 }).catch(() => problems.push(`back arrow: went to ${page.url()} instead of the case studies list`));
+  await page.close();
+}
+
 // Phones get the tab bar, and tablets and desktop keep their links. Nothing may hide behind the bar.
 {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   page.on("pageerror", (error) => problems.push(`tab bar: ${error.message}`));
   await page.goto(`${BASE}services/automation/`, { waitUntil: "networkidle" });
-  if ((await page.locator(".dock > :visible").count()) !== 4) problems.push("tab bar: should show four tabs on a phone");
+  if ((await page.locator(".dock > :visible:not(.back)").count()) !== 4) problems.push("tab bar: should show four tabs on a phone");
+  if (!(await page.locator(".dock .back").isVisible())) problems.push("tab bar: inner pages should show the back arrow");
   if (!(await page.locator(".dock .svc-btn.on").isVisible())) problems.push("tab bar: Services should be marked on a service page");
   await page.click(".dock .svc-btn");
   if ((await page.locator(".slip a:visible").count()) !== 3) problems.push("tab bar: Services should open the three service pages");
@@ -182,6 +201,7 @@ for (const [label, context] of [["GSAP blocked", blocked], ["scripts off", await
   await page.locator("#times").blur();
   await page.setViewportSize({ width: 768, height: 900 });
   if (await page.locator(".dock").isVisible()) problems.push("tab bar: should not show from tablets up");
+  if (!(await page.locator(".nav .back").isVisible())) problems.push("top bar: inner pages should show the back arrow from tablets up");
   if ((await page.locator(".links a:visible").count()) !== 3) problems.push("tab bar: tablets and desktop should keep their three links");
   await page.click(".links .svc-btn");
   if ((await page.locator(".slip a:visible").count()) !== 3) problems.push("top bar: Services should open the three service pages");
@@ -239,6 +259,12 @@ for (const [label, context] of [["GSAP blocked", blocked], ["scripts off", await
   if (new URL(page.url()).search || (await page.inputValue("#times")) !== "10") problems.push("calculator: pressing Enter reloaded the page");
   await page.fill("#times", "-5");
   if ((await page.textContent("#r-year")) !== "0 hours") problems.push("calculator: a negative number should give 0 hours");
+  // The biggest numbers the fields allow, on the narrowest phone: the total must stay on the receipt, and typing past a max counts as the max.
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const [id, value] of [["#times", "99999"], ["#mins", "1440"], ["#people", "1000"]]) await page.fill(id, value);
+  if ((await page.textContent("#r-year")) !== "2,88,00,00,000 hours") problems.push("calculator: values past a field's max should count as the max");
+  const spill = await page.evaluate(() => { const box = document.querySelector(".receipt").getBoundingClientRect(); return [...document.querySelectorAll(".receipt dl, .receipt .total *")].some((el) => el.getBoundingClientRect().right > box.right + 1); });
+  if (spill) problems.push("calculator: the biggest total spills off the receipt on a 320px phone");
   await page.goto(`${BASE}services/websites-and-apps/`);
   for (const [pick, answer] of [["", "Brand site"], ["pay-yes", "Online store"], ["login-few", "Web app or PWA"], ["login-many", "Enterprise platform"]]) {
     if (pick) await page.locator(`label:has(#${pick})`).click();

@@ -8,7 +8,6 @@ function showTheme() {
   document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => { meta.content = dark ? "#17132b" : "#e4edf3"; });
 }
 
-themeButton.hidden = false;
 showTheme();
 themeButton.addEventListener("click", () => {
   root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
@@ -37,6 +36,54 @@ if (HTMLScriptElement.supports?.("speculationrules")) {
   document.head.append(rules);
 }
 
+// The back arrows go to the page the visitor came from on this site. From anywhere else they are plain links home.
+document.querySelectorAll(".back").forEach((back) => back.addEventListener("click", (e) => {
+  if (document.referrer.startsWith(`${location.origin}/`) && history.length > 1) {
+    e.preventDefault();
+    // Links within the page (Contact, back to top) add history entries, so keep stepping back until the page changes.
+    const leaving = new AbortController();
+    addEventListener("popstate", () => history.back(), { signal: leaving.signal });
+    addEventListener("pagehide", () => leaving.abort(), { once: true });
+    history.back();
+  }
+}));
+
+// The tab bar marks the section on screen: it lights once its top edge passes a line 60% down the screen and goes dark once its bottom edge does. At the very bottom of the page the last section lights, however short. With none, the page's own tab stays marked.
+const dock = document.querySelector(".dock");
+if (dock) {
+  const tabs = [...dock.querySelectorAll("a:not(.back), button")];
+  const own = tabs.filter((tab) => tab.classList.contains("on"));
+  const spots = tabs.map((tab) => [tab, tab.matches(".svc-btn") ? document.getElementById("services") : tab.pathname === location.pathname && tab.hash && document.getElementById(tab.hash.slice(1))]).filter(([, section]) => section);
+  let hold = false;  // true while a tapped tab's scroll runs, so the mark doesn't flick through the sections between
+  let queued = false;
+  const mark = () => {
+    queued = false;
+    if (hold) return;
+    const line = innerHeight * 0.6;
+    const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    // Tilted sheets overlap at their edges, so where two cover the line, the lower one, the one starting, wins.
+    const section = spots.filter(([, part]) => { const box = part.getBoundingClientRect(); return end ? box.bottom > 0 : box.top <= line && box.bottom > line; }).at(-1)?.[1];
+    const on = section ? spots.filter(([, part]) => part === section).map(([tab]) => tab) : own;
+    tabs.forEach((tab) => tab.classList.toggle("on", on.includes(tab)));
+  };
+  if (spots.length) {
+    addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+    addEventListener("resize", mark);
+    mark();
+  }
+  let release;
+  const settle = () => { clearTimeout(release); hold = false; mark(); };
+  spots.forEach(([tab]) => tab.addEventListener("click", () => {
+    if (tab.matches(".svc-btn")) return;
+    hold = true;
+    tabs.forEach((other) => other.classList.toggle("on", other === tab));
+    // Browsers without scrollend, or a tap that doesn't scroll, let go after a while.
+    clearTimeout(release);
+    release = setTimeout(settle, 2500);
+    addEventListener("scrollend", settle, { once: true });
+  }));
+}
+
 const up = document.querySelector(".up");
 const showUp = () => up.classList.toggle("on", scrollY > 600);
 showUp();
@@ -45,12 +92,13 @@ addEventListener("scroll", showUp, { passive: true });
 // Browsers without popovers keep the link to the services section on home.
 const slip = document.getElementById("slip");
 if (slip.showPopover) {
-  document.querySelectorAll(".svc-link").forEach((link) => { link.hidden = true; });
   const buttons = document.querySelectorAll(".svc-btn");
-  buttons.forEach((button) => { button.hidden = false; button.ariaExpanded = "false"; });
+  buttons.forEach((button) => { button.ariaExpanded = "false"; });
   // A page restored by Back must not reopen with the slip showing.
   const shut = () => { if (slip.matches(":popover-open")) slip.hidePopover(); };
   addEventListener("pagehide", shut);
+  // Close it before the page change is captured, or the slip and its blur fade over the next page.
+  addEventListener("pageswap", shut);
   // From tablets up the slip hangs under the Services pill. Phones raise it from the tab bar, so CSS places it there.
   const wide = matchMedia("(min-width: 768px)");
   const pill = document.querySelector(".links .svc-btn");
@@ -124,7 +172,7 @@ for (const pager of document.querySelectorAll(".pager")) {
     const button = document.createElement("button");
     const title = item.querySelector("h3").textContent;
     button.type = "button";
-    const tab = item.dataset.tab ?? item.querySelector(":scope > span")?.textContent ?? title;
+    const tab = item.querySelector(":scope > span")?.textContent ?? title;
     button.textContent = tab;
     // A label must include what the tab shows, so voice control can find it. Emoji don't count.
     button.setAttribute("aria-label", /[\p{L}\d]/u.test(tab) && !title.toLowerCase().includes(tab.toLowerCase()) ? `${tab}: ${title}` : title);
@@ -177,8 +225,7 @@ if (window.gsap && window.ScrollTrigger) {
 
     // GSAP bakes rotate and scale into transform, which would freeze the phone fan, so there the whole hand reveals as one.
     const hand = matchMedia("(max-width: 560px) and (pointer: coarse)").matches ? ".build" : ".card";
-    // Not .stop: clearProps would wipe the --i that places each slider marker.
-    const reveal = `${hand}, .scraps li, .promise, .job, .steps li:not(.stop), .sheet figure, .trail li:not(.stop)`;
+    const reveal = `${hand}, .scraps li, .job, .steps li, .sheet figure, .trail li`;
     // Relative moves, so items with a CSS offset land where the CSS puts them and clearProps changes nothing.
     gsap.set(reveal, { opacity: 0, y: "+=44", transition: "none" });
     ScrollTrigger.batch(reveal, {

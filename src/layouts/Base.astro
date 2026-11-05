@@ -36,6 +36,9 @@ const share = new URL("/images/share.jpg", Astro.site).href;
     let saved = null;
     try { saved = localStorage.getItem("theme"); } catch {}
     document.documentElement.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    // Also before paint: the nav shows its script-only buttons from the first frame, so it never jumps when they appear.
+    document.documentElement.classList.add("js");
+    if (HTMLElement.prototype.hasOwnProperty("popover")) document.documentElement.classList.add("pop");
   </script>
   {!plain && <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>}
   <slot name="head" />
