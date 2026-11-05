@@ -37,9 +37,16 @@ if (bar) {
 for (const pager of document.querySelectorAll(".pager")) {
   const track = document.querySelector(pager.dataset.track);
   const items = [...track.children];
-  // Measured from the card, because tilted cards stretch scrollWidth.
-  const step = () => items[1].offsetWidth + (parseFloat(getComputedStyle(track).columnGap) || 0) + parseFloat(getComputedStyle(items[1]).marginLeft);
-  const go = (i) => track.scrollTo({ left: i * step(), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  // Snap to still markers: these cards tilt and stick as they scroll, which throws off CSS snap.
+  const stops = items.map((item, i) => {
+    const stop = document.createElement("li");
+    stop.className = "stop";
+    stop.ariaHidden = "true";
+    stop.style.setProperty("--i", i);
+    return stop;
+  });
+  track.append(...stops);
+  const go = (i) => track.scrollTo({ left: stops[i].offsetLeft, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   const buttons = items.map((item, i) => {
     const button = document.createElement("button");
     const title = item.querySelector("h3").textContent;
@@ -49,7 +56,7 @@ for (const pager of document.querySelectorAll(".pager")) {
     button.addEventListener("click", () => go(i));
     return button;
   });
-  const current = () => Math.min(Math.round(track.scrollLeft / step()), items.length - 1);
+  const current = () => Math.min(Math.round(track.scrollLeft / (stops[1].offsetLeft || 1)), items.length - 1);
   const showCurrent = () => {
     const now = current();
     buttons.forEach((button, i) => button.setAttribute("aria-current", i === now));
@@ -58,8 +65,6 @@ for (const pager of document.querySelectorAll(".pager")) {
   pager.hidden = false;
   showCurrent();
   track.addEventListener("scroll", showCurrent, { passive: true });
-  // CSS snap misreads these cards because they move as they scroll, so settle here. Browsers without scrollend just scroll freely.
-  track.addEventListener("scrollend", () => go(current()));
 }
 
 // The page must read fine if GSAP fails to load, so nothing is hidden before GSAP runs.
