@@ -32,7 +32,7 @@ if (location.hostname === "abhizbankar.com") {
 if (HTMLScriptElement.supports?.("speculationrules")) {
   const rules = document.createElement("script");
   rules.type = "speculationrules";
-  rules.textContent = JSON.stringify({ prerender: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] });
+  rules.textContent = JSON.stringify({ prerender: [{ where: { and: [{ href_matches: "/*" }, { not: { selector_matches: ".zoom" } }] }, eagerness: "moderate" }] })  // screenshot links open in the viewer, not as pages;
   document.head.append(rules);
 }
 

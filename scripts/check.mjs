@@ -68,6 +68,11 @@ for (const [width, height, touch] of [[320, 568, true], [360, 640, true], [390, 
   if ((await page.locator(".tape-front .tape-track").evaluate((el) => getComputedStyle(el).animationPlayState)) !== "paused") {
     problems.push(`tape at ${width}: the pause button didn't stop it`);
   }
+  // Play it again: with nothing moving, headless Chrome stops drawing frames and ignores the swipe tests below. Real phones draw on every touch.
+  await page.locator(".tape-pause").click();
+  if ((await page.locator(".tape-front .tape-track").evaluate((el) => getComputedStyle(el).animationPlayState)) !== "running") {
+    problems.push(`tape at ${width}: the play button didn't start it again`);
+  }
   const sliders = await page.locator(".build, .who").evaluateAll((els) => els.map((el) => getComputedStyle(el).overflowX === "auto" && el.scrollWidth > el.clientWidth));
   if (sliders.some((slides) => slides !== touch)) problems.push(`sliders at ${width}: expected ${touch ? "all to slide" : "none to slide"}`);
   if (await page.locator(".who > .stop:visible").count()) problems.push(`who it's for at ${width}: slider markers show as empty cards`);
@@ -88,7 +93,13 @@ for (const [width, height, touch] of [[320, 568, true], [360, 640, true], [390, 
         await page.waitForTimeout(12);
       }
       await touch("touchEnd");
-      await page.waitForTimeout(1200);
+      // Measure once the slider stops gliding: a fixed wait read a slow runner mid-glide.
+      await page.locator(track).evaluate((el) => new Promise((done) => {
+        let last = -1, still = 0;
+        const quit = setTimeout(done, 3000);
+        const look = () => { still = el.scrollLeft === last ? still + 1 : 0; last = el.scrollLeft; if (still >= 10) { clearTimeout(quit); done(); } else requestAnimationFrame(look); };
+        setTimeout(look, 300);
+      }));
       const moved = await page.locator(track).evaluate((el) => Math.abs(el.scrollLeft - el.querySelectorAll(".stop")[1].offsetLeft));
       if (moved > 2) problems.push(`${track} at ${width}: one flick did not move exactly one card`);
     }
