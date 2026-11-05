@@ -29,6 +29,22 @@ The site's address is `https://abhizbankar.com/`, hosted on Vercel. Vercel runs 
 
 After real content changes, update `lastmod` in `sitemap.xml`.
 
+## Deploy by hand with the Vercel CLI
+
+This is how the site went live on 2026-11-05, before the GitHub secrets were set. Run it from a clean `main` that has passed CI.
+
+```bash
+nvm use 26.13.0
+npx vercel@65.11.0 login
+npx vercel@65.11.0 link --yes --scope abhizbankar --project portfolio
+npx vercel@65.11.0 deploy --prod --yes --scope abhizbankar
+npx vercel@65.11.0 logout
+```
+
+- `link` writes `.vercel/` and a `.env.local` holding a short-lived Vercel token, and appends lines to `.gitignore`. Both files are already ignored: delete `.env.local`, and undo the `.gitignore` edit, because its `.env*` line would also hide `.env.example`.
+- Vercel builds the site itself with `npm run build` on Node 26, from the files `.vercelignore` lets through.
+- Check the deployment through Vercel when the domain is blocked on your network: `npx vercel@65.11.0 curl / --deployment <deployment URL> --scope abhizbankar -- -sI` shows the status and security headers. Compare the live `/site.js` with `public/site.js`.
+
 ## Rollback
 
 In the Vercel dashboard, open **Deployments**, pick the last good one and choose **Promote to Production**.
