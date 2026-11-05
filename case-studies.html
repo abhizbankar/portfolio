@@ -47,21 +47,21 @@
 
 <header class="cs-head">
   <h1>Case studies</h1>
-  <p class="lede">The detail behind each project: what I built, how it runs, and where it stands today.</p>
+  <p class="lede">The problem behind each project, how it helps, and the numbers.</p>
 </header>
 
 <main>
   <section class="files">
     <div class="tabs" role="tablist" aria-label="Projects" hidden>
       <button class="j1" id="tab-helpdesk" type="button" role="tab" aria-controls="helpdesk">Helpdesk</button>
-      <button class="j2" id="tab-client" type="button" role="tab" aria-controls="client">client</button>
+      <button class="j2" id="tab-service-desk" type="button" role="tab" aria-controls="service-desk">IT Desk</button>
       <button class="j3" id="tab-take-off" type="button" role="tab" aria-controls="take-off">Take-off</button>
     </div>
     <section class="file j1" id="helpdesk">
       <div class="file-top">
         <div>
           <h2>Inventive Helpdesk</h2>
-          <p class="d">Inventive's products and clients needed one place for support. I built the company's multi-tenant support platform and shipped it on my own, from the Next.js frontend and Frappe backend to the release pipeline.</p>
+          <div class="story"><div class="note problem"><h3>The problem</h3><p>Support came in by call and email with no tracking. Nobody could tell when a request arrived or who was working on it.</p></div><div class="note helps"><h3>How it helps</h3><p>Requests now become tracked tickets. Clients see only their own, and the dashboard shows where work is stuck. I built this in-house platform alone, from frontend to release pipeline.</p></div></div>
           <p class="more"><a href="https://helpdesk.inventivebizsol.co.in">Check live</a></p>
         </div>
         <div>
@@ -73,38 +73,39 @@
           <p class="caption">These screens use placeholder names and test data.</p>
         </div>
       </div>
-      <ul class="stats"><li><strong>105</strong> REST APIs</li><li><strong>2,700+</strong> automated tests on every push</li><li><strong>Under 2 min</strong> per release, down from 16</li><li><strong>Under 4 min</strong> per CI run, down from 13</li></ul>
+      <h3 class="perks-head">The numbers</h3><ul class="stats"><li><strong>30 to 40</strong> tickets tracked a month</li><li><strong>2-minute</strong> schedule for checking support mailboxes</li><li><strong>4 roles</strong> agent, manager, admin and integration, with each client's tickets kept separate<span class="count" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li></ul>
       <h3 class="perks-head">What it does</h3>
       <ul class="perks"><li><span>📩</span><h4>Email to ticket</h4><p>Polls support mailboxes on a 2-minute schedule and turns emails into tickets, with threaded CC replies.</p></li><li><span>🔒</span><h4>Client separation</h4><p>Keeps every client's tickets separate across agent, manager, admin and integration roles.</p></li><li><span>📅</span><h4>Teams meetings</h4><p>Books Microsoft Teams meetings from inside a ticket through Microsoft Graph.</p></li><li><span>⚡</span><h4>Live desk</h4><p>Updates the desk live over Socket.IO, with notifications and an internal knowledge base.</p></li><li><span>🐞</span><h4>In-app reporting</h4><p>Lets users of the engineering app report an issue directly through a REST API.</p></li><li><span>🔑</span><h4>Microsoft sign-in</h4><p>Signs staff in with Microsoft Entra ID.</p></li></ul>
-      <div class="ships"><h3>How it ships</h3><p>Every push runs the tests, at 89% backend and 72% frontend coverage. Caching the Docker base image in GitHub Actions cut release time by 90%, and deployments have health checks and automatic rollback.</p></div>
+      <div class="ships"><h3>How it ships</h3><p>Every push runs 2,700+ automated tests, at 89% backend and 72% frontend coverage. Caching the Docker base image in GitHub Actions cut release time by 90%, from 16 minutes to under 2, and deployments have health checks and automatic rollback.</p></div>
     </section>
-    <section class="file j2" id="client">
+    <section class="file j2" id="service-desk">
       <div class="file-top">
         <div>
-          <h2>client IT Service Desk</h2>
-          <p class="d">client's companies needed one IT desk. I started from a clean copy of Helpdesk and turned it into its own product: employees raise an incident when something breaks or a request when they need something, and one IT team works every company's tickets.</p>
+          <h2>IT Service Desk</h2>
+          <div class="story"><div class="note problem"><h3>The problem</h3><p>A paid tool gives only basic help, and IT keeps its records in Excel and local files.</p></div><div class="note helps"><h3>How it helps</h3><p>In progress for a client: a parent company that manages 7 child companies. Employees will raise and follow their own tickets, and IT will track every device in one place. I'm building it from a clean copy of Helpdesk.</p></div></div>
           
         </div>
         <div>
           <div class="gallery">
-      <figure data-label="Employee portal"><picture><source type="image/avif" srcset="images/client-portal-800.avif 800w, images/client-portal.avif 1440w" sizes="(max-width: 860px) 90vw, 55vw"><img decoding="async" src="images/client-portal.webp" width="1200" height="750" loading="lazy" alt="client employee portal asking whether something is broken or needed."></picture><figcaption>Employees start with one question: broken, or needed?</figcaption></figure>
-      <figure data-label="New ticket"><picture><source type="image/avif" srcset="images/client-new-ticket-800.avif 800w, images/client-new-ticket.avif 1440w" sizes="(max-width: 860px) 90vw, 55vw"><img decoding="async" src="images/client-new-ticket.webp" width="1200" height="750" loading="lazy" alt="Form for raising a ticket when something is broken."></picture><figcaption>Raising a ticket takes a few plain questions.</figcaption></figure>
-      <figure data-label="Assets"><picture><source type="image/avif" srcset="images/client-assets-800.avif 800w, images/client-assets.avif 1440w" sizes="(max-width: 860px) 90vw, 55vw"><img decoding="async" src="images/client-assets.webp" width="1200" height="750" loading="lazy" alt="IT asset list showing who holds each laptop and monitor."></picture><figcaption>IT tracks who holds every device.</figcaption></figure>
-      <figure data-label="IT dashboard"><picture><source type="image/avif" srcset="images/client-dashboard-800.avif 800w, images/client-dashboard.avif 1440w" sizes="(max-width: 860px) 90vw, 55vw"><img decoding="async" src="images/client-dashboard.webp" width="1200" height="750" loading="lazy" alt="client IT team dashboard with open tickets."></picture><figcaption>The IT team sees where work is stuck.</figcaption></figure>
+      <figure data-label="Employee portal"><picture><source type="image/avif" srcset="images/service-desk-portal-800.avif 800w, images/service-desk-portal.avif 1440w" sizes="(max-width: 860px) 90vw, 55vw"><img decoding="async" src="images/service-desk-portal.webp" width="1200" height="750" loading="lazy" alt="employee portal asking whether something is broken or needed."></picture><figcaption>Employees start with one question: broken, or needed?</figcaption></figure>
+      <figure data-label="New ticket"><picture><source type="image/avif" srcset="images/service-desk-new-ticket-800.avif 800w, images/service-desk-new-ticket.avif 1440w" sizes="(max-width: 860px) 90vw, 55vw"><img decoding="async" src="images/service-desk-new-ticket.webp" width="1200" height="750" loading="lazy" alt="Form for raising a ticket when something is broken."></picture><figcaption>Raising a ticket takes a few plain questions.</figcaption></figure>
+      <figure data-label="Assets"><picture><source type="image/avif" srcset="images/service-desk-assets-800.avif 800w, images/service-desk-assets.avif 1440w" sizes="(max-width: 860px) 90vw, 55vw"><img decoding="async" src="images/service-desk-assets.webp" width="1200" height="750" loading="lazy" alt="IT asset list showing who holds each laptop and monitor."></picture><figcaption>IT tracks who holds every device.</figcaption></figure>
+      <figure data-label="IT dashboard"><picture><source type="image/avif" srcset="images/service-desk-dashboard-800.avif 800w, images/service-desk-dashboard.avif 1440w" sizes="(max-width: 860px) 90vw, 55vw"><img decoding="async" src="images/service-desk-dashboard.webp" width="1200" height="750" loading="lazy" alt="IT team dashboard with open tickets."></picture><figcaption>The IT team sees where work is stuck.</figcaption></figure>
     </div>
           <p class="caption">These screens use placeholder names and test data.</p>
         </div>
       </div>
       
+      <h3 class="perks-head">The numbers</h3><ul class="stats"><li><strong>7</strong> child companies, one desk<span class="count" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></li><li><strong>2 ways to ask</strong> something's broken, or I need something<span class="count" aria-hidden="true"><i></i><i></i></span></li><li><strong>4 device states</strong> in stock, issued, in repair, lost<span class="count" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li><li><strong>4 priority levels</strong> low, medium, high, critical<span class="count" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li></ul>
       <h3 class="perks-head">What it does</h3>
-      <ul class="perks"><li><span>🙋</span><h4>Self-service portal</h4><p>Employees raise and follow their own tickets.</p></li><li><span>📩</span><h4>Email to ticket</h4><p>Tickets arrive by email from each company's registered domain.</p></li><li><span>💻</span><h4>IT assets</h4><p>IT tracks every device and who holds it.</p></li><li><span>📚</span><h4>Knowledge base</h4><p>Articles are reviewed before they're published.</p></li><li><span>💬</span><h4>Updates</h4><p>By email, plus WhatsApp where IT switches it on.</p></li><li><span>🔑</span><h4>Microsoft sign-in</h4><p>Employees sign in with Microsoft.</p></li></ul>
+      <ul class="perks"><li><span>🙋</span><h4>Self-service portal</h4><p>Employees raise and follow their own tickets.</p></li><li><span>📩</span><h4>Email to ticket</h4><p>Tickets arrive by email from each company's registered domain.</p></li><li><span>💻</span><h4>IT assets</h4><p>IT tracks every device and who holds it.</p></li><li><span>📚</span><h4>Knowledge base</h4><p>Articles are reviewed before they're published.</p></li><li><span>💬</span><h4>Updates</h4><p>By email, plus WhatsApp where IT switches it on.</p></li><li><span>🔑</span><h4>Microsoft sign-in</h4><p>Employees sign in with Microsoft.</p></li><li><span>🧳</span><h4>Onboard and offboard</h4><p>A ticket opens when someone joins or leaves, listing the devices to set aside or collect.</p></li><li><span>✍️</span><h4>Device sign-off</h4><p>Employees accept each device issued to them.</p></li><li><span>💡</span><h4>Quick fixes first</h4><p>Employees see help articles before they raise a ticket.</p></li></ul>
       
     </section>
     <section class="file j3" id="take-off">
       <div class="file-top">
         <div>
           <h2>Support Take-off</h2>
-          <p class="d">An engineer measures about 300 pipe-support drawings by hand in a 9-hour shift. Support Take-off reads each CAD drawing, matches it to the type on the client's sheet, calculates the side lengths and writes the client report. The goal is more than 300 supports in a few hours.</p>
+          <div class="story"><div class="note problem"><h3>The problem</h3><p>An engineer measures about 300 pipe-support drawings by hand in a 9-hour shift.</p></div><div class="note helps"><h3>How it helps</h3><p>It reads each CAD drawing, matches the type, calculates the side lengths and writes the client report. Engineers use it today, and anything it can't prove is held back with a reason.</p></div></div>
           
         </div>
         <div>
@@ -117,7 +118,7 @@
           <p class="caption">Client data is redacted in these screenshots.</p>
         </div>
       </div>
-      <ul class="stats"><li><strong>51 of 72</strong> drawing types measured automatically, the rest go to manual work</li><li><strong>About 1.5 s</strong> to read each drawing</li><li><strong>0</strong> paid AI calls: every check is a coded rule</li></ul>
+      <h3 class="perks-head">The numbers</h3><ul class="stats"><li><strong>90%</strong> accuracy matching drawings and calculating side lengths, depending on drawing quality<span class="meter" aria-hidden="true"><i style="--w: 90%"></i></span></li><li><strong>51 of 72</strong> drawing types measured automatically, the rest go to manual work</li><li><strong>About 1.5 s</strong> to read each drawing</li><li><strong>0</strong> paid AI calls: every check is a coded rule</li></ul>
       <h3 class="perks-head">Why people can trust it</h3>
       <ul class="perks"><li><span>📐</span><h4>Real geometry</h4><p>Every length comes from the drawing's own geometry, never a guess.</p></li><li><span>✋</span><h4>Held back, with reasons</h4><p>Anything it can't prove is held back with the reason in plain words.</p></li><li><span>🖊️</span><h4>Teach it once</h4><p>An engineer can mark a side once, and the tool measures the rest of that type the same way.</p></li><li><span>📄</span><h4>No hard-coding</h4><p>Nothing about a type is hard-coded, so a revised sheet needs no code change.</p></li><li><span>🖥️</span><h4>Stays on your PC</h4><p>It runs on the user's own PC, so no drawing leaves it.</p></li></ul>
       
