@@ -62,6 +62,10 @@ for (const [width, height, touch] of [[320, 568, true], [360, 640, true], [390, 
   if (!touch && (await page.locator(".jobs").evaluate((el) => el.scrollWidth > el.clientWidth))) {
     problems.push(`folders at ${width}: a mouse can't reach them all`);
   }
+  await page.locator(".tape-pause").click();
+  if ((await page.locator(".tape-front .tape-track").evaluate((el) => getComputedStyle(el).animationPlayState)) !== "paused") {
+    problems.push(`tape at ${width}: the pause button didn't stop it`);
+  }
   const sliders = await page.locator(".build, .scrap-rail, .promises").evaluateAll((els) => els.map((el) => getComputedStyle(el).overflowX === "auto" && el.scrollWidth > el.clientWidth));
   if (sliders.some((slides) => slides !== touch)) problems.push(`sliders at ${width}: expected ${touch ? "all to slide" : "none to slide"}`);
   if (touch) {

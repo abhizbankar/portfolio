@@ -64,6 +64,23 @@
 @media (hover: hover) {
   .tape:hover .tape-track { animation-play-state: paused; }
 }
+.tape-zone.paused .tape-track, .tape-zone.paused::before, .tape-zone.paused::after { animation-play-state: paused; }
+
+.tape-pause {
+  display: none;
+  position: absolute;
+  z-index: 3;
+  right: var(--gutter);
+  bottom: 18px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  color: #2a1f3d;
+  background: #fff;
+  font: 700 0.95rem/1 "Figtree", system-ui, sans-serif;
+  cursor: pointer;
+}
 
 @keyframes tape-run { to { transform: translateX(-50%); } }
 
@@ -101,7 +118,7 @@
 
 /* The tape replaces the list only when tape.js has built it and it can move: still strips can't show every item. */
 @media (prefers-reduced-motion: no-preference) {
-  .taped .tape { display: block; }
+  .taped .tape, .taped .tape-pause { display: block; }
   .taped .stack-list {
     position: absolute;
     width: 1px;
