@@ -1,0 +1,196 @@
+---
+import Contact from "../../components/Contact.astro";
+import CostFaq from "../../components/CostFaq.astro";
+import Perks from "../../components/Perks.astro";
+import Screen from "../../components/Screen.astro";
+import ServiceHero from "../../components/ServiceHero.astro";
+import Steps from "../../components/Steps.astro";
+import Base from "../../layouts/Base.astro";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "AI agents for business",
+      "serviceType": "AI agent development",
+      "url": "https://abhizbankar.com/services/ai-agents/",
+      "description": "AI agents that read what comes in, work out the next step and hand unsure cases to a person.",
+      "provider": {
+        "@id": "https://abhizbankar.com/#person"
+      },
+      "areaServed": [
+        "Pune",
+        "India"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://abhizbankar.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI agents",
+          "item": "https://abhizbankar.com/services/ai-agents/"
+        }
+      ]
+    }
+  ]
+};
+const jobs = [
+  [
+    "💬",
+    "Example: support agent",
+    "Answers \"Where's my order?\" and passes the angry customer to a person."
+  ],
+  [
+    "🎫",
+    "Example: ticket sorter",
+    "Reads a new ticket, checks past ones and has an answer ready before anyone opens it."
+  ],
+  [
+    "📞",
+    "Example: sales call follow-up",
+    "Reads the call transcript, logs the details and drafts the follow-up email."
+  ],
+  [
+    "🎯",
+    "Example: lead finder",
+    "Finds prospects that match your profile and adds the good ones to your sales list."
+  ],
+  [
+    "📱",
+    "Example: WhatsApp enquiries",
+    "Asks a lead a few questions, then books a slot or passes them to sales."
+  ],
+  [
+    "🧾",
+    "Example: invoice reader",
+    "Reads invoices, matches purchase orders and flags the odd ones for approval."
+  ]
+];
+const cost = [
+  [
+    "More to read",
+    "A handful of documents costs less than years of records."
+  ],
+  [
+    "More tools",
+    "Each tool it can update adds work."
+  ],
+  [
+    "More use",
+    "AI services charge for each use, so an agent costs money to run as well as to build."
+  ]
+];
+const faq = [
+  [
+    "Will it make things up?",
+    "It can. Left alone, an AI will invent a return policy that doesn't exist. So I'd point it at your own documents, limit what it can do, and send unsure cases to a person."
+  ],
+  [
+    "Does my data go to an AI company?",
+    "Usually, if it uses an online AI service. We agree what it may see before the build. Sensitive work can stay on plain rules on your own PC, as Take-off does."
+  ],
+  [
+    "Agent or chatbot?",
+    "A chatbot answers. An agent also acts: it updates a record, books a slot or sends a reply."
+  ],
+  [
+    "Will it replace my support team?",
+    "It takes the \"Where's my order?\" questions. Hard cases go to a person."
+  ]
+];
+const others = [
+  [
+    "/services/automation/",
+    "Automation"
+  ],
+  [
+    "/services/websites-and-apps/",
+    "Websites and apps"
+  ]
+];
+---
+<Base title="AI Agents for Business in Pune | Abhinav Bankar" description="What an AI agent is, when plain rules are better, and examples of what agents can do. By Abhinav Bankar, a freelance full stack developer in Pune." schema={schema}>
+<ServiceHero
+  tint="t-ai"
+  title={"An AI agent that says \"I don't know\" instead of inventing your refund policy."}
+  lede="An agent reads what comes in, works out the next step and finishes the job. If plain rules will do it cheaper, I'll tell you."
+  action="Tell me about the job"
+  see={{ href: "#sorter", text: "Do you need AI?" }}
+  caption="Answered from your own order data."
+>
+<div class="eg">
+          <span class="eg-tag">Example: customer support</span>
+          <p class="msg them">Where's my order?</p>
+          <p class="msg bot">🤖 It ships tomorrow. Want the tracking link?</p>
+        </div>
+</ServiceHero>
+<main>
+  <section class="sheet sb">
+    <h2>What an AI agent is</h2>
+    <p class="sub">Most jobs need plain rules. Some need an agent. Start with the simpler one.</p>
+    <div class="pair">
+      <div class="note helps"><h3>Plain rules</h3><p>The same steps every time. Cheap to run, easy to check, and it can't invent anything.</p></div>
+      <div class="note problem"><h3>AI agent</h3><p>Decides its own next steps from what it reads. It copes with messy requests, costs money each time it runs, and needs checks.</p></div>
+    </div>
+  </section>
+
+  <section class="sheet sm" id="sorter" hidden>
+    <h2>Do you need AI for this?</h2>
+    <p class="sub">Think of one job, and answer for that job.</p>
+    <div class="quiz">
+      <form>
+        <fieldset><legend>What does it read?</legend><div class="opts"><label><input type="radio" name="input" id="input-messy" value="messy" checked><span>Emails, chats or PDFs</span></label><label><input type="radio" name="input" id="input-same" value="same"><span>Forms and sheets</span></label></div></fieldset>
+        <fieldset><legend>Could you write the steps down?</legend><div class="opts"><label><input type="radio" name="steps" id="steps-yes" value="yes" checked><span>Yes, always the same</span></label><label><input type="radio" name="steps" id="steps-no" value="no"><span>No, it depends</span></label></div></fieldset>
+        <fieldset><legend>What if it gets one wrong?</legend><div class="opts"><label><input type="radio" name="risk" id="risk-low" value="low" checked><span>Easy to undo</span></label><label><input type="radio" name="risk" id="risk-high" value="high"><span>Costly</span></label></div></fieldset>
+      </form>
+      <div class="answer" aria-live="polite"><span>Start with</span><strong></strong><p></p></div>
+    </div>
+  </section>
+
+  <section class="sheet s0">
+    <h2>Jobs an agent can do</h2>
+    <p class="sub">Examples of jobs that suit an agent. None of these are past projects of mine.</p>
+    <Perks items={jobs} />
+  </section>
+
+  <section class="sheet s4">
+    <div>
+      <h2>Built to stop and ask</h2>
+      <p class="d">Support Take-off holds back anything it can't prove, gives the reason in plain words, and lets a person decide. It uses plain rules because they did the job. An agent should behave the same way: if it isn't sure, it asks.</p>
+      <p class="link-row"><a class="case" href="/case-studies/support-take-off/">Read the Take-off case study</a></p>
+    </div>
+    <figure><Screen name="take-off-review-group" alt="Take-off review screen with held-back tags in a grid." sizes="(max-width: 860px) 90vw, 50vw" /></figure>
+  </section>
+
+  <Steps />
+
+  <CostFaq cost={cost} faq={faq} others={others} />
+
+  <Contact />
+</main>
+<script is:inline>
+const quiz = document.querySelector(".quiz");
+const answer = quiz.querySelector(".answer");
+const value = (name) => quiz.querySelector(`input[name="${name}"]:checked`).value;
+const pick = () => {
+  const check = value("risk") === "high" ? " A person approves each action before it goes out." : "";
+  if (value("steps") === "yes" && value("input") === "same") return ["Plain rules", "No AI needed. That's cheaper to run and easy to check." + check];
+  if (value("steps") === "yes") return ["Rules with AI reading", "AI turns the messy text into clean details, and plain rules do the rest." + check];
+  return ["An AI agent", "The next step depends on what it reads, so it needs to decide." + check];
+};
+const show = () => { const [title, text] = pick(); answer.querySelector("strong").textContent = title; answer.querySelector("p").textContent = text; };
+quiz.closest("section").hidden = false;
+quiz.addEventListener("change", show);
+quiz.querySelector("form").addEventListener("submit", (e) => e.preventDefault());
+show();
+</script>
+</Base>

@@ -1,0 +1,101 @@
+---
+import CaseStudy from "../../layouts/CaseStudy.astro";
+
+const meta = {
+  title: "IT Service Desk Case Study | Abhinav Bankar",
+  description: "An IT service desk in progress for a parent company with 7 child companies. A case study by Abhinav Bankar, Pune.",
+  schema: {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abhizbankar.com/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://abhizbankar.com/case-studies/"}, {"@type": "ListItem", "position": 3, "name": "IT Service Desk", "item": "https://abhizbankar.com/case-studies/it-service-desk/"}]}]},
+};
+const screens = [
+  {
+    "label": "Employee portal",
+    "name": "service-desk-portal",
+    "alt": "employee portal asking whether something is broken or needed.",
+    "caption": "Employees will start with one question: broken, or needed?"
+  },
+  {
+    "label": "New ticket",
+    "name": "service-desk-new-ticket",
+    "alt": "Form for raising a ticket when something is broken.",
+    "caption": "Raising a ticket will take a few plain questions."
+  },
+  {
+    "label": "Assets",
+    "name": "service-desk-assets",
+    "alt": "IT asset list showing who holds each laptop and monitor.",
+    "caption": "IT will track who holds every device."
+  },
+  {
+    "label": "IT dashboard",
+    "name": "service-desk-dashboard",
+    "alt": "IT team dashboard with open tickets.",
+    "caption": "The IT team will see where work is stuck."
+  }
+];
+const features = [
+  [
+    "🙋",
+    "Self-service portal",
+    "Employees will raise and follow their own tickets."
+  ],
+  [
+    "📩",
+    "Email to ticket",
+    "Tickets will arrive by email from each company's registered domain."
+  ],
+  [
+    "💻",
+    "IT assets",
+    "IT will track every device and who holds it."
+  ],
+  [
+    "📚",
+    "Knowledge base",
+    "Articles will be reviewed before they're published."
+  ],
+  [
+    "💬",
+    "Updates",
+    "Updates will go by email, plus WhatsApp where IT switches it on."
+  ],
+  [
+    "🔑",
+    "Microsoft sign-in",
+    "Employees will sign in with Microsoft."
+  ],
+  [
+    "🧳",
+    "Onboard and offboard",
+    "A ticket will open when someone joins or leaves, listing the devices to set aside or collect."
+  ],
+  [
+    "✍️",
+    "Device sign-off",
+    "Employees will accept each device issued to them."
+  ],
+  [
+    "💡",
+    "Quick fixes first",
+    "Employees will see help articles before they raise a ticket."
+  ]
+];
+---
+<CaseStudy
+  meta={meta}
+  heading="IT Service Desk"
+  lede="Being built for a client: one IT desk for 7 child companies."
+  id="service-desk"
+  folder="j2"
+  problem="A paid tool gives only basic help, and IT keeps its records in Excel and local files."
+  helps="In progress for a client: a parent company that manages 7 child companies. Employees will raise and follow their own tickets, and IT will track every device in one place. I'm building it from a clean copy of Helpdesk."
+  screens={screens}
+  note="These screens use placeholder names and test data."
+  featuresHeading="What it will do"
+  features={features}
+  next={{ href: "/case-studies/support-take-off/", title: "Support Take-off" }}
+  service={{ href: "/services/websites-and-apps/", text: "See Websites and apps" }}
+>
+<Fragment slot="stats">
+<h2 class="perks-head">The numbers</h2><ul class="stats"><li><strong>7</strong> child companies, one desk<span class="count" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></li><li><strong>2 ways to ask</strong> something's broken, or I need something<span class="count" aria-hidden="true"><i></i><i></i></span></li><li><strong>4 device states</strong> in stock, issued, in repair, lost<span class="count" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li><li><strong>4 priority levels</strong> low, medium, high, critical<span class="count" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li></ul>
+</Fragment>
+</CaseStudy>

@@ -1,0 +1,84 @@
+---
+import Contact from "../components/Contact.astro";
+import Perks from "../components/Perks.astro";
+import Screen from "../components/Screen.astro";
+import Base from "./Base.astro";
+
+const { meta, heading, lede, id, folder, problem, helps, live, screens, note, featuresHeading, features, ships, next, service } = Astro.props;
+const tabs = [
+  { folder: "j1", href: "/case-studies/helpdesk/", label: "Helpdesk" },
+  { folder: "j2", href: "/case-studies/it-service-desk/", label: "IT Desk" },
+  { folder: "j3", href: "/case-studies/support-take-off/", label: "Take-off" },
+];
+const current = Astro.url.pathname;
+---
+<Base title={meta.title} description={meta.description} schema={meta.schema}>
+<header class="cs-head" id="top">
+  <p class="crumb"><a href="/case-studies/">Case studies</a></p>
+  <h1>{heading}</h1>
+  <p class="lede">{lede}</p>
+</header>
+<main>
+  <section class="files">
+    <nav class="tabs" aria-label="Case studies">{tabs.map((tab) => <a class={`tab ${tab.folder}`} href={tab.href} aria-current={tab.href === current ? "page" : undefined}>{tab.label}</a>)}</nav>
+    <section class={`file ${folder}`} id={id}>
+      <div class="file-top">
+        <div>
+          <div class="story"><div class="note problem"><h2>The problem</h2><p>{problem}</p></div><div class="note helps"><h2>How it helps</h2><p>{helps}</p></div></div>
+          {live && <p class="more"><a href={live}>Check live</a></p>}
+        </div>
+        <div>
+          <div class="gallery">
+            {screens.map((screen, i) => <figure data-label={screen.label}><Screen name={screen.name} alt={screen.alt} sizes="(max-width: 860px) 90vw, 55vw" lazy={i > 0} high={i === 0} /><figcaption>{screen.caption}</figcaption></figure>)}
+          </div>
+          <p class="caption">{note}</p>
+        </div>
+      </div>
+      <slot name="stats" />
+      <h2 class="perks-head">{featuresHeading}</h2>
+      <Perks items={features} />
+      {ships && <details class="fold ships" open><summary><h2>How it ships</h2></summary><p>{ships}</p></details>}
+      <p class="file-end"><a class="case" href={next.href}>Next: {next.title}</a> <a href={service.href}>{service.text}</a></p>
+    </section>
+  </section>
+  <script is:inline>// Inline and straight after the folder, so the screens never flash.
+document.querySelectorAll(".gallery").forEach((gallery) => {
+  const screens = [...gallery.children];
+  const nav = document.createElement("div");
+  const caption = document.createElement("p");
+  const picks = document.createElement("div");
+  nav.className = "screen-nav";
+  caption.className = "screen-cap";
+  caption.setAttribute("aria-live", "polite");
+  picks.className = "picks";
+  nav.append(caption, picks);
+
+  const show = (screen) => screens.forEach((s, i) => {
+    const on = s === screen;
+    s.classList.toggle("on", on);
+    picks.children[i].setAttribute("aria-pressed", on);
+    if (on) caption.textContent = s.querySelector("figcaption").textContent;
+  });
+  // Hidden screens never lazy-load, so fetch them once the page is ready, and decode before swapping so a tap never shows a blank frame.
+  const open = async (screen) => {
+    await screen.querySelector("img").decode().catch(() => {});
+    show(screen);
+  };
+  addEventListener("load", () => screens.forEach((s) => { s.querySelector("img").loading = "eager"; }));
+
+  gallery.classList.add("viewer");
+  screens.forEach((screen) => {
+    const pick = document.createElement("button");
+    pick.type = "button";
+    pick.textContent = screen.dataset.label;
+    pick.addEventListener("click", () => open(screen));
+    picks.append(pick);
+  });
+  gallery.closest(".file-top").firstElementChild.append(nav);
+  show(screens[0]);
+});
+
+</script>
+  <Contact />
+</main>
+</Base>

@@ -2,24 +2,25 @@
 
 ## Overview
 
-A static site of eight pages with no build step and no server code. The main idea is that **the HTML is complete on its own**. JavaScript only improves it. With no JavaScript, or if GSAP fails to load, every section, project and screen still shows in order.
+A static site of eight pages, built with Astro, with no server code. `npm run build` writes plain HTML to `dist/`, and no framework code reaches the browser. The main idea is that **the HTML is complete on its own**. JavaScript only improves it. With no JavaScript, or if GSAP fails to load, every section, project and screen still shows in order.
 
 ## Components
 
 | Component | Responsibility | Lives in |
 | --- | --- | --- |
-| Home page | Hero, What I build, Projects, how it works, About, tech tape, contact | `index.html` |
-| Service pages | What each service does, one tool to try, proof, and what makes it cost more | `services/*/index.html` |
-| Case studies | A list of folders, then one page per project, with link tabs, screens and feature tiles | `case-studies/` |
-| Old case study links | Sends `case-studies.html?project=` to the new pages | `case-studies.html` |
-| Styling | Fonts, light and night colours, layout, phone rules, print rules | `styles.css` |
-| Tech tape | The animated police-tape tech stack on the home page, with a pause button | `styles.css`, `tape.js` |
-| Site behaviour | Night mode, smooth scrolling, back-to-top, swipe progress bar, slider tabs, phone folds, opening the next page early, reveal animations | `site.js` |
-| Assets | Self-hosted fonts, product screens and `share.jpg`, the link preview | `fonts/`, `images/` |
-| Hosting rules | Security headers, 30-day cache on `/images` and `/fonts`, no deploys on push, and what stays off the public site | `vercel.json`, `.vercelignore` |
+| Home page | Hero, What I build, Projects, how it works, About, tech tape, contact | `src/pages/index.astro` |
+| Service pages | What each service does, one tool to try, proof, and what makes it cost more | `src/pages/services/`, `src/components/` |
+| Case studies | A list of folders, then one page per project, with link tabs, screens and feature tiles | `src/pages/case-studies/`, `src/layouts/CaseStudy.astro` |
+| Old case study links | Sends `case-studies.html?project=` to the new pages | `public/case-studies.html` |
+| Page shell | Head tags, nav, back-to-top and the shared scripts, once | `src/layouts/Base.astro` |
+| Styling | Fonts, light and night colours, layout, phone rules, print rules | `src/styles.css` |
+| Tech tape | The animated police-tape tech stack on the home page, with a pause button | `src/styles.css`, `public/tape.js` |
+| Site behaviour | Night mode, smooth scrolling, back-to-top, swipe progress bar, slider tabs, phone folds, opening the next page early, reveal animations | `public/site.js` |
+| Assets | Self-hosted fonts, product screens and `share.jpg`, the link preview | `public/fonts/`, `public/images/` |
+| Hosting rules | Build settings, security headers, 30-day cache on `/images` and `/fonts`, no deploys on push, and what stays off the public site | `vercel.json`, `.vercelignore` |
 | Deploy | Runs by hand, after the checks | `.github/workflows/deploy.yml` |
-| Not found page | Served by Vercel for any unknown address | `404.html` |
-| Search files | Search engine rules and the page list | `robots.txt`, `sitemap.xml` |
+| Not found page | Served by Vercel for any unknown address | `src/pages/404.astro` |
+| Search files | Search engine rules and the page list | `public/robots.txt`, `public/sitemap.xml` |
 | Browser check | Catches what can quietly break the site, on every page at seven screen widths | `scripts/check.mjs` |
 
 ## How a page loads
@@ -29,9 +30,9 @@ A static site of eight pages with no build step and no server code. The main ide
 3. `tape.js` swaps the plain list for the moving tape strips.
 4. An inline script on each case study page builds the screen viewer straight after the folder, so the screens don't flash. Each service page has a small inline script for its tool, which unhides that section. With no JavaScript the tool stays hidden and the rest of the page reads in full.
 5. `site.js` builds the phone tabs, and shuts the `details.fold` sections on phones. With no JavaScript they stay open.
-6. Home only: GSAP and ScrollTrigger load from `vendor/`. `site.js` hides content for its reveal animations only after GSAP has loaded, and skips them for people who prefer reduced motion. The other pages leave GSAP out, because they have nothing for it to reveal.
+6. Home only: GSAP and ScrollTrigger load from `public/vendor/`. `site.js` hides content for its reveal animations only after GSAP has loaded, and skips them for people who prefer reduced motion. The other pages leave GSAP out, because they have nothing for it to reveal.
 
-Moving between pages uses the browser's own view transition: a short fade, with the nav held still. In Chrome and Edge, speculation rules in `site.js` prepare a page as its link is pressed. Browsers without either simply change page. Night mode colours are tokens under `:root` and `:root[data-theme="dark"]` in `styles.css`. Each screen is a `<picture>` that offers AVIF first, with WebP as the fallback.
+Moving between pages uses the browser's own view transition: a short fade, with the nav held still. In Chrome and Edge, speculation rules in `site.js` prepare a page as its link is pressed. Browsers without either simply change page. Night mode colours are tokens under `:root` and `:root[data-theme="dark"]` in `src/styles.css`. Each screen is a `<picture>` that offers AVIF first, with WebP as the fallback.
 
 ## Data
 

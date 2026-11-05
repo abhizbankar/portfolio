@@ -1,3 +1,4 @@
+.astro
 .claude
 .editorconfig
 .gitattributes
@@ -7,7 +8,6 @@
 CLAUDE.md
 README.md
 Screenshots
+dist
 docs
-package-lock.json
-package.json
 scripts

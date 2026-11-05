@@ -3,6 +3,7 @@
 Things learned the hard way in this repo. One line each, newest first: `- YYYY-MM-DD: what to do or avoid, and why`.
 Keep it under ~50 lines; merge or remove lines that no longer apply.
 - 2026-11-05: `.s4` styles the lilac sheet on every page, so a phone layout written for About squeezed the service page proof sections, and no check saw it. Scope one section's layout to its id, and look at every page after a shared rule changes.
+- 2026-11-05: Astro bundles and defers any script without `is:inline`, which would flash hidden screens and tools. Keep page scripts inline, and text with double quotes in a `{"..."}` expression, because `.astro` attributes don't take escapes.
 - 2026-11-05: Shortening the phone hero made its screen the page's largest element, and GSAP kept it invisible until the script loaded, doubling Lighthouse's LCP. Keep the largest first-screen element out of load animations, and rerun Lighthouse after layout changes, not only copy changes.
 - 2026-11-05: GSAP's `clearProps: "all"` removes the whole style attribute, including custom properties set by script. It wiped `--i` from slider markers matched by `.steps li`, so keep markers out of reveal selectors.
 - 2026-11-05: A bare `li.stop` beats `.stop`, which turned off the home sliders' snap markers. Scope such rules to their list, and rerun the tabs test on every page, not only the new ones.

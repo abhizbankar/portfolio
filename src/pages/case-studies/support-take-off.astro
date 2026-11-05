@@ -1,0 +1,81 @@
+---
+import CaseStudy from "../../layouts/CaseStudy.astro";
+
+const meta = {
+  title: "Support Take-off Case Study | Abhinav Bankar",
+  description: "A tool that reads pipe-support drawings, calculates lengths and writes the client report. A case study by Abhinav Bankar, Pune.",
+  schema: {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abhizbankar.com/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://abhizbankar.com/case-studies/"}, {"@type": "ListItem", "position": 3, "name": "Support Take-off", "item": "https://abhizbankar.com/case-studies/support-take-off/"}]}]},
+};
+const screens = [
+  {
+    "label": "Start",
+    "name": "take-off-start",
+    "alt": "Take-off start page with the three files to load.",
+    "caption": "Load the sheet, the client list and the drawings."
+  },
+  {
+    "label": "Results",
+    "name": "take-off-results",
+    "alt": "Take-off results page with the client report ready to download.",
+    "caption": "Results, with the client report ready to download."
+  },
+  {
+    "label": "Review",
+    "name": "take-off-review-group",
+    "alt": "Take-off review screen with held-back tags in a grid.",
+    "caption": "Held-back tags side by side, to check in one go."
+  },
+  {
+    "label": "Mark the sides",
+    "name": "take-off-mark-the-sides",
+    "alt": "Take-off screen for marking a side on the drawing.",
+    "caption": "Mark a side on the drawing and it learns the rest."
+  }
+];
+const features = [
+  [
+    "📐",
+    "Real geometry",
+    "Every length comes from the drawing's own geometry, never a guess."
+  ],
+  [
+    "✋",
+    "Held back, with reasons",
+    "Anything it can't prove is held back with the reason in plain words."
+  ],
+  [
+    "🖊️",
+    "Teach it once",
+    "An engineer can mark a side once, and the tool measures the rest of that type the same way."
+  ],
+  [
+    "📄",
+    "No hard-coding",
+    "Nothing about a type is hard-coded, so a revised sheet needs no code change."
+  ],
+  [
+    "🖥️",
+    "Stays on your PC",
+    "It runs on the user's own PC, so no drawing leaves it."
+  ]
+];
+---
+<CaseStudy
+  meta={meta}
+  heading="Support Take-off"
+  lede="About 300 drawings a shift by hand. It reads each one in about 1.5 seconds, and holds back what it can't prove."
+  id="take-off"
+  folder="j3"
+  problem="An engineer measures about 300 pipe-support drawings by hand in a 9-hour shift."
+  helps="It reads each CAD drawing, matches the type, calculates the side lengths and writes the client report. Engineers use it today, and anything it can't prove is held back with a reason."
+  screens={screens}
+  note="Client data is redacted in these screenshots."
+  featuresHeading="Why people can trust it"
+  features={features}
+  next={{ href: "/case-studies/helpdesk/", title: "Inventive Helpdesk" }}
+  service={{ href: "/services/automation/", text: "See Automation" }}
+>
+<Fragment slot="stats">
+<h2 class="perks-head">The numbers</h2><ul class="stats"><li><strong>90%</strong> accuracy matching drawings and calculating side lengths, depending on drawing quality<span class="meter" aria-hidden="true"><i style="--w: 90%"></i></span></li><li><strong>51 of 72</strong> drawing types measured automatically, the rest go to manual work</li><li><strong>About 1.5 s</strong> to read each drawing</li><li><strong>0</strong> paid AI calls: every check is a coded rule</li></ul>
+</Fragment>
+</CaseStudy>
