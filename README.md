@@ -66,7 +66,6 @@ case-studies.html     one paper folder per project
 styles.css            shared styling, light and night colours, phone rules
 tape.js               the animated tech stack tape
 site.js               night mode, smooth scrolling and reveal animations
-case-studies.js       folder tabs and the screen viewer
 fonts/                self-hosted fonts
 vendor/               GSAP and ScrollTrigger
 images/               product screens and the link preview

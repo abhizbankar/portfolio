@@ -1,8 +1,8 @@
 # Status
 
-Where it stands (2026-11-04)
+Where it stands (2026-11-05)
 
-All his design and copy requests so far are done. The site is in the private GitHub repo `abhizbankar/portfolio` and is live at `https://abhizbankar.com/`, on Vercel since 2026-11-05. The contact address `hello@abhizbankar.com` forwards to his Gmail through Cloudflare Email Routing, and replies go out from Gmail. `scripts/check.mjs` passes. The last Lighthouse run, on a local Vercel-like server, gave home 98 mobile and 100 desktop for performance and 100 for the case studies, with accessibility and SEO at 100. Home best practices was 96, only because `images/photo.jpg` was missing then. That run was before the portrait, the six promise cards and the screen viewer move, so rerun it after deploying.
+All his design and copy requests so far are done. The site is in the private GitHub repo `abhizbankar/portfolio` and is live at `https://abhizbankar.com/`, on Vercel since 2026-11-05. The contact address `hello@abhizbankar.com` forwards to his Gmail through Cloudflare Email Routing, and replies go out from Gmail. `scripts/check.mjs` passes. The last Lighthouse run, on 2026-11-05 on a local Vercel-like server, gave 100 for performance on both pages, mobile and desktop, and 100 for accessibility, best practices and SEO. Rerun it after deploying, because that run has no real network.
 
 Waiting on him:
 
