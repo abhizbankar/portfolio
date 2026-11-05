@@ -6,6 +6,8 @@ All his design and copy requests so far are done. The site is in the private Git
 
 Later on 2026-11-05, `f9d16bb` went live the same way (new "abhi." logo, back arrows, phone polish, the For you slider, Q&A and step notes, calculator limits), after passing the full check locally and in CI. Checked through Vercel: all 8 pages, the 404, the slash redirect, the security headers, and `site.js` matching the repo. The first try failed during a Vercel incident (`403 Reached the max retries per request limit`): when a deploy fails like that, check vercel-status.com before changing anything.
 
+Then `dd6e834` went live the same way, after the full check passed locally and in CI: smooth page changes (the old page fades out, the new one rises in), a refresh or Back that shows the page as it was left, a Home tab in place of the back arrows, a full-screen screen viewer with pinch zoom, peeking and nudging phone sliders, no text selection except the email and form fields, eased hover and Services slip on desktop, and Take-off copy that reads as one example of his work. Checked on the live site from home: all 8 pages, the 404, the slash redirect, the security headers, `site.js` matching the repo, and the tab bar, viewer and Home tab in Chromium and WebKit. Lighthouse on the live Websites page, mobile: 98 to 99.
+
 Waiting on him:
 
 - Say whether Take-off reached its goal of more than 300 supports in a few hours.
