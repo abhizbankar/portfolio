@@ -18,12 +18,20 @@ themeButton.addEventListener("click", () => {
 
 addEventListener("load", () => setTimeout(() => root.classList.add("smooth")));
 
+// Chrome and Edge get the next page ready as a link is pressed, so it opens at once. Others ignore this.
+if (HTMLScriptElement.supports?.("speculationrules")) {
+  const rules = document.createElement("script");
+  rules.type = "speculationrules";
+  rules.textContent = JSON.stringify({ prerender: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] });
+  document.head.append(rules);
+}
+
 const up = document.querySelector(".up");
 const showUp = () => up.classList.toggle("on", scrollY > 600);
 showUp();
 addEventListener("scroll", showUp, { passive: true });
 
-// Only the home page has folders. The bar stays hidden without JavaScript, since it couldn't move.
+// Only home and the case studies list have folders. The bar stays hidden without JavaScript, since it couldn't move.
 const bar = document.querySelector(".swipe-bar");
 if (bar) {
   const jobs = document.querySelector(".jobs");
@@ -51,8 +59,10 @@ for (const pager of document.querySelectorAll(".pager")) {
     const button = document.createElement("button");
     const title = item.querySelector("h3").textContent;
     button.type = "button";
-    button.textContent = item.querySelector(":scope > span")?.textContent ?? title;
-    button.setAttribute("aria-label", title);
+    const tab = item.dataset.tab ?? item.querySelector(":scope > span")?.textContent ?? title;
+    button.textContent = tab;
+    // A label must include what the tab shows, so voice control can find it. Emoji don't count.
+    button.setAttribute("aria-label", /[\p{L}\d]/u.test(tab) && !title.toLowerCase().includes(tab.toLowerCase()) ? `${tab}: ${title}` : title);
     button.addEventListener("click", () => go(i));
     return button;
   });
@@ -67,15 +77,24 @@ for (const pager of document.querySelectorAll(".pager")) {
   track.addEventListener("scroll", showCurrent, { passive: true });
 }
 
+// Phones start these folded, one tap from the detail. Wider screens keep them open, even after a phone turns sideways.
+const phone = matchMedia("(max-width: 560px)");
+const folds = document.querySelectorAll("details.fold");
+const setFolds = () => folds.forEach((fold) => { fold.open = !phone.matches; });
+setFolds();
+phone.addEventListener("change", setFolds);
+folds.forEach((fold) => fold.querySelector("summary").addEventListener("click", (e) => { if (!phone.matches) e.preventDefault(); }));
+
 // The page must read fine if GSAP fails to load, so nothing is hidden before GSAP runs.
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
-  gsap.config({ nullTargetWarn: false });  // the case studies page has no hero
+  gsap.config({ nullTargetWarn: false });
 
   gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
     gsap.from(".hero-copy > *", { y: 28, opacity: 0, duration: 0.7, stagger: 0.1, ease: "power3.out" });
     gsap.from(".disc", { scale: 0.6, opacity: 0, duration: 0.9, stagger: 0.12, ease: "back.out(1.4)" });
-    gsap.from(".piece", { y: -70, opacity: 0, duration: 0.8, stagger: 0.12, delay: 0.35, ease: "back.out(1.6)" });
+    // Not the main screen: it is the first big thing on a phone, and it must not wait for this script.
+    gsap.from(".piece:not(.p-main)", { y: -70, opacity: 0, duration: 0.8, stagger: 0.12, delay: 0.35, ease: "back.out(1.6)" });
 
     // The trail draws itself down the page as the visitor scrolls.
     if (document.querySelector(".trail")) {
@@ -88,7 +107,8 @@ if (window.gsap && window.ScrollTrigger) {
 
     // GSAP bakes rotate and scale into transform, which would freeze the phone fan, so there the whole hand reveals as one.
     const hand = matchMedia("(max-width: 560px) and (pointer: coarse)").matches ? ".build" : ".card";
-    const reveal = `${hand}, .scraps li, .promise, .job, .steps li, .sheet figure, .trail li`;
+    // Not .stop: clearProps would wipe the --i that places each slider marker.
+    const reveal = `${hand}, .scraps li, .promise, .job, .steps li:not(.stop), .sheet figure, .trail li:not(.stop)`;
     // Relative moves, so items with a CSS offset land where the CSS puts them and clearProps changes nothing.
     gsap.set(reveal, { opacity: 0, y: "+=44", transition: "none" });
     ScrollTrigger.batch(reveal, {

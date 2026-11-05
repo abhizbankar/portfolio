@@ -1,6 +1,6 @@
 # Abhinav Bankar, portfolio
 
-Personal portfolio of a freelance full stack developer in Pune: what I build, three real projects with case studies, and how to get in touch.
+Personal portfolio of a freelance full stack developer in Pune: what I build, a page for each service, three real projects with case studies, and how to get in touch.
 
 ![The home page](Screenshots/01-home.png)
 
@@ -8,12 +8,13 @@ It is live at `https://abhizbankar.com/` on Vercel.
 
 ## Features
 
-- **What I build:** automation, AI agents, websites and apps, each with a small real-world example
+- **What I build:** automation, AI agents, websites and apps, each with a small real-world example and its own page
+- **Service pages:** what each service does, a tool to try on the page, proof, and what makes it cost more
 - **Projects:** three real products, each opening a case study with its screens, numbers and features
 - **About:** a short timeline of my work so far
 - **Contact:** email and WhatsApp, with no form to fill in
 - **Night mode:** follows the device, and remembers the choice
-- **Phones:** their own layouts, with swiped project folders, service cards and promise cards
+- **Phones:** their own short layouts, with swiped cards, tabbed steps and sections that open with a tap, so nothing is cut
 - **No JavaScript needed:** every section, project and screen still reads with scripts off or the animation library blocked
 
 ## Projects
@@ -21,12 +22,12 @@ It is live at `https://abhizbankar.com/` on Vercel.
 | Project | What it does |
 | --- | --- |
 | Inventive Helpdesk | Support emails turn into tickets. Clients see only their own, and meetings get booked from inside the ticket. |
-| IT Service Desk | In progress for a client: one IT desk for a parent company and its 7 child companies. Employees say what's broken or what they need, and one team handles it. |
+| IT Service Desk | In progress for a client: one IT desk for a parent company and its 7 child companies. Employees will say what's broken or what they need, and one team will handle it. |
 | Support Take-off | Reads each pipe-support drawing, works out the lengths and writes the client report. If it can't prove a number, it says why. |
 
 ## Screenshots
 
-All 15 screens are in [Screenshots/](Screenshots/). Product screens show placeholder names, test data or redacted client data.
+All 19 screens are in [Screenshots/](Screenshots/). Product screens show placeholder names, test data or redacted client data.
 
 | What I build | Projects |
 | --- | --- |
@@ -61,17 +62,20 @@ Full setup and the checks CI runs: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). H
 
 ```
 index.html            home page
-case-studies.html     one paper folder per project
+services/             one page per service: automation, websites and apps, AI agents
+case-studies/         the list of projects, then one page per project
+case-studies.html     sends old links to the new pages
 404.html              page for unknown addresses
 styles.css            shared styling, light and night colours, phone rules
 tape.js               the animated tech stack tape
-site.js               night mode, smooth scrolling and reveal animations
+site.js               night mode, smooth scrolling, phone sliders and reveal animations
 fonts/                self-hosted fonts
 vendor/               GSAP and ScrollTrigger
 images/               product screens and the link preview
 Screenshots/          every screen of the site, for this README
 scripts/check.mjs     browser check at seven screen widths
-vercel.json           cache rules, and no deploys on push
+scripts/screenshots.mjs  retakes everything in Screenshots/
+vercel.json           security headers, cache rules, and no deploys on push
 docs/                 architecture, development notes, deploy steps and decisions
 ```
 
