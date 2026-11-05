@@ -18,7 +18,7 @@ A static site of two pages with no build step and no server code. The main idea 
 | Deploy | Runs by hand, after the checks | `.github/workflows/deploy.yml` |
 | Not found page | Served by Vercel for any unknown address | `404.html` |
 | Search files | Search engine rules and the page list | `robots.txt`, `sitemap.xml` |
-| Browser check | Catches what can quietly break the site, at six screen widths | `scripts/check.mjs` |
+| Browser check | Catches what can quietly break the site, at seven screen widths | `scripts/check.mjs` |
 
 ## How a page loads
 

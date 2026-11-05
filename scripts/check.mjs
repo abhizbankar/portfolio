@@ -10,7 +10,7 @@ const REVEAL = ".build, .card, .scraps li, .promise, .job, .steps li, .sheet fig
 const problems = [];
 const browser = await chromium.launch();
 
-for (const [width, height, touch] of [[320, 568, true], [390, 844, true], [800, 900, false], [1440, 900, false], [1920, 1080, false], [2560, 1440, false]]) {
+for (const [width, height, touch] of [[320, 568, true], [360, 640, true], [390, 844, true], [800, 900, false], [1440, 900, false], [1920, 1080, false], [2560, 1440, false]]) {
   const context = await browser.newContext({ viewport: { width, height }, isMobile: touch, hasTouch: touch });
 
   for (const path of ["", "case-studies.html", "404.html"]) {
@@ -30,6 +30,7 @@ for (const [width, height, touch] of [[320, 568, true], [390, 844, true], [800, 
     const result = await page.evaluate((reveal) => ({
       hidden: [...document.querySelectorAll(reveal)].filter((el) => getComputedStyle(el).opacity !== "1").length,
       sideways: document.documentElement.scrollWidth - innerWidth,
+      navSpill: [...document.querySelectorAll(".nav a, .nav button")].some((el) => el.getBoundingClientRect().right > document.querySelector(".nav").getBoundingClientRect().right),
       broken: [...document.images].filter((img) => img.complete && !img.naturalWidth).length,
       buttons: [...document.querySelectorAll(".flap .case")].map((a) => a.getBoundingClientRect().top),
       headingClear: [...document.querySelectorAll(".papers img")].every((img) => {
@@ -43,6 +44,7 @@ for (const [width, height, touch] of [[320, 568, true], [390, 844, true], [800, 
     }
     if (result.hidden) problems.push(`${label}: ${result.hidden} items never revealed`);
     if (result.sideways > 0) problems.push(`${label}: scrolls ${result.sideways}px sideways`);
+    if (result.navSpill) problems.push(`${label}: nav items run past the bar`);
     if (result.broken) problems.push(`${label}: ${result.broken} broken images`);
     if (!result.headingClear) problems.push(`${label}: folder screens cover the Projects heading`);
     await page.close();
