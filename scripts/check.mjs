@@ -152,11 +152,78 @@ for (const [label, context] of [["GSAP blocked", blocked], ["scripts off", await
     const page = await context.newPage();
     await page.goto(BASE + path, { waitUntil: "load" });
     if (label === "scripts off" && await page.locator(".sm:visible:has(form)").count()) problems.push(`${label} on ${path}: a tool shows with nothing to run it`);
+    if (label === "scripts off" && !(await page.locator(".dock .svc-link").isVisible())) problems.push(`${label} on ${path}: the Services tab has no way in`);
     if (label === "scripts off" && await page.locator("details.fold:not([open])").count()) problems.push(`${label} on ${path}: a fold is shut with nothing to open it`);
     const hidden = await page.locator(REVEAL).evaluateAll((els) => els.filter((el) => getComputedStyle(el).opacity !== "1").length);
     if (hidden) problems.push(`${label} on ${path || "home"}: ${hidden} items stayed hidden`);
     await page.close();
   }
+}
+
+// Phones get the tab bar, and tablets and desktop keep their links. Nothing may hide behind the bar.
+{
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  page.on("pageerror", (error) => problems.push(`tab bar: ${error.message}`));
+  await page.goto(`${BASE}services/automation/`, { waitUntil: "networkidle" });
+  if ((await page.locator(".dock > :visible").count()) !== 4) problems.push("tab bar: should show four tabs on a phone");
+  if (!(await page.locator(".dock .svc-btn.on").isVisible())) problems.push("tab bar: Services should be marked on a service page");
+  await page.click(".dock .svc-btn");
+  if ((await page.locator(".slip a:visible").count()) !== 3) problems.push("tab bar: Services should open the three service pages");
+  await page.keyboard.press("Escape");
+  if (await page.locator(".slip").isVisible()) problems.push("tab bar: Esc should close the slip");
+  await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+  await page.waitForTimeout(300);
+  const covered = await page.evaluate(() => document.querySelector(".elsewhere").getBoundingClientRect().bottom > document.querySelector(".dock").getBoundingClientRect().top);
+  if (covered) problems.push("tab bar: it covers the last links on the page");
+  const pinned = await page.evaluate(() => Math.abs(innerHeight - document.querySelector(".dock").getBoundingClientRect().bottom) < 1);
+  if (!pinned) problems.push("tab bar: it should sit on the bottom edge");
+  await page.locator("#times").evaluate((input) => { input.closest("details")?.setAttribute("open", ""); input.focus(); });
+  if (await page.locator(".dock").isVisible()) problems.push("tab bar: it should step aside while the keyboard is open");
+  await page.locator("#times").blur();
+  await page.setViewportSize({ width: 768, height: 900 });
+  if (await page.locator(".dock").isVisible()) problems.push("tab bar: should not show from tablets up");
+  if ((await page.locator(".links a:visible").count()) !== 3) problems.push("tab bar: tablets and desktop should keep their three links");
+  await page.click(".links .svc-btn");
+  if ((await page.locator(".slip a:visible").count()) !== 3) problems.push("top bar: Services should open the three service pages");
+  if ((await page.locator(".links .svc-btn").getAttribute("aria-expanded")) !== "true") problems.push("top bar: Services should tell screen readers it is open");
+  if (await page.locator(".slip-cards").evaluate((cards) => cards.scrollWidth > cards.clientWidth || cards.scrollHeight > cards.clientHeight)) problems.push("top bar: the Services cards should fit without a scrollbar");
+  const [pill, slip] = await Promise.all([".links .svc-btn", ".slip"].map((s) => page.locator(s).boundingBox()));
+  if (slip.x > pill.x || slip.x + slip.width < pill.x + pill.width) problems.push("top bar: the Services slip should open under the pill");
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.waitForTimeout(200);
+  const [pill2, slip2] = await Promise.all([".links .svc-btn", ".slip"].map((s) => page.locator(s).boundingBox()));
+  if (slip2.x > pill2.x || slip2.x + slip2.width < pill2.x + pill2.width) problems.push("top bar: the open slip should follow the pill when the window is resized");
+  await page.close();
+}
+
+// The project slider follows a held thumb, lands on a folder, and a vertical swipe on the folders moves the page.
+{
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await context.newPage();
+  const touch = await context.newCDPSession(page);
+  await page.goto(BASE, { waitUntil: "networkidle" });
+  await page.locator(".swipe-bar").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  const box = await page.locator(".swipe-bar").boundingBox();
+  const at = (x) => [{ x, y: box.y + 1, id: 1 }];
+  await touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: at(box.x + 5) });
+  await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: at(box.x + box.width / 2) });
+  await page.waitForTimeout(100);
+  const held = await page.evaluate(() => { const j = document.querySelector(".jobs"); return j.scrollLeft / (j.scrollWidth - j.clientWidth); });
+  if (held < 0.4 || held > 0.6) problems.push(`project slider: dragging halfway moved it to ${held.toFixed(2)}`);
+  await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: at(box.x + box.width * 0.9) });
+  await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await page.waitForTimeout(900);
+  if ((await page.locator(".swipe-bar").getAttribute("data-at")) !== "2") problems.push("project slider: letting go near the end should land on the last folder");
+  const jobs = await page.locator(".jobs").boundingBox();
+  const y = Math.min(jobs.y + jobs.height - 30, 800);  // start the swipe on the folders, inside the screen
+  const before = await page.evaluate(() => scrollY);
+  await touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: 200, y, id: 1 }] });
+  for (let i = 1; i <= 16; i++) await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: 200, y: y - i * 12, id: 1 }] });
+  await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await page.waitForTimeout(400);
+  if (y < jobs.y || (await page.evaluate(() => scrollY)) - before < 50) problems.push("project folders: a vertical swipe should move the page");
+  await context.close();
 }
 
 // The tools must give the right answers.

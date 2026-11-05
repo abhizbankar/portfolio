@@ -202,11 +202,14 @@ document.getElementById("cost").hidden = false;
 const n = (id) => Math.max(0, Number(document.getElementById(id).value) || 0);
 const hours = (h) => Math.round(h).toLocaleString("en-IN");
 document.getElementById("calc").addEventListener("submit", (e) => e.preventDefault());
-document.getElementById("calc").addEventListener("input", () => {
+const update = () => {
   const month = n("times") * n("mins") * n("people") / 60;
   document.getElementById("r-month").textContent = hours(month) + " hours";
   document.getElementById("r-year").textContent = hours(month * 12) + " hours";
   document.getElementById("r-days").textContent = hours(month * 12 / 8) + " days";
-});
+};
+document.getElementById("calc").addEventListener("input", update);
+// Firefox keeps typed numbers through a reload without firing input.
+addEventListener("pageshow", update);
 </script>
 </Base>

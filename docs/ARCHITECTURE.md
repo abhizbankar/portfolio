@@ -32,17 +32,17 @@ A static site of eight pages, built with Astro, with no server code. `npm run bu
 5. `site.js` builds the phone tabs, and shuts the `details.fold` sections on phones. With no JavaScript they stay open.
 6. Home only: GSAP and ScrollTrigger load from `public/vendor/`. `site.js` hides content for its reveal animations only after GSAP has loaded, and skips them for people who prefer reduced motion. The other pages leave GSAP out, because they have nothing for it to reveal.
 
-Moving between pages uses the browser's own view transition: a short fade, with the nav held still. In Chrome and Edge, speculation rules in `site.js` prepare a page as its link is pressed. Browsers without either simply change page. Night mode colours are tokens under `:root` and `:root[data-theme="dark"]` in `src/styles.css`. Each screen is a `<picture>` that offers AVIF first, with WebP as the fallback.
+Moving between pages uses the browser's own view transition: a short fade, with the nav and the phone tab bar held still. In Chrome and Edge, speculation rules in `site.js` prepare a page as its link is pressed. Browsers without either simply change page. Night mode colours are tokens under `:root` and `:root[data-theme="dark"]` in `src/styles.css`. Each screen is a `<picture>` that offers AVIF first, with WebP as the fallback.
 
 ## Data
 
-None. There is no database, form backend or analytics. All content is in the HTML.
+None. There is no database or form backend, and all content is in the HTML. Vercel Web Analytics counts visits on the live site, with its script served from the site's own address.
 
 ## External services
 
 | Service | Used for | Configuration |
 | --- | --- | --- |
-| Vercel | Hosting | `vercel.json`, `.vercelignore`, [DEPLOY.md](DEPLOY.md) |
+| Vercel | Hosting and Web Analytics | `vercel.json`, `.vercelignore`, `public/site.js`, [DEPLOY.md](DEPLOY.md) |
 | Cloudflare | DNS for `abhizbankar.com` | [DEPLOY.md](DEPLOY.md) |
 
 Why it is built this way: see [decisions/](decisions/).

@@ -18,6 +18,17 @@ themeButton.addEventListener("click", () => {
 
 addEventListener("load", () => setTimeout(() => root.classList.add("smooth")));
 
+// Vercel Web Analytics. Vercel only serves this on the live site, and a page prepared in advance isn't a visit until it opens.
+if (location.hostname === "abhizbankar.com") {
+  const countVisit = () => {
+    const analytics = document.createElement("script");
+    analytics.src = "/_vercel/insights/script.js";
+    document.head.append(analytics);
+  };
+  if (document.prerendering) document.addEventListener("prerenderingchange", countVisit, { once: true });
+  else countVisit();
+}
+
 // Chrome and Edge get the next page ready as a link is pressed, so it opens at once. Others ignore this.
 if (HTMLScriptElement.supports?.("speculationrules")) {
   const rules = document.createElement("script");
@@ -31,14 +42,68 @@ const showUp = () => up.classList.toggle("on", scrollY > 600);
 showUp();
 addEventListener("scroll", showUp, { passive: true });
 
+// Browsers without popovers keep the link to the services section on home.
+const slip = document.getElementById("slip");
+if (slip.showPopover) {
+  document.querySelectorAll(".svc-link").forEach((link) => { link.hidden = true; });
+  const buttons = document.querySelectorAll(".svc-btn");
+  buttons.forEach((button) => { button.hidden = false; button.ariaExpanded = "false"; });
+  // A page restored by Back must not reopen with the slip showing.
+  const shut = () => { if (slip.matches(":popover-open")) slip.hidePopover(); };
+  addEventListener("pagehide", shut);
+  // From tablets up the slip hangs under the Services pill. Phones raise it from the tab bar, so CSS places it there.
+  const wide = matchMedia("(min-width: 768px)");
+  const pill = document.querySelector(".links .svc-btn");
+  const place = (opening) => {
+    slip.style.left = slip.style.right = "";
+    if (!opening || !wide.matches) return;
+    const left = pill.getBoundingClientRect().left - 24;
+    slip.style.left = `${Math.max(12, Math.min(left, innerWidth - parseFloat(getComputedStyle(slip).width) - 12))}px`;
+    slip.style.right = "auto";
+  };
+  slip.addEventListener("beforetoggle", (e) => {
+    place(e.newState === "open");
+    buttons.forEach((button) => { button.ariaExpanded = String(e.newState === "open"); });  // screen readers hear open or closed
+  });
+  // A window resized while the slip is open moves the pill, so the slip follows it.
+  addEventListener("resize", () => { if (slip.matches(":popover-open")) place(true); });
+  wide.addEventListener("change", shut);
+}
+
 // Only home and the case studies list have folders. The bar stays hidden without JavaScript, since it couldn't move.
 const bar = document.querySelector(".swipe-bar");
 if (bar) {
   const jobs = document.querySelector(".jobs");
-  const showSwipe = () => bar.style.setProperty("--p", jobs.scrollLeft / (jobs.scrollWidth - jobs.clientWidth || 1));
+  const room = () => jobs.scrollWidth - jobs.clientWidth;
+  const showSwipe = () => {
+    const p = jobs.scrollLeft / (room() || 1);
+    bar.style.setProperty("--p", p);
+    bar.dataset.at = Math.round(p * 2);
+  };
   bar.hidden = false;
   showSwipe();
   jobs.addEventListener("scroll", showSwipe, { passive: true });
+
+  // Hold and drag, or tap along the line. Snap would fight the drag, so it rests until the folder settles.
+  const follow = (e) => {
+    const box = bar.getBoundingClientRect();
+    jobs.scrollLeft = room() * Math.min(1, Math.max(0, (e.clientX - box.left) / box.width));
+  };
+  let resting;
+  bar.addEventListener("pointerdown", (e) => {
+    clearTimeout(resting);  // a quick second grab must not get snap back mid-drag
+    bar.setPointerCapture(e.pointerId);
+    jobs.style.scrollSnapType = "none";
+    follow(e);
+  });
+  bar.addEventListener("pointermove", (e) => { if (bar.hasPointerCapture(e.pointerId)) follow(e); });
+  const settle = () => {
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    jobs.scrollTo({ left: room() * Math.round(jobs.scrollLeft / (room() || 1) * 2) / 2, behavior: calm ? "auto" : "smooth" });
+    resting = setTimeout(() => { jobs.style.scrollSnapType = ""; }, calm ? 0 : 400);
+  };
+  bar.addEventListener("pointerup", settle);
+  bar.addEventListener("pointercancel", settle);
 }
 
 // Tabs that jump a phone slider to one item and show which is in front. CSS only shows them on phones.
@@ -66,7 +131,7 @@ for (const pager of document.querySelectorAll(".pager")) {
     button.addEventListener("click", () => go(i));
     return button;
   });
-  const current = () => Math.min(Math.round(track.scrollLeft / (stops[1].offsetLeft || 1)), items.length - 1);
+  const current = () => Math.min(Math.round(track.scrollLeft / (stops[1]?.offsetLeft || 1)), items.length - 1);
   const showCurrent = () => {
     const now = current();
     buttons.forEach((button, i) => button.setAttribute("aria-current", i === now));
@@ -91,10 +156,15 @@ if (window.gsap && window.ScrollTrigger) {
   gsap.config({ nullTargetWarn: false });
 
   gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-    gsap.from(".hero-copy > *", { y: 28, opacity: 0, duration: 0.7, stagger: 0.1, ease: "power3.out" });
-    gsap.from(".disc", { scale: 0.6, opacity: 0, duration: 0.9, stagger: 0.12, ease: "back.out(1.4)" });
-    // Not the main screen: it is the first big thing on a phone, and it must not wait for this script.
-    gsap.from(".piece:not(.p-main)", { y: -70, opacity: 0, duration: 0.8, stagger: 0.12, delay: 0.35, ease: "back.out(1.6)" });
+    // The opening plays once per visit, so a refresh or a return shows the page straight away.
+    let opened = true;
+    try { opened = sessionStorage.getItem("opened"); sessionStorage.setItem("opened", "1"); } catch {}
+    if (!opened) {
+      gsap.from(".hero-copy > *", { y: 28, opacity: 0, duration: 0.45, stagger: 0.06, ease: "power3.out" });
+      gsap.from(".disc", { scale: 0.6, opacity: 0, duration: 0.55, stagger: 0.08, ease: "back.out(1.4)" });
+      // Not the main screen: it is the first big thing on a phone, and it must not wait for this script.
+      gsap.from(".piece:not(.p-main)", { y: -70, opacity: 0, duration: 0.5, stagger: 0.08, delay: 0.15, ease: "back.out(1.6)" });
+    }
 
     // The trail draws itself down the page as the visitor scrolls.
     if (document.querySelector(".trail")) {

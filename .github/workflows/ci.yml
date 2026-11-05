@@ -31,5 +31,5 @@ jobs:
       - name: Serve the site
         run: |
           npm run serve &
-          until curl -sf http://127.0.0.1:8123/ > /dev/null; do sleep 1; done
+          timeout 30 bash -c 'until curl -sf http://127.0.0.1:8123/ > /dev/null; do sleep 1; done'
       - run: npm run check

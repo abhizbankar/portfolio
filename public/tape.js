@@ -14,8 +14,10 @@ document.querySelectorAll(".tape").forEach((tape) => {
 const pause = document.createElement("button");
 pause.type = "button";
 pause.className = "tape-pause";
-pause.textContent = "Pause tape";
-pause.addEventListener("click", () => {
-  pause.textContent = zone.classList.toggle("paused") ? "Play tape" : "Pause tape";
-});
+const label = (text) => {
+  pause.ariaLabel = text;
+  pause.title = text;
+};
+label("Pause tape");
+pause.addEventListener("click", () => label(zone.classList.toggle("paused") ? "Play tape" : "Pause tape"));
 zone.append(pause);
