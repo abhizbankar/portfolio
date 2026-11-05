@@ -3,7 +3,7 @@ import CaseStudy from "../../layouts/CaseStudy.astro";
 
 const meta = {
   title: "Support Take-off Case Study | Abhinav Bankar",
-  description: "A tool that reads pipe-support drawings, calculates lengths and writes the client report. A case study by Abhinav Bankar, Pune.",
+  description: "A tool that reads structural drawings of pipe supports, calculates lengths and fills an Excel sheet for an engineer to confirm. By Abhinav Bankar, Pune.",
   schema: {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abhizbankar.com/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://abhizbankar.com/case-studies/"}, {"@type": "ListItem", "position": 3, "name": "Support Take-off", "item": "https://abhizbankar.com/case-studies/support-take-off/"}]}]},
 };
 const screens = [
@@ -16,8 +16,8 @@ const screens = [
   {
     "label": "Results",
     "name": "take-off-results",
-    "alt": "Take-off results page with the client report ready to download.",
-    "caption": "Results, with the client report ready to download."
+    "alt": "Take-off results page with the Excel sheet ready to download.",
+    "caption": "Results, with the Excel sheet ready to download."
   },
   {
     "label": "Review",
@@ -66,8 +66,8 @@ const features = [
   lede="About 300 drawings a shift by hand. It reads each one in about 1.5 seconds, and holds back what it can't prove."
   id="take-off"
   folder="j3"
-  problem="An engineer measures about 300 pipe-support drawings by hand in a 9-hour shift."
-  helps="It reads each CAD drawing, matches the type, calculates the side lengths and writes the client report. Engineers use it today, and anything it can't prove is held back with a reason."
+  problem="An engineer measures about 300 structural drawings of pipe supports by hand in a 9-hour shift, and every calculation has to be right."
+  helps="It reads each CAD drawing, matches the type, calculates the side lengths and fills an Excel sheet with the data and calculations, which an engineer confirms. Engineers use it today, and anything it can't prove is held back with a reason."
   screens={screens}
   note="Client data is redacted in these screenshots."
   featuresHeading="Why people can trust it"

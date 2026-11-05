@@ -36,22 +36,10 @@ if (HTMLScriptElement.supports?.("speculationrules")) {
   document.head.append(rules);
 }
 
-// The back arrows go to the page the visitor came from on this site. From anywhere else they are plain links home.
-document.querySelectorAll(".back").forEach((back) => back.addEventListener("click", (e) => {
-  if (document.referrer.startsWith(`${location.origin}/`) && history.length > 1) {
-    e.preventDefault();
-    // Links within the page (Contact, back to top) add history entries, so keep stepping back until the page changes.
-    const leaving = new AbortController();
-    addEventListener("popstate", () => history.back(), { signal: leaving.signal });
-    addEventListener("pagehide", () => leaving.abort(), { once: true });
-    history.back();
-  }
-}));
-
 // The tab bar marks the section on screen: it lights once its top edge passes a line 60% down the screen and goes dark once its bottom edge does. At the very bottom of the page the last section lights, however short. With none, the page's own tab stays marked.
 const dock = document.querySelector(".dock");
 if (dock) {
-  const tabs = [...dock.querySelectorAll("a:not(.back), button")];
+  const tabs = [...dock.querySelectorAll("a, button")];
   const own = tabs.filter((tab) => tab.classList.contains("on"));
   const spots = tabs.map((tab) => [tab, tab.matches(".svc-btn") ? document.getElementById("services") : tab.pathname === location.pathname && tab.hash && document.getElementById(tab.hash.slice(1))]).filter(([, section]) => section);
   let hold = false;  // true while a tapped tab's scroll runs, so the mark doesn't flick through the sections between
@@ -71,6 +59,13 @@ if (dock) {
     addEventListener("resize", mark);
     mark();
   }
+  // Home is always the first tab. On home it glides to the top and keeps the address clean.
+  dock.querySelector(".home").addEventListener("click", (e) => {
+    if (location.pathname !== "/") return;
+    e.preventDefault();
+    if (location.hash) history.pushState(null, "", "/");
+    scrollTo({ top: 0 });
+  });
   let release;
   const settle = () => { clearTimeout(release); hold = false; mark(); };
   spots.forEach(([tab]) => tab.addEventListener("click", () => {
@@ -188,6 +183,12 @@ for (const pager of document.querySelectorAll(".pager")) {
   pager.hidden = false;
   showCurrent();
   track.addEventListener("scroll", showCurrent, { passive: true });
+  // Played once, when the row is mostly on screen. CSS limits it to the rows that need it.
+  new IntersectionObserver(([entry], watch) => {
+    if (!entry.isIntersecting) return;
+    watch.disconnect();
+    track.classList.add("nudge");
+  }, { threshold: 0.6 }).observe(track);
 }
 
 // Phones start these folded, one tap from the detail. Wider screens keep them open, even after a phone turns sideways.
@@ -223,6 +224,9 @@ if (window.gsap && window.ScrollTrigger) {
       });
     }
 
+    // A refresh or Back shows the page as it was left. Hiding what was already on screen blanked it, then rebuilt it in front of the visitor.
+    // Decided by how the page opened, not by position: Safari restores the scroll after this runs.
+    if (["reload", "back_forward"].includes(performance.getEntriesByType("navigation")[0]?.type)) return;
     // GSAP bakes rotate and scale into transform, which would freeze the phone fan, so there the whole hand reveals as one.
     const hand = matchMedia("(max-width: 560px) and (pointer: coarse)").matches ? ".build" : ".card";
     const reveal = `${hand}, .scraps li, .job, .steps li, .sheet figure, .trail li`;
@@ -235,4 +239,25 @@ if (window.gsap && window.ScrollTrigger) {
       onEnter: (batch) => gsap.to(batch, { opacity: 1, y: "-=44", duration: 0.7, stagger: Math.min(0.1, 0.4 / batch.length), ease: "back.out(1.3)", clearProps: "all" }),
     });
   });
+}
+
+// Product screens open full screen on a tap, where the phone's own pinch zooms them. Without this script the link opens the image itself.
+const zooms = document.querySelectorAll(".zoom");
+if (zooms.length && window.HTMLDialogElement) {
+  const big = document.createElement("dialog");
+  big.className = "big";
+  big.innerHTML = '<button type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
+  document.body.append(big);
+  // The close button or a tap anywhere around the screen closes it.
+  big.addEventListener("click", (e) => { if (e.target.tagName !== "IMG") big.close(); });
+  addEventListener("pagehide", () => big.close());
+  zooms.forEach((zoom) => zoom.addEventListener("click", (e) => {
+    e.preventDefault();
+    const picture = zoom.querySelector("picture").cloneNode(true);
+    picture.querySelector("source").sizes = "100vw";  // the 1440px file, so pinching stays sharp
+    picture.querySelector("img").removeAttribute("loading");
+    big.querySelector("picture")?.remove();
+    big.append(picture);
+    big.showModal();
+  }));
 }
