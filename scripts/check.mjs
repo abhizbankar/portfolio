@@ -65,6 +65,24 @@ for (const [width, height, touch] of [[320, 568, true], [390, 844, true], [800, 
   if (touch) {
     const size = await page.locator(".card").nth(1).evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).a);
     if (size < 0.98) problems.push(`fan at ${width}: an animation froze the card's tilt into its transform`);
+    const cdp = await page.context().newCDPSession(page);
+    for (const track of [".build", ".promises"]) {
+      await page.locator(track).evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+      await page.waitForTimeout(1500);  // let the reveal finish
+      const box = await page.locator(track).boundingBox();
+      const y = Math.min(box.y + box.height / 2, height - 40);
+      const touch = (type, x) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y }] });
+      await touch("touchStart", 300);
+      for (let x = 274; x >= 144; x -= 26) {
+        await touch("touchMove", x);
+        await page.waitForTimeout(12);
+      }
+      await touch("touchEnd");
+      await page.waitForTimeout(1200);
+      const moved = await page.locator(track).evaluate((el) => Math.abs(el.scrollLeft - el.querySelectorAll(".stop")[1].offsetLeft));
+      if (moved > 2) problems.push(`${track} at ${width}: one flick did not move exactly one card`);
+    }
+    await cdp.detach();
     for (const pager of [".deck-tabs", ".pip-row"]) {
       await page.locator(`${pager} button`).last().tap();
       await page.waitForTimeout(1200);

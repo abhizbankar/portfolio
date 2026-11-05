@@ -561,7 +561,7 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
 .flap h3 { margin: 0 0 6px; font-size: clamp(1.45rem, 2vw, 1.9rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
 .flap .d { font-size: 1rem; }
 .flap .fl { font-size: 0.95rem; }
-.swipe, .swipe-bar, .pager { display: none; }
+.swipe, .swipe-bar, .pager, .stop { display: none; }
 /* One paper segment per folder, with a marker a third of the width that slides across as they swipe. */
 .swipe-bar { position: relative; width: min(240px, 70%); height: 10px; margin: 0 auto; border-radius: 5px; background: linear-gradient(90deg, var(--butter) 33.3%, var(--mint) 33.3% 66.6%, var(--lilac) 66.6%); box-shadow: 0 2px 5px rgb(42 31 61 / 0.3); }
 .swipe-bar::after { content: ""; position: absolute; top: -4px; left: 0; width: 33.4%; height: 18px; border: 3px solid #fff; border-radius: 9px; background: var(--art); box-shadow: 0 2px 5px rgb(42 31 61 / 0.35); transform: translateX(calc(var(--p, 0) * 200%)); }
@@ -728,7 +728,9 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
 /* Phones slide these so the sheets stay short, each in its own way. A mouse can't swipe, so narrow desktop windows keep the grid. */
 @media (max-width: 560px) and (pointer: coarse) {
   .pager:not([hidden]) { display: flex; }
-  .build, .promises { display: flex; margin-inline: calc(var(--gutter) * -1); overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .build, .promises { position: relative; display: flex; margin-inline: calc(var(--gutter) * -1); overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  /* One swipe moves one card. --step is the card width plus its overlap or gap. */
+  .stop { position: absolute; top: 0; left: calc(var(--i) * var(--step)); display: block; width: 1px; height: 1px; scroll-snap-align: start; scroll-snap-stop: always; }
   .build::-webkit-scrollbar, .promises::-webkit-scrollbar, .scrap-rail::-webkit-scrollbar { display: none; }
 
   /* What I build: a hand of cards with named tabs. Side padding lets the first and last cards reach the centre. */
@@ -738,7 +740,7 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
   .deck-tabs button:nth-child(3) { background: var(--lilac); }
   .deck-tabs button:nth-child(4) { background: var(--butter); }
   .deck-tabs button[aria-current="true"] { color: var(--on-ink); background: var(--ink); }
-  .build { --w: min(72vw, 300px); margin-bottom: -16px; padding: 22px calc(50vw - var(--w) / 2) 44px; }
+  .build { --w: min(72vw, 300px); --step: calc(var(--w) - 6vw + 26px); margin-bottom: -16px; padding: 22px calc(50vw - var(--w) / 2) 44px; }
   .card { flex: 0 0 var(--w); transform-origin: 50% 100%; }
   .card + .card { margin-left: -6vw; }
   .c-ai { transform: rotate(1.2deg); }
@@ -751,7 +753,7 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
   .scraps li + li { border-left: 2px dashed rgb(42 31 61 / 0.4); }
 
   /* The promises: a pile of notes. Each one stops at the left edge and the next slides over it. */
-  .promises { --w: 82vw; gap: 12px; margin-top: 10px; margin-bottom: -18px; padding: 20px calc(100vw - var(--w) - var(--gutter)) 36px var(--gutter); }
+  .promises { --w: 82vw; --step: calc(var(--w) + 12px); gap: 12px; margin-top: 10px; margin-bottom: -18px; padding: 20px calc(100vw - var(--w) - var(--gutter)) 36px var(--gutter); }
   .promise { flex: 0 0 var(--w); position: sticky; left: 0; box-shadow: 0 2px 6px rgb(42 31 61 / 0.18); }
   .pip-row { justify-content: center; }
   .pip-row button { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; font-size: 1.15rem; filter: grayscale(1); }
