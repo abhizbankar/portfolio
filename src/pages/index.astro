@@ -1,0 +1,200 @@
+---
+import Contact from "../components/Contact.astro";
+import Folders from "../components/Folders.astro";
+import Base from "../layouts/Base.astro";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://abhizbankar.com/#person",
+  "name": "Abhinav Bankar",
+  "url": "https://abhizbankar.com/",
+  "jobTitle": "Freelance Full Stack Developer",
+  "description": "Freelance full stack developer in Pune building websites, web apps, automation and AI agents.",
+  "email": "mailto:hello@abhizbankar.com",
+  "image": "https://abhizbankar.com/images/photo.jpg",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Pune",
+    "addressRegion": "Maharashtra",
+    "addressCountry": "IN"
+  },
+  "knowsAbout": [
+    "Web development",
+    "Full stack development",
+    "Web apps",
+    "Business automation",
+    "AI agents"
+  ],
+  "sameAs": [
+    "https://linkedin.com/in/abhizbankar",
+    "https://github.com/abhizbankar"
+  ]
+};
+---
+<Base title="Freelance Full Stack Developer in Pune | Abhinav Bankar" description="Abhinav Bankar is a freelance full stack developer in Pune building websites, web apps, automation and AI agents, shipped fast and secure." schema={schema} home>
+<Fragment slot="head">
+  <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/avif" imagesrcset="/images/helpdesk-dashboard-800.avif 800w, /images/helpdesk-dashboard.avif 1440w" imagesizes="(max-width: 860px) 300px, 500px" fetchpriority="high">
+</Fragment>
+<header class="hero" id="top">
+  <div class="hero-body">
+    <div class="hero-copy">
+      <h1>I build websites, apps, automation and AI agents.</h1>
+      <p class="lede">Freelance full stack developer in Pune. You work directly with the person writing your code, so there are no long delays.</p>
+      <p class="actions">
+        <a class="btn" href="#contact">Discuss your project</a>
+        <a class="see" href="#work">See my work</a>
+      </p>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <span class="disc d1"></span>
+      <span class="disc d2"></span>
+      <picture><source type="image/avif" srcset="/images/helpdesk-dashboard-800.avif 800w, /images/helpdesk-dashboard.avif 1440w" sizes="(max-width: 860px) 300px, 500px"><img class="piece p-main" fetchpriority="high" src="/images/helpdesk-dashboard.webp" width="1200" height="750" alt=""></picture>
+      <picture><source type="image/avif" srcset="/images/take-off-results-800.avif 800w, /images/take-off-results.avif 1440w" sizes="280px"><img class="piece p-top" src="/images/take-off-results.webp" width="1200" height="750" alt=""></picture>
+      <picture><source type="image/avif" srcset="/images/service-desk-portal-800.avif 800w, /images/service-desk-portal.avif 1440w" sizes="280px"><img class="piece p-low" src="/images/service-desk-portal.webp" width="1200" height="750" alt=""></picture>
+      <span class="piece chip c1">📩 Email became a ticket</span>
+      <span class="piece chip c2">📊 Client report ready</span>
+      <span class="piece chip c3">📅 Teams meeting booked</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="sheet s0">
+    <header class="s0-head">
+      <h2>What I build</h2>
+      <p class="ransom"><span>pretty</span> <span>much</span> <span class="big">everything</span></p>
+    </header>
+    <div class="pager deck-tabs" data-track=".build" role="group" aria-label="Choose a service" hidden></div>
+    <ul class="build">
+      <li class="card c-auto">
+        <div class="eg">
+          <span class="eg-tag">Example: Monday sales report</span>
+          <ol class="flow">
+            <li>📥 Orders sheet arrives</li>
+            <li>📊 Report builds itself</li>
+            <li>✅ Emailed to your team</li>
+          </ol>
+        </div>
+        <h3>Automation</h3>
+        <p>The manual jobs your team repeats every day: reports, data entry, email and documents.</p>
+        <a class="go" href="/services/automation/">See what I automate</a>
+      </li>
+      <li class="card c-ai">
+        <div class="eg">
+          <span class="eg-tag">Example: customer support</span>
+          <p class="msg them">Where's my order?</p>
+          <p class="msg bot">🤖 It ships tomorrow. Want the tracking link?</p>
+        </div>
+        <h3>AI agents</h3>
+        <p>Assistants that answer from your documents, and agents that sort email and update your tools.</p>
+        <a class="go" href="/services/ai-agents/">When you need an agent</a>
+      </li>
+      <li class="card c-web">
+        <div class="eg">
+          <span class="eg-tag">Example: a local bakery</span>
+          <div class="mini">
+            <span class="url">yourbakery.com</span>
+            <strong>Fresh bread, every morning</strong>
+            <span class="order">Order now</span>
+            <span class="menu">🥐 🍰 ☕</span>
+          </div>
+        </div>
+        <h3>Websites</h3>
+        <p>Business sites, landing pages and portfolios you can edit yourself.</p>
+        <a class="go" href="/services/websites-and-apps/">Find your step</a>
+      </li>
+      <li class="card c-app">
+        <div class="eg">
+          <span class="eg-tag">Example: field team app</span>
+          <ul class="jobs-list">
+            <li>🔧 Site visit <b>10:00</b></li>
+            <li>📦 Delivery <b>14:30</b></li>
+            <li>🧾 Invoice sent <b>Done</b></li>
+          </ul>
+        </div>
+        <h3>Apps</h3>
+        <p>Web apps, customer portals, dashboards and internal tools.</p>
+        <a class="go" href="/services/websites-and-apps/">Websites and apps</a>
+      </li>
+    </ul>
+    <div class="also">
+      <div class="yes">
+        <h3>Yes, that too</h3>
+        <div class="scrap-rail"><ul class="scraps">
+          <li>College projects</li>
+          <li>That spreadsheet everyone hates</li>
+          <li>Your 2 a.m. idea</li>
+          <li>The half-built app someone left you</li>
+          <li>The site that broke last night</li>
+          <li>A small online store</li>
+          <li>Bookings without the phone calls</li>
+          <li>The same WhatsApp reply, all day</li>
+        </ul></div>
+        <p>Don't see yours? Tell me what you need. If I'm not the right person for it, I'll say so.</p>
+      </div>
+      <ul class="promises">
+        <li class="promise"><span>⚡</span><h3>See it while it's being built</h3><p>You get a link to the real thing as it's built, so you can try each part early and ask for changes.</p></li>
+        <li class="promise"><span>🔒</span><h3>Access is sorted from day one</h3><p>We agree who can sign in and what each person sees first. On Helpdesk, clients see only their own tickets.</p></li>
+        <li class="promise"><span>🧯</span><h3>Production experience</h3><p>2.5 years on servers and incidents at Capgemini. Helpdesk deploys with health checks and rollback.</p></li>
+        <li class="promise"><span>🧑‍💻</span><h3>One person, start to finish</h3><p>I built Inventive's support platform on my own, frontend to release. You talk to the person writing the code.</p></li>
+        <li class="promise"><span>✅</span><h3>Tests run on every push</h3><p>Helpdesk has 2,700+ automated tests, and a cached build cut release time from 16 minutes to under 2.</p></li>
+        <li class="promise"><span>🔌</span><h3>Works with your tools</h3><p>Microsoft sign-in and Teams in Helpdesk, Excel reports in Take-off, WhatsApp updates in the IT Service Desk.</p></li>
+      </ul>
+      <div class="pager pip-row" data-track=".promises" role="group" aria-label="Choose a promise" hidden></div>
+    </div>
+  </section>
+
+  <Folders heading="Projects" />
+
+  <section class="sheet sp">
+    <h2>How we'd work together</h2>
+    <div class="pager num-row" data-track="#steps" role="group" aria-label="Choose a step" hidden></div>
+    <ol class="steps rail" id="steps">
+      <li data-tab="1"><h3>Tell me what you need</h3><p>Send me the goal, what already exists and where things are stuck.</p></li>
+      <li data-tab="2"><h3>Agree scope and price</h3><p>Competitive pricing, based on how complex the project is. You get a written scope and quote before build work starts.</p></li>
+      <li data-tab="3"><h3>Build in stages</h3><p>You see working software at each review point, not one big reveal at the end.</p></li>
+      <li data-tab="4"><h3>Launch and support</h3><p>I deploy it and walk your team through it. After launch, you get support, or an annual maintenance contract (AMC).</p></li>
+    </ol>
+  </section>
+
+  <article class="sheet s4" id="about">
+    <div>
+      <h2>About me</h2>
+      <p class="d">I'm Abhinav Bankar, a full stack developer based in Pune, India. I used to fix software. Now I build it, and I know what breaks.</p>
+      <p class="d">I work on web platforms full time at Inventive Business Solutions and take on freelance projects alongside.</p>
+    </div>
+    <figure class="photo">
+      <img decoding="async" src="/images/photo.jpg" width="700" height="790" loading="lazy" alt="Abhinav Bankar">
+    </figure>
+    <div class="trail">
+      <svg class="trail-line" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M10 50C10 100 18 100 18 150S10 200 10 250 18 300 18 350 10 400 10 450 18 500 18 550"/>
+      </svg>
+      <div class="pager date-tabs" data-track="#trail-stops" role="group" aria-label="Choose a date" hidden></div>
+      <ol class="rail" id="trail-stops">
+        <li><span>Jan 2024</span><h3>Joined Capgemini</h3><p>Infrastructure Engineer handling production servers and incidents for Foot Locker.</p></li>
+        <li><span>Jun 2024</span><h3>Completed my Masters in Computer Applications 🎓</h3></li>
+        <li><span>Sep 2025</span><h3>Promoted to Software Analyst</h3></li>
+        <li><span>Jun 2026</span><h3>Became a full-time developer</h3><p>Shipped Inventive's support platform on my own.</p></li>
+        <li><span>Oct 2026</span><h3>Took on two more products</h3><p>IT Service Desk and Support Take-off.</p></li>
+        <li class="x"><span>Next</span><h3>Your project</h3><p><a href="#contact">Tell me what you're building.</a></p></li>
+      </ol>
+    </div>
+  </article>
+
+  <section class="tape-zone" aria-label="Tech stack used across these projects">
+    <div class="tape tape-back" aria-hidden="true" data-items="Docker,GitHub Actions,Vitest,Playwright,Sentry,Entra ID,OpenID Connect,Microsoft Graph,WhatsApp,PyMuPDF,openpyxl"></div>
+    <div class="tape tape-front" aria-hidden="true" data-items="Next.js,React,TypeScript,Zustand,TipTap,Socket.IO,Python,Frappe,FastAPI,MariaDB,Redis"></div>
+    <p class="stack-list">Tech stack: Next.js, React, TypeScript, Zustand, TipTap, Socket.IO, Python, Frappe, FastAPI, MariaDB, Redis, Docker, GitHub Actions, Vitest, Playwright, Sentry, Entra ID, OpenID Connect, Microsoft Graph, WhatsApp, PyMuPDF, openpyxl.</p>
+  </section>
+
+  <Contact />
+</main>
+<Fragment slot="scripts">
+  <script is:inline src="/tape.js"></script>
+  <script is:inline src="/vendor/gsap.min.js"></script>
+  <script is:inline src="/vendor/ScrollTrigger.min.js"></script>
+</Fragment>
+</Base>

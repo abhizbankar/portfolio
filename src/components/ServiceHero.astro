@@ -1,0 +1,13 @@
+---
+const { tint, title, lede, action, see, caption } = Astro.props;
+---
+<header class={`svc-hero ${tint}`} id="top">
+  <div class="svc-body">
+    <div class="svc-copy">
+      <h1>{title}</h1>
+      <p class="lede">{lede}</p>
+      <p class="actions"><a class="btn" href="#contact">{action}</a> <a class="see" href={see.href}>{see.text}</a></p>
+    </div>
+    <div class="svc-art"><span class="disc"></span><div class="card svc-card"><slot /><p>{caption}</p></div></div>
+  </div>
+</header>

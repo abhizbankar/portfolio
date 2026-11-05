@@ -32,4 +32,4 @@ jobs:
           done
       - run: npx vercel@65.11.0 deploy --prod --yes --token "$VERCEL_TOKEN"
       - name: Confirm the new build is live
-        run: test "$(curl -fsS "$SITE_URL/site.js" | sha256sum)" = "$(sha256sum < site.js)"
+        run: test "$(curl -fsS "$SITE_URL/site.js" | sha256sum)" = "$(sha256sum < public/site.js)"

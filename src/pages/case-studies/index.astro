@@ -1,0 +1,18 @@
+---
+import Contact from "../../components/Contact.astro";
+import Folders from "../../components/Folders.astro";
+import Base from "../../layouts/Base.astro";
+
+const schema = {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abhizbankar.com/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://abhizbankar.com/case-studies/"}]}]};
+---
+<Base title="Project Case Studies | Abhinav Bankar, Pune" description="How Abhinav Bankar, a full stack developer in Pune, built a support platform and a CAD drawing take-off tool, and is building an IT service desk." schema={schema}>
+<link slot="head" rel="preload" as="image" type="image/avif" imagesrcset="/images/helpdesk-meetings-800.avif 800w, /images/helpdesk-meetings.avif 1440w" imagesizes="(max-width: 1200px) 300px, 340px" fetchpriority="high">
+<header class="cs-head" id="top">
+  <h1>Case studies</h1>
+  <p class="lede">The problem behind each project, how it helps, and the numbers.</p>
+</header>
+<main>
+  <Folders heading="Three real projects" first />
+  <Contact />
+</main>
+</Base>

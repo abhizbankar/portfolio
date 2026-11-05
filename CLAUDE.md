@@ -1,6 +1,6 @@
 # Portfolio
 
-Abhinav Bankar's public portfolio, in the Paper design he picked on 2026-11-04. Static site: `index.html`, three service pages in `services/`, the case studies in `case-studies/`, `styles.css`, `tape.js` and `site.js` (night mode, animations, phone sliders). No build step, so every page carries its own copy of the nav and contact block. GSAP 3.12.5 and ScrollTrigger are in `vendor/`, fonts in `fonts/`. The pages load nothing from other sites.
+Abhinav Bankar's public portfolio, in the Paper design he picked on 2026-11-04. Static site built with Astro 7: pages in `src/pages/`, shared parts in `src/components/` and `src/layouts/`, styling in `src/styles.css`. `npm run build` writes plain HTML to `dist/`, and the pages ship no framework code. `tape.js` and `site.js` (night mode, animations, phone sliders), GSAP 3.15.1 and ScrollTrigger, and fonts are in `public/`. The pages load nothing from other sites.
 
 @docs/LESSONS.md
 
@@ -8,14 +8,15 @@ Abhinav Bankar's public portfolio, in the Paper design he picked on 2026-11-04. 
 
 - Fresh clone, or dependencies missing: follow **Setup** in `docs/DEVELOPMENT.md` first.
 - Before every commit, run the checks under **Tests and checks** there. They are the same as CI.
+- Inline scripts in `.astro` files need `is:inline`, or Astro bundles and defers them and the page flashes.
 
 ## Layout
 
-- Repo root: the pages, stylesheets and scripts that go live.
-- `fonts/`, `images/`: self-hosted fonts, product screens and the link preview.
-- `services/`, `case-studies/`: one folder per page, each with an `index.html`. `case-studies.html` only sends old links on.
+- `src/pages/`: one file per page. `src/layouts/` and `src/components/` hold everything pages share.
+- `src/styles.css`: all styling. Astro minifies it and gives it a hashed name.
+- `public/`: copied to the site as is: fonts, images, GSAP, `site.js`, `tape.js`, `sitemap.xml`, `robots.txt`, and `case-studies.html`, which only sends old links on.
 - `Screenshots/`: every screen of the site, for the README. Not on the public site. Retake a shot when its screen changes visibly.
-- `scripts/check.mjs`: the browser check.
+- `scripts/check.mjs`: the browser check. `scripts/screenshots.mjs`: retakes `Screenshots/`.
 - `docs/`: `ARCHITECTURE.md` (how it fits together), `DEVELOPMENT.md` (setup, running, testing, the image recipe), `DEPLOY.md` (going live), `SITE-RULES.md` (design and copy rules), `STATUS.md` (what is done and what is waiting on him), `decisions/` (why things are the way they are).
 
 ## Rules for this repo

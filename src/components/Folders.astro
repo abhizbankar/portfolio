@@ -1,0 +1,57 @@
+---
+import Screen from "./Screen.astro";
+
+// `first`: on the case studies list the top folder is the first thing on screen, so it can't lazy-load.
+const { heading, first = false } = Astro.props;
+---
+<section class="sheet s1 desk" id="work">
+    <h2>{heading}</h2>
+    <p class="swipe">Swipe to see all three</p>
+    <ul class="jobs">
+      <li class="job j1">
+        <div class="papers"><Screen name="helpdesk-meetings" alt="Helpdesk meetings screen with a button to schedule a meeting." sizes="(max-width: 1200px) 300px, 340px" class="back" lazy={!first} high={first} /><Screen name="helpdesk-dashboard" alt="Inventive Helpdesk dashboard showing open tickets, where work is stuck, and tickets by priority." sizes="(max-width: 1200px) 300px, 340px" class="front" lazy={false} /></div>
+        <div class="flap">
+          <h3>Inventive Helpdesk</h3>
+          <p class="d">Support emails turn into tickets. Clients see only their own, and meetings get booked from inside the ticket.</p>
+          <ul class="fl">
+            <li>Email to ticket</li>
+            <li>Meetings with Teams links</li>
+            <li>Live updates and notifications</li>
+            <li>Knowledge base</li>
+            <li>Sign in with Microsoft</li>
+          </ul>
+          <p class="more"><a class="case" href="/case-studies/helpdesk/">Read the case study</a> <a href="https://helpdesk.inventivebizsol.co.in">Check live</a></p>
+        </div>
+      </li>
+      <li class="job j2">
+        <div class="papers"><Screen name="service-desk-assets" alt="IT asset list showing who holds each laptop and monitor." sizes="(max-width: 1200px) 300px, 340px" class="back" /><Screen name="service-desk-portal" alt="employee portal asking what the employee needs from IT, with their open tickets below." sizes="(max-width: 1200px) 300px, 340px" class="front" /></div>
+        <div class="flap">
+          <h3>IT Service Desk</h3>
+          <p class="d">In progress for a client: one IT desk for a parent company and its 7 child companies. Employees will say what's broken or what they need, and one team will handle it.</p>
+          <ul class="fl">
+            <li>Employee self-service portal</li>
+            <li>Email to ticket</li>
+            <li>IT asset management</li>
+            <li>Knowledge base</li>
+            <li>WhatsApp updates</li>
+          </ul>
+          <p class="more"><a class="case" href="/case-studies/it-service-desk/">Read the case study</a></p>
+        </div>
+      </li>
+      <li class="job j3">
+        <div class="papers"><Screen name="take-off-start" alt="Take-off start page with the three files to load." sizes="(max-width: 1200px) 300px, 340px" class="back" /><Screen name="take-off-mark-the-sides" alt="Support Take-off review screen, with the spec on the left, the drawing on the right, and two measured values waiting for confirmation along the bottom." sizes="(max-width: 1200px) 300px, 340px" class="front" /></div>
+        <div class="flap">
+          <h3>Support Take-off</h3>
+          <p class="d">Measuring drawings by hand eats whole shifts. This reads each drawing, works out the lengths and writes the report. If it can't prove a number, it says why.</p>
+          <ul class="fl">
+            <li>Calculates side lengths automatically</li>
+            <li>Checks each drawing against the client's spec</li>
+            <li>Writes the report in Excel</li>
+            <li>Stays on your own PC</li>
+          </ul>
+          <p class="more"><a class="case" href="/case-studies/support-take-off/">Read the case study</a></p>
+        </div>
+      </li>
+    </ul>
+    <div class="swipe-bar" aria-hidden="true" hidden></div>
+  </section>

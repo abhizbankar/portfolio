@@ -1,0 +1,82 @@
+---
+import CaseStudy from "../../layouts/CaseStudy.astro";
+
+const meta = {
+  title: "Inventive Helpdesk Case Study | Abhinav Bankar",
+  description: "How support emails became tracked tickets, with each client's work kept separate. A case study by Abhinav Bankar, Pune.",
+  schema: {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abhizbankar.com/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://abhizbankar.com/case-studies/"}, {"@type": "ListItem", "position": 3, "name": "Inventive Helpdesk", "item": "https://abhizbankar.com/case-studies/helpdesk/"}]}]},
+};
+const screens = [
+  {
+    "label": "Dashboard",
+    "name": "helpdesk-dashboard",
+    "alt": "Inventive Helpdesk dashboard with open tickets and a priority breakdown.",
+    "caption": "The dashboard shows where work is stuck."
+  },
+  {
+    "label": "Meetings",
+    "name": "helpdesk-meetings",
+    "alt": "Helpdesk meetings screen with a button to schedule a meeting.",
+    "caption": "Meetings live alongside the tickets."
+  },
+  {
+    "label": "Activity",
+    "name": "helpdesk-activity",
+    "alt": "Helpdesk activity feed listing ticket updates.",
+    "caption": "The activity feed tracks every ticket change."
+  }
+];
+const features = [
+  [
+    "📩",
+    "Email to ticket",
+    "Polls support mailboxes on a 2-minute schedule and turns emails into tickets, with threaded CC replies."
+  ],
+  [
+    "🔒",
+    "Client separation",
+    "Keeps every client's tickets separate across agent, manager, admin and integration roles."
+  ],
+  [
+    "📅",
+    "Teams meetings",
+    "Books Microsoft Teams meetings from inside a ticket through Microsoft Graph."
+  ],
+  [
+    "⚡",
+    "Live desk",
+    "Updates the desk live over Socket.IO, with notifications and an internal knowledge base."
+  ],
+  [
+    "🐞",
+    "In-app reporting",
+    "Lets users of the engineering app report an issue directly through a REST API."
+  ],
+  [
+    "🔑",
+    "Microsoft sign-in",
+    "Signs staff in with Microsoft Entra ID."
+  ]
+];
+---
+<CaseStudy
+  meta={meta}
+  heading="Inventive Helpdesk"
+  lede="Requests used to arrive by call and email, and nobody knew who had them."
+  id="helpdesk"
+  folder="j1"
+  problem="Support came in by call and email with no tracking. Nobody could tell when a request arrived or who was working on it."
+  helps="Requests now become tracked tickets. Clients see only their own, and the dashboard shows where work is stuck. I built this in-house platform alone, from frontend to release pipeline."
+  live="https://helpdesk.inventivebizsol.co.in"
+  screens={screens}
+  note="These screens use placeholder names and test data."
+  featuresHeading="What it does"
+  features={features}
+  ships="Every push runs 2,700+ automated tests, at 89% backend and 72% frontend coverage. Caching the Docker base image in GitHub Actions cut release time by 90%, from 16 minutes to under 2, and deployments have health checks and automatic rollback."
+  next={{ href: "/case-studies/it-service-desk/", title: "IT Service Desk" }}
+  service={{ href: "/services/websites-and-apps/", text: "See Websites and apps" }}
+>
+<Fragment slot="stats">
+<h2 class="perks-head">The numbers</h2><ul class="stats"><li><strong>30 to 40</strong> tickets tracked a month</li><li><strong>2-minute</strong> schedule for checking support mailboxes</li><li><strong>4 roles</strong> agent, manager, admin and integration, with each client's tickets kept separate<span class="count" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li></ul>
+</Fragment>
+</CaseStudy>

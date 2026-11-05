@@ -4,8 +4,8 @@
 
 From a fresh clone, in order. Every step is safe to repeat.
 
-1. Runtimes: Python 3 to serve the site, and Node 24.18, pinned in `.node-version`, for the browser check.
-2. Dependencies, only needed for the check: `npm ci`, then `npx playwright-core install --only-shell chromium`.
+1. Runtimes: Node 26, pinned in `.node-version`, and Python 3 to serve the built site.
+2. Dependencies: `npm ci`, then `npx playwright-core install --only-shell chromium` for the browser check.
 3. Confirm: run the checks below. All of them pass.
 
 There is no configuration file and no secrets.
@@ -16,11 +16,13 @@ The repo holds everything needed: run `git pull`, then `npm ci`, then the checks
 
 ## Running locally
 
-`npm run serve`, then open <http://127.0.0.1:8123>. Opening `index.html` directly also works, but `http://` matches how the site runs on Vercel.
+`npm run dev`, then open <http://127.0.0.1:8123>. Changes show as you save.
+
+To see exactly what goes live, stop that, then run `npm run build` and `npm run serve`.
 
 ## Tests and checks
 
-The same commands as CI. Leave the server running and, in a second terminal:
+The same commands as CI. Run `npm run build` and `npm run serve`, then in a second terminal:
 
 - Browser check: `npm run check`. It ends with `All checks passed.`
 
@@ -35,7 +37,7 @@ Before a release, also run Lighthouse on each page, on phone and desktop: `npx l
 
 ## Add a page
 
-There is no build step, so copy the nearest page into a new folder as `index.html`. Use root-relative paths such as `/styles.css`, because the page sits in a folder. Give it its own title, description, canonical link and `og:` tags, then add it to `sitemap.xml` and to `PAGES` in `scripts/check.mjs`. A change to the nav or contact block has to go into every page: the check fails if they differ.
+Add a file in `src/pages/`, wrapped in `Base`, with its own `title`, `description` and `schema`. `Base` writes the canonical link and `og:` tags. Then add the page to `public/sitemap.xml` and to `PAGES` in `scripts/check.mjs`.
 
 ## Add or change a screen
 
@@ -46,7 +48,7 @@ npm install --no-save sharp
 ```
 
 ```js
-// Save as make-screen.mjs outside the repo, then run: node make-screen.mjs input.png images/name
+// Save as make-screen.mjs outside the repo, then run: node make-screen.mjs input.png public/images/name
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
 const sharp = createRequire(resolve("package.json"))("sharp");
@@ -57,7 +59,7 @@ await sharp(src).resize({ width: 800 }).avif(avif).toFile(`${out}-800.avif`);
 await sharp(src).resize({ width: 1200 }).webp({ quality: 90 }).toFile(`${out}.webp`);
 ```
 
-`images/share.jpg` is a 1200x630 JPEG (quality 85) screenshot of the hero, with the nav hidden. Retake it if the hero changes. Use a machine with an emoji font, or the hero chips lose their emoji.
+`public/images/share.jpg` is a 1200x630 JPEG (quality 85) screenshot of the hero, with the nav hidden. Retake it if the hero changes. Use a machine with an emoji font, or the hero chips lose their emoji.
 
 ## Screenshots
 
@@ -67,5 +69,5 @@ await sharp(src).resize({ width: 1200 }).webp({ quality: 90 }).toFile(`${out}.we
 
 - **The check says `playwright-core` can't be found:** run `npm ci`.
 - **The check can't find a browser:** run `npx playwright-core install --only-shell chromium`.
-- **Every page fails in the check:** start the server first with `npm run serve`.
+- **Every page fails in the check:** run `npm run build`, then `npm run serve`. The check tests `dist/`, so rebuild after every change.
 - **A changed image still shows the old one on the live site:** images and fonts are cached for 30 days, so give the file a new name.

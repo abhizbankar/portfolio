@@ -1,4 +1,4 @@
-// Browser check for what can quietly break this site. Serve the folder on port 8123 first.
+// Browser check for what can quietly break this site. Run `npm run build` and `npm run serve` first.
 // Playwright isn't a saved dependency. Install it first (see docs/DEVELOPMENT.md), or point PLAYWRIGHT_FROM
 // at any package.json that already has it.
 import { createRequire } from "node:module";
@@ -189,12 +189,7 @@ for (const [label, context] of [["GSAP blocked", blocked], ["scripts off", await
   await page.close();
 }
 
-// Every page carries its own copy of the nav logo and contact details, because there is no build step.
 const html = await Promise.all(PAGES.map(async (path) => (await fetch(BASE + path)).text()));
-for (const [pattern, name] of [[/<article class="sheet s5" id="contact">[\s\S]*?<\/article>/, "contact details"], [/<svg class="logo"[\s\S]*?<\/svg>/, "logo"]]) {
-  const copies = new Set(html.map((page) => page.match(pattern)?.[0]));
-  if (copies.size !== 1 || copies.has(undefined)) problems.push(`${name} differ between pages`);
-}
 
 // Every page in the sitemap must have a title of its own and point at itself.
 const sitemap = await (await fetch(`${BASE}sitemap.xml`)).text();

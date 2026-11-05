@@ -15,6 +15,7 @@ It is live at `https://abhizbankar.com/` on Vercel.
 - **Contact:** email and WhatsApp, with no form to fill in
 - **Night mode:** follows the device, and remembers the choice
 - **Phones:** their own short layouts, with swiped cards, tabbed steps and sections that open with a tap, so nothing is cut
+- **Almost no JavaScript shipped:** pages build to plain HTML, with no framework code in the browser
 - **No JavaScript needed:** every section, project and screen still reads with scripts off or the animation library blocked
 
 ## Projects
@@ -39,8 +40,8 @@ All 19 screens are in [Screenshots/](Screenshots/). Product screens show placeho
 
 | Part | Built with |
 | --- | --- |
-| Pages | Plain HTML, CSS and JavaScript, with no build step |
-| Animation | GSAP 3.12.5 and ScrollTrigger, in `vendor/` |
+| Pages | Astro 7, built to static HTML |
+| Animation | GSAP 3.15.1 and ScrollTrigger, in `public/vendor/` |
 | Fonts | Fraunces, Figtree and Anton, self-hosted |
 | Images | AVIF with a WebP fallback |
 | Hosting | Vercel |
@@ -48,12 +49,13 @@ All 19 screens are in [Screenshots/](Screenshots/). Product screens show placeho
 
 ## Getting started
 
-Requirements: Python 3 to serve the site, and Node 24.18 for the browser check.
+Requirements: Node 26, and Python 3 to serve the built site.
 
 ```bash
 git clone https://github.com/abhizbankar/portfolio.git
 cd portfolio
-npm run serve   # then open http://127.0.0.1:8123
+npm ci
+npm run dev     # then open http://127.0.0.1:8123
 ```
 
 Full setup and the checks CI runs: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). How it is built: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Going live: [docs/DEPLOY.md](docs/DEPLOY.md).
@@ -61,21 +63,15 @@ Full setup and the checks CI runs: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). H
 ## Project structure
 
 ```
-index.html            home page
-services/             one page per service: automation, websites and apps, AI agents
-case-studies/         the list of projects, then one page per project
-case-studies.html     sends old links to the new pages
-404.html              page for unknown addresses
-styles.css            shared styling, light and night colours, phone rules
-tape.js               the animated tech stack tape
-site.js               night mode, smooth scrolling, phone sliders and reveal animations
-fonts/                self-hosted fonts
-vendor/               GSAP and ScrollTrigger
-images/               product screens and the link preview
-Screenshots/          every screen of the site, for this README
+src/pages/            one file per page
+src/layouts/          the page shell, and the case study page
+src/components/       nav, contact, folders, service sections
+src/styles.css        shared styling, light and night colours, phone rules
+public/               fonts, images, GSAP, tape.js, site.js, sitemap, old link redirect
 scripts/check.mjs     browser check at seven screen widths
 scripts/screenshots.mjs  retakes everything in Screenshots/
-vercel.json           security headers, cache rules, and no deploys on push
+Screenshots/          every screen of the site, for this README
+vercel.json           build settings, security headers, cache rules, no deploys on push
 docs/                 architecture, development notes, deploy steps and decisions
 ```
 

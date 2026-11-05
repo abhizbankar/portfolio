@@ -1,4 +1,4 @@
-// Retakes everything in Screenshots/. Serve the folder on port 8123 first. Needs an emoji font, or the hero chips lose their emoji.
+// Retakes everything in Screenshots/. Run `npm run build` and `npm run serve` first. Needs an emoji font, or the hero chips lose their emoji.
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
 
