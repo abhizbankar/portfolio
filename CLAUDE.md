@@ -1,6 +1,6 @@
 # Portfolio
 
-Abhinav Bankar's public portfolio, in the Paper design he picked on 2026-11-04. Static site: `index.html`, `case-studies.html`, `styles.css`, `tape.js` and `site.js` (night mode, animations). No build step. GSAP 3.12.5 and ScrollTrigger are in `vendor/`, fonts in `fonts/`. The pages load nothing from other sites.
+Abhinav Bankar's public portfolio, in the Paper design he picked on 2026-11-04. Static site: `index.html`, three service pages in `services/`, the case studies in `case-studies/`, `styles.css`, `tape.js` and `site.js` (night mode, animations, phone sliders). No build step, so every page carries its own copy of the nav and contact block. GSAP 3.12.5 and ScrollTrigger are in `vendor/`, fonts in `fonts/`. The pages load nothing from other sites.
 
 @docs/LESSONS.md
 
@@ -13,6 +13,7 @@ Abhinav Bankar's public portfolio, in the Paper design he picked on 2026-11-04. 
 
 - Repo root: the pages, stylesheets and scripts that go live.
 - `fonts/`, `images/`: self-hosted fonts, product screens and the link preview.
+- `services/`, `case-studies/`: one folder per page, each with an `index.html`. `case-studies.html` only sends old links on.
 - `Screenshots/`: every screen of the site, for the README. Not on the public site. Retake a shot when its screen changes visibly.
 - `scripts/check.mjs`: the browser check.
 - `docs/`: `ARCHITECTURE.md` (how it fits together), `DEVELOPMENT.md` (setup, running, testing, the image recipe), `DEPLOY.md` (going live), `SITE-RULES.md` (design and copy rules), `STATUS.md` (what is done and what is waiting on him), `decisions/` (why things are the way they are).

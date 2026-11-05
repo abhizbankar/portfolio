@@ -6,14 +6,15 @@ import { resolve } from "node:path";
 
 const { chromium } = createRequire(resolve(process.env.PLAYWRIGHT_FROM ?? "package.json"))("playwright-core");
 const BASE = process.env.BASE ?? "http://127.0.0.1:8123/";
-const REVEAL = ".build, .card, .scraps li, .promise, .job, .steps li, .sheet figure, .trail li";
+const REVEAL = ".build, .card, .scraps li, .promise, .job, .steps li:not(.stop), .sheet figure, .trail li:not(.stop)";
+const PAGES = ["", "services/automation/", "services/websites-and-apps/", "services/ai-agents/", "case-studies/", "case-studies/helpdesk/", "case-studies/it-service-desk/", "case-studies/support-take-off/"];
 const problems = [];
 const browser = await chromium.launch();
 
 for (const [width, height, touch] of [[320, 568, true], [360, 640, true], [390, 844, true], [800, 900, false], [1440, 900, false], [1920, 1080, false], [2560, 1440, false]]) {
   const context = await browser.newContext({ viewport: { width, height }, isMobile: touch, hasTouch: touch });
 
-  for (const path of ["", "case-studies.html", "404.html"]) {
+  for (const path of [...PAGES, "404.html"]) {
     const page = await context.newPage();
     const label = `${path || "home"} at ${width}`;
     page.on("pageerror", (error) => problems.push(`${label}: ${error.message}`));
@@ -95,12 +96,50 @@ for (const [width, height, touch] of [[320, 568, true], [360, 640, true], [390, 
       if (!(await page.locator(`${pager} button`).last().getAttribute("aria-current") === "true")) problems.push(`${pager} at ${width}: last tab didn't move the slider`);
     }
   }
-  await page.goto(`${BASE}case-studies.html?project=take-off`, { waitUntil: "networkidle" });
-  if (!(await page.locator("#take-off").isVisible()) || (await page.locator("#helpdesk").isVisible())) {
-    problems.push(`case study link at ${width}: wrong folder opened`);
-  }
+  await page.goto(`${BASE}case-studies/helpdesk/`, { waitUntil: "load" });
   await page.waitForTimeout(500);
-  if (await page.evaluate(() => scrollY) > 0) problems.push(`case study link at ${width}: page didn't open at the top`);
+  await page.locator(".picks button").last().click();
+  await page.waitForTimeout(400);
+  const screen = await page.locator(".viewer figure.on img").evaluate((img) => ({ done: img.complete && img.naturalWidth > 0, count: document.querySelectorAll(".viewer figure.on").length }));
+  if (!screen.done || screen.count !== 1) problems.push(`screen viewer at ${width}: the picked screen didn't show`);
+  await page.goto(`${BASE}case-studies.html?project=take-off`, { waitUntil: "networkidle" });
+  if (!page.url().endsWith("/case-studies/support-take-off/")) problems.push(`old case study link at ${width}: landed on ${page.url()}`);
+  if (touch) {
+    // Each short phone form: every tab reaches its card, and every fold starts shut and opens.
+    for (const path of PAGES) {
+      await page.goto(BASE + path, { waitUntil: "networkidle" });
+      for (const pager of await page.locator(".pager").all()) {
+        if (!(await pager.evaluate((el) => document.querySelector(el.dataset.track).classList.contains("rail")))) continue;
+        const last = pager.locator("button").last();
+        await last.scrollIntoViewIfNeeded();
+        await page.waitForTimeout(900);  // let the reveal finish
+        await last.tap();
+        await page.waitForTimeout(1800);
+        const seen = await pager.evaluate((el) => {
+          const track = document.querySelector(el.dataset.track);
+          const box = track.getBoundingClientRect();
+          const end = [...track.children].filter((item) => !item.classList.contains("stop")).at(-1).getBoundingClientRect();
+          return end.left >= box.left - 2 && end.right <= box.right + 2;
+        });
+        if (!seen) problems.push(`${path || "home"} at ${width}: the last tab of ${await pager.getAttribute("data-track")} didn't show its card`);
+      }
+      const tiny = await page.locator(".sheet figure:not(.photo) img").evaluateAll((imgs) => imgs.filter((img) => img.getBoundingClientRect().width < 180).length);
+      if (tiny) problems.push(`${path || "home"} at ${width}: ${tiny} screens shrank too small to read`);
+      const unmatched = await page.locator(".rail").evaluateAll((rails) => rails.filter((rail) => !document.querySelector(`.pager[data-track="#${rail.id}"]`)).length);
+      if (unmatched) problems.push(`${path || "home"} at ${width}: ${unmatched} sliders have no tabs`);
+      for (const fold of await page.locator("details.fold").all()) {
+        if (await fold.evaluate((el) => el.open)) problems.push(`${path} at ${width}: a fold starts open`);
+        await fold.locator(":scope > summary").tap();
+        if (!(await fold.evaluate((el) => el.open))) problems.push(`${path} at ${width}: a fold didn't open`);
+        await fold.locator(":scope > summary").tap();
+      }
+      // A phone turned sideways passes 560px, where a shut fold would have no way to open.
+      await page.setViewportSize({ width: height, height: width });
+      await page.waitForTimeout(100);
+      if (await page.locator("details.fold:not([open])").count()) problems.push(`${path} at ${width}: folds stay shut when the phone turns sideways`);
+      await page.setViewportSize({ width, height });
+    }
+  }
   await fresh.close();
 }
 
@@ -109,18 +148,73 @@ const phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch:
 const blocked = await browser.newContext(phone);
 await blocked.route(/\/vendor\//, (route) => route.abort());
 for (const [label, context] of [["GSAP blocked", blocked], ["scripts off", await browser.newContext({ ...phone, javaScriptEnabled: false })]]) {
-  for (const path of ["", "case-studies.html"]) {
+  for (const path of PAGES) {
     const page = await context.newPage();
     await page.goto(BASE + path, { waitUntil: "load" });
+    if (label === "scripts off" && await page.locator(".sm:visible:has(form)").count()) problems.push(`${label} on ${path}: a tool shows with nothing to run it`);
+    if (label === "scripts off" && await page.locator("details.fold:not([open])").count()) problems.push(`${label} on ${path}: a fold is shut with nothing to open it`);
     const hidden = await page.locator(REVEAL).evaluateAll((els) => els.filter((el) => getComputedStyle(el).opacity !== "1").length);
     if (hidden) problems.push(`${label} on ${path || "home"}: ${hidden} items stayed hidden`);
     await page.close();
   }
 }
 
-// Both pages carry their own copy of the contact details, because there is no build step.
-const contact = async (path) => (await (await fetch(BASE + path)).text()).match(/<article class="sheet s5" id="contact">[\s\S]*?<\/article>/)[0];
-if ((await contact("")) !== (await contact("case-studies.html"))) problems.push("contact details differ between the two pages");
+// The tools must give the right answers.
+{
+  const page = await browser.newPage();
+  await page.goto(`${BASE}services/automation/`);
+  await page.fill("#times", "10");
+  await page.fill("#mins", "60");
+  await page.fill("#people", "3");
+  if ((await page.textContent("#r-year")) !== "360 hours") problems.push("calculator: 10 x 60 min x 3 people should be 360 hours a year");
+  await page.press("#times", "Enter");
+  await page.waitForTimeout(200);
+  if (new URL(page.url()).search || (await page.inputValue("#times")) !== "10") problems.push("calculator: pressing Enter reloaded the page");
+  await page.fill("#times", "-5");
+  if ((await page.textContent("#r-year")) !== "0 hours") problems.push("calculator: a negative number should give 0 hours");
+  await page.goto(`${BASE}services/websites-and-apps/`);
+  for (const [pick, answer] of [["", "Brand site"], ["pay-yes", "Online store"], ["login-few", "Web app or PWA"], ["login-many", "Enterprise platform"]]) {
+    if (pick) await page.locator(`label:has(#${pick})`).click();
+    if ((await page.textContent(".answer strong")) !== answer) problems.push(`size quiz: ${pick || "first load"} should say ${answer}`);
+  }
+  await page.goto(`${BASE}services/ai-agents/`);
+  for (const [pick, answer] of [["", "Rules with AI reading"], ["input-same", "Plain rules"], ["steps-no", "An AI agent"]]) {
+    if (pick) await page.locator(`label:has(#${pick})`).click();
+    if ((await page.textContent(".answer strong")) !== answer) problems.push(`AI sorter: ${pick || "first load"} should say ${answer}`);
+  }
+  await page.locator("label:has(#risk-high)").click();
+  if (!(await page.textContent(".answer p")).includes("A person approves")) problems.push("AI sorter: a costly mistake should add a person's approval");
+  await page.goto(`${BASE}case-studies.html?project=constructor`, { waitUntil: "networkidle" });
+  if (!page.url().endsWith("/case-studies/")) problems.push(`old case study link with an unknown project: landed on ${page.url()}`);
+  await page.close();
+}
+
+// Every page carries its own copy of the nav logo and contact details, because there is no build step.
+const html = await Promise.all(PAGES.map(async (path) => (await fetch(BASE + path)).text()));
+for (const [pattern, name] of [[/<article class="sheet s5" id="contact">[\s\S]*?<\/article>/, "contact details"], [/<svg class="logo"[\s\S]*?<\/svg>/, "logo"]]) {
+  const copies = new Set(html.map((page) => page.match(pattern)?.[0]));
+  if (copies.size !== 1 || copies.has(undefined)) problems.push(`${name} differ between pages`);
+}
+
+// Every page in the sitemap must have a title of its own and point at itself.
+const sitemap = await (await fetch(`${BASE}sitemap.xml`)).text();
+PAGES.forEach((path, i) => {
+  const address = `https://abhizbankar.com/${path}`;
+  if (!sitemap.includes(`<loc>${address}</loc>`)) problems.push(`${address} is missing from sitemap.xml`);
+  if (!html[i].includes(`<link rel="canonical" href="${address}">`)) problems.push(`${path || "home"}: canonical link is wrong`);
+});
+if (new Set(html.map((page) => page.match(/<title>(.*?)<\/title>/)[1])).size !== PAGES.length) problems.push("two pages share a title");
+html.forEach((page, i) => {
+  const name = PAGES[i] || "home";
+  if (page.match(/<title>(.*?)<\/title>/)[1].length > 60) problems.push(`${name}: title is too long for search results`);
+  const description = page.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
+  if (description.length < 70 || description.length > 160) problems.push(`${name}: description is ${description.length} characters`);
+  const data = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  if (!data.length) problems.push(`${name}: no structured data`);
+  for (const [, json] of data) {
+    try { JSON.parse(json); } catch { problems.push(`${name}: structured data doesn't parse`); }
+  }
+});
 
 await browser.close();
 console.log(problems.join("\n") || "All checks passed.");
