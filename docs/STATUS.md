@@ -12,7 +12,6 @@ Waiting on him:
 - Optional: add the Vercel token and IDs from `docs/DEPLOY.md` to GitHub, so the Deploy button in Actions works. Until then deploys run by hand with the Vercel CLI.
 - Open the live site on his phone (an iPhone if he can): tab bar, Services, the project slider and night mode. The office network blocks the domain, so it was only checked through Vercel.
 - Check that Vercel Analytics shows his own visit. It only counts visits on `abhizbankar.com`, which can't be opened from here.
-- Submit `/sitemap.xml` to Google Search Console and Bing Webmaster Tools, and set up a free Google Business Profile.
 - Decide on Vercel Pro. The Hobby plan is for non-commercial use, and this site advertises his services.
 - The real questions clients ask, when he has them. The answers under "Before you ask" on the service pages are drafts.
 
@@ -22,5 +21,6 @@ Planned later, his call on when:
 - His resume on the site. Check the PDF for his phone number first, which the site shows only inside the WhatsApp link.
 
 Tested here on 2026-11-05 (local build): Chromium, Firefox and WebKit (Safari's engine) at 26 sizes, phone tab bar, Services pill and slip, sliders and swipes, stress and failure cases, Lighthouse 99 to 100 on all 8 pages. After the later changes: a layout sweep of 24 sizes from 280px to 2560px in light and dark, and Chromium and WebKit stress runs (fast taps, theme and menu spam, slider tabs with resizing, live resizing, 200% text, keyboard focus, back arrow, calculator at its limits). Not tested: real phones (an iPhone above all), tapping the real WhatsApp link, live link previews and a real 4K monitor.
+
 
 Hosting: Vercel Hobby plan, his choice on 2026-11-05.
