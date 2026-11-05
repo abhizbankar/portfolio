@@ -62,7 +62,7 @@ for (const pager of document.querySelectorAll(".pager")) {
   track.addEventListener("scrollend", () => go(current()));
 }
 
-// The page must read fine if the CDN is blocked, so nothing is hidden before GSAP runs.
+// The page must read fine if GSAP fails to load, so nothing is hidden before GSAP runs.
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   gsap.config({ nullTargetWarn: false });  // the case studies page has no hero

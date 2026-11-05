@@ -18,6 +18,7 @@ for (const [width, height, touch] of [[320, 568, true], [390, 844, true], [800, 
     const label = `${path || "home"} at ${width}`;
     page.on("pageerror", (error) => problems.push(`${label}: ${error.message}`));
     page.on("response", (r) => r.status() >= 400 && problems.push(`${label}: ${r.status()} ${r.url()}`));
+    page.on("request", (r) => /^https?:/.test(r.url()) && !r.url().startsWith(BASE) && problems.push(`${label}: outside request ${r.url()}`));
     await page.goto(BASE + path, { waitUntil: "networkidle" });
     await page.evaluate(async () => {
       for (let y = 0; y < document.body.scrollHeight; y += 300) {
@@ -79,11 +80,11 @@ for (const [width, height, touch] of [[320, 568, true], [390, 844, true], [800, 
   await fresh.close();
 }
 
-// The page must read fine with scripts off or the CDN blocked, so nothing may stay hidden.
+// The page must read fine with scripts off or GSAP missing, so nothing may stay hidden.
 const phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
 const blocked = await browser.newContext(phone);
-await blocked.route(/cdnjs/, (route) => route.abort());
-for (const [label, context] of [["CDN blocked", blocked], ["scripts off", await browser.newContext({ ...phone, javaScriptEnabled: false })]]) {
+await blocked.route(/\/vendor\//, (route) => route.abort());
+for (const [label, context] of [["GSAP blocked", blocked], ["scripts off", await browser.newContext({ ...phone, javaScriptEnabled: false })]]) {
   for (const path of ["", "case-studies.html"]) {
     const page = await context.newPage();
     await page.goto(BASE + path, { waitUntil: "load" });

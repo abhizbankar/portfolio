@@ -3,9 +3,9 @@
 Design, copy and behaviour decisions that are easy to break. Read this before changing the site.
 
 - The look is coloured cut paper, not an engineering theme. Don't bring back graph paper, drawings, stamps or title blocks.
-- The page must stay readable with no JavaScript or a blocked CDN: only hide content from inside `site.js` once GSAP has loaded, and keep the reduced-motion guard. The tape follows the same rule: the plain stack list is the default, and tape.js swaps the strips in.
+- The page must stay readable with no JavaScript or without GSAP: only hide content from inside `site.js` once GSAP has loaded, and keep the reduced-motion guard. The tape follows the same rule: the plain stack list is the default, and tape.js swaps the strips in.
 - Screens are AVIF at quality 70 with 4:4:4 colour, because lower settings or WebP blur small text: `name.avif` (full size) and `name-800.avif`, with a 1200px `name.webp` fallback in a `<picture>`. Add all three for a new screen, from a lossless original. `images/share.jpg` is the link preview, a screenshot of the hero: retake it if the hero changes.
-- Bumping GSAP means updating both `integrity` hashes on both pages, or the scripts stop loading.
+- The pages load nothing from other sites. Everything they need lives in this repo, and `npm run check` fails on any outside request. To bump GSAP, replace both files in `vendor/`.
 - Glass is only on the floating nav. Keep it off the paper sheets, and keep `--glass` opaque enough for text to read over the dark tape band.
 - Night mode tokens are the `:root[data-theme="dark"]` block. Service cards keep their pastel colours on purpose.
 - Fonts are Fraunces (soft, wonky cut) for headings, Figtree for text and Anton for the tape and EVERYTHING, all latin-only woff2 files. Fraunces is pinned to SOFT 100 and WONK 1 in the file, so changing those means downloading it again. He picked this pairing on 2026-11-04.
