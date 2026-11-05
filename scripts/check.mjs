@@ -33,7 +33,8 @@ for (const [width, height, touch] of [[320, 568, true], [360, 640, true], [390, 
       sideways: document.documentElement.scrollWidth - innerWidth,
       navSpill: [...document.querySelectorAll(".nav a, .nav button")].some((el) => el.getBoundingClientRect().right > document.querySelector(".nav").getBoundingClientRect().right),
       broken: [...document.images].filter((img) => img.complete && !img.naturalWidth).length,
-      buttons: [...document.querySelectorAll(".flap .case")].map((a) => a.getBoundingClientRect().top),
+      // Measured with the phone float off: off-centre folders sit lower on purpose while they slide.
+      buttons: [...document.querySelectorAll(".flap .case")].map((a) => { const part = a.closest(".job > *"); part.style.animation = "none"; const top = a.getBoundingClientRect().top; part.style.animation = ""; return top; }),
       headingClear: [...document.querySelectorAll(".papers img")].every((img) => {
         const heading = document.querySelector(".desk > h2, .swipe:not([hidden])");
         return !heading || img.getBoundingClientRect().top >= document.querySelector(".desk > h2").getBoundingClientRect().bottom;
