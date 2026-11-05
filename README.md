@@ -21,7 +21,7 @@ It is live at `https://abhizbankar.com/` on Vercel.
 | Project | What it does |
 | --- | --- |
 | Inventive Helpdesk | Support emails turn into tickets. Clients see only their own, and meetings get booked from inside the ticket. |
-| client IT Service Desk | One IT desk for every client company. Employees say what's broken or what they need, and one team handles it. |
+| IT Service Desk | In progress for a client: one IT desk for a parent company and its 7 child companies. Employees say what's broken or what they need, and one team handles it. |
 | Support Take-off | Reads each pipe-support drawing, works out the lengths and writes the client report. If it can't prove a number, it says why. |
 
 ## Screenshots
