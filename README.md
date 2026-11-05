@@ -14,7 +14,7 @@ It is live at `https://abhizbankar.com/` on Vercel.
 - **About:** a short timeline of my work so far
 - **Contact:** email and WhatsApp, with no form to fill in
 - **Night mode:** follows the device, and remembers the choice
-- **Phones:** their own short layouts, with swiped cards, tabbed steps and sections that open with a tap, so nothing is cut
+- **Phones:** their own short layouts, with a few swiped card sets and sections that open with a tap, so nothing is cut
 - **Almost no JavaScript shipped:** pages build to plain HTML, with no framework code in the browser
 - **No JavaScript needed:** every section, project and screen still reads with scripts off or the animation library blocked
 

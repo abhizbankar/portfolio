@@ -31,13 +31,12 @@ const schema = {
     "https://github.com/abhizbankar"
   ]
 };
-import Perks from "../components/Perks.astro";
 
 const who = [
-  ["🎓", "You're a student or graduate", "With a project or portfolio to show. Budgets can be flexible."],
-  ["💼", "You run a business or sell something", "Big or small, and you need a site or a tool."],
-  ["💡", "You have an idea", "And you don't know where to start."],
-  ["⏳", "A manual job eats your time", "Even if it never goes online."],
+  ["🎓", "You're a student or graduate", "With a project or portfolio to show. Budgets can be flexible.", ["College projects", "Your portfolio site", "A final-year project"]],
+  ["💼", "You run a business or sell something", "Big or small, and you need a site or a tool.", ["A small online store", "Bookings without the phone calls", "The site that broke last night"]],
+  ["💡", "You have an idea", "And you don't know where to start.", ["Your 2 a.m. idea", "A first version to show people", "The half-built app someone left you"]],
+  ["⏳", "A manual job eats your time", "Even if it never goes online.", ["That spreadsheet everyone hates", "Monday's report, done by hand", "The same WhatsApp reply, all day"]],
 ];
 ---
 <Base title="Freelance Full Stack Developer in Pune | Abhinav Bankar" description="Freelance full stack developer in Pune building websites, web apps, automation and AI agents for students, small businesses and anyone with an idea." schema={schema} home>
@@ -128,33 +127,12 @@ const who = [
       </li>
     </ul>
     <div class="also">
-      <div class="who">
-        <h3 class="perks-head">This is for you if…</h3>
-        <Perks items={who} />
-      </div>
+      <h3 class="perks-head">This is for you if…</h3>
+      <ul class="perks who">{who.map(([icon, title, text, examples]) => <li><span>{icon}</span><h3>{title}</h3><p>{text}</p><ul class="scraps">{examples.map((example) => <li>{example}</li>)}</ul></li>)}</ul>
+      <div class="pager pip-row" data-track=".who" role="group" aria-label="Choose who it's for" hidden></div>
       <div class="yes">
-        <h3>Yes, that too</h3>
-        <div class="scrap-rail"><ul class="scraps">
-          <li>College projects</li>
-          <li>That spreadsheet everyone hates</li>
-          <li>Your 2 a.m. idea</li>
-          <li>The half-built app someone left you</li>
-          <li>The site that broke last night</li>
-          <li>A small online store</li>
-          <li>Bookings without the phone calls</li>
-          <li>The same WhatsApp reply, all day</li>
-        </ul></div>
         <p>Don't see yours? Tell me what you need. If I'm not the right person for it, I'll say so.</p>
       </div>
-      <ul class="promises">
-        <li class="promise"><span>⚡</span><h3>See it while it's being built</h3><p>You get a link to the real thing as it's built, so you can try each part early and ask for changes.</p></li>
-        <li class="promise"><span>🔒</span><h3>Access is sorted from day one</h3><p>We agree who can sign in and what each person sees first. On Helpdesk, clients see only their own tickets.</p></li>
-        <li class="promise"><span>🧯</span><h3>Production experience</h3><p>2.5 years on servers and incidents at Capgemini. Helpdesk deploys with health checks and rollback.</p></li>
-        <li class="promise"><span>🧑‍💻</span><h3>One person, start to finish</h3><p>I built Inventive's support platform on my own, frontend to release. You talk to the person writing the code.</p></li>
-        <li class="promise"><span>✅</span><h3>Tests run on every push</h3><p>Helpdesk has 2,700+ automated tests, and a cached build cut release time from 16 minutes to under 2.</p></li>
-        <li class="promise"><span>🔌</span><h3>Works with your tools</h3><p>Microsoft sign-in and Teams in Helpdesk, Excel reports in Take-off, WhatsApp updates in the IT Service Desk.</p></li>
-      </ul>
-      <div class="pager pip-row" data-track=".promises" role="group" aria-label="Choose a promise" hidden></div>
     </div>
   </section>
 
@@ -162,12 +140,11 @@ const who = [
 
   <section class="sheet sp">
     <h2>How we'd work together</h2>
-    <div class="pager num-row" data-track="#steps" role="group" aria-label="Choose a step" hidden></div>
-    <ol class="steps rail" id="steps">
-      <li data-tab="1"><h3>Tell me what you need</h3><p>Send me the goal, what already exists and where things are stuck.</p></li>
-      <li data-tab="2"><h3>Agree scope and price</h3><p>Competitive pricing, based on how complex the project is. You get a written scope and quote before build work starts.</p></li>
-      <li data-tab="3"><h3>Build in stages</h3><p>You see working software at each review point, not one big reveal at the end.</p></li>
-      <li data-tab="4"><h3>Launch and support</h3><p>I deploy it and walk your team through it. After launch, you get support, or an annual maintenance contract (AMC).</p></li>
+    <ol class="steps">
+      <li><h3>Tell me what you need</h3><p>Send me the goal, what already exists and where things are stuck.</p></li>
+      <li><h3>Agree scope and price</h3><p>Competitive pricing, based on how complex the project is. You get a written scope and quote before build work starts.</p></li>
+      <li><h3>Build in stages</h3><p>You see working software at each review point, not one big reveal at the end.</p></li>
+      <li><h3>Launch and support</h3><p>I deploy it and walk your team through it. After launch, you get support, or an annual maintenance contract (AMC).</p></li>
     </ol>
   </section>
 
@@ -184,14 +161,13 @@ const who = [
       <svg class="trail-line" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true">
         <path d="M10 50C10 100 18 100 18 150S10 200 10 250 18 300 18 350 10 400 10 450 18 500 18 550"/>
       </svg>
-      <div class="pager date-tabs" data-track="#trail-stops" role="group" aria-label="Choose a date" hidden></div>
-      <ol class="rail" id="trail-stops">
+      <ol>
         <li><span>Jan 2024</span><h3>Joined Capgemini</h3><p>Infrastructure Engineer handling production servers and incidents for Foot Locker.</p></li>
         <li><span>Jun 2024</span><h3>Completed my Masters in Computer Applications 🎓</h3></li>
         <li><span>Sep 2025</span><h3>Promoted to Software Analyst</h3></li>
         <li><span>Jun 2026</span><h3>Became a full-time developer</h3><p>Shipped Inventive's support platform on my own.</p></li>
         <li><span>Oct 2026</span><h3>Took on two more products</h3><p>IT Service Desk and Support Take-off.</p></li>
-        <li class="x"><span>Next</span><h3>Your project</h3><p><a href="#contact">Tell me what you're building.</a></p></li>
+        <li class="x"><span>Next</span><h3>Your project</h3><p><a href="#contact">Tell me what you're building</a></p></li>
       </ol>
     </div>
   </article>

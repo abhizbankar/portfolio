@@ -111,16 +111,6 @@ const faq = [
     "You get support, or an annual maintenance contract (AMC). The person who built it is the person who fixes it."
   ]
 ];
-const others = [
-  [
-    "/services/automation/",
-    "Automation"
-  ],
-  [
-    "/services/ai-agents/",
-    "AI agents"
-  ]
-];
 ---
 <Base title="Website and Web App Developer in Pune | Abhinav Bankar" description="Abhinav Bankar, a freelance full stack developer in Pune, can build your portfolio, brand site, online store, web app or enterprise platform." schema={schema}>
 <ServiceHero
@@ -144,14 +134,13 @@ const others = [
 <main>
   <section class="sheet s0">
     <h2>Find your step</h2>
-    <p class="sub">Each step adds work, so you only pay for the height you need.</p>
-    <div class="pager climb-tabs" data-track="#climb" role="group" aria-label="Choose a size" hidden></div>
-    <ol class="climb rail" id="climb">
-      <li data-tab="Portfolio"><h3>Portfolio</h3><p>Your work, your story and a way to reach you, for one person.</p></li>
-      <li data-tab="Brand"><h3>Brand site</h3><p>The first place people check after hearing your name.</p></li>
-      <li data-tab="Store"><h3>Online store</h3><p>Products, cart and payment, on Shopify or custom-built.</p></li>
-      <li data-tab="App"><h3>Web app or PWA</h3><p>Opens in the browser. A PWA also sits on a phone's home screen, with no app store.</p></li>
-      <li data-tab="Platform"><h3>Enterprise platform</h3><p>Logins, roles and live data, so each team sees only its own work.</p></li>
+    <p class="sub">Each step adds work, so you only pay for the size you need.</p>
+    <ol class="climb">
+      <li><h3>Portfolio</h3><p>Your work, your story and a way to reach you, for one person.</p></li>
+      <li><h3>Brand site</h3><p>The first place people check after hearing your name.</p></li>
+      <li><h3>Online store</h3><p>Products, cart and payment, on Shopify or custom-built.</p></li>
+      <li><h3>Web app or PWA</h3><p>Opens in the browser. A PWA also sits on a phone's home screen, with no app store.</p></li>
+      <li><h3>Enterprise platform</h3><p>Logins, roles and live data, so each team sees only its own work.</p></li>
     </ol>
   </section>
 
@@ -189,12 +178,12 @@ const others = [
 
   <section class="sheet s0">
     <h2>What else I can do</h2>
-    <Perks items={jobs} />
+    <Perks items={jobs} slide />
   </section>
 
   <Steps />
 
-  <CostFaq cost={cost} faq={faq} others={others} />
+  <CostFaq cost={cost} faq={faq} />
 
   <Contact />
 </main>

@@ -1,14 +1,10 @@
 ---
-const { cost, faq, others } = Astro.props;
+const { cost, faq } = Astro.props;
 ---
-<section class="sheet s1 plain">
-  <div class="split">
-    <details class="fold" open><summary><h2>What makes it cost more</h2></summary>
-      <ul class="costs">{cost.map(([label, text]) => <li><strong>{label}</strong>{text}</li>)}</ul>
-    </details>
-    <details class="fold" open><summary><h2>Before you ask</h2></summary>
-      <div class="fold-body"><div class="faq">{faq.map(([question, answer], i) => <details name="faq" open={i === 0}><summary>{question}</summary><p>{answer}</p></details>)}</div></div>
-    </details>
+<section class="sheet s1 plain asks">
+  <h2>Before you ask</h2>
+  <div class="faq">
+    <details open><summary>What makes it cost more?</summary><ul class="costs">{cost.map(([label, text]) => <li><strong>{label}</strong>{text}</li>)}</ul></details>
+    {faq.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
   </div>
-  <p class="others">{others.map(([href, text]) => <a class="case" href={href}>{text}</a>)}</p>
 </section>

@@ -13,7 +13,6 @@ Waiting on him:
 - Submit `/sitemap.xml` to Google Search Console and Bing Webmaster Tools, and set up a free Google Business Profile.
 - Decide on Vercel Pro. The Hobby plan is for non-commercial use, and this site advertises his services.
 - The real questions clients ask, when he has them. The answers under "Before you ask" on the service pages are drafts.
-- Confirm the wording "You get a link to the real thing as it's built" on the first promise card.
 
 Planned later, his call on when:
 

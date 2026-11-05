@@ -107,16 +107,6 @@ const faq = [
     "It takes the \"Where's my order?\" questions. Hard cases go to a person."
   ]
 ];
-const others = [
-  [
-    "/services/automation/",
-    "Automation"
-  ],
-  [
-    "/services/websites-and-apps/",
-    "Websites and apps"
-  ]
-];
 ---
 <Base title="AI Agents for Business in Pune | Abhinav Bankar" description="What an AI agent is, when plain rules are better, and examples of what agents can do. By Abhinav Bankar, a freelance full stack developer in Pune." schema={schema}>
 <ServiceHero
@@ -159,7 +149,7 @@ const others = [
   <section class="sheet s0">
     <h2>Jobs an agent can do</h2>
     <p class="sub">Examples of jobs that suit an agent. None of these are past projects of mine.</p>
-    <Perks items={jobs} />
+    <Perks items={jobs} slide />
   </section>
 
   <section class="sheet s4">
@@ -173,7 +163,7 @@ const others = [
 
   <Steps />
 
-  <CostFaq cost={cost} faq={faq} others={others} />
+  <CostFaq cost={cost} faq={faq} />
 
   <Contact />
 </main>

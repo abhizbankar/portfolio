@@ -15,7 +15,7 @@ A static site of eight pages, built with Astro, with no server code. `npm run bu
 | Page shell | Head tags, nav, back-to-top and the shared scripts, once | `src/layouts/Base.astro` |
 | Styling | Fonts, light and night colours, layout, phone rules, print rules | `src/styles.css` |
 | Tech tape | The animated police-tape tech stack on the home page, with a pause button | `src/styles.css`, `public/tape.js` |
-| Site behaviour | Night mode, smooth scrolling, back-to-top, swipe progress bar, slider tabs, phone folds, opening the next page early, reveal animations | `public/site.js` |
+| Site behaviour | Night mode, smooth scrolling, back-to-top, the phone back arrow, swipe progress bar, slider tabs, phone folds, opening the next page early, reveal animations | `public/site.js` |
 | Assets | Self-hosted fonts, product screens and `share.jpg`, the link preview | `public/fonts/`, `public/images/` |
 | Hosting rules | Build settings, security headers, 30-day cache on `/images` and `/fonts`, no deploys on push, and what stays off the public site | `vercel.json`, `.vercelignore` |
 | Deploy | Runs by hand, after the checks | `.github/workflows/deploy.yml` |
@@ -25,14 +25,14 @@ A static site of eight pages, built with Astro, with no server code. `npm run bu
 
 ## How a page loads
 
-1. A small inline script sets `data-theme` on `<html>` before paint, so night mode never flashes white.
+1. A small inline script sets `data-theme` on `<html>` before paint, so night mode never flashes white. It also adds `js`, and `pop` where the browser has popovers, so the nav shows the night mode switch and the Services pill from the first frame instead of jumping when `site.js` runs.
 2. The HTML renders in full, with the plain tech list and every folder and screen in order.
 3. `tape.js` swaps the plain list for the moving tape strips.
 4. An inline script on each case study page builds the screen viewer straight after the folder, so the screens don't flash. Each service page has a small inline script for its tool, which unhides that section. With no JavaScript the tool stays hidden and the rest of the page reads in full.
 5. `site.js` builds the phone tabs, and shuts the `details.fold` sections on phones. With no JavaScript they stay open.
 6. Home only: GSAP and ScrollTrigger load from `public/vendor/`. `site.js` hides content for its reveal animations only after GSAP has loaded, and skips them for people who prefer reduced motion. The other pages leave GSAP out, because they have nothing for it to reveal.
 
-Moving between pages uses the browser's own view transition: a short fade, with the nav and the phone tab bar held still. In Chrome and Edge, speculation rules in `site.js` prepare a page as its link is pressed. Browsers without either simply change page. Night mode colours are tokens under `:root` and `:root[data-theme="dark"]` in `src/styles.css`. Each screen is a `<picture>` that offers AVIF first, with WebP as the fallback.
+Moving between pages uses the browser's own view transition: the old page goes at once and the new one rises in over the same background, with the nav and the phone tab bar held still and not faded. The Services slip closes on `pageswap`, before the old page is captured, so it doesn't fade over the next one. In Chrome and Edge, speculation rules in `site.js` prepare a page as its link is pressed. Browsers without either simply change page. Night mode colours are tokens under `:root` and `:root[data-theme="dark"]` in `src/styles.css`. Each screen is a `<picture>` that offers AVIF first, with WebP as the fallback.
 
 ## Data
 
