@@ -15,7 +15,7 @@ A static site of eight pages, built with Astro, with no server code. `npm run bu
 | Page shell | Head tags, nav, back-to-top and the shared scripts, once | `src/layouts/Base.astro` |
 | Styling | Fonts, light and night colours, layout, phone rules, print rules | `src/styles.css` |
 | Tech tape | The animated police-tape tech stack on the home page, with a pause button | `src/styles.css`, `public/tape.js` |
-| Site behaviour | Night mode, smooth scrolling, back-to-top, the phone back arrow, swipe progress bar, slider tabs, phone folds, opening the next page early, reveal animations | `public/site.js` |
+| Site behaviour | Night mode, smooth scrolling, back-to-top, the Home tab, the full-screen screen viewer, swipe progress bar, slider tabs and their one-time nudge, phone folds, opening the next page early, reveal animations | `public/site.js` |
 | Assets | Self-hosted fonts, product screens and `share.jpg`, the link preview | `public/fonts/`, `public/images/` |
 | Hosting rules | Build settings, security headers, 30-day cache on `/images` and `/fonts`, no deploys on push, and what stays off the public site | `vercel.json`, `.vercelignore` |
 | Deploy | Runs by hand, after the checks | `.github/workflows/deploy.yml` |

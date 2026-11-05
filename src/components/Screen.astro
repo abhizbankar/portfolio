@@ -1,5 +1,7 @@
 ---
 // Each screen ships as AVIF at two sizes, with a WebP fallback. See docs/DEVELOPMENT.md.
-const { name, alt, sizes, lazy = true, high = false, class: className } = Astro.props;
+// `zoom` makes it a link to the full image, which site.js opens full screen for pinching.
+const { name, alt, sizes, lazy = true, high = false, zoom = false, class: className } = Astro.props;
+const Wrap = zoom ? "a" : Fragment;
 ---
-<picture><source type="image/avif" srcset={`/images/${name}-800.avif 800w, /images/${name}.avif 1440w`} sizes={sizes}><img decoding="async" fetchpriority={high ? "high" : undefined} class={className} src={`/images/${name}.webp`} width="1200" height="750" loading={lazy ? "lazy" : undefined} alt={alt}></picture>
+<Wrap {...(zoom ? { class: "zoom", href: `/images/${name}.webp` } : {})}><picture><source type="image/avif" srcset={`/images/${name}-800.avif 800w, /images/${name}.avif 1440w`} sizes={sizes}><img decoding="async" fetchpriority={high ? "high" : undefined} class={className} src={`/images/${name}.webp`} width="1200" height="750" loading={lazy ? "lazy" : undefined} alt={alt}></picture></Wrap>

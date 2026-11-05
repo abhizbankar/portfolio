@@ -6,6 +6,7 @@ const path = Astro.url.pathname;
 const inServices = path.startsWith("/services/");
 const inWork = path.startsWith("/case-studies/");
 const icons = {
+  home: '<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>',
   services: '<rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/>',
   work: '<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>',
   about: '<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.2-4 4-5.5 7.5-5.5s6.3 1.5 7.5 5.5"/>',
@@ -16,7 +17,6 @@ const icons = {
 };
 ---
 <nav class="nav">
-  {!home && <a class="back" href="/" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></a>}
   <a class="brand" href={home ? "#top" : "/"} aria-label="Abhinav Bankar, home"><span class="logo" aria-hidden="true">abhi<i>.</i></span></a>
   <div class="links">
     <a class="svc-link" href={`${base}#services`}>Services</a>
@@ -34,8 +34,8 @@ const icons = {
     </button>
   </div>
 </nav>
-<nav class:list={["dock", { inner: !home }]} aria-label="Main">
-  {!home && <a class="back" href="/" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></a>}
+<nav class="dock" aria-label="Main">
+  <a class="home" class:list={{ on: home }} href="/"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.home}></svg>Home</a>
   <a class="svc-link" class:list={{ on: inServices }} href={`${base}#services`}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.services}></svg>Services</a>
   <button class="svc-btn" class:list={{ on: inServices }} type="button" popovertarget="slip"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.services}></svg>Services</button>
   <a class:list={{ on: inWork }} href={`${base}#work`}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.work}></svg>Work</a>

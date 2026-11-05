@@ -10,11 +10,12 @@ It is live at `https://abhizbankar.com/` on Vercel.
 
 - **What I build:** automation, AI agents, websites and apps, each with a small real-world example and its own page
 - **Service pages:** what each service does, a tool to try on the page, proof, and what makes it cost more
-- **Projects:** three real products, each opening a case study with its screens, numbers and features
+- **Projects:** three real products, each opening a case study with its screens, numbers and features. Tap a screen to see it full screen and pinch to zoom
 - **About:** a short timeline of my work so far
 - **Contact:** email and WhatsApp, with no form to fill in
 - **Night mode:** follows the device, and remembers the choice
-- **Phones:** their own short layouts, with a few swiped card sets and sections that open with a tap, so nothing is cut
+- **Phones:** their own short layouts, with an app-style tab bar (Home, Services, Work, About, Contact), card sets that peek at the next card so they read as swipeable, and sections that open with a tap, so nothing is cut
+- **Smooth page changes:** the old page fades out and the new one rises in while the bars stay put, and a refresh or Back shows the page as it was left
 - **Almost no JavaScript shipped:** pages build to plain HTML, with no framework code in the browser
 - **No JavaScript needed:** every section, project and screen still reads with scripts off or the animation library blocked
 
@@ -24,7 +25,7 @@ It is live at `https://abhizbankar.com/` on Vercel.
 | --- | --- |
 | Inventive Helpdesk | Support emails turn into tickets. Clients see only their own, and meetings get booked from inside the ticket. |
 | IT Service Desk | In progress for a client: one IT desk for a parent company and its 7 child companies. Employees will say what's broken or what they need, and one team will handle it. |
-| Support Take-off | Reads each pipe-support drawing, works out the lengths and writes the client report. If it can't prove a number, it says why. |
+| Support Take-off | Reads structural drawings of pipe supports, calculates the lengths and fills an Excel sheet for an engineer to confirm. If it can't prove a number, it says why. |
 
 ## Screenshots
 

@@ -29,7 +29,7 @@ const current = Astro.url.pathname;
         </div>
         <div>
           <div class="gallery">
-            {screens.map((screen, i) => <figure data-label={screen.label}><Screen name={screen.name} alt={screen.alt} sizes="(max-width: 860px) 90vw, 55vw" lazy={i > 0} high={i === 0} /><figcaption>{screen.caption}</figcaption></figure>)}
+            {screens.map((screen, i) => <figure data-label={screen.label}><Screen zoom name={screen.name} alt={screen.alt} sizes="(max-width: 860px) 90vw, 55vw" lazy={i > 0} high={i === 0} /><figcaption>{screen.caption}</figcaption></figure>)}
           </div>
           <p class="caption">{note}</p>
         </div>

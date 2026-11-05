@@ -158,16 +158,17 @@
   .tape-zone::before, .tape-zone::after { animation: none; opacity: 0.55; }
 }
 
-/* The nav and tab bar stay put. The old page goes at once and the new one rises in over the same background, so two pages never show through each other. Browsers without this just change page. */
+/* The nav and tab bar stay put. The old page fades out, then the new one rises in, so two pages never show through each other and the screen never blinks empty. Browsers without this just change page. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
-  ::view-transition-old(root) { animation: none; opacity: 0; }
-  ::view-transition-new(root) { animation: page-in 0.2s ease-out both; }
+  ::view-transition-old(root) { animation: page-out 0.14s ease-in both; }
+  ::view-transition-new(root) { animation: page-in 0.32s 0.14s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
   /* The see-through bars cross-faded with themselves, which pulsed them dim then bright. Show the new one at once. */
   ::view-transition-old(site-nav), ::view-transition-old(site-dock) { display: none; }
   ::view-transition-new(site-nav), ::view-transition-new(site-dock) { animation: none; }
 }
-@keyframes page-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } }
 
 /* Self-hosted so the page never waits on another server's stylesheet. */
 @font-face { font-family: "Fraunces"; src: url("/fonts/fraunces.woff2") format("woff2"); font-weight: 700 800; font-display: swap; }
@@ -239,8 +240,9 @@ img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-/* No selection on controls and paper decoration. Body text and the email stay copyable, in the paper's own colour. */
-a:not(.mail), button, .nav, .dock, .slip, .ransom, .scraps, .piece, .eg, .tape, img, svg { -webkit-user-select: none; user-select: none; }
+/* Nothing selects, so a long press or a swipe on a phone never highlights words. The email and the form fields stay copyable, in the paper's own colour. */
+body { -webkit-user-select: none; user-select: none; }
+.mail, input { -webkit-user-select: text; user-select: text; }
 ::selection { color: #2a1f3d; background: var(--butter); }
 
 main { overflow-x: clip; }
@@ -282,14 +284,6 @@ main { overflow-x: clip; }
 }
 
 .brand { display: block; flex: none; padding-block: 2px; color: inherit; text-decoration: none; }
-/* Inner pages: a round back arrow before the logo from tablets up. Phones have it in the tab bar instead. */
-.nav .back { display: none; }
-@media (min-width: 768px) {
-  .nav .back { display: grid; flex: none; place-items: center; width: 40px; height: 40px; margin: 0 -6px 0 -10px; border-radius: 50%; color: inherit; background: rgb(42 31 61 / 0.08); }
-  :root[data-theme="dark"] .nav .back { background: rgb(241 236 255 / 0.12); }
-  .nav .back svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-  .nav .back + .brand { margin-right: auto; }
-}
 .logo { display: block; font: 800 1.85rem/1.1 "Fraunces", Georgia, serif; letter-spacing: -0.03em; white-space: nowrap; }
 .logo i { margin-left: 0.02em; font-style: normal; color: var(--coral); }
 .links { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 30px); font-weight: 700; }
@@ -347,6 +341,7 @@ img.piece { border: 4px solid #fff; border-radius: 10px; }
   box-shadow: 0 5px 0 #6c5a8e;
   font-weight: 700;
   text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 /* Sheets */
@@ -518,6 +513,15 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
 
 /* Screenshots are pinned to the sheet with a bit of the same yellow tape. */
 .sheet figure { position: relative; transform: rotate(1.4deg); }
+/* Product screens open full screen on a tap. The page stays still behind, and the phone's own pinch zooms the screen. */
+.zoom { display: block; cursor: zoom-in; }
+.big { inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 16px; border: 0; background: #17132b; }
+.big[open] { display: grid; place-items: center; }
+.big picture { display: contents; }
+.big img { width: auto; max-width: min(100%, 1440px); height: auto; max-height: 100%; border-radius: 6px; }
+.big button { position: fixed; top: 12px; right: 12px; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; color: var(--art); background: var(--butter); cursor: pointer; }
+.big svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+:root:has(.big[open]) { overflow: hidden; }
 .sheet figure img { border: 8px solid #fff; box-shadow: 0 14px 28px rgb(42 31 61 / 0.28); }
 .sheet figure::before {
   content: "";
@@ -562,7 +566,7 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
   opacity: 0;
   visibility: hidden;
   transform: rotate(-6deg) translateY(10px);
-  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s, background-color 0.2s;
 }
 .up.on { opacity: 1; visibility: visible; transform: rotate(-6deg); }
 .up svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
@@ -998,7 +1002,6 @@ h1, h2, h3, .stats strong { letter-spacing: -0.015em; }
 html { -webkit-tap-highlight-color: transparent; }
 /* A tap presses the control in slightly, like an app button. `scale` stacks with each item's own tilt. */
 a:active, button:active, summary:active, .opts label:active { scale: 0.97; }
-.opts, summary { -webkit-user-select: none; user-select: none; }
 
 /* Folded on phones only. On wider screens they read as plain sections. */
 .fold > summary { list-style: none; }
@@ -1118,10 +1121,19 @@ body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
 .slip-cards { display: grid; }
 .slip a { display: grid; grid-template-columns: 40px minmax(0, 1fr) 16px; column-gap: 12px; align-items: center; padding: 10px 12px; border-radius: 6px; color: inherit; text-decoration: none; overflow-wrap: break-word; }
 .slip a + a { margin-top: 2px; }
+.slip a { transition: background-color 0.15s; }
 .slip a::after { content: "\203A"; grid-column: 3; grid-row: 1 / span 2; font-size: 1.4rem; line-height: 1; opacity: 0.45; }
 .slip a:hover, .slip a:focus-visible { background: color-mix(in srgb, var(--c) 30%, #fff); }
 /* The page behind softens while the slip is open. The bars stay sharp, so Services can still close it. */
 .slip::backdrop { inset: 68px 0 0; background: rgb(23 19 43 / 0.18); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+/* The slip settles in instead of popping. Closing stays instant, so Esc or a tap away never lags. */
+@media (prefers-reduced-motion: no-preference) {
+  .slip:popover-open, .slip:popover-open::backdrop { transition: opacity 0.2s ease-out, translate 0.2s ease-out; }
+  @starting-style {
+    .slip:popover-open { opacity: 0; translate: 0 -8px; }
+    .slip:popover-open::backdrop { opacity: 0; }
+  }
+}
 @media (prefers-reduced-transparency: reduce) { .slip::backdrop { background: rgb(23 19 43 / 0.35); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 .slip .s-auto { --c: var(--coral); }
 .slip .s-web { --c: var(--lilac); }
@@ -1154,12 +1166,18 @@ body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
 .who > .stop, .tasks > .stop { display: none; }
 /* Phones slide these, and the service pages' job lists, one card at a time, centred, with dot tabs. The slider itself is set up with the What I build cards. */
 @media (max-width: 560px) and (pointer: coarse) {
-  .who, .tasks { --step: calc(100% + 12px); gap: 12px; margin-inline: 0; padding-block: 4px 8px; }
+  /* The next card peeks in at the edge, so the row reads as something to swipe. */
+  .who, .tasks { --step: calc(100% - 52px); gap: 12px; margin-inline: 0; padding: 4px 32px 8px; }  /* a card is the track less its 32px sides, plus the 12px gap */
   .who > li, .tasks > li { flex: 0 0 100%; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; text-align: center; }
   .tasks > li > span { grid-row: auto; }
   .who .scraps { justify-content: center; }
   .who > .stop, .tasks > .stop { display: block; flex: none; padding: 0; visibility: hidden; }
 }
+/* The first time the row comes into view, the cards lean left and settle, showing there is more to swipe. */
+@media (max-width: 560px) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  :is(.who, .tasks).nudge > li:not(.stop) { animation: nudge 1s 0.2s ease-in-out; }
+}
+@keyframes nudge { 45% { translate: -44px; } }
 @media screen and (max-width: 767px) {
   .links a { display: none; }
   .up { bottom: calc(80px + env(safe-area-inset-bottom)); }
@@ -1170,7 +1188,7 @@ body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
     z-index: 50;
     inset: auto 0 0;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 2px;
     padding: 5px max(5px, calc(50% - 220px)) calc(5px + env(safe-area-inset-bottom));
     border-top: 1px solid var(--glass-line);
@@ -1181,11 +1199,6 @@ body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
   }
   .dock a, .dock button { display: grid; justify-items: center; align-content: center; gap: 2px; min-width: 0; min-height: 54px; padding: 0; border: 0; border-radius: 17px; color: inherit; background: none; font: inherit; font-size: 0.75rem; font-weight: 700; line-height: 1; text-decoration: none; cursor: pointer; }
   .dock [hidden] { display: none; }
-  /* Inner pages get a round back arrow at the left end, so it reads as going back, not as another section. */
-  .dock.inner { grid-template-columns: 52px repeat(4, minmax(0, 1fr)); }
-  .dock .back { align-self: center; width: 44px; height: 44px; min-height: 0; margin-left: 2px; border-radius: 50%; background: rgb(42 31 61 / 0.08); }
-  :root[data-theme="dark"] .dock .back { background: rgb(241 236 255 / 0.12); }
-  .dock .back svg { width: 24px; height: 24px; }
   /* The on-screen keyboard shifts fixed items on iPhones, and the bar would float over the form. */
   body:has(input[type="number"]:focus) .dock { display: none; }
   .dock svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

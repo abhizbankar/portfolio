@@ -163,19 +163,28 @@ for (const [label, context] of [["GSAP blocked", blocked], ["scripts off", await
   }
 }
 
-// The back arrow returns to the page the visitor came from on this site. Home has none.
+// A refresh shows the page as it was left: items already on screen must not blank and rise in again.
 {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-  page.on("pageerror", (error) => problems.push(`back arrow: ${error.message}`));
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   await page.goto(BASE, { waitUntil: "networkidle" });
-  if (await page.locator(".dock .back").count()) problems.push("back arrow: home should not have one");
-  await page.goto(`${BASE}case-studies/`, { waitUntil: "networkidle" });
-  await page.locator(".jobs a.case:visible").first().click();
-  await page.waitForURL(/\/case-studies\/.+\//).catch(() => {});
-  await page.locator(".dock a[href='#contact']").click();  // an in-page link adds a history entry the arrow must step past
-  await page.waitForURL(/#contact$/).catch(() => {});
-  await page.locator(".dock .back").click();
-  await page.waitForURL(`${BASE}case-studies/`, { timeout: 5000 }).catch(() => problems.push(`back arrow: went to ${page.url()} instead of the case studies list`));
+  await page.evaluate(() => scrollTo({ top: document.querySelector("#work").offsetTop, behavior: "instant" }));
+  await page.waitForTimeout(1500);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForTimeout(150);
+  const blank = await page.locator(REVEAL).evaluateAll((els) => els.filter((el) => { const box = el.getBoundingClientRect(); return box.bottom > 0 && box.top < innerHeight && getComputedStyle(el).opacity !== "1"; }).length);
+  if (blank) problems.push(`reload: ${blank} items on screen blanked and rebuilt`);
+  await page.close();
+}
+
+// A product screen opens full screen on a tap, on the same page, and closes again.
+{
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  page.on("pageerror", (error) => problems.push(`screen viewer: ${error.message}`));
+  await page.goto(`${BASE}services/automation/`, { waitUntil: "networkidle" });
+  await page.locator(".sheet .zoom").first().click();
+  if (!(await page.locator("dialog.big[open] img").isVisible()) || !page.url().endsWith("/automation/")) problems.push("screen viewer: tapping a screen should open it full screen");
+  await page.locator("dialog.big button").click();
+  if (await page.locator("dialog.big[open]").count()) problems.push("screen viewer: the close button should close it");
   await page.close();
 }
 
@@ -184,8 +193,7 @@ for (const [label, context] of [["GSAP blocked", blocked], ["scripts off", await
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   page.on("pageerror", (error) => problems.push(`tab bar: ${error.message}`));
   await page.goto(`${BASE}services/automation/`, { waitUntil: "networkidle" });
-  if ((await page.locator(".dock > :visible:not(.back)").count()) !== 4) problems.push("tab bar: should show four tabs on a phone");
-  if (!(await page.locator(".dock .back").isVisible())) problems.push("tab bar: inner pages should show the back arrow");
+  if ((await page.locator(".dock > :visible").count()) !== 5) problems.push("tab bar: should show five tabs on a phone");
   if (!(await page.locator(".dock .svc-btn.on").isVisible())) problems.push("tab bar: Services should be marked on a service page");
   await page.click(".dock .svc-btn");
   if ((await page.locator(".slip a:visible").count()) !== 3) problems.push("tab bar: Services should open the three service pages");
@@ -202,7 +210,6 @@ for (const [label, context] of [["GSAP blocked", blocked], ["scripts off", await
   await page.locator("#times").blur();
   await page.setViewportSize({ width: 768, height: 900 });
   if (await page.locator(".dock").isVisible()) problems.push("tab bar: should not show from tablets up");
-  if (!(await page.locator(".nav .back").isVisible())) problems.push("top bar: inner pages should show the back arrow from tablets up");
   if ((await page.locator(".links a:visible").count()) !== 3) problems.push("tab bar: tablets and desktop should keep their three links");
   await page.click(".links .svc-btn");
   if ((await page.locator(".slip a:visible").count()) !== 3) problems.push("top bar: Services should open the three service pages");
