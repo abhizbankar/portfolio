@@ -4,7 +4,7 @@ Where it stands (2026-11-05)
 
 All his design and copy requests so far are done. The site is in the private GitHub repo `abhizbankar/portfolio` and is live at `https://abhizbankar.com/`. Commit `4d510e3` went live on 2026-11-05 by hand with the Vercel CLI (see `docs/DEPLOY.md`), and was checked through Vercel: all 8 pages, the 404, the slash redirect and the security headers. The contact address `hello@abhizbankar.com` forwards to his Gmail through Cloudflare.
 
-Not live yet: `5d033f5` (new "abhi." logo, back arrows, phone polish, the For you slider, Q&A and step notes, calculator limits). It passed the full check locally and in CI on 2026-11-05, but the deploy failed on Vercel's side during their incident "Build delays and degraded Vercel Dashboard performance" (`403 Reached the max retries per request limit`). Deploy it by hand once Vercel's status page is clear, then check it through Vercel.
+Later on 2026-11-05, `f9d16bb` went live the same way (new "abhi." logo, back arrows, phone polish, the For you slider, Q&A and step notes, calculator limits), after passing the full check locally and in CI. Checked through Vercel: all 8 pages, the 404, the slash redirect, the security headers, and `site.js` matching the repo. The first try failed during a Vercel incident (`403 Reached the max retries per request limit`): when a deploy fails like that, check vercel-status.com before changing anything.
 
 Waiting on him:
 
