@@ -37,5 +37,4 @@ In the Vercel dashboard, open **Deployments**, pick the last good one and choose
 
 - **Deploy is skipped:** the repo variable `DEPLOY_ENABLED` isn't `true`.
 - **Images or fonts look stale:** they are cached for 30 days. Give the file a new name and update the HTML.
-- **Animations stop working after a GSAP bump:** update both `integrity` hashes on both pages.
 - **The domain shows a certificate or proxy error:** turn the Cloudflare proxy off for those records.

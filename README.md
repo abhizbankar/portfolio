@@ -39,7 +39,7 @@ All 15 screens are in [Screenshots/](Screenshots/). Product screens show placeho
 | Part | Built with |
 | --- | --- |
 | Pages | Plain HTML, CSS and JavaScript, with no build step |
-| Animation | GSAP 3.12.5 and ScrollTrigger, from cdnjs |
+| Animation | GSAP 3.12.5 and ScrollTrigger, in `vendor/` |
 | Fonts | Fraunces, Figtree and Anton, self-hosted |
 | Images | AVIF with a WebP fallback |
 | Hosting | Vercel |
@@ -64,10 +64,11 @@ index.html            home page
 case-studies.html     one paper folder per project
 404.html              page for unknown addresses
 styles.css            shared styling, light and night colours, phone rules
-tape.css, tape.js     the animated tech stack tape
+tape.js               the animated tech stack tape
 site.js               night mode, smooth scrolling and reveal animations
 case-studies.js       folder tabs and the screen viewer
 fonts/                self-hosted fonts
+vendor/               GSAP and ScrollTrigger
 images/               product screens and the link preview
 Screenshots/          every screen of the site, for this README
 scripts/check.mjs     browser check at six screen widths
