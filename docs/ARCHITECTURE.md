@@ -11,7 +11,7 @@ A static site of two pages with no build step and no server code. The main idea 
 | Home page | Hero, What I build, Projects, how it works, About, tech tape, contact | `index.html` |
 | Case studies | One paper folder per project, with tabs, screens and feature tiles | `case-studies.html`, `case-studies.js` |
 | Styling | Fonts, light and night colours, layout, phone rules, print rules | `styles.css` |
-| Tech tape | The animated police-tape tech stack on the home page | `styles.css`, `tape.js` |
+| Tech tape | The animated police-tape tech stack on the home page, with a pause button | `styles.css`, `tape.js` |
 | Site behaviour | Night mode, smooth scrolling, back-to-top, swipe progress bar, slider tabs, reveal animations | `site.js` |
 | Assets | Self-hosted fonts, product screens and `share.jpg`, the link preview | `fonts/`, `images/` |
 | Hosting rules | 30-day cache on `/images` and `/fonts`, no deploys on push, and what stays off the public site | `vercel.json`, `.vercelignore` |
