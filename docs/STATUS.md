@@ -2,14 +2,15 @@
 
 Where it stands (2026-11-05)
 
-All his design and copy requests so far are done. The site is in the private GitHub repo `abhizbankar/portfolio` and is live at `https://abhizbankar.com/`, on Vercel since 2026-11-05. The contact address `hello@abhizbankar.com` forwards to his Gmail through Cloudflare Email Routing, and replies go out from Gmail. `scripts/check.mjs` passes on all eight pages. The last Lighthouse run, on 2026-11-05 on a local Vercel-like server, gave 99 or 100 for performance on every page, mobile and desktop, and 100 for accessibility, best practices and SEO. Home on a phone varies, with one 96 among otherwise 99 to 100 runs. Rerun it after deploying, because that run has no real network.
+All his design and copy requests so far are done. The site is in the private GitHub repo `abhizbankar/portfolio` and is live at `https://abhizbankar.com/`. Commit `4d510e3` went live on 2026-11-05 by hand with the Vercel CLI (see `docs/DEPLOY.md`), and was checked through Vercel: all 8 pages, the 404, the slash redirect and the security headers. The contact address `hello@abhizbankar.com` forwards to his Gmail through Cloudflare.
 
 Waiting on him:
 
 - Say whether Take-off reached its goal of more than 300 supports in a few hours.
 - Optional: add the Vercel token and IDs from `docs/DEPLOY.md` to GitHub, so the Deploy button in Actions works. Until then deploys run by hand with the Vercel CLI.
-- After the first deploy, submit `/sitemap.xml` to Google Search Console and Bing Webmaster Tools, and check the security headers on the live site. They can't be tested on Vercel from here.
-- After the first deploy, set up an UptimeRobot monitor on `https://abhizbankar.com/`, with email and phone alerts.
+- Open the live site on his phone (an iPhone if he can): tab bar, Services, the project slider and night mode. The office network blocks the domain, so it was only checked through Vercel.
+- Check that Vercel Analytics shows his own visit. It only counts visits on `abhizbankar.com`, which can't be opened from here.
+- Submit `/sitemap.xml` to Google Search Console and Bing Webmaster Tools, and set up a free Google Business Profile.
 - Decide on Vercel Pro. The Hobby plan is for non-commercial use, and this site advertises his services.
 - The real questions clients ask, when he has them. The answers under "Before you ask" on the service pages are drafts.
 - Confirm the wording "You get a link to the real thing as it's built" on the first promise card.
