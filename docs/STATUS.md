@@ -10,11 +10,12 @@ Then `dd6e834` went live the same way, after the full check passed locally and i
 
 On 2026-11-06 hosting moved from Vercel to Cloudflare (`1cc25c2` and the commit after it), because Services links sometimes hung on Vercel: see `docs/decisions/0003-move-to-cloudflare.md`. The site is a Cloudflare Worker with static assets on the free plan, deployed with Wrangler, and the Vercel project and its domain entry are deleted. Checked live: all 8 pages identical to the build apart from the analytics script Cloudflare adds, a 301 for http, www, every address without its slash and old `case-studies.html` links, the 404 with noindex, `robots.txt`, the sitemap, the security headers with HSTS, no `workers.dev` copy, and no console errors on Pixel 7 and iPhone 14 profiles. Search Console and Bing verify through DNS records that didn't change, so nothing there needs redoing. On his weak mobile signal one page change in about 31 still hung on Cloudflare, so a weak network is part of the cause.
 
+Later on 2026-11-06, `5f83220` and `0c8bf89` went live with Wrangler: the Android tab bar no longer slides up and settles on load (`viewport-fit=cover`), and the tab bar keeps the tab of the section you are in, lighting Home only at the top of home. Checked in a local phone-sized Chromium: the tab marking on home, a service page and the case studies list. Checked live: `viewport-fit=cover` in the page and `site.js` matching the repo. Not checked on a real Android phone.
+
 Waiting on him:
 
 - Say whether Take-off reached its goal of more than 300 supports in a few hours.
 - Optional: add the Cloudflare token and account ID from `docs/DEPLOY.md` to GitHub, so the Deploy button in Actions works. Until then deploys run by hand with Wrangler.
-- The Android tab bar bounce fix (`viewport-fit=cover`) is parked in `git stash`, not on the site. Say when to ship it.
 - Open the live site on his phone (an iPhone if he can): tab bar, Services, the project slider and night mode. Automated phone profiles are not the same as a real phone.
 - Check that Cloudflare Web Analytics shows his own visit.
 - The real questions clients ask, when he has them. The answers under "Before you ask" on the service pages are drafts.
