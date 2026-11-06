@@ -40,4 +40,4 @@ Google showed a globe beside the site in results, because it only had an SVG tab
 
 He deployed `baf784f` and `7c6f83f` (the two batches above) with Wrangler on 2026-11-06, version `fee167be`, after CI passed. Checked live: every address check in `docs/DEPLOY.md`, the CSP with hashes and `X-Frame-Options`, `site.js` matching, the new icons served, and all 9 pages at phone and desktop size with no console errors, "everything" showing and night mode switching. Still to see on his phone: the tab bar holding still on a page change.
 
-From his desktop recording (2026-11-06): the Services slip jumped right as it faded shut, because `site.js` cleared the position it set under the pill as soon as closing began. It now keeps it until the slip is gone, and the check tests it.
+From his desktop recording (2026-11-06): the Services slip jumped right as it faded shut, because `site.js` cleared the position it set under the pill as soon as closing began. It now keeps it until the slip is gone, and the check tests it. `801c3e8` went live with Wrangler after CI passed (version `e4d87e11`); checked live: `site.js` matches, and the slip holds its place at 1440px as it fades.
