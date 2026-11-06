@@ -10,12 +10,13 @@ The domain was already registered with Cloudflare, and its DNS, email forwarding
 
 ## Decision
 
-Serve `dist/` from a Cloudflare Worker with static assets and no Worker code, on Cloudflare's free plan, at `abhizbankar.com`. Headers move to `public/_headers` and redirects to `public/_redirects`. Addresses without a trailing slash, and `case-studies.html`, get a real 301. The case studies list now forwards old `?project=` links, because Cloudflare would otherwise serve `case-studies.html` at `/case-studies`. The `workers.dev` copy is off. Vercel Web Analytics is dropped, so the pages load no analytics script.
+Serve `dist/` from a Cloudflare Worker with static assets and no Worker code, on Cloudflare's free plan, at `abhizbankar.com`. Headers move to `public/_headers` and redirects to `public/_redirects`. Addresses without a trailing slash, and `case-studies.html`, get a real 301. The case studies list now forwards old `?project=` links, because Cloudflare would otherwise serve `case-studies.html` at `/case-studies`. The `workers.dev` copy is off. Vercel Web Analytics is replaced by Cloudflare Web Analytics, which is switched on for the zone: Cloudflare adds its script to each page as it serves it, and the security policy allows `static.cloudflareinsights.com` and `cloudflareinsights.com` for it.
 
 ## Consequences
 
 - Hosting, domain, DNS and email are in one Cloudflare account, on a plan that allows commercial use.
 - Cloudflare served his tests from Singapore or Hong Kong, while Vercel served from Mumbai. That adds about 0.1 s per page, which nobody notices; a hang was the real problem.
-- Visit counts now come only from Cloudflare's request numbers, which also count bots and pages Chrome loads early. Add Cloudflare Web Analytics if he wants real visit counts; it needs its script allowed in the security policy.
+- Visit history from Vercel is gone with the Vercel project, and counting starts again in Cloudflare Web Analytics.
+- The pages now load one outside script, Cloudflare's analytics beacon. Turning Web Analytics off in the dashboard removes it; the two policy entries can go then too.
 - Always Use HTTPS and the www redirect are dashboard settings, not files. `docs/DEPLOY.md` lists them.
-- Three hangs in 165 taps is a small sample. If pages hang on Cloudflare too, the cause is the network between his devices and the host, not the host.
+- Three hangs in 165 taps is a small sample. Right after the move, on his weak mobile signal, one page change in about 31 also hung on Cloudflare for over 30 s, so the network between his devices and the host is part of the cause, and moving hosts does not remove every hang on a weak signal.

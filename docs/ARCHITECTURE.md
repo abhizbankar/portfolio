@@ -36,7 +36,7 @@ Moving between pages uses the browser's own view transition: the old page goes a
 
 ## Data
 
-None. There is no database or form backend, and all content is in the HTML. The pages run no analytics script. Cloudflare's dashboard counts requests to the Worker.
+None. There is no database or form backend, and all content is in the HTML. Cloudflare Web Analytics counts visits: Cloudflare adds its script to each page as it serves it, and `public/_headers` allows that one outside script.
 
 ## External services
 

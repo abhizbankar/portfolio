@@ -1,6 +1,6 @@
 # Status
 
-Where it stands (2026-11-05)
+Where it stands (2026-11-06)
 
 All his design and copy requests so far are done. The site is in the private GitHub repo `abhizbankar/portfolio` and is live at `https://abhizbankar.com/`. Commit `4d510e3` went live on 2026-11-05 by hand with the Vercel CLI (see `docs/DEPLOY.md`), and was checked through Vercel: all 8 pages, the 404, the slash redirect and the security headers. The contact address `hello@abhizbankar.com` forwards to his Gmail through Cloudflare.
 
@@ -8,13 +8,15 @@ Later on 2026-11-05, `f9d16bb` went live the same way (new "abhi." logo, back ar
 
 Then `dd6e834` went live the same way, after the full check passed locally and in CI: smooth page changes (the old page fades out, the new one rises in), a refresh or Back that shows the page as it was left, a Home tab in place of the back arrows, a full-screen screen viewer with pinch zoom, peeking and nudging phone sliders, no text selection except the email and form fields, eased hover and Services slip on desktop, and Take-off copy that reads as one example of his work. Checked on the live site from home: all 8 pages, the 404, the slash redirect, the security headers, `site.js` matching the repo, and the tab bar, viewer and Home tab in Chromium and WebKit. Lighthouse on the live Websites page, mobile: 98 to 99.
 
+On 2026-11-06 hosting moved from Vercel to Cloudflare (`1cc25c2` and the commit after it), because Services links sometimes hung on Vercel: see `docs/decisions/0003-move-to-cloudflare.md`. The site is a Cloudflare Worker with static assets on the free plan, deployed with Wrangler, and the Vercel project and its domain entry are deleted. Checked live: all 8 pages identical to the build apart from the analytics script Cloudflare adds, a 301 for http, www, every address without its slash and old `case-studies.html` links, the 404 with noindex, `robots.txt`, the sitemap, the security headers with HSTS, no `workers.dev` copy, and no console errors on Pixel 7 and iPhone 14 profiles. Search Console and Bing verify through DNS records that didn't change, so nothing there needs redoing. On his weak mobile signal one page change in about 31 still hung on Cloudflare, so a weak network is part of the cause.
+
 Waiting on him:
 
 - Say whether Take-off reached its goal of more than 300 supports in a few hours.
-- Optional: add the Vercel token and IDs from `docs/DEPLOY.md` to GitHub, so the Deploy button in Actions works. Until then deploys run by hand with the Vercel CLI.
-- Open the live site on his phone (an iPhone if he can): tab bar, Services, the project slider and night mode. The office network blocks the domain, so it was only checked through Vercel.
-- Check that Vercel Analytics shows his own visit. It only counts visits on `abhizbankar.com`, which can't be opened from here.
-- Decide on Vercel Pro. The Hobby plan is for non-commercial use, and this site advertises his services.
+- Optional: add the Cloudflare token and account ID from `docs/DEPLOY.md` to GitHub, so the Deploy button in Actions works. Until then deploys run by hand with Wrangler.
+- The Android tab bar bounce fix (`viewport-fit=cover`) is parked in `git stash`, not on the site. Say when to ship it.
+- Open the live site on his phone (an iPhone if he can): tab bar, Services, the project slider and night mode. Automated phone profiles are not the same as a real phone.
+- Check that Cloudflare Web Analytics shows his own visit.
 - The real questions clients ask, when he has them. The answers under "Before you ask" on the service pages are drafts.
 
 Planned later, his call on when:
@@ -25,4 +27,4 @@ Planned later, his call on when:
 Tested here on 2026-11-05 (local build): Chromium, Firefox and WebKit (Safari's engine) at 26 sizes, phone tab bar, Services pill and slip, sliders and swipes, stress and failure cases, Lighthouse 99 to 100 on all 8 pages. After the later changes: a layout sweep of 24 sizes from 280px to 2560px in light and dark, and Chromium and WebKit stress runs (fast taps, theme and menu spam, slider tabs with resizing, live resizing, 200% text, keyboard focus, back arrow, calculator at its limits). Not tested: real phones (an iPhone above all), tapping the real WhatsApp link, live link previews and a real 4K monitor.
 
 
-Hosting: Vercel Hobby plan, his choice on 2026-11-05.
+Hosting: Cloudflare Workers static assets, free plan, his choice on 2026-11-06 (it was Vercel Hobby from 2026-11-05).

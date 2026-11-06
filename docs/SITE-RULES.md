@@ -50,6 +50,6 @@ Design, copy and behaviour decisions that are easy to break. Read this before ch
 - `body.tight` turns on the short phone layouts. Every page has it except `404.html`.
 - Every page has its own title under 60 characters, a description of 70 to 160, a canonical link and structured data: `Service` plus breadcrumbs on service pages, breadcrumbs on case studies, `Person` on home. Leave out FAQ markup and prices. The check enforces the first four. A new page also needs its address without the trailing slash in `public/_redirects`, with a 301, and in `sitemap.xml`; the check enforces the redirect.
 - Switching must feel instant: keep the view transition, keep hidden screens loading after the page is ready, and decode a screen before swapping it in. Keep the largest first-screen element out of load animations.
-- `public/_headers` sets a Content Security Policy. A new outside resource would need adding there too, but the pages load nothing from other sites, so that should never come up.
+- `public/_headers` sets a Content Security Policy. The pages load nothing from other sites, except the Cloudflare Web Analytics script that Cloudflare adds as it serves them, which the policy allows. A new outside resource would need adding there too.
 - Exactly three projects: Inventive Helpdesk, IT Service Desk, Support Take-off. The other projects stay off on purpose.
 - His number is on the site only inside the WhatsApp link (he asked for it on 2026-11-04). Don't print it as text. The resume PDF stays off.
