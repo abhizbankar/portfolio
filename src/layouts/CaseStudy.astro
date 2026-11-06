@@ -59,14 +59,13 @@ document.querySelectorAll(".gallery").forEach((gallery) => {
     picks.children[i].setAttribute("aria-pressed", on);
     if (on) caption.textContent = s.querySelector("figcaption").textContent;
   });
-  // Hidden screens never lazy-load, so fetch them once the page is ready, and decode before swapping so a tap never shows a blank frame.
+  // Hidden screens never lazy-load, so site.js fetches them once the page is ready. Decode before swapping so a tap never shows a blank frame.
   let wanted;
   const open = async (screen) => {
     wanted = screen;
     await screen.querySelector("img").decode().catch(() => {});
     if (wanted === screen) show(screen);
   };
-  addEventListener("load", () => screens.forEach((s) => { s.querySelector("img").loading = "eager"; }));
 
   gallery.classList.add("viewer");
   screens.forEach((screen) => {
