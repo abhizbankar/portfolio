@@ -24,14 +24,6 @@ addEventListener("load", () => setTimeout(() => root.classList.add("smooth")));
 // Lazy pictures only start downloading as they scroll near, so on a phone they arrived after their frame. Once the page is up, fetch the rest in the background.
 addEventListener("load", () => document.querySelectorAll("img[loading=lazy]").forEach((img) => { img.loading = "eager"; }));
 
-// Chrome and Edge get the next page ready as a link is pressed, so it opens at once. Others ignore this.
-if (HTMLScriptElement.supports?.("speculationrules")) {
-  const rules = document.createElement("script");
-  rules.type = "speculationrules";
-  rules.textContent = JSON.stringify({ prerender: [{ where: { and: [{ href_matches: "/*" }, { not: { selector_matches: ".zoom" } }] }, eagerness: "moderate" }] })  // screenshot links open in the viewer, not as pages;
-  document.head.append(rules);
-}
-
 // The tab bar marks where you are: a tab lights once its section's top edge passes a line 60% down the screen, and stays lit through sections that have no tab until the next tab's section starts. On home, Home is the hero's tab, so it lights only at the top. At the very bottom of the page the last section lights, however short. Before the first section, the page's own tab stays marked.
 const dock = document.querySelector(".dock");
 if (dock) {

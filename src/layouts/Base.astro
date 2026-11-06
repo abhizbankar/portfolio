@@ -32,6 +32,8 @@ const share = new URL("/images/share.jpg", Astro.site).href;
     <meta name="twitter:card" content="summary_large_image">
   </>}
   {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)}></script>}
+  {/* Chrome and Edge get the next page ready as a link is pressed, so it opens at once. Others ignore this. Screenshot links open in the viewer, not as pages. Static, so scripts/csp.mjs can hash it. */}
+  <script is:inline type="speculationrules" set:html={JSON.stringify({ prerender: [{ where: { and: [{ href_matches: "/*" }, { not: { selector_matches: ".zoom" } }] }, eagerness: "moderate" }] })}></script>
   <script is:inline>
     // Runs before paint so night mode never flashes white.
     let saved = null;

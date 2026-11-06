@@ -2,6 +2,7 @@
 
 Things learned the hard way in this repo. One line each, newest first: `- YYYY-MM-DD: what to do or avoid, and why`.
 Keep it under ~50 lines; merge or remove lines that no longer apply.
+- 2026-11-06: Chrome ignores `'inline-speculation-rules'` once `script-src` lists hashes, so rules added by `site.js` were blocked. Put the rules in the HTML and hash them with the scripts. `npm run serve` sends no headers, so test a CSP change by adding the built header in the browser (the check does), not by loading the local server.
 - 2026-11-06: New class names `.flow` and `.scene` were already taken (card example lists, hero art), and the old rules broke the new section's layout. Grep `styles.css` for a class name before using it.
 - 2026-11-06: A floating preview bar over 320px phones caught the swipe test's touches and failed it; on the plain build it passed. Take overlays off before trusting a touch test.
 - 2026-11-06: On Cloudflare, `case-studies.html` was served at `/case-studies`, so that address showed the old redirect page instead of a 301 to `/case-studies/`. A file and a folder with the same name clash there; test every address with and without its slash on a host before moving the domain.

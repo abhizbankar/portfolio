@@ -1,6 +1,7 @@
 // Browser check for what can quietly break this site. Run `npm run build` and `npm run serve` first.
 // Playwright isn't a saved dependency. Install it first (see docs/DEVELOPMENT.md), or point PLAYWRIGHT_FROM
 // at any package.json that already has it.
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
 
@@ -174,6 +175,33 @@ for (const [label, context] of [["GSAP blocked", blocked], ["scripts off", await
   }
 }
 
+// Inline scripts run only by their hash in the CSP (scripts/csp.mjs). The local server sends no headers, so add the built ones.
+const served = (await fetch(BASE)).headers.get("content-security-policy");
+const csp = served ?? readFileSync(new URL("../dist/_headers", import.meta.url), "utf8").match(/Content-Security-Policy: (.*)/)[1];
+if (/script-src[^;]*'unsafe-inline'/.test(csp)) problems.push("CSP script-src still allows 'unsafe-inline': build with npm run build");
+{
+  const context = await browser.newContext({ ...phone, colorScheme: "light" });
+  if (!served) await context.route((url) => url.href.startsWith(BASE), async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, headers: { ...response.headers(), "content-security-policy": csp } });
+  });
+  for (const path of [...PAGES, "404.html"]) {
+    const page = await context.newPage();
+    page.on("console", (message) => /Content Security Policy/.test(message.text()) && problems.push(`CSP on ${path || "home"}: ${message.text().slice(0, 140)}`));
+    await page.goto(BASE + path, { waitUntil: "load" });
+    await page.close();
+  }
+  // Night mode flips on a click and is still on after a reload.
+  const page = await context.newPage();
+  await page.goto(BASE, { waitUntil: "load" });
+  await page.click("#theme");
+  const theme = () => page.evaluate(() => [document.documentElement.dataset.theme, document.getElementById("theme").getAttribute("aria-checked")].join());
+  if (await theme() !== "dark,true") problems.push(`night mode: the switch gave ${await theme()}`);
+  await page.reload({ waitUntil: "load" });
+  if (await theme() !== "dark,true") problems.push(`night mode: after a reload it was ${await theme()}`);
+  await context.close();
+}
+
 // A refresh shows the page as it was left: items already on screen must not blank and rise in again.
 {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
@@ -320,6 +348,13 @@ PAGES.forEach((path, i) => {
   if (!sitemap.includes(`<loc>${address}</loc>`)) problems.push(`${address} is missing from sitemap.xml`);
   if (!html[i].includes(`<link rel="canonical" href="${address}">`)) problems.push(`${path || "home"}: canonical link is wrong`);
 });
+if ((sitemap.match(/<loc>/g) ?? []).length !== PAGES.length) problems.push("sitemap.xml lists a page this check doesn't know");
+// A new page must be added to PAGES here, and so to the sitemap and _redirects checks.
+const dist = new URL("../dist/", import.meta.url);
+if (existsSync(dist)) {
+  const built = readdirSync(dist, { recursive: true }).filter((file) => file.endsWith("index.html")).map((file) => file.replace(/index\.html$/, ""));
+  for (const path of built) if (!PAGES.includes(path)) problems.push(`${path || "home"} is built but missing from PAGES in scripts/check.mjs`);
+}
 if (new Set(html.map((page) => page.match(/<title>(.*?)<\/title>/)[1])).size !== PAGES.length) problems.push("two pages share a title");
 html.forEach((page, i) => {
   const name = PAGES[i] || "home";

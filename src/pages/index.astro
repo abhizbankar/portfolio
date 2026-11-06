@@ -1,6 +1,7 @@
 ---
 import Contact from "../components/Contact.astro";
 import Folders from "../components/Folders.astro";
+import Steps from "../components/Steps.astro";
 import Base from "../layouts/Base.astro";
 
 const schema = {
@@ -138,15 +139,7 @@ const who = [
 
   <Folders heading="Projects" />
 
-  <section class="sheet sp">
-    <h2>How we'd work together</h2>
-    <ol class="steps">
-      <li><h3>Tell me what you need</h3><p>Send me the goal, what already exists and where things are stuck.</p></li>
-      <li><h3>Agree scope and price</h3><p>Competitive pricing, based on how complex the project is. You get a written scope and quote before build work starts.</p></li>
-      <li><h3>Build in stages</h3><p>You see working software at each review point, not one big reveal at the end.</p></li>
-      <li><h3>Launch and support</h3><p>I deploy it and walk your team through it. After launch, you get support, or an annual maintenance contract (AMC).</p></li>
-    </ol>
-  </section>
+  <Steps heading="How we'd work together" pricing />
 
   <article class="sheet s4" id="about">
     <div>

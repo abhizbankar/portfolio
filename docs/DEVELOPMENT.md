@@ -26,7 +26,7 @@ The same commands as CI. Run `npm run build` and `npm run serve`, then in a seco
 
 - Browser check: `npm run check`. It ends with `All checks passed.`
 
-It runs every page. It looks for reveal items stuck hidden, sideways scroll, broken images, failed requests, section links stopping short, folders a mouse can't reach, phone sliders that don't slide or whose tabs don't work, frozen fan cards, uneven case study buttons, a tape that won't pause, nav items running past the bar, phone tabs that don't reach their card, folds that don't open, and requests to any other site, at seven screen widths. It also confirms nothing stays hidden with scripts off or GSAP blocked, tests the calculator and the real-case buttons, follows an old `?project=` link, and checks each page's title, canonical link and sitemap entry.
+It runs every page. It looks for reveal items stuck hidden, sideways scroll, broken images, failed requests, section links stopping short, folders a mouse can't reach, phone sliders that don't slide or whose tabs don't work, frozen fan cards, uneven case study buttons, a tape that won't pause, nav items running past the bar, phone tabs that don't reach their card, folds that don't open, and requests to any other site, at seven screen widths. It also confirms nothing stays hidden with scripts off or GSAP blocked, tests the calculator and the real-case buttons, follows an old `?project=` link, and checks each page's title, canonical link and sitemap entry. It loads every page under the built CSP (the local server sends no headers, so the check adds them) and fails on any blocked script, flips night mode and checks it survives a reload, and fails if a built page is missing from its `PAGES` list.
 
 Before a release, also run Lighthouse on each page, on phone and desktop: `npx lighthouse http://127.0.0.1:8123/services/automation/ --view`, adding `--preset=desktop` for desktop. Aim for 100 on all four scores, and test any shared CSS change by eye at 390px, because `npm run check` can't see a layout that merely looks wrong.
 
@@ -37,7 +37,7 @@ Before a release, also run Lighthouse on each page, on phone and desktop: `npx l
 
 ## Add a page
 
-Add a file in `src/pages/`, wrapped in `Base`, with its own `title`, `description` and `schema`. `Base` writes the canonical link and `og:` tags. Then add the page to `public/sitemap.xml` and to `PAGES` in `scripts/check.mjs`.
+Add a file in `src/pages/`, wrapped in `Base`, with its own `title`, `description` and `schema`. `Base` writes the canonical link and `og:` tags. Then add the page to `public/sitemap.xml`, `public/_redirects` and `PAGES` in `scripts/check.mjs`. The check fails if a built page is missing from `PAGES`.
 
 ## Add or change a screen
 

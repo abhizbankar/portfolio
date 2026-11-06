@@ -72,6 +72,7 @@ src/components/       nav, contact, folders, service sections
 src/styles.css        shared styling, light and night colours, phone rules
 public/               fonts, images, GSAP, tape.js, site.js, sitemap, headers and redirects
 scripts/check.mjs     browser check at seven screen widths
+scripts/csp.mjs       adds the inline script hashes to the CSP after each build
 scripts/screenshots.mjs  retakes everything in Screenshots/, and the link preview
 scripts/share-card.html  the link preview card, share.jpg
 Screenshots/          every screen of the site, for this README
