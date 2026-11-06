@@ -171,45 +171,63 @@
 @keyframes page-in { from { opacity: 0; transform: translateY(10px); } }
 
 /* Self-hosted so the page never waits on another server's stylesheet. */
-@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces.woff2") format("woff2"); font-weight: 700 800; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: "Figtree"; src: url("/fonts/figtree.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
 @font-face { font-family: "Anton"; src: url("/fonts/anton.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
-/* Cut paper: coloured sheets laid over each other, held down with yellow tape. */
+/* Cut paper: bright sheets laid over each other, held down with yellow tape. Navy ink, cobalt accent, lemon tape. He picked Cobalt & lemon on 2026-11-06. */
 :root {
-  --ink: #2a1f3d;
-  --bg: #e4edf3;
-  --sky: #a9d4f5;
-  --butter: #ffd873;
-  --mint: #9fe3c4;
-  --lilac: #cdb8f2;
-  --coral: #ff8f73;
+  --ink: #141c3a;
+  --bg: #ebf0fb;
+  --accent: #2445c9;
+  --on-accent: #fff;
+  --btn-edge: #18308f;
+  --frame: #fff;  /* screenshot and photo borders: always white, like a print */
+  --paper: #fff;  /* cards, notes and frames; text on paper is --art */
+  --tape: rgb(255 210 31 / 0.85);
+  --sky: #8fb5ff;
+  --butter: #f8e061;
+  --mint: #8ee0b8;
+  --lilac: #c0a8ff;
+  --coral: #ff9a8a;
   --gutter: max(clamp(20px, 7vw, 104px), calc((100vw - 1560px) / 2));  /* content stops at 1560px and centres on big screens */
-  --art: #2a1f3d;
+  --art: #141c3a;
   --on-ink: #fff;
-  --dash: rgb(42 31 61 / 0.3);
+  --dash: rgb(20 28 58 / 0.25);
   --s0: #fff;
-  --s1: #a9d4f5;
-  --s4: #cdb8f2;
-  --s5: #ff8f73;
-  --sp: #2a1f3d;
-  --glass: rgb(255 255 255 / 0.72);
-  --glass-line: rgb(255 255 255 / 0.8);
+  --s1: #8fb5ff;
+  --s4: #c0a8ff;
+  --s5: #ff9a8a;
+  --sp: #141c3a;
+  --glass: rgb(235 240 251 / 0.76);
+  --glass-line: rgb(255 255 255 / 0.85);
 }
 
-/* Night keeps the paper idea: the sheets go deep, the service cards stay lit. */
+/* Night: mid navy, not black, so the sheets stay bright and the trim never reads as heavy. The yellow sheet turns teal, because dark yellow reads as brown. */
 :root[data-theme="dark"] {
-  --ink: #f1ecff;
-  --bg: #17132b;
-  --on-ink: #17132b;
-  --dash: rgb(241 236 255 / 0.3);
-  --s0: #211b3d;
-  --s1: #173a5e;
-  --s4: #39296f;
-  --s5: #6e2b20;
-  --sp: #0f0c20;
-  --glass: rgb(23 19 43 / 0.66);
-  --glass-line: rgb(255 255 255 / 0.16);
+  --ink: #f3f5ff;
+  --bg: #233066;
+  --accent: #b4c8ff;
+  --on-accent: #0d1440;
+  --btn-edge: #6f8ae0;
+  --frame: #eef1fb;
+  --paper: #34428a;
+  --tape: rgb(255 210 31 / 0.8);
+  --sky: #3358c8;
+  --butter: #0f6f82;
+  --mint: #1d7a55;
+  --lilac: #5b45c9;
+  --coral: #a63c3c;
+  --art: #f3f5ff;
+  --on-ink: #233066;
+  --dash: rgb(243 245 255 / 0.3);
+  --s0: #2a3675;
+  --s1: #3358c8;
+  --s4: #5b45c9;
+  --s5: #a63c3c;
+  --sp: #1b2556;
+  --glass: rgb(35 48 102 / 0.74);
+  --glass-line: rgb(255 255 255 / 0.14);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -243,7 +261,7 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 2px; 
 /* Nothing selects, so a long press or a swipe on a phone never highlights words. The email and the form fields stay copyable, in the paper's own colour. */
 body { -webkit-user-select: none; user-select: none; }
 .mail, input { -webkit-user-select: text; user-select: text; }
-::selection { color: #2a1f3d; background: var(--butter); }
+::selection { color: var(--art); background: var(--butter); }
 
 main { overflow-x: clip; }
 /* With viewport-fit=cover, a phone turned sideways would put text under its notch. The bottom bars pad themselves with safe-area-inset-bottom. */
@@ -276,7 +294,7 @@ body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
   border: 1px solid var(--glass-line);
   border-radius: 18px;
   background: var(--glass);
-  box-shadow: 0 10px 28px rgb(23 19 43 / 0.16);
+  box-shadow: 0 10px 28px rgb(18 18 20 / 0.16);
   -webkit-backdrop-filter: blur(16px) saturate(170%);
   backdrop-filter: blur(16px) saturate(170%);
   transform: translateX(-50%);
@@ -287,15 +305,15 @@ body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
 
 .brand { display: block; flex: none; padding-block: 2px; color: inherit; text-decoration: none; }
 .logo { display: block; font: 800 1.85rem/1.1 "Fraunces", Georgia, serif; letter-spacing: -0.03em; white-space: nowrap; }
-.logo i { margin-left: 0.02em; font-style: normal; color: var(--coral); }
+.logo i { margin-left: 0.02em; font-style: normal; color: var(--accent); }
 .links { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 30px); font-weight: 700; }
 .links a { padding-block: 10px; text-decoration: none; }
 
 .theme { flex: none; display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 :root:not(.js) .theme { display: none; }
-.track { display: block; width: 62px; height: 34px; padding: 3px; border-radius: 17px; background: rgb(42 31 61 / 0.14); }
+.track { display: block; width: 62px; height: 34px; padding: 3px; border-radius: 17px; background: rgb(24 24 27 / 0.14); }
 :root[data-theme="dark"] .track { background: rgb(241 236 255 / 0.18); }
-.knob { position: relative; display: block; width: 28px; height: 28px; border-radius: 50%; color: #2a1f3d; background: var(--butter); box-shadow: 0 2px 5px rgb(0 0 0 / 0.3); transition: transform 0.25s ease; }
+.knob { position: relative; display: block; width: 28px; height: 28px; border-radius: 50%; color: var(--art); background: var(--butter); box-shadow: 0 2px 5px rgb(0 0 0 / 0.3); transition: transform 0.25s ease; }
 :root[data-theme="dark"] .knob { background: var(--lilac); transform: translateX(28px); }
 .knob svg { position: absolute; inset: 5px; width: 18px; height: 18px; transition: opacity 0.2s; }
 .sun { fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
@@ -312,7 +330,7 @@ body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
   padding-top: 24px;
 }
 
-h1 { font-size: clamp(2.5rem, 5.7vw, 5.5rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.035em; }
+h1 { font-size: clamp(2.5rem, 5.7vw, 5.5rem); font-weight: 600; line-height: 0.98; letter-spacing: -0.035em; }
 
 .lede { max-width: 30em; margin-top: 22px; font-size: clamp(1.15rem, 1.6vw, 1.35rem); }
 
@@ -321,15 +339,15 @@ h1 { font-size: clamp(2.5rem, 5.7vw, 5.5rem); font-weight: 800; line-height: 0.9
 
 /* Real product screens dropped onto two paper circles, with what they actually do pinned on top. */
 .scene { position: relative; width: 100%; max-width: 640px; aspect-ratio: 1; justify-self: end; }
-.disc { position: absolute; border-radius: 50%; box-shadow: 0 10px 18px rgb(42 31 61 / 0.2); }
+.disc { position: absolute; border-radius: 50%; box-shadow: 0 10px 18px rgb(24 24 27 / 0.2); }
 .d1 { inset: 0; background: var(--butter); }
 .d2 { inset: 17% 17% 17% 17%; background: var(--coral); }
-.piece { position: absolute; height: auto; box-shadow: 0 8px 16px rgb(42 31 61 / 0.3); }
-img.piece { border: 4px solid #fff; border-radius: 10px; }
+.piece { position: absolute; height: auto; box-shadow: 0 8px 16px rgb(24 24 27 / 0.3); }
+img.piece { border: 4px solid var(--frame); border-radius: 10px; }
 .p-main { z-index: 1; left: 5%; top: 24%; width: 90%; transform: rotate(-2deg); }
 .p-top { right: 2%; top: 5%; width: 52%; transform: rotate(5deg); }
 .p-low { z-index: 2; left: 1%; bottom: 7%; width: 54%; transform: rotate(4deg); }
-.chip { z-index: 3; padding: 0.35em 0.75em; border-radius: 4px; color: var(--art); background: #fff; font-size: clamp(0.72rem, 1.05vw, 0.95rem); font-weight: 700; white-space: nowrap; }
+.chip { z-index: 3; padding: 0.35em 0.75em; border-radius: 4px; color: var(--art); background: var(--paper); font-size: clamp(0.72rem, 1.05vw, 0.95rem); font-weight: 700; white-space: nowrap; }
 .c1 { left: 3%; top: 14%; transform: rotate(-3deg); }
 .c2 { right: 1%; top: 50%; background: var(--mint); transform: rotate(3deg); }
 .c3 { right: 5%; bottom: 13%; background: var(--sky); transform: rotate(-2deg); }
@@ -338,9 +356,9 @@ img.piece { border: 4px solid #fff; border-radius: 10px; }
   display: inline-block;
   padding: 14px 24px;
   border-radius: 12px;
-  color: var(--on-ink);
-  background: var(--ink);
-  box-shadow: 0 5px 0 #6c5a8e;
+  color: var(--on-accent);
+  background: var(--accent);
+  box-shadow: 0 5px 0 var(--btn-edge);
   font-weight: 700;
   text-decoration: none;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -356,7 +374,7 @@ img.piece { border: 4px solid #fff; border-radius: 10px; }
   align-items: center;
   margin-top: -26px;
   padding: clamp(52px, 7vw, 92px) var(--gutter);
-  box-shadow: 0 -10px 22px rgb(42 31 61 / 0.16);
+  box-shadow: 0 -10px 22px rgb(24 24 27 / 0.16);
 }
 .s0 { display: block; background: var(--s0); transform: rotate(0.4deg) scale(1.02); }
 .s1 { background: var(--s1); transform: rotate(-0.7deg) scale(1.02); }
@@ -372,7 +390,7 @@ img.piece { border: 4px solid #fff; border-radius: 10px; }
   padding: 30px clamp(18px, 1.8vw, 26px) 26px;
   border-radius: 4px;
   color: var(--art);
-  box-shadow: 0 2px 0 rgb(42 31 61 / 0.14), 0 14px 24px rgb(42 31 61 / 0.18);
+  box-shadow: 0 2px 0 rgb(24 24 27 / 0.14), 0 14px 24px rgb(24 24 27 / 0.18);
   transition: box-shadow 0.2s ease;
 }
 .card::before, .trail::before {
@@ -383,7 +401,7 @@ img.piece { border: 4px solid #fff; border-radius: 10px; }
   width: 92px;
   height: 26px;
   margin-left: -46px;
-  background: #ffd21f;
+  background: var(--tape);
   box-shadow: 0 2px 4px rgb(0 0 0 / 0.2);
   opacity: 0.92;
   transform: rotate(2deg);
@@ -393,25 +411,25 @@ img.piece { border: 4px solid #fff; border-radius: 10px; }
 .c-web { background: var(--lilac); transform: rotate(-0.9deg); }
 .c-app { background: var(--butter); transform: rotate(1.7deg) translateY(22px); }
 /* A small real-world example of each service, on white so nothing reads as a black icon. */
-.eg { display: flex; flex-direction: column; gap: 8px; min-height: 178px; margin-bottom: 18px; padding: 12px; border-radius: 6px; background: #fff; box-shadow: 0 2px 5px rgb(42 31 61 / 0.14); font-size: 0.9rem; line-height: 1.3; }
+.eg { display: flex; flex-direction: column; gap: 8px; min-height: 178px; margin-bottom: 18px; padding: 12px; border-radius: 6px; background: var(--paper); box-shadow: 0 2px 5px rgb(24 24 27 / 0.14); font-size: 0.9rem; line-height: 1.3; }
 .eg-tag { font-size: 0.8rem; font-weight: 700; opacity: 0.7; }
 .flow, .jobs-list { display: grid; flex: 1; align-content: space-evenly; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.flow li, .jobs-list li { padding: 7px 9px; border-radius: 5px; background: #fff0ea; font-weight: 600; }
-.jobs-list li { display: flex; justify-content: space-between; gap: 8px; background: #fff6dc; }
+.flow li, .jobs-list li { padding: 7px 9px; border-radius: 5px; background: var(--sky); font-weight: 600; }
+.jobs-list li { display: flex; justify-content: space-between; gap: 8px; background: var(--butter); }
 .msg { max-width: 88%; padding: 8px 11px; border-radius: 12px; font-weight: 600; }
-.them { align-self: flex-end; background: #ece6fa; }
-.bot { background: #d3f3e4; }
-.mini { display: grid; flex: 1; align-content: start; justify-items: start; gap: 6px; padding: 8px; border-radius: 5px; background: #f1ebfd; }
-.mini .url { justify-self: stretch; padding: 2px 8px; border-radius: 9px; background: #fff; font-size: 0.75rem; }
+.them { align-self: flex-end; background: var(--lilac); }
+.bot { background: var(--mint); }
+.mini { display: grid; flex: 1; align-content: start; justify-items: start; gap: 6px; padding: 8px; border-radius: 5px; background: var(--lilac); }
+.mini .url { justify-self: stretch; padding: 2px 8px; border-radius: 9px; background: var(--paper); font-size: 0.75rem; }
 .mini strong { font-family: "Fraunces", Georgia, serif; font-size: 1.02rem; line-height: 1.15; }
-.order { padding: 3px 10px; border-radius: 5px; color: #fff; background: #d8362b; font-size: 0.78rem; font-weight: 700; }
+.order { padding: 3px 10px; border-radius: 5px; color: var(--on-accent); background: var(--accent); font-size: 0.78rem; font-weight: 700; }
 .menu { font-size: 1.05rem; letter-spacing: 0.2em; }
 .card h3 { margin-bottom: 6px; font-size: clamp(1.4rem, 2vw, 2.1rem); }
 .s0 { padding-bottom: clamp(76px, 9vw, 116px); }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   /* Only the shadow changes: moving or straightening a tilted card redraws its text and makes it look blurry. */
-  .card:hover { z-index: 1; box-shadow: 0 4px 0 rgb(42 31 61 / 0.16), 0 22px 36px rgb(42 31 61 / 0.3); }
+  .card:hover { z-index: 1; box-shadow: 0 4px 0 rgb(24 24 27 / 0.16), 0 22px 36px rgb(24 24 27 / 0.3); }
 }
 
 
@@ -434,10 +452,10 @@ img.piece { border: 4px solid #fff; border-radius: 10px; }
   margin-bottom: 12px;
   border-radius: 50%;
   color: var(--art);
-  background: #fff;
-  box-shadow: 0 2px 4px rgb(42 31 61 / 0.2);
+  background: var(--paper);
+  box-shadow: 0 2px 4px rgb(24 24 27 / 0.2);
   font-size: 1.3rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 /* No tape: each note has its top corner folded down, like a used notepad page. */
 .steps li::after { content: ""; position: absolute; top: 0; right: 0; width: 31px; height: 31px; border-bottom-left-radius: 4px; background: linear-gradient(45deg, color-mix(in srgb, var(--c, var(--butter)) 70%, #000) 50%, transparent 0); }
@@ -446,7 +464,7 @@ img.piece { border: 4px solid #fff; border-radius: 10px; }
 
 h1, h2 { text-wrap: balance; }
 
-h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03; letter-spacing: -0.025em; }
+h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 600; line-height: 1.03; letter-spacing: -0.025em; }
 
 .d { margin-top: 12px; font-size: 1.15rem; }
 
@@ -468,10 +486,10 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
 .tabs { display: flex; gap: 6px; }
 .tabs a { display: block; padding: 14px clamp(14px, 2.6vw, 34px) 22px; border-radius: 12px 12px 0 0; color: var(--art); background: var(--folder); font: 800 clamp(1.05rem, 1.7vw, 1.3rem)/1.2 "Fraunces", Georgia, serif; text-align: center; text-decoration: none; opacity: 0.86; transform: translateY(10px); transition: transform 0.2s, opacity 0.2s; }
 .tabs a[aria-current="page"] { opacity: 1; transform: none; }
-.file { position: relative; margin: -8px 0 40px; padding: clamp(22px, 4vw, 52px); border-radius: 0 10px 10px 10px; color: var(--art); background: var(--folder); box-shadow: 0 14px 28px rgb(42 31 61 / 0.2); --ink: var(--art); --on-ink: #fff; --dash: rgb(42 31 61 / 0.3); }
+.file { position: relative; margin: -8px 0 40px; padding: clamp(22px, 4vw, 52px); border-radius: 0 10px 10px 10px; color: var(--art); background: var(--folder); box-shadow: 0 14px 28px rgb(24 24 27 / 0.2); --ink: var(--art); }
 .file-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.gallery img { width: 100%; height: auto; aspect-ratio: auto 8 / 5; border: 6px solid #fff; border-radius: 14px; box-shadow: 0 8px 16px rgb(42 31 61 / 0.22); }
+.gallery img { width: 100%; height: auto; aspect-ratio: auto 8 / 5; border: 6px solid var(--frame); border-radius: 14px; box-shadow: 0 8px 16px rgb(24 24 27 / 0.22); }
 .gallery figcaption, .caption { margin-top: 10px; font-size: 1rem; font-weight: 600; }
 .caption { text-align: center; }
 .viewer { display: block; }
@@ -482,34 +500,34 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
 .screen-cap { font-size: 1.05rem; font-weight: 700; }
 .picks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .picks button { min-height: 44px; padding: 8px 16px; border: 2px solid var(--art); border-radius: 10px; color: var(--art); background: none; font: 700 1rem/1.2 "Figtree", "Segoe UI", sans-serif; cursor: pointer; }
-.picks button[aria-pressed="true"] { color: #fff; background: var(--art); }
+.picks button[aria-pressed="true"] { color: var(--on-ink); background: var(--art); }
 /* Two slips of paper: the dark one is the problem, and the white one laid over it is the fix. */
 .story { display: grid; margin-top: 18px; }
-.note { position: relative; padding: 16px 20px 18px; border-radius: 3px; box-shadow: 0 6px 12px rgb(42 31 61 / 0.2); }
-.note.problem { color: #fff; background: #2a1f3d; transform: rotate(-0.7deg); }
-.note.helps { z-index: 1; margin: -6px 0 0 18px; color: #2a1f3d; background: #fff; transform: rotate(0.5deg); }
-.note.helps::before { content: ""; position: absolute; top: -9px; left: 50%; width: 76px; height: 20px; background: rgb(255 210 31 / 0.85); box-shadow: 0 1px 2px rgb(42 31 61 / 0.2); transform: translateX(-50%) rotate(-2deg); }
-.note h2, .note h3 { display: inline-block; margin: 0 0 8px; padding: 2px 10px; border-radius: 2px; color: #2a1f3d; font-size: 1.02rem; line-height: 1.55; letter-spacing: 0; transform: rotate(-1.2deg); }
-.note.problem :is(h2, h3) { background: #ff8f73; }
-.note.helps :is(h2, h3) { background: #9fe3c4; }
+.note { position: relative; padding: 16px 20px 18px; border-radius: 3px; box-shadow: 0 6px 12px rgb(24 24 27 / 0.2); }
+.note.problem { color: var(--on-ink); background: var(--art); transform: rotate(-0.7deg); }
+.note.helps { z-index: 1; margin: -6px 0 0 18px; color: var(--art); background: var(--paper); transform: rotate(0.5deg); }
+.note.helps::before { content: ""; position: absolute; top: -9px; left: 50%; width: 76px; height: 20px; background: var(--tape); box-shadow: 0 1px 2px rgb(24 24 27 / 0.2); transform: translateX(-50%) rotate(-2deg); }
+.note h2, .note h3 { display: inline-block; margin: 0 0 8px; padding: 2px 10px; border-radius: 2px; color: var(--art); font-size: 1.02rem; line-height: 1.55; letter-spacing: 0; transform: rotate(-1.2deg); }
+.note.problem :is(h2, h3) { background: var(--coral); }
+.note.helps :is(h2, h3) { background: var(--mint); }
 .note p { font-size: 1.02rem; line-height: 1.45; }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin: 30px 0 0; padding: 0; list-style: none; }
-.stats li { padding: 14px 16px; border-radius: 3px; background: #fff; box-shadow: 0 6px 12px rgb(42 31 61 / 0.16); line-height: 1.3; transform: rotate(-0.8deg); }
+.stats li { padding: 14px 16px; border-radius: 3px; background: var(--paper); box-shadow: 0 6px 12px rgb(24 24 27 / 0.16); line-height: 1.3; transform: rotate(-0.8deg); }
 .stats li:nth-child(even) { transform: rotate(0.8deg); }
-.stats strong { display: block; font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 800; line-height: 1.1; }
+.stats strong { display: block; font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 600; line-height: 1.1; }
 /* Drawn to scale from the figure beside it, so keep the width in step with the text. */
-.meter { display: block; margin-top: 10px; border-radius: 2px; background: #e7e3ef; }
-.meter i { display: block; width: var(--w); height: 8px; border-radius: 2px; background: #2a1f3d; }
+.meter { display: block; margin-top: 10px; border-radius: 2px; background: var(--line, #e4e4e7); }
+.meter i { display: block; width: var(--w); height: 8px; border-radius: 2px; background: var(--art); }
 .count { display: flex; gap: 5px; margin-top: 10px; }
-.count i { width: 18px; height: 18px; border-radius: 2px; background: #9fe3c4; box-shadow: 0 1px 2px rgb(42 31 61 / 0.3); }
+.count i { width: 18px; height: 18px; border-radius: 2px; background: var(--mint); box-shadow: 0 1px 2px rgb(24 24 27 / 0.3); }
 .count i:nth-child(even) { transform: rotate(5deg); }
 .perks-head { margin: 34px 0 14px; font-size: clamp(1.5rem, 2.4vw, 2rem); }
 .perks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
-.perks > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-content: start; gap: 2px 12px; padding: 14px; border-radius: 8px; background: rgb(255 255 255 / 0.55); }
-.perks span { grid-row: span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; font-size: 1.3rem; box-shadow: 0 2px 5px rgb(42 31 61 / 0.14); }
+.perks > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-content: start; gap: 2px 12px; padding: 14px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); background: color-mix(in srgb, var(--paper) 70%, var(--sky)); box-shadow: 0 6px 14px rgb(0 0 0 / 0.12); }
+.perks span { grid-row: span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--paper); font-size: 1.3rem; box-shadow: 0 2px 5px rgb(24 24 27 / 0.14); }
 .perks h3 { margin: 0; font-family: "Fraunces", Georgia, serif; font-size: 1.1rem; line-height: 1.25; }
 .perks p { font-size: 0.97rem; line-height: 1.4; }
-.ships { margin-top: 18px; padding: clamp(18px, 2.4vw, 28px); border-radius: 8px; color: #fff; background: var(--art); }
+.ships { margin-top: 18px; padding: clamp(18px, 2.4vw, 28px); border-radius: 8px; color: var(--on-ink); background: var(--art); }
 .ships h2 { margin: 0 0 6px; font-size: 1.35rem; }
 .more a:not(.case), .elsewhere a, .mail a { display: inline-block; padding-block: 11px; }
 
@@ -517,14 +535,14 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
 .sheet figure { position: relative; transform: rotate(1.4deg); }
 /* Product screens open full screen on a tap. The page stays still behind, and the phone's own pinch zooms the screen. */
 .zoom { display: block; cursor: zoom-in; }
-.big { inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 16px; border: 0; background: #17132b; }
+.big { inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 16px; border: 0; background: #121214; }
 .big[open] { display: grid; place-items: center; }
 .big picture { display: contents; }
 .big img { width: auto; max-width: min(100%, 1440px); height: auto; max-height: 100%; border-radius: 6px; }
 .big button { position: fixed; top: 12px; right: 12px; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; color: var(--art); background: var(--butter); cursor: pointer; }
 .big svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
 :root:has(.big[open]) { overflow: hidden; }
-.sheet figure img { border: 8px solid #fff; box-shadow: 0 14px 28px rgb(42 31 61 / 0.28); }
+.sheet figure img { border: 8px solid var(--frame); box-shadow: 0 14px 28px rgb(24 24 27 / 0.28); }
 .sheet figure::before {
   content: "";
   position: absolute;
@@ -534,7 +552,7 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
   width: 120px;
   height: 30px;
   margin-left: -60px;
-  background: #ffd21f;
+  background: var(--tape);
   box-shadow: 0 2px 4px rgb(0 0 0 / 0.2);
   opacity: 0.92;
   transform: rotate(-3deg);
@@ -544,10 +562,10 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
   justify-self: center;
   width: min(100%, 260px);
   aspect-ratio: 4 / 5;
-  border: 10px solid #fff;
+  border: 10px solid var(--frame);
   border-bottom-width: 44px;
-  background: #e9e0fa;
-  box-shadow: 0 14px 28px rgb(42 31 61 / 0.28);
+  background: var(--lilac);
+  box-shadow: 0 14px 28px rgb(24 24 27 / 0.28);
 }
 .sheet .photo img { width: 100%; height: 100%; object-fit: cover; border: 0; box-shadow: none; }
 
@@ -564,7 +582,7 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
   border-radius: 50%;
   color: var(--art);
   background: var(--butter);
-  box-shadow: 0 2px 0 rgb(42 31 61 / 0.2), 0 8px 16px rgb(23 19 43 / 0.32);
+  box-shadow: 0 2px 0 rgb(24 24 27 / 0.2), 0 8px 16px rgb(18 18 20 / 0.32);
   opacity: 0;
   visibility: hidden;
   transform: rotate(-6deg) translateY(10px);
@@ -574,21 +592,21 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
 .up svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 @media (hover: hover) {
   .links a:hover { text-decoration: underline; }
-  .btn:hover { transform: translateY(2px); box-shadow: 0 3px 0 #6c5a8e; }
+  .btn:hover { transform: translateY(2px); box-shadow: 0 3px 0 var(--btn-edge); }
   .btn.wa:hover { box-shadow: 0 3px 0 #128c7e; }
   .case:hover { color: var(--on-ink); background: var(--ink); border-color: var(--ink); }
   .up:hover { background: var(--mint); }
 }
 
-/* Torn paper scraps: the one loud moment on the page, and the range he wants people to notice. */
-.ransom { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; filter: drop-shadow(0 4px 5px rgb(42 31 61 / 0.28)); }
+/* Torn paper scraps: the range he wants people to notice, with the last word in the accent colour. */
+.ransom { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; filter: drop-shadow(0 4px 5px rgb(24 24 27 / 0.28)); }
 .s0-head .ransom { font-size: clamp(1.2rem, 2.2vw, 1.8rem); font-weight: 700; }
 .ransom span { padding: 3px 12px; color: var(--art); background: var(--butter); clip-path: polygon(2% 8%, 34% 0, 67% 7%, 100% 2%, 97% 93%, 62% 100%, 28% 92%, 0 98%); transform: rotate(-3deg); }
 .ransom span:nth-child(2) { background: var(--mint); transform: rotate(2.5deg) translateY(4px); }
-.ransom .big { padding: 6px 18px; color: #fff; background: #d8362b; font-family: "Anton", sans-serif; font-size: clamp(2.2rem, 6vw, 4.6rem); font-weight: 400; line-height: 1.05; letter-spacing: 0.02em; text-transform: uppercase; transform: rotate(-2.5deg); }
+.ransom .big { padding: 4px 18px 8px; color: var(--on-accent); background: var(--accent); font-family: "Fraunces", Georgia, serif; font-size: clamp(2.2rem, 6vw, 4.6rem); font-weight: 600; font-variation-settings: "SOFT" 100; line-height: 1.05; letter-spacing: -0.02em; border-radius: 6px; }
 .also { margin-top: clamp(64px, 8vw, 96px); }
 /* Pinking-shear strips. Each one grows so every row ends flush with the cards below. The shadow sits on the list because clip-path cuts it off an item. */
-.scraps { --pinked: polygon(7px 0, calc(100% - 7px) 0, 100% 8.33%, calc(100% - 7px) 16.67%, 100% 25.00%, calc(100% - 7px) 33.33%, 100% 41.67%, calc(100% - 7px) 50.00%, 100% 58.33%, calc(100% - 7px) 66.67%, 100% 75.00%, calc(100% - 7px) 83.33%, 100% 91.67%, calc(100% - 7px) 100%, 7px 100%, 0 91.67%, 7px 83.33%, 0 75.00%, 7px 66.67%, 0 58.33%, 7px 50.00%, 0 41.67%, 7px 33.33%, 0 25.00%, 7px 16.67%, 0 8.33%); display: flex; flex-wrap: wrap; gap: 12px 8px; margin: 22px 0; padding: 0; list-style: none; filter: drop-shadow(0 3px 3px rgb(42 31 61 / 0.24)); }
+.scraps { --pinked: polygon(7px 0, calc(100% - 7px) 0, 100% 8.33%, calc(100% - 7px) 16.67%, 100% 25.00%, calc(100% - 7px) 33.33%, 100% 41.67%, calc(100% - 7px) 50.00%, 100% 58.33%, calc(100% - 7px) 66.67%, 100% 75.00%, calc(100% - 7px) 83.33%, 100% 91.67%, calc(100% - 7px) 100%, 7px 100%, 0 91.67%, 7px 83.33%, 0 75.00%, 7px 66.67%, 0 58.33%, 7px 50.00%, 0 41.67%, 7px 33.33%, 0 25.00%, 7px 16.67%, 0 8.33%); display: flex; flex-wrap: wrap; gap: 12px 8px; margin: 22px 0; padding: 0; list-style: none; filter: drop-shadow(0 3px 3px rgb(24 24 27 / 0.24)); }
 .scraps li { flex: 1 1 auto; padding: 9px 24px; color: var(--art); font-weight: 700; text-align: center; background: var(--sky); clip-path: var(--pinked); transform: rotate(-0.8deg); }
 .scraps li:nth-child(5n+2) { background: var(--coral); transform: rotate(0.7deg); }
 .scraps li:nth-child(5n+3) { background: var(--butter); transform: rotate(-0.4deg); }
@@ -604,7 +622,7 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
 .j2 { --folder: var(--mint); }
 .j3 { --folder: var(--lilac); }
 .papers { position: relative; margin-inline: 5%; }
-.papers img { display: block; width: 100%; height: auto; border: 5px solid #fff; border-radius: 10px; box-shadow: 0 6px 14px rgb(42 31 61 / 0.25); transition: transform 0.3s ease; }
+.papers img { display: block; width: 100%; height: auto; border: 5px solid var(--frame); border-radius: 10px; box-shadow: 0 6px 14px rgb(24 24 27 / 0.25); transition: transform 0.3s ease; }
 .papers .back { position: absolute; inset: 0; transform: rotate(3deg) translate(3%, -5%); }
 .papers .front { position: relative; transform: rotate(-1deg); }
 .flap {
@@ -617,20 +635,20 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
   border-radius: 0 8px 8px 8px;
   color: var(--art);
   background: var(--folder);
-  box-shadow: 0 -4px 10px rgb(42 31 61 / 0.16), 0 14px 24px rgb(42 31 61 / 0.18);
+  box-shadow: 0 -4px 10px rgb(24 24 27 / 0.16), 0 14px 24px rgb(24 24 27 / 0.18);
   --ink: var(--art);
-  --on-ink: #fff;
-  --dash: rgb(42 31 61 / 0.3);
+  --on-ink: var(--paper);
+  --dash: rgb(24 24 27 / 0.3);
 }
 .flap::before { content: ""; position: absolute; top: -24px; left: 0; width: 42%; height: 25px; border-radius: 10px 10px 0 0; background: var(--folder); }
-.flap h3 { margin: 0 0 6px; font-size: clamp(1.45rem, 2vw, 1.9rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+.flap h3 { margin: 0 0 6px; font-size: clamp(1.45rem, 2vw, 1.9rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
 .flap .d { font-size: 1rem; }
 .flap .fl { font-size: 0.95rem; }
 .swipe, .swipe-bar, .pager, .stop { display: none; }
 /* A thin line with a pill handle in the colour of the folder in front. The handle shows the two ways it moves. */
 .swipe-bar { position: relative; width: 148px; height: 3px; margin: 10px auto; border-radius: 2px; background: color-mix(in srgb, var(--ink) 22%, transparent); cursor: grab; touch-action: none; }
 .swipe-bar::before { content: ""; position: absolute; inset: -21px -14px; }  /* a 44px target for a 3px line */
-.swipe-bar::after { content: ""; position: absolute; top: -11px; left: calc(var(--p, 0) * (100% - 40px)); width: 40px; height: 24px; border-radius: 12px; background: var(--butter) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1f3d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6-5 6 5 6M15 6l5 6-5 6'/%3E%3C/svg%3E") center / 18px no-repeat; box-shadow: 0 2px 6px rgb(23 19 43 / 0.32); transition: background-color 0.15s; }
+.swipe-bar::after { content: ""; position: absolute; top: -11px; left: calc(var(--p, 0) * (100% - 40px)); width: 40px; height: 24px; border-radius: 12px; background: var(--butter) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1f3d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6-5 6 5 6M15 6l5 6-5 6'/%3E%3C/svg%3E") center / 18px no-repeat; box-shadow: 0 2px 6px rgb(18 18 20 / 0.32); transition: background-color 0.15s; }
 .swipe-bar[data-at="1"]::after { background-color: var(--mint); }
 .swipe-bar[data-at="2"]::after { background-color: var(--lilac); }
 /* The bottom margin and reversed wrap keep each case study button on the same line, even if Check live wraps. */
@@ -656,8 +674,14 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
   @supports (animation-timeline: view()) {
     .job > * { animation: float linear both; }
     .jobs > .job > * { animation-timeline: view(inline); }
+    /* Phones can't hover, so the folder in the middle shows its papers the way a hover does on desktop. */
+    .job .front { animation: pop-front linear both; }
+    .job .back { animation: pop-back linear both; }
+    .jobs > .job .front, .jobs > .job .back { animation-timeline: view(inline); }  /* kept apart, like the float above, so the minifier can't fold it into the shorthand */
   }
 }
+@keyframes pop-front { from, to { transform: rotate(-1deg); } 40%, 60% { transform: rotate(-1deg) translateY(-22px); } }
+@keyframes pop-back { from, to { transform: rotate(3deg) translate(3%, -5%); } 40%, 60% { transform: rotate(4deg) translate(5%, -9%); } }
 /* Full and level through the middle stretch, so on tablets, where two folders fit, both stay bright. Only folders peeking in at an edge wait low. */
 /* No fade: a faded folder read as stuck or disabled. */
 @keyframes float {
@@ -672,7 +696,7 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
 
 /* Treasure trail: a small map pinned to the sheet. The path swings between 10% and 18%, so the text clears it. */
 .trail { justify-self: center; width: min(100%, 540px); padding: 22px 0; background: var(--butter); transform: rotate(-0.8deg); }
-.trail::before { background: #fff; }
+.trail::before { background: var(--paper); }
 .trail-line { position: absolute; top: 22px; left: 0; width: 100%; height: calc(100% - 44px); overflow: visible; }
 .trail-line path { fill: none; stroke: var(--art); stroke-width: 2.5; stroke-dasharray: 2 8; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: 0.6; }
 .trail ol { position: relative; display: grid; grid-auto-rows: 1fr; margin: 0; padding: 0; list-style: none; counter-reset: stop; }
@@ -688,23 +712,23 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
   height: 34px;
   margin: -17px 0 0 -17px;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 3px 6px rgb(23 19 43 / 0.28);
+  background: var(--paper);
+  box-shadow: 0 3px 6px rgb(18 18 20 / 0.28);
   font-size: 0.9rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 .trail li:nth-child(even)::before { left: 18%; background: var(--mint); }
 /* The last stop is an empty slot on the map, waiting for the visitor's project, with a button to start it. */
-.trail li.x::before { content: "+"; width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 3px dashed var(--art); color: var(--art); background: rgb(255 255 255 / 0.55); box-shadow: none; font-size: 1.35rem; }
+.trail li.x::before { content: "+"; width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 3px dashed var(--art); color: var(--art); background: color-mix(in srgb, var(--paper) 55%, transparent); box-shadow: none; font-size: 1.35rem; }
 .trail span { font-size: 0.85rem; font-weight: 700; line-height: 1.2; opacity: 0.75; }
 .trail h3 { margin: 0; font-size: 1.05rem; line-height: 1.2; letter-spacing: -0.01em; }
 .trail p { margin-top: 2px; font-size: 0.9rem; line-height: 1.35; }
-.trail .x a { display: inline-flex; align-items: center; min-height: 40px; margin-top: 6px; padding: 0 14px; border-radius: 999px; color: #fff; background: var(--art); font-size: 0.9rem; font-weight: 700; text-decoration: none; }
+.trail .x a { display: inline-flex; align-items: center; min-height: 40px; margin-top: 6px; padding: 0 14px; border-radius: 999px; color: var(--on-ink); background: var(--art); font-size: 0.9rem; font-weight: 700; text-decoration: none; }
 
 .tape-zone {
   margin-top: -26px;
-  background: #0e1024;
-  box-shadow: 0 -10px 22px rgb(42 31 61 / 0.16);
+  background: var(--sp);
+  box-shadow: 0 -10px 22px rgb(24 24 27 / 0.16);
   transform: rotate(-0.3deg) scale(1.02);
 }
 
@@ -876,13 +900,12 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.03;
   .hero { min-height: 0; }
 }
 
-/* Headings use Fraunces with its soft, wonky cut (built into the font file), so the letters look cut from the same paper as the sheets. */
-h1, h2, h3, .stats strong, .ransom span:not(.big), .steps li::before, .trail li::before { font-family: "Fraunces", Georgia, serif; }
+/* Headings use Fraunces at 600 with its soft axis turned up, so the letters look rounded, like paper cut with scissors. */
+h1, h2, h3, .stats strong, .ransom span:not(.big), .steps li::before, .trail li::before, .receipt .total strong { font-family: "Fraunces", Georgia, serif; font-variation-settings: "SOFT" 100; }
 h1, h2, h3, .stats strong { letter-spacing: -0.015em; }
 
 /* Service pages. Everything below reuses the sheets, notes, steps and folders above. */
-:root { --sb: #ffd873; --sm: #9fe3c4; }
-:root[data-theme="dark"] { --sb: #5a4312; --sm: #14503f; }
+:root { --sb: var(--butter); --sm: var(--mint); }
 .sb { display: block; background: var(--sb); transform: rotate(0.4deg) scale(1.02); }
 .sm { display: block; background: var(--sm); transform: rotate(-0.5deg) scale(1.02); }
 .s1.plain, .s4.plain { display: block; }
@@ -904,7 +927,7 @@ h1, h2, h3, .stats strong { letter-spacing: -0.015em; }
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
 .sheet .sub { max-width: 34em; margin-top: 12px; font-size: 1.15rem; }
 .sheet > .perks, .sheet > .story, .sheet > .stats { margin-top: 28px; }
-.sheet .perks > li { color: var(--art); background: #fff; box-shadow: 0 2px 5px rgb(42 31 61 / 0.14); }
+.sheet .perks > li { color: var(--art); background: var(--paper); box-shadow: 0 2px 5px rgb(24 24 27 / 0.14); }
 .sheet .stats li { color: var(--art); }
 .sheet .fl { font-size: 1.1rem; }
 .sheet .fl li { padding-block: 9px; }
@@ -917,37 +940,35 @@ h1, h2, h3, .stats strong { letter-spacing: -0.015em; }
 .calc { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 56px); align-items: center; margin-top: 28px; }
 .fields { display: grid; gap: 14px; }
 .fields label { display: grid; grid-template-columns: minmax(0, 1fr) 118px; align-items: center; gap: 14px; font-size: 1.1rem; font-weight: 700; }
-.fields input { width: 100%; min-height: 56px; padding: 6px 12px; border: 3px solid var(--art); border-radius: 6px; color: var(--art); background: #fff; font: 800 1.5rem/1 "Fraunces", Georgia, serif; text-align: center; }
+.fields input { width: 100%; min-height: 56px; padding: 6px 12px; border: 3px solid var(--art); border-radius: 6px; color: var(--art); background: var(--paper); font: 800 1.5rem/1 "Fraunces", Georgia, serif; text-align: center; }
 .fields input:focus-visible { outline-offset: 2px; }
-.receipt { --teeth: polygon(0 0, 100% 0, 100% 100%, 95% 97.5%, 90% 100%, 85% 97.5%, 80% 100%, 75% 97.5%, 70% 100%, 65% 97.5%, 60% 100%, 55% 97.5%, 50% 100%, 45% 97.5%, 40% 100%, 35% 97.5%, 30% 100%, 25% 97.5%, 20% 100%, 15% 97.5%, 10% 100%, 5% 97.5%, 0 100%); justify-self: center; width: min(100%, 360px); filter: drop-shadow(0 8px 10px rgb(42 31 61 / 0.25)); transform: rotate(1.4deg); }
-.receipt > div { padding: 24px 24px 38px; color: var(--art); background: #fff; clip-path: var(--teeth); font-variant-numeric: tabular-nums; }
-.receipt h3 { margin: 0 0 12px; padding-bottom: 10px; border-bottom: 2px dashed rgb(42 31 61 / 0.3); font-size: 1.15rem; }
+.receipt { --teeth: polygon(0 0, 100% 0, 100% 100%, 95% 97.5%, 90% 100%, 85% 97.5%, 80% 100%, 75% 97.5%, 70% 100%, 65% 97.5%, 60% 100%, 55% 97.5%, 50% 100%, 45% 97.5%, 40% 100%, 35% 97.5%, 30% 100%, 25% 97.5%, 20% 100%, 15% 97.5%, 10% 100%, 5% 97.5%, 0 100%); justify-self: center; width: min(100%, 360px); filter: drop-shadow(0 8px 10px rgb(24 24 27 / 0.25)); transform: rotate(1.4deg); }
+.receipt > div { padding: 24px 24px 38px; color: var(--art); background: var(--paper); clip-path: var(--teeth); font-variant-numeric: tabular-nums; }
+.receipt h3 { margin: 0 0 12px; padding-bottom: 10px; border-bottom: 2px dashed rgb(24 24 27 / 0.3); font-size: 1.15rem; }
 .receipt dl { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; margin: 0; }
 .receipt dd { margin: 0; font-weight: 700; }
-.receipt .total { margin-top: 14px; padding-top: 12px; border-top: 2px dashed rgb(42 31 61 / 0.3); }
-.receipt .total strong { display: block; font-family: "Fraunces", Georgia, serif; font-size: clamp(2.6rem, 6vw, 3.6rem); font-weight: 800; line-height: 1; overflow-wrap: anywhere; }
+.receipt .total { margin-top: 14px; padding-top: 12px; border-top: 2px dashed rgb(24 24 27 / 0.3); }
+.receipt .total strong { display: block; font-family: "Fraunces", Georgia, serif; font-size: clamp(2.6rem, 6vw, 3.6rem); font-weight: 600; line-height: 1; overflow-wrap: anywhere; }
 .receipt .total span { font-weight: 700; }
 
 /* Questions on slips of paper, answered on a taped note. */
 .quiz { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 56px); align-items: center; margin-top: 28px; }
-.quiz form { display: grid; gap: 20px; }
 .quiz fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .quiz legend { padding: 0; margin-bottom: 8px; font-size: 1.1rem; font-weight: 700; }
 .opts { display: flex; flex-wrap: wrap; gap: 8px; }
 .opts label { position: relative; cursor: pointer; }
 .opts input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
 .opts span { display: grid; place-items: center; min-height: 44px; padding: 8px 16px; border: 2px solid var(--ink); border-radius: 10px; font-weight: 700; }
-.opts input:checked + span { color: #2a1f3d; border-color: #2a1f3d; background: var(--butter); }
+.opts input:checked + span { color: var(--art); border-color: var(--art); background: var(--butter); }
 .opts input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
-.answer { position: relative; padding: 26px 24px 24px; border-radius: 3px; color: var(--art); background: #fff; box-shadow: 0 10px 18px rgb(42 31 61 / 0.22); transform: rotate(1deg); }
-.answer::before { content: ""; position: absolute; top: -12px; left: 50%; width: 92px; height: 24px; margin-left: -46px; background: #ffd21f; box-shadow: 0 2px 4px rgb(0 0 0 / 0.2); opacity: 0.92; transform: rotate(-2deg); }
+.answer { position: relative; padding: 26px 24px 24px; border-radius: 3px; color: var(--art); background: var(--paper); box-shadow: 0 10px 18px rgb(24 24 27 / 0.22); transform: rotate(1deg); }
+.answer::before { content: ""; position: absolute; top: -12px; left: 50%; width: 92px; height: 24px; margin-left: -46px; background: var(--tape); box-shadow: 0 2px 4px rgb(0 0 0 / 0.2); opacity: 0.92; transform: rotate(-2deg); }
 .answer span { font-weight: 700; }
-.answer strong { display: block; margin: 2px 0 8px; font-family: "Fraunces", Georgia, serif; font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 800; line-height: 1.1; }
 
 /* Website sizes: five even cards, and a level meter on each shows how big the job is. He didn't like the uneven staircase (2026-11-05). */
 .climb { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 34px 0 0; padding: 0; list-style: none; }
-.climb li { padding: 16px 16px 18px; border-radius: 4px; color: var(--art); background: var(--c); box-shadow: 0 2px 0 rgb(42 31 61 / 0.14), 0 10px 18px rgb(42 31 61 / 0.18); }
-.climb li::before { content: ""; display: block; width: 52px; height: 10px; margin-bottom: 12px; background: linear-gradient(90deg, var(--art) calc(var(--n) * 20%), rgb(42 31 61 / 0.2) 0); -webkit-mask: repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 11px); mask: repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 11px); }
+.climb li { padding: 16px 16px 18px; border-radius: 4px; color: var(--art); background: var(--c); box-shadow: 0 2px 0 rgb(24 24 27 / 0.14), 0 10px 18px rgb(24 24 27 / 0.18); }
+.climb li::before { content: ""; display: block; width: 52px; height: 10px; margin-bottom: 12px; background: linear-gradient(90deg, var(--art) calc(var(--n) * 20%), rgb(24 24 27 / 0.2) 0); -webkit-mask: repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 11px); mask: repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 11px); }
 .climb li:nth-child(1) { --c: var(--sky); --n: 1; }
 .climb li:nth-child(2) { --c: var(--mint); --n: 2; }
 .climb li:nth-child(3) { --c: var(--butter); --n: 3; }
@@ -958,16 +979,19 @@ h1, h2, h3, .stats strong { letter-spacing: -0.015em; }
 
 /* Before you ask: one taped paper list of questions. The open one is tinted, and each has a round + that turns to a minus. */
 .asks > h2 { text-align: center; }
-.faq { position: relative; max-width: 46rem; margin: 22px auto 0; padding: 6px; border-radius: 4px; color: var(--art); background: #fff; box-shadow: 0 3px 8px rgb(42 31 61 / 0.14); }
-.faq::before { content: ""; position: absolute; top: -11px; left: 50%; width: 88px; height: 24px; margin-left: -44px; background: rgb(255 210 31 / 0.8); transform: rotate(-2deg); }
-.faq details { border-radius: 6px; }
-.faq details + details { border-top: 2px dashed rgb(42 31 61 / 0.15); }
-.faq details[open] { border-color: transparent; background: color-mix(in srgb, var(--butter) 22%, #fff); }
+.faq { position: relative; max-width: 46rem; margin: 22px auto 0; padding: 6px; border-radius: 4px; color: var(--art); background: var(--paper); box-shadow: 0 3px 8px rgb(24 24 27 / 0.14); }
+.faq::before { content: ""; position: absolute; top: -11px; left: 50%; width: 88px; height: 24px; margin-left: -44px; background: var(--tape); transform: rotate(-2deg); }
+.faq details { border-radius: 6px; transition: background-color 0.28s; }
+/* While a question slides shut it already looks shut: no tint, and a + again. */
+.faq details[open].closing { background: transparent; }
+.faq details[open].closing summary::after { content: "+"; background: var(--butter); }
+.faq details + details { border-top: 2px dashed var(--dash); }
+.faq details[open] { border-color: transparent; background: color-mix(in srgb, var(--butter) 22%, var(--paper)); }
 .faq details[open] + details { border-color: transparent; }
 .faq summary { position: relative; display: flex; align-items: center; min-height: 52px; padding: 12px 52px 12px 14px; font: 800 1.08rem/1.3 "Fraunces", Georgia, serif; list-style: none; cursor: pointer; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: "+"; position: absolute; right: 12px; top: 50%; display: grid; place-items: center; width: 28px; height: 28px; margin-top: -14px; border-radius: 50%; background: var(--butter); font: 800 1.15rem/1 "Fraunces", Georgia, serif; }
-.faq details[open] summary::after { content: "\2212"; background: #fff; }
+.faq details[open] summary::after { content: "\2212"; background: var(--paper); }
 /* Opening is the tap feedback here, so the row doesn't press in. Questions open on their own, so the list doesn't jump. */
 .faq summary:active { scale: none; }
 .faq details p { margin: 0; padding: 0 14px 14px; line-height: 1.45; }
@@ -986,7 +1010,7 @@ h1, h2, h3, .stats strong { letter-spacing: -0.015em; }
 @media (max-width: 860px) {
   .svc-hero { padding-top: 96px; padding-bottom: 72px; }
   .svc-body, .split, .calc, .quiz { grid-template-columns: minmax(0, 1fr); }
-  .svc-copy, .sheet > h2, .sheet .split > div > h2:first-child { text-align: center; }
+  .svc-copy, .sheet > h2, .quiz.scenes > div > h2, .sheet .split > div > h2:first-child { text-align: center; }
   .svc-art { max-width: 340px; }
   .sb, .sm { transform: none; }
   .sheet .sub { margin-inline: auto; text-align: center; text-wrap: balance; }
@@ -1065,24 +1089,22 @@ a:active, button:active, summary:active, .opts label:active { scale: 0.97; }
 
   /* The answer sits above the questions, so it changes in view as they tap. */
   .quiz { gap: 16px; margin-top: 16px; }
-  .quiz .answer { order: -1; padding: 16px 14px 12px; transform: none; }
-  .quiz form { gap: 10px; }
+  .quiz .answer { padding: 16px 14px 12px; transform: none; }
   .quiz legend { margin-bottom: 4px; font-size: 0.98rem; }
   .opts { gap: 6px; }
   .opts span { min-height: 44px; padding: 6px 8px; font-size: 0.93rem; text-align: center; }
-  .answer strong { font-size: 1.45rem; }
   .answer p { font-size: 0.97rem; line-height: 1.35; }
 
   /* Two paper strips that open with a tap. */
   .fold { border-radius: 4px; }
-  .sheet .fold { padding: 12px 14px; color: var(--art); background: #fff; box-shadow: 0 3px 8px rgb(42 31 61 / 0.14); --ink: var(--art); --dash: rgb(42 31 61 / 0.3); }
+  .sheet .fold { padding: 12px 14px; color: var(--art); background: var(--paper); box-shadow: 0 3px 8px rgb(24 24 27 / 0.14); --ink: var(--art); --dash: rgb(24 24 27 / 0.3); }
   .fold > summary { position: relative; min-height: 44px; display: flex; align-items: center; padding-right: 34px; cursor: pointer; }
   .tight .fold > summary h2 { margin: 0; font-size: 1.25rem; text-align: left; }
   .fold > summary::after { content: "+"; position: absolute; right: 2px; top: 50%; font: 800 1.6rem/1 "Fraunces", Georgia, serif; transform: translateY(-50%); }
   .fold[open] > summary::after { content: "\2212"; }
   .fold .costs { margin-top: 8px; }
   .ships.fold { padding: 10px 14px; }
-  .ships.fold > summary { color: #fff; }
+  .ships.fold > summary { color: var(--on-ink); }
   .cs-head { padding: 88px var(--gutter) 22px; }
   .tight .perks-head { margin: 22px 0 10px; font-size: 1.35rem; }
   .file-end .case { width: 100%; text-align: center; }
@@ -1108,7 +1130,7 @@ a:active, button:active, summary:active, .opts label:active { scale: 0.97; }
 /* Phones get a tab bar fixed to the bottom edge, so the site reads like an app. From tablets up, the links fit in the top bar. */
 .dock, .slip { display: none; }
 /* Services is the one link drawn as a yellow pill, so visitors find it first. It turns dark while its slip is open. */
-.links .svc-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; color: var(--art); background: var(--butter); box-shadow: 0 2px 0 rgb(42 31 61 / 0.18); font: inherit; cursor: pointer; transition: transform 0.15s; }  /* colours swap at once: fading text and fill together hid the word mid-way */
+.links .svc-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; color: var(--art); background: var(--butter); box-shadow: 0 2px 0 rgb(24 24 27 / 0.18); font: inherit; cursor: pointer; transition: transform 0.15s; }  /* colours swap at once: fading text and fill together hid the word mid-way */
 .links .svc-btn:hover { transform: translateY(-1px); }
 body:has(.slip:popover-open) .links .svc-btn { color: var(--on-ink); background: var(--ink); }
 body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
@@ -1117,26 +1139,28 @@ body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
 .links .svc-btn svg { transition: transform 0.2s; width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 /* The top bar sets a slip under its right end. Phones raise it from the tab bar, further down. */
 .slip { width: min(26.25rem, calc(100vw - 24px)); }  /* grows with the text size; site.js reads it before the slip opens */
-.slip:popover-open { inset: 76px max(12px, calc(var(--gutter) - 20px)) auto auto; display: block; margin: 0; padding: 6px; border: 0; border-radius: 4px; color: var(--art); background: #fff; box-shadow: 0 14px 30px rgb(23 19 43 / 0.28); overflow: visible; transform: rotate(-0.4deg); }
-.slip::before { content: ""; position: absolute; top: -11px; left: 50%; width: 88px; height: 24px; margin-left: -44px; background: rgb(255 210 31 / 0.8); transform: rotate(-2deg); }
+.slip:popover-open { inset: 76px max(12px, calc(var(--gutter) - 20px)) auto auto; display: block; margin: 0; padding: 6px; border: 0; border-radius: 4px; color: var(--art); background: var(--paper); box-shadow: 0 14px 30px rgb(18 18 20 / 0.28); overflow: visible; transform: rotate(-0.4deg); }
+.slip::before { content: ""; position: absolute; top: -11px; left: 50%; width: 88px; height: 24px; margin-left: -44px; background: var(--tape); transform: rotate(-2deg); }
 /* One list at every size: a round icon in the What I build colour of each service, and the row you point at fills with it. No scrolling, ever. */
 .slip-cards { display: grid; }
 .slip a { display: grid; grid-template-columns: 40px minmax(0, 1fr) 16px; column-gap: 12px; align-items: center; padding: 10px 12px; border-radius: 6px; color: inherit; text-decoration: none; overflow-wrap: break-word; }
 .slip a + a { margin-top: 2px; }
 .slip a { transition: background-color 0.15s; }
 .slip a::after { content: "\203A"; grid-column: 3; grid-row: 1 / span 2; font-size: 1.4rem; line-height: 1; opacity: 0.45; }
-.slip a:hover, .slip a:focus-visible { background: color-mix(in srgb, var(--c) 30%, #fff); }
+.slip a:hover, .slip a:focus-visible { background: color-mix(in srgb, var(--c) 30%, var(--paper)); }
 /* The page behind softens while the slip is open. The bars stay sharp, so Services can still close it. */
-.slip::backdrop { inset: 68px 0 0; background: rgb(23 19 43 / 0.18); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-/* The slip settles in instead of popping. Closing stays instant, so Esc or a tap away never lags. */
+.slip::backdrop { inset: 68px 0 0; background: rgb(18 18 20 / 0.18); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+/* The slip settles in instead of popping, and closes with a quick fade, short enough that Esc or a tap away never lags. */
 @media (prefers-reduced-motion: no-preference) {
   .slip:popover-open, .slip:popover-open::backdrop { transition: opacity 0.2s ease-out, translate 0.2s ease-out; }
   @starting-style {
     .slip:popover-open { opacity: 0; translate: 0 -8px; }
     .slip:popover-open::backdrop { opacity: 0; }
   }
+  .slip, .slip::backdrop { transition: opacity 0.14s ease-in, translate 0.14s ease-in, display 0.14s allow-discrete, overlay 0.14s allow-discrete; }
+  .slip:not(:popover-open) { opacity: 0; translate: 0 -8px; }
 }
-@media (prefers-reduced-transparency: reduce) { .slip::backdrop { background: rgb(23 19 43 / 0.35); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-reduced-transparency: reduce) { .slip::backdrop { background: rgb(18 18 20 / 0.35); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 .slip .s-auto { --c: var(--coral); }
 .slip .s-web { --c: var(--lilac); }
 .slip .s-ai { --c: var(--mint); }
@@ -1145,9 +1169,9 @@ body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
 .slip strong { display: block; font: 800 1.05rem/1.2 "Fraunces", Georgia, serif; }
 .slip span { display: block; margin-top: 2px; font-size: 0.9rem; line-height: 1.3; }
 /* Night mode: a dark slip with the same tape and colours, so it doesn't glare. */
-:root[data-theme="dark"] .slip:popover-open { color: var(--ink); background: #241d42; box-shadow: 0 0 0 1px rgb(241 236 255 / 0.12), 0 14px 30px rgb(0 0 0 / 0.5); }
+:root[data-theme="dark"] .slip:popover-open { color: var(--ink); background: var(--paper); box-shadow: 0 0 0 1px rgb(241 236 255 / 0.12), 0 14px 30px rgb(0 0 0 / 0.5); }
 :root[data-theme="dark"] .slip i { color: var(--art); }
-:root[data-theme="dark"] .slip a:hover, :root[data-theme="dark"] .slip a:focus-visible { background: color-mix(in srgb, var(--c) 22%, #241d42); }
+:root[data-theme="dark"] .slip a:hover, :root[data-theme="dark"] .slip a:focus-visible { background: color-mix(in srgb, var(--c) 22%, var(--paper)); }
 /* Who it's for: each kind of visitor with the jobs they bring as strips, so it's one list, not two. */
 .who { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 22px; }
 .who > li { grid-template-columns: minmax(0, 1fr); justify-items: start; }
@@ -1195,7 +1219,7 @@ body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
     padding: 5px max(5px, calc(50% - 220px)) calc(5px + env(safe-area-inset-bottom));
     border-top: 1px solid var(--glass-line);
     background: color-mix(in srgb, var(--bg) 92%, transparent);
-    box-shadow: 0 -6px 20px rgb(23 19 43 / 0.14);
+    box-shadow: 0 -6px 20px rgb(18 18 20 / 0.14);
     -webkit-backdrop-filter: blur(16px) saturate(170%);
     backdrop-filter: blur(16px) saturate(170%);
   }
@@ -1211,4 +1235,49 @@ body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
 }
 @media screen and (max-width: 767px) and (prefers-reduced-transparency: reduce) {
   .dock { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* Real cases: one note, one case showing at a time. Picking a button swaps the case with CSS only. */
+.quiz.real-cases { align-items: center; margin-top: 0; }
+.real-cases fieldset { margin-top: 26px; }
+.real-cases .opts { margin-top: 4px; }
+.real-case { display: none; }
+.real-cases:has(label:nth-child(1) input:checked) .real-case:nth-child(1),
+.real-cases:has(label:nth-child(2) input:checked) .real-case:nth-child(2),
+.real-cases:has(label:nth-child(3) input:checked) .real-case:nth-child(3),
+.real-cases:has(label:nth-child(4) input:checked) .real-case:nth-child(4) { display: block; }
+@supports not selector(:has(*)) { .real-case { display: block; } .real-case + .real-case { margin-top: 22px; padding-top: 18px; border-top: 2px dashed var(--dash); } .real-cases fieldset { display: none; } }
+.real-case dl { display: grid; gap: 4px; margin: 10px 0 0; }
+.real-case dt { margin-top: 10px; font-family: "Fraunces", Georgia, serif; font-size: 1.05rem; font-weight: 700; }
+.real-case dt:first-child { margin-top: 0; }
+.real-case dd { margin: 0; line-height: 1.45; }
+.real-case dt:nth-of-type(3), .real-case dt:nth-of-type(3) + dd { font-weight: 700; }  /* the result is the point */
+.real-case .src { margin-top: 16px; padding-top: 12px; border-top: 2px dashed var(--dash); font-size: 0.92rem; }
+.real-case p.src a { display: inline-block; padding-block: 6px; font-weight: 700; }
+/* Each source: who published it, then the article's title, so a reader knows where the numbers come from before tapping. */
+.real-case .src b { display: block; margin-bottom: 6px; font-size: 0.85rem; }
+.real-case .src ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.real-case .src li a { position: relative; display: block; padding: 8px 34px 8px 12px; border-radius: 6px; background: color-mix(in srgb, var(--sky) 22%, var(--paper)); line-height: 1.3; text-decoration: none; }
+.real-case .src li a span { display: block; margin-bottom: 1px; font-size: 0.8rem; font-weight: 700; opacity: 0.8; }
+.real-case .src li a svg { position: absolute; top: 50%; right: 10px; width: 16px; height: 16px; margin-top: -8px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.real-case .src li a:hover { text-decoration: underline; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Phones: the note sits above the buttons, so the case changes where the eye already is. */
+@media (max-width: 860px) { .real-cases > div:first-child { display: contents; } .real-cases fieldset { order: 1; margin-top: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .real-case { animation: case-in 0.3s ease-out; }
+}
+@keyframes case-in { from { opacity: 0; translate: 0 8px; } }
+
+/* Everything that changes state glides, however briefly. Reduced motion keeps it all instant. */
+@media (prefers-reduced-motion: no-preference) {
+  .dock a, .dock button, .deck-tabs button, .pip-row button, .opts span, .picks button, .case, .faq summary::after { transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s; }
+  /* Night mode: every colour fades together for a moment, instead of only the page background. site.js adds the class for 400ms. */
+  .theme-fade *, .theme-fade *::before, .theme-fade *::after { transition: background-color 0.35s, color 0.35s, border-color 0.35s, fill 0.35s, stroke 0.35s, box-shadow 0.35s, transform 0.25s, opacity 0.2s !important; }
+  /* Case study screens fade in as they swap. */
+  .viewer figure.on { animation: case-in 0.25s ease-out; }
+  /* The full-screen viewer fades in and out. */
+  .big, .big::backdrop { transition: opacity 0.2s, display 0.2s allow-discrete, overlay 0.2s allow-discrete; }
+  .big:not([open]) { opacity: 0; }
+  @starting-style { .big[open], .big[open]::backdrop { opacity: 0; } }
 }

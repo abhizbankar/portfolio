@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- The link preview card (public/images/share.jpg), 1200x630. scripts/screenshots.mjs renders it from this file, with the site's own fonts and the three projects' real screens. Centred and symmetric on purpose (his call, 2026-11-06). Not part of the site. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Fraunces"; src: url("../public/fonts/fraunces.woff2") format("woff2"); font-weight: 400 700; }
+  @font-face { font-family: "Figtree"; src: url("../public/fonts/figtree.woff2") format("woff2"); font-weight: 400 800; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { position: relative; color: #141c3a; background: #ebf0fb; font-family: "Figtree", sans-serif; text-align: center; }
+  /* A cobalt band the three projects stand in, like the sheets on the site. */
+  .band { position: absolute; left: -20px; right: -20px; bottom: -40px; height: 250px; background: #2445c9; }
+  .copy { position: absolute; top: 48px; left: 0; right: 0; }
+  h1 { font: 700 80px/1 "Fraunces", serif; font-variation-settings: "SOFT" 100; letter-spacing: -0.02em; }
+  .role { margin-top: 14px; font-size: 27px; font-weight: 700; }
+  /* What he builds, on torn paper scraps like the site's What I build sheet. Tilts mirror about the middle one. */
+  .scraps { display: flex; justify-content: center; gap: 14px; margin-top: 28px; }
+  .scraps span { padding: 7px 20px 9px; font: 700 27px/1.1 "Fraunces", serif; font-variation-settings: "SOFT" 100; clip-path: polygon(2% 8%, 34% 0, 67% 7%, 100% 2%, 97% 93%, 62% 100%, 28% 92%, 0 98%); }
+  .scraps span:nth-child(1) { background: #8fb5ff; rotate: -3deg; }
+  .scraps span:nth-child(2) { background: #8ee0b8; rotate: 2deg; }
+  .scraps span:nth-child(3) { background: #f8e061; rotate: 0deg; }
+  .scraps span:nth-child(4) { background: #ff9a8a; rotate: -2deg; }
+  .scraps span:nth-child(5) { background: #c0a8ff; rotate: 3deg; }
+  .url { margin-top: 26px; color: #2445c9; font-size: 26px; font-weight: 800; letter-spacing: 0.01em; }
+  /* Three project screens, fanned evenly about the centre line. */
+  .screens { position: absolute; left: 50%; bottom: -30px; width: 0; }
+  .screens img { position: absolute; bottom: 0; width: 380px; border: 7px solid #fff; border-radius: 10px; box-shadow: 0 14px 28px rgb(10 15 40 / 0.35); }
+  .left { left: -560px; transform: rotate(-5deg); }
+  .right { left: 180px; transform: rotate(5deg); }
+  .mid { left: -205px; width: 410px !important; bottom: 18px !important; z-index: 1; }
+  .tape { position: absolute; bottom: 268px; left: -55px; z-index: 2; width: 110px; height: 28px; background: rgb(255 210 31 / 0.92); box-shadow: 0 2px 4px rgb(0 0 0 / 0.2); transform: rotate(-3deg); }
+</style>
+</head>
+<body>
+  <div class="band"></div>
+  <div class="copy">
+    <h1>Got an idea? Let's build it.</h1>
+    <p class="role">Abhinav Bankar, freelance full stack developer in Pune</p>
+    <p class="scraps"><span>Websites</span><span>Web apps</span><span>Automation</span><span>AI agents</span><span>College projects</span></p>
+    <p class="url">abhizbankar.com</p>
+  </div>
+  <div class="screens">
+    <img class="left" src="../public/images/service-desk-portal.webp" alt="">
+    <img class="right" src="../public/images/take-off-results.webp" alt="">
+    <img class="mid" src="../public/images/helpdesk-dashboard.webp" alt="">
+    <div class="tape"></div>
+  </div>
+</body>
+</html>

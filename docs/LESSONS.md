@@ -2,6 +2,8 @@
 
 Things learned the hard way in this repo. One line each, newest first: `- YYYY-MM-DD: what to do or avoid, and why`.
 Keep it under ~50 lines; merge or remove lines that no longer apply.
+- 2026-11-06: New class names `.flow` and `.scene` were already taken (card example lists, hero art), and the old rules broke the new section's layout. Grep `styles.css` for a class name before using it.
+- 2026-11-06: A floating preview bar over 320px phones caught the swipe test's touches and failed it; on the plain build it passed. Take overlays off before trusting a touch test.
 - 2026-11-06: On Cloudflare, `case-studies.html` was served at `/case-studies`, so that address showed the old redirect page instead of a 301 to `/case-studies/`. A file and a folder with the same name clash there; test every address with and without its slash on a host before moving the domain.
 - 2026-11-06: Services links hung now and then on the live site, and local tests passed. Time real phone profiles against the live host with a monotonic clock (WSL's wall clock jumps) and log `requestfailed`: `ERR_HTTP2_PING_FAILED` pointed at the host's connections, not the pages.
 - 2026-11-05: The swipe test failed every time at 390px, and at random in CI, after the tape pause test: with nothing animating, headless Chrome stops drawing frames and ignores CDP touch swipes. Play the tape again before swipe tests, and pin down a "flaky" test by reproducing its exact steps before blaming the runner.

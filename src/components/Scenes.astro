@@ -1,0 +1,29 @@
+---
+// Real cases on a taped note: what the problem was, what got built, what changed, and where the numbers come from.
+// The buttons switch cases with CSS alone (:has), so the section works without JavaScript. Up to four cases.
+const { id, heading, sub, scenes, tone = "sm" } = Astro.props;
+---
+<section class={`sheet ${tone}`} id={id}>
+  <div class="quiz real-cases">
+    <div>
+    <h2>{heading}</h2>
+    <p class="sub">{sub}</p>
+    <fieldset><legend>Pick a case</legend><div class="opts">{scenes.map((scene, i) => <label><input type="radio" name={`${id}-case`} checked={i === 0}><span>{scene.name}</span></label>)}</div></fieldset>
+    </div>
+    <div class="answer">
+      {scenes.map((scene) => (
+        <div class="real-case">
+          <span>{scene.who}</span>
+          <dl>
+            <dt>The situation</dt><dd>{scene.situation}</dd>
+            <dt>{scene.mine ? "What I built" : "What they built"}</dt><dd>{scene.built}</dd>
+            <dt>What changed</dt><dd>{scene.changed}</dd>
+          </dl>
+          {scene.mine
+            ? <p class="src"><a href={scene.link.href}>{scene.link.text}</a></p>
+            : <div class="src"><b>{scene.sources.length > 1 ? "Sources" : "Source"}</b><ul>{scene.sources.map((source) => <li><a href={source.href} target="_blank" rel="noopener"><span>{source.pub}</span>{source.title}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><i class="sr">(opens in a new tab)</i></a></li>)}</ul></div>}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

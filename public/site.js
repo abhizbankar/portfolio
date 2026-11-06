@@ -5,11 +5,16 @@ function showTheme() {
   const dark = root.dataset.theme === "dark";
   themeButton.setAttribute("aria-checked", dark);
   // Both tags, because each only applies to one system colour setting.
-  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => { meta.content = dark ? "#17132b" : "#e4edf3"; });
+  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => { meta.content = dark ? "#233066" : "#ebf0fb"; });
 }
 
 showTheme();
+let fading;
 themeButton.addEventListener("click", () => {
+  // Fade every colour together, not just the page background. Reduced motion skips it in CSS.
+  root.classList.add("theme-fade");
+  clearTimeout(fading);
+  fading = setTimeout(() => root.classList.remove("theme-fade"), 400);
   root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
   showTheme();
   try { localStorage.setItem("theme", root.dataset.theme); } catch {}
@@ -86,8 +91,9 @@ if (slip.showPopover) {
   // A page restored by Back must not reopen with the slip showing.
   const shut = () => { if (slip.matches(":popover-open")) slip.hidePopover(); };
   addEventListener("pagehide", shut);
-  // Close it before the page change is captured, or the slip and its blur fade over the next page.
-  addEventListener("pageswap", shut);
+  // Close it at once before the page change is captured, or the slip and its blur fade over the next page.
+  addEventListener("pageswap", () => { slip.style.transition = "none"; shut(); });
+  addEventListener("pageshow", () => { slip.style.transition = ""; });
   // From tablets up the slip hangs under the Services pill. Phones raise it from the tab bar, so CSS places it there.
   const wide = matchMedia("(min-width: 768px)");
   const pill = document.querySelector(".links .svc-btn");
@@ -193,6 +199,29 @@ setFolds();
 phone.addEventListener("change", setFolds);
 folds.forEach((fold) => fold.querySelector("summary").addEventListener("click", (e) => { if (!phone.matches) e.preventDefault(); }));
 
+// "Before you ask" questions, and the folded sections on phones, slide open and shut instead of jumping. A second tap mid-slide turns it around from where it is.
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+document.querySelectorAll(".faq details, details.fold").forEach((item) => {
+  const summary = item.querySelector("summary");
+  summary.addEventListener("click", (e) => {
+    if (calm.matches || !item.animate || (item.matches(".fold") && !phone.matches)) return;
+    e.preventDefault();
+    const from = item.offsetHeight;
+    const closing = item.open && !item.classList.contains("closing");
+    item.getAnimations().forEach((run) => run.cancel());
+    item.classList.toggle("closing", closing);
+    item.open = true;
+    const to = closing ? summary.offsetHeight + item.offsetHeight - item.clientHeight : item.offsetHeight;
+    item.style.overflow = "hidden";
+    const run = item.animate({ height: [`${from}px`, `${to}px`] }, { duration: 280, easing: "cubic-bezier(0.2, 0.7, 0.3, 1)" });
+    run.onfinish = () => {
+      if (closing) item.open = false;
+      item.classList.remove("closing");
+      item.style.overflow = "";
+    };
+  });
+});
+
 // The page must read fine if GSAP fails to load, so nothing is hidden before GSAP runs.
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
@@ -244,7 +273,8 @@ if (zooms.length && window.HTMLDialogElement) {
   document.body.append(big);
   // The close button or a tap anywhere around the screen closes it.
   big.addEventListener("click", (e) => { if (e.target.tagName !== "IMG") big.close(); });
-  addEventListener("pagehide", () => big.close());
+  addEventListener("pagehide", () => { big.style.transition = "none"; big.close(); });
+  addEventListener("pageshow", () => { big.style.transition = ""; });
   zooms.forEach((zoom) => zoom.addEventListener("click", (e) => {
     e.preventDefault();
     const picture = zoom.querySelector("picture").cloneNode(true);

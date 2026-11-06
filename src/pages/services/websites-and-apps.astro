@@ -3,6 +3,7 @@ import Contact from "../../components/Contact.astro";
 import CostFaq from "../../components/CostFaq.astro";
 import Perks from "../../components/Perks.astro";
 import Screen from "../../components/Screen.astro";
+import Scenes from "../../components/Scenes.astro";
 import ServiceHero from "../../components/ServiceHero.astro";
 import Steps from "../../components/Steps.astro";
 import Base from "../../layouts/Base.astro";
@@ -89,6 +90,37 @@ const cost = [
     "Payments, email and other systems each add work."
   ]
 ];
+const scenes = [
+  {
+    name: "Vodafone's faster page",
+    who: "Vodafone, 2021",
+    situation: "A landing page that took 8.3 s to show its main content.",
+    built: "The same page, made to show it in 5.7 s.",
+    changed: "8% more sales in a split test against the old page.",
+    sources: [
+      { pub: "web.dev case study", title: "Vodafone: A 31% improvement in LCP increased sales by 8%", href: "https://web.dev/case-studies/vodafone" },
+    ],
+  },
+  {
+    name: "A tenth of a second",
+    who: "Study by Google and Deloitte, 2020",
+    situation: "30 million visits to brands' mobile sites.",
+    built: "Sites that loaded 0.1 s faster.",
+    changed: "Visitors bought 8.4% more often on retail sites and booked 10.1% more often on travel sites.",
+    sources: [
+      { pub: "web.dev case study", title: "Milliseconds make millions", href: "https://web.dev/case-studies/milliseconds-make-millions" },
+    ],
+  },
+  {
+    name: "Emails into tickets",
+    who: "From my work: Inventive Helpdesk",
+    situation: "Client support arriving as loose emails in one inbox.",
+    built: "A platform that turns support emails into tracked tickets.",
+    changed: "Clients see only their own tickets, and meetings get booked from inside the ticket.",
+    mine: true,
+    link: { text: "Read the Helpdesk case study", href: "/case-studies/helpdesk/" },
+  },
+];
 const faq = [
   [
     "Can I edit the site myself?",
@@ -118,7 +150,7 @@ const faq = [
   title="From a one-page portfolio to a platform your whole team logs into."
   lede="You message the person who wrote the code, and that's who fixes it. I build it, launch it and look after it."
   action="Tell me what you need"
-  see={{ href: "#size", text: "Find your step" }}
+  see={{ href: "#steps", text: "Find your step" }}
   caption="One person's idea, online."
 >
 <div class="eg">
@@ -132,7 +164,7 @@ const faq = [
         </div>
 </ServiceHero>
 <main>
-  <section class="sheet s0">
+  <section class="sheet s0" id="steps">
     <h2>Find your step</h2>
     <p class="sub">Each step adds work, so you only pay for the size you need.</p>
     <ol class="climb">
@@ -144,18 +176,7 @@ const faq = [
     </ol>
   </section>
 
-  <section class="sheet sm" id="size" hidden>
-    <h2>Not sure which step?</h2>
-    <p class="sub">Three questions.</p>
-    <div class="quiz">
-      <form>
-        <fieldset><legend>Who is it for?</legend><div class="opts"><label><input type="radio" name="who" id="who-business" value="business" checked><span>A business</span></label><label><input type="radio" name="who" id="who-me" value="me"><span>Just me</span></label></div></fieldset>
-        <fieldset><legend>Will customers pay on the site?</legend><div class="opts"><label><input type="radio" name="pay" id="pay-no" value="no" checked><span>No</span></label><label><input type="radio" name="pay" id="pay-yes" value="yes"><span>Yes</span></label></div></fieldset>
-        <fieldset><legend>Who will sign in to use it?</legend><div class="opts"><label><input type="radio" name="login" id="login-none" value="none" checked><span>Nobody</span></label><label><input type="radio" name="login" id="login-few" value="few"><span>A few people</span></label><label><input type="radio" name="login" id="login-many" value="many"><span>Teams with roles</span></label></div></fieldset>
-      </form>
-      <div class="answer" aria-live="polite"><span>You probably need</span><strong></strong><p></p></div>
-    </div>
-  </section>
+  <Scenes id="real" heading="What a better site changed" sub="Real cases with their sources, and one from my work." scenes={scenes} />
 
   <section class="sheet sb">
     <h2>Online store: Shopify or custom-built?</h2>
@@ -187,20 +208,4 @@ const faq = [
 
   <Contact />
 </main>
-<script is:inline>
-const quiz = document.querySelector(".quiz");
-const answer = quiz.querySelector(".answer");
-const value = (name) => quiz.querySelector(`input[name="${name}"]:checked`).value;
-const pick = () => {
-  if (value("login") === "many") return ["Enterprise platform", "Roles and live data, so each team sees only what it should."];
-  if (value("login") === "few") return ["Web app or PWA", "A tool people sign in to, on any screen, with no app store."];
-  if (value("pay") === "yes") return ["Online store", "Products, cart and payment, on Shopify or custom-built."];
-  return value("who") === "me" ? ["Portfolio", "A simple site that shows your work and gets you enquiries."] : ["Brand site", "Your brand's home online: what you do and how to reach you."];
-};
-const show = () => { const [title, text] = pick(); answer.querySelector("strong").textContent = title; answer.querySelector("p").textContent = text; };
-quiz.closest("section").hidden = false;
-quiz.addEventListener("change", show);
-quiz.querySelector("form").addEventListener("submit", (e) => e.preventDefault());
-show();
-</script>
 </Base>
