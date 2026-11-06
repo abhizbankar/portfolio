@@ -33,3 +33,5 @@ Tested here on 2026-11-05 (local build): Chromium, Firefox and WebKit (Safari's 
 
 
 Hosting: Cloudflare Workers static assets, free plan, his choice on 2026-11-06 (it was Vercel Hobby from 2026-11-05).
+
+Later on 2026-11-06, from his phone video and notes (not deployed yet): the home word "everything" was invisible since the redesign (a fade for the viewer's `.big` hid it, now `dialog.big`); the Services slip jumped to mid-screen in a pale box as it faded shut, now it fades in place; the real cases heading centres on phones, and the case labels are coloured chips with the result highlighted; phones change page without the fade, because the tab bar dropped and slid back during it in mobile Brave. He chose to keep separate case study pages, which load one by one in Brave because Brave turns off prerendering. On arrival there, the project screens painted as empty white frames for a moment: screens on the first screen no longer decode async, and all six on the case studies page load at once.
