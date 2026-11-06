@@ -182,8 +182,10 @@ if (/script-src[^;]*'unsafe-inline'/.test(csp)) problems.push("CSP script-src st
 {
   const context = await browser.newContext({ ...phone, colorScheme: "light" });
   if (!served) await context.route((url) => url.href.startsWith(BASE), async (route) => {
-    const response = await route.fetch();
-    await route.fulfill({ response, headers: { ...response.headers(), "content-security-policy": csp } });
+    try {
+      const response = await route.fetch();
+      await route.fulfill({ response, headers: { ...response.headers(), "content-security-policy": csp } });
+    } catch {} // the page closed while this request was in flight
   });
   for (const path of [...PAGES, "404.html"]) {
     const page = await context.newPage();
