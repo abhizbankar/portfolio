@@ -1,8 +1,12 @@
+---
+// Home shows the pricing line and its own heading; the service pages use the defaults.
+const { heading = "If it's a YES!", pricing = false } = Astro.props;
+---
 <section class="sheet sp">
-    <h2>If it's a YES!</h2>
+    <h2>{heading}</h2>
     <ol class="steps">
       <li><h3>Tell me what you need</h3><p>Send me the goal, what already exists and where things are stuck.</p></li>
-      <li><h3>Agree scope and price</h3><p>You get a written scope and quote before build work starts.</p></li>
+      <li><h3>Agree scope and price</h3><p>{pricing && "Competitive pricing, based on how complex the project is. "}You get a written scope and quote before build work starts.</p></li>
       <li><h3>Build in stages</h3><p>You see working software at each review point, not one big reveal at the end.</p></li>
       <li><h3>Launch and support</h3><p>I deploy it and walk your team through it. After launch, you get support, or an annual maintenance contract (AMC).</p></li>
     </ol>

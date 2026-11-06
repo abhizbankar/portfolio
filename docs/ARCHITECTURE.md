@@ -17,7 +17,7 @@ A static site of eight pages, built with Astro, with no server code. `npm run bu
 | Tech tape | The animated police-tape tech stack on the home page, with a pause button | `src/styles.css`, `public/tape.js` |
 | Site behaviour | Night mode, smooth scrolling, back-to-top, the Home tab, the full-screen screen viewer, swipe progress bar, slider tabs and their one-time nudge, phone folds, opening the next page early, reveal animations | `public/site.js` |
 | Assets | Self-hosted fonts, product screens and `share.jpg`, the link preview card drawn by `scripts/share-card.html` | `public/fonts/`, `public/images/` |
-| Hosting rules | What is served and on which domain, security headers, 30-day cache on `/images` and `/fonts`, and 301s for addresses without a trailing slash | `wrangler.jsonc`, `public/_headers`, `public/_redirects` |
+| Hosting rules | What is served and on which domain, security headers, 30-day cache on `/images` and `/fonts`, and 301s for addresses without a trailing slash | `wrangler.jsonc`, `public/_headers`, `public/_redirects`, and `scripts/csp.mjs`, which adds the inline script hashes to the CSP after each build |
 | Deploy | Runs by hand, after the checks | `.github/workflows/deploy.yml` |
 | Not found page | Served by Cloudflare for any unknown address, with a 404 status | `src/pages/404.astro` |
 | Search files | Search engine rules and the page list | `public/robots.txt`, `public/sitemap.xml` |

@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/csp.mjs",
     "serve": "python3 -m http.server 8123 --bind 127.0.0.1 --directory dist",
     "check": "node scripts/check.mjs",
     "screenshots": "node scripts/screenshots.mjs"
