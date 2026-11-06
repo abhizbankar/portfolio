@@ -116,7 +116,7 @@ for (const [width, height, touch] of [[320, 568, true], [360, 640, true], [390, 
   await page.waitForTimeout(400);
   const screen = await page.locator(".viewer figure.on img").evaluate((img) => ({ done: img.complete && img.naturalWidth > 0, count: document.querySelectorAll(".viewer figure.on").length }));
   if (!screen.done || screen.count !== 1) problems.push(`screen viewer at ${width}: the picked screen didn't show`);
-  await page.goto(`${BASE}case-studies.html?project=take-off`, { waitUntil: "networkidle" });
+  await page.goto(`${BASE}case-studies/?project=take-off`, { waitUntil: "networkidle" });
   if (!page.url().endsWith("/case-studies/support-take-off/")) problems.push(`old case study link at ${width}: landed on ${page.url()}`);
   if (touch) {
     // Each short phone form: every tab reaches its card, and every fold starts shut and opens.
@@ -296,7 +296,7 @@ for (const [label, context] of [["GSAP blocked", blocked], ["scripts off", await
   }
   await page.locator("label:has(#risk-high)").click();
   if (!(await page.textContent(".answer p")).includes("A person approves")) problems.push("AI sorter: a costly mistake should add a person's approval");
-  await page.goto(`${BASE}case-studies.html?project=constructor`, { waitUntil: "networkidle" });
+  await page.goto(`${BASE}case-studies/?project=constructor`, { waitUntil: "networkidle" });
   if (!page.url().endsWith("/case-studies/")) problems.push(`old case study link with an unknown project: landed on ${page.url()}`);
   await page.close();
 }
@@ -322,6 +322,11 @@ html.forEach((page, i) => {
     try { JSON.parse(json); } catch { problems.push(`${name}: structured data doesn't parse`); }
   }
 });
+// Cloudflare sends an address without its trailing slash on with a 307 unless _redirects gives it a 301, which search engines treat as permanent.
+const redirects = await (await fetch(BASE + "_redirects")).text();
+for (const path of PAGES.filter(Boolean)) {
+  if (!redirects.includes(`/${path.slice(0, -1)} /${path} 301\n`)) problems.push(`${path}: no 301 for the address without a slash in public/_redirects`);
+}
 
 await browser.close();
 console.log(problems.join("\n") || "All checks passed.");

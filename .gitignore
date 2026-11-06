@@ -16,8 +16,8 @@ node_modules/
 dist/
 .astro/
 
-# Local Vercel link
-.vercel/
+# Local Wrangler state
+.wrangler/
 
 # OS and editor clutter
 .DS_Store

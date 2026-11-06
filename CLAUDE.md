@@ -14,7 +14,7 @@ Abhinav Bankar's public portfolio, in the Paper design he picked on 2026-11-04. 
 
 - `src/pages/`: one file per page. `src/layouts/` and `src/components/` hold everything pages share.
 - `src/styles.css`: all styling. Astro minifies it and gives it a hashed name.
-- `public/`: copied to the site as is: fonts, images, GSAP, `site.js`, `tape.js`, `sitemap.xml`, `robots.txt`, and `case-studies.html`, which only sends old links on.
+- `public/`: copied to the site as is: fonts, images, GSAP, `site.js`, `tape.js`, `sitemap.xml`, `robots.txt`, and Cloudflare's `_headers` and `_redirects`.
 - `Screenshots/`: every screen of the site, for the README. Not on the public site. Retake a shot when its screen changes visibly.
 - `scripts/check.mjs`: the browser check. `scripts/screenshots.mjs`: retakes `Screenshots/`.
 - `docs/`: `ARCHITECTURE.md` (how it fits together), `DEVELOPMENT.md` (setup, running, testing, the image recipe), `DEPLOY.md` (going live), `SITE-RULES.md` (design and copy rules), `STATUS.md` (what is done and what is waiting on him), `decisions/` (why things are the way they are).

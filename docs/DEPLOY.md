@@ -1,56 +1,69 @@
 # Deploying
 
-The site is live, but a push never deploys: `vercel.json` turns off Vercel's Git deployments, and `.github/workflows/deploy.yml` runs by hand only, after the checks pass.
+The site is live, but a push never deploys: `.github/workflows/deploy.yml` runs by hand only, after the checks pass.
 
-The site's address is `https://abhizbankar.com/`, hosted on Vercel. Vercel runs `npm run build` and serves `dist/`, as set in `vercel.json`. `vercel.json` caches images and fonts for 30 days, so replace a file under a new name if it must change at once. Only `dist/` is served, so docs, scripts and repo files stay off the public site. `.vercelignore` keeps them out of the upload. Canonical links, `og:` tags, the Person data in `src/pages/index.astro`, `robots.txt` and `sitemap.xml` all use that address. Update `lastmod` in `sitemap.xml` after real content changes.
+The site's address is `https://abhizbankar.com/`, served by a Cloudflare Worker named `portfolio` with static assets and no Worker code. It moved from Vercel on 2026-11-06, because Vercel's connections sometimes hung on his phone and laptop. `wrangler.jsonc` points the Worker at `dist/` and the domain, and turns off the `workers.dev` address so search engines only see one copy. `public/_headers` sets the security headers and caches images and fonts for 30 days, so replace a file under a new name if it must change at once. `public/_redirects` sends each page address without its trailing slash, and the first site's `case-studies.html`, to the real page with a 301. Only `dist/` is uploaded, so docs, scripts and repo files stay off the public site. Unknown addresses get `404.html` with a 404 status. Canonical links, `og:` tags, the Person data in `src/pages/index.astro`, `robots.txt` and `sitemap.xml` all use that address. Update `lastmod` in `sitemap.xml` after real content changes.
+
+The domain is registered with Cloudflare, and its DNS, email forwarding and the Google and Bing verification records are in the same Cloudflare account. Deploying never touches those.
 
 ## Checklist
 
-1. In Vercel, create the project with framework preset "Astro". `vercel.json` sets the build command and output folder, and overrides an older project set to "Other". Add the domain.
-2. Copy the DNS records Vercel shows into Cloudflare, with the proxy turned off.
-3. Set the GitHub repo variables:
+1. Set the GitHub repo variables:
 
    | Variable | Value |
    | --- | --- |
    | `SITE_URL` | the live address with no trailing slash, like `https://example.com` |
 
-4. Set the GitHub repo secrets:
+2. Set the GitHub repo secrets:
 
    | Secret | Value |
    | --- | --- |
-   | `VERCEL_TOKEN` | a token from your Vercel account settings |
-   | `VERCEL_ORG_ID` | the team or user ID from Vercel |
-   | `VERCEL_PROJECT_ID` | the project ID from the Vercel project settings |
+   | `CLOUDFLARE_API_TOKEN` | a Cloudflare API token from the "Edit Cloudflare Workers" template |
+   | `CLOUDFLARE_ACCOUNT_ID` | the account ID from the Cloudflare dashboard's Workers page |
 
-5. Set the repo variable `DEPLOY_ENABLED` to `true`, then run **Deploy** from the Actions tab. It runs the checks, deploys, then confirms the live `site.js` matches this commit.
-6. Check that the live `/README.md` gives a 404 and shows the site's own 404 page.
-7. Run PageSpeed Insights on the live address.
-8. Submit `/sitemap.xml` to Google Search Console and Bing Webmaster Tools.
+3. Set the repo variable `DEPLOY_ENABLED` to `true`, then run **Deploy** from the Actions tab. It runs the checks, builds, deploys, then confirms the live `site.js` matches this commit.
 
-After real content changes, update `lastmod` in `sitemap.xml`.
+## Cloudflare settings that live outside the repo
 
-## Deploy by hand with the Vercel CLI
+Set once in the dashboard for `abhizbankar.com`. Check them after any change to the zone:
 
-This is how the site went live on 2026-11-05, before the GitHub secrets were set. Run it from a clean `main` that has passed CI.
+- **SSL/TLS, Edge Certificates:** Always Use HTTPS on, so `http://` gets a 301 to `https://`.
+- **DNS:** `www` is a proxied record, and a Redirect Rule (template "Redirect from WWW to root") sends it to `https://abhizbankar.com/` with a 301, keeping the path.
+- **Workers, portfolio, Domains:** `abhizbankar.com` is the Worker's custom domain. `wrangler deploy` adds it from `wrangler.jsonc`.
+
+## Deploy by hand with Wrangler
+
+Run it from a clean `main` that has passed CI.
 
 ```bash
 nvm use 26.13.0
-npx vercel@65.11.0 login
-npx vercel@65.11.0 link --yes --scope abhizbankar --project portfolio
-npx vercel@65.11.0 deploy --prod --yes --scope abhizbankar
-npx vercel@65.11.0 logout
+npm run build
+npx wrangler@4.152.0 login
+npx wrangler@4.152.0 deploy
 ```
 
-- `link` writes `.vercel/` and a `.env.local` holding a short-lived Vercel token, and appends lines to `.gitignore`. Both files are already ignored: delete `.env.local`, and undo the `.gitignore` edit, because its `.env*` line would also hide `.env.example`.
-- Vercel builds the site itself with `npm run build` on Node 26, from the files `.vercelignore` lets through.
-- Check the deployment through Vercel when the domain is blocked on your network: `npx vercel@65.11.0 curl / --deployment <deployment URL> --scope abhizbankar -- -sI` shows the status and security headers. Compare the live `/site.js` with `public/site.js`.
+- `login` opens a Cloudflare page and waits only 2 minutes for **Allow**. Sign in to the dashboard in that browser first, or the Google sign-in step loses the request and shows an auth error.
+- Wrangler uploads only files that changed, and the new version is live in seconds.
+
+After a deploy, check from a network that reaches the domain:
+
+```bash
+for p in / /services/automation/ /services/automation /case-studies.html?project=take-off /nope/; do
+  curl -s -o /dev/null -w "$p %{http_code} %{redirect_url}\n" "https://abhizbankar.com$p"
+done
+curl -sI https://abhizbankar.com/ | grep -iE "content-security|strict-transport"
+test "$(curl -fsS https://abhizbankar.com/site.js | sha256sum)" = "$(sha256sum < public/site.js)" && echo "site.js matches"
+```
+
+Expect 200, 200, 301 to the slash address, 301 to `/case-studies/?project=take-off`, 404, both headers, and a match.
 
 ## Rollback
 
-In the Vercel dashboard, open **Deployments**, pick the last good one and choose **Promote to Production**.
+`npx wrangler@4.152.0 rollback` puts the previous version back. `npx wrangler@4.152.0 deployments list` shows the versions.
 
 ## Troubleshooting
 
 - **Deploy is skipped:** the repo variable `DEPLOY_ENABLED` isn't `true`.
 - **Images or fonts look stale:** they are cached for 30 days. Give the file a new name and update the HTML.
-- **The domain shows a certificate or proxy error:** turn the Cloudflare proxy off for those records.
+- **`wrangler deploy` says the domain already has DNS records:** an old record for `abhizbankar.com` is in the way. Delete that A or CNAME record in Cloudflare DNS, then deploy again.
+- **The office network resets the connection:** it blocks the domain. Check from home or mobile data instead.
