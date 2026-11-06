@@ -1,6 +1,6 @@
 # Portfolio
 
-Abhinav Bankar's public portfolio, in the Paper design he picked on 2026-11-04. Static site built with Astro 7: pages in `src/pages/`, shared parts in `src/components/` and `src/layouts/`, styling in `src/styles.css`. `npm run build` writes plain HTML to `dist/`, and the pages ship no framework code. `tape.js` and `site.js` (night mode, animations, phone sliders), GSAP 3.15.1 and ScrollTrigger, and fonts are in `public/`. The pages load nothing from other sites, except the Cloudflare Web Analytics script that Cloudflare adds when it serves them.
+Abhinav Bankar's public portfolio, in the Paper design he picked on 2026-11-04, recoloured Cobalt & lemon on 2026-11-06. Static site built with Astro 7: pages in `src/pages/`, shared parts in `src/components/` and `src/layouts/`, styling in `src/styles.css`. `npm run build` writes plain HTML to `dist/`, and the pages ship no framework code. `tape.js` and `site.js` (night mode, animations, phone sliders), GSAP 3.15.1 and ScrollTrigger, and fonts are in `public/`. The pages load nothing from other sites, except the Cloudflare Web Analytics script that Cloudflare adds when it serves them.
 
 @docs/LESSONS.md
 

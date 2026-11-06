@@ -9,12 +9,14 @@ It is live at `https://abhizbankar.com/` on Cloudflare.
 ## Features
 
 - **What I build:** automation, AI agents, websites and apps, each with a small real-world example and its own page
-- **Service pages:** what each service does, a tool to try on the page, proof, and what makes it cost more
+- **Service pages:** what each service does, real results from other companies with their sources, proof, and what makes it cost more
 - **Projects:** three real products, each opening a case study with its screens, numbers and features. Tap a screen to see it full screen and pinch to zoom
 - **About:** a short timeline of my work so far
 - **Contact:** email and WhatsApp, with no form to fill in
 - **Night mode:** follows the device, and remembers the choice
 - **Phones:** their own short layouts, with an app-style tab bar (Home, Services, Work, About, Contact), card sets that peek at the next card so they read as swipeable, and sections that open with a tap, so nothing is cut
+- **Look:** bright cut-paper sheets in cobalt, navy and lemon, with yellow barrier tape, Fraunces headings and a mid-navy night mode
+- **Smooth everywhere:** questions slide open and shut, night mode fades every colour at once, menus and the screen viewer fade in and out, and reduced motion keeps all of it instant
 - **Smooth page changes:** the old page fades out and the new one rises in while the bars stay put, and a refresh or Back shows the page as it was left
 - **Almost no JavaScript shipped:** pages build to plain HTML, with no framework code in the browser
 - **No JavaScript needed:** every section, project and screen still reads with scripts off or the animation library blocked
@@ -70,7 +72,8 @@ src/components/       nav, contact, folders, service sections
 src/styles.css        shared styling, light and night colours, phone rules
 public/               fonts, images, GSAP, tape.js, site.js, sitemap, headers and redirects
 scripts/check.mjs     browser check at seven screen widths
-scripts/screenshots.mjs  retakes everything in Screenshots/
+scripts/screenshots.mjs  retakes everything in Screenshots/, and the link preview
+scripts/share-card.html  the link preview card, share.jpg
 Screenshots/          every screen of the site, for this README
 wrangler.jsonc        Cloudflare settings: what is served, the domain, the 404 page
 docs/                 architecture, development notes, deploy steps and decisions

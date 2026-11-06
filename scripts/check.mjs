@@ -209,7 +209,8 @@ for (const [label, context] of [["GSAP blocked", blocked], ["scripts off", await
   await page.click(".dock .svc-btn");
   if ((await page.locator(".slip a:visible").count()) !== 3) problems.push("tab bar: Services should open the three service pages");
   await page.keyboard.press("Escape");
-  if (await page.locator(".slip").isVisible()) problems.push("tab bar: Esc should close the slip");
+  // The slip fades out in 0.14s, so give it a moment.
+  await page.locator(".slip").waitFor({ state: "hidden", timeout: 1000 }).catch(() => problems.push("tab bar: Esc should close the slip"));
   await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
   await page.waitForTimeout(300);
   const covered = await page.evaluate(() => document.querySelector(".elsewhere").getBoundingClientRect().bottom > document.querySelector(".dock").getBoundingClientRect().top);
@@ -273,7 +274,7 @@ for (const [label, context] of [["GSAP blocked", blocked], ["scripts off", await
   await context.close();
 }
 
-// The tools must give the right answers.
+// The tools must give the right answers, and the real cases must switch.
 {
   const page = await browser.newPage();
   await page.goto(`${BASE}services/automation/`);
@@ -292,18 +293,19 @@ for (const [label, context] of [["GSAP blocked", blocked], ["scripts off", await
   if ((await page.textContent("#r-year")) !== "2,88,00,00,000 hours") problems.push("calculator: values past a field's max should count as the max");
   const spill = await page.evaluate(() => { const box = document.querySelector(".receipt").getBoundingClientRect(); return [...document.querySelectorAll(".receipt dl, .receipt .total *")].some((el) => el.getBoundingClientRect().right > box.right + 1); });
   if (spill) problems.push("calculator: the biggest total spills off the receipt on a 320px phone");
-  await page.goto(`${BASE}services/websites-and-apps/`);
-  for (const [pick, answer] of [["", "Brand site"], ["pay-yes", "Online store"], ["login-few", "Web app or PWA"], ["login-many", "Enterprise platform"]]) {
-    if (pick) await page.locator(`label:has(#${pick})`).click();
-    if ((await page.textContent(".answer strong")) !== answer) problems.push(`size quiz: ${pick || "first load"} should say ${answer}`);
+  // Each service page's real cases: every button shows its own case and only that one, with a source or case study link.
+  for (const path of ["services/ai-agents/", "services/automation/", "services/websites-and-apps/"]) {
+    await page.goto(BASE + path);
+    const buttons = page.locator("#real label");
+    const count = await buttons.count();
+    if (count < 2) problems.push(`${path} real cases: expected at least two cases, found ${count}`);
+    for (let i = 0; i < count; i++) {
+      await buttons.nth(i).click();
+      const shown = await page.$$eval("#real .real-case", (cases) => cases.map((c) => getComputedStyle(c).display !== "none"));
+      if (shown.filter(Boolean).length !== 1 || !shown[i]) problems.push(`${path} real cases: button ${i + 1} should show case ${i + 1} only`);
+      if (!(await page.locator("#real .real-case").nth(i).locator(".src a[href]").count())) problems.push(`${path} real cases: case ${i + 1} has no source link`);
+    }
   }
-  await page.goto(`${BASE}services/ai-agents/`);
-  for (const [pick, answer] of [["", "Rules with AI reading"], ["input-same", "Plain rules"], ["steps-no", "An AI agent"]]) {
-    if (pick) await page.locator(`label:has(#${pick})`).click();
-    if ((await page.textContent(".answer strong")) !== answer) problems.push(`AI sorter: ${pick || "first load"} should say ${answer}`);
-  }
-  await page.locator("label:has(#risk-high)").click();
-  if (!(await page.textContent(".answer p")).includes("A person approves")) problems.push("AI sorter: a costly mistake should add a person's approval");
   await page.goto(`${BASE}case-studies/?project=constructor`, { waitUntil: "networkidle" });
   if (!page.url().endsWith("/case-studies/")) problems.push(`old case study link with an unknown project: landed on ${page.url()}`);
   await page.close();

@@ -3,6 +3,7 @@ import Contact from "../../components/Contact.astro";
 import CostFaq from "../../components/CostFaq.astro";
 import Perks from "../../components/Perks.astro";
 import Screen from "../../components/Screen.astro";
+import Scenes from "../../components/Scenes.astro";
 import ServiceHero from "../../components/ServiceHero.astro";
 import Steps from "../../components/Steps.astro";
 import Base from "../../layouts/Base.astro";
@@ -89,6 +90,38 @@ const cost = [
     "AI services charge for each use, so an agent costs money to run as well as to build."
   ]
 ];
+const scenes = [
+  {
+    name: "Klarna's support chat",
+    who: "Klarna, 2024 to 2025",
+    situation: "Millions of shoppers asking about payments and refunds.",
+    built: "An AI assistant inside its support chat.",
+    changed: "In its first month it handled two-thirds of chats. Customers were done in under 2 minutes instead of 11, and repeat questions fell by 25%. In 2025 Klarna started hiring people again for harder cases, after its CEO said quality had dropped.",
+    sources: [
+      { pub: "Klarna press release, February 2024", title: "Klarna AI assistant handles two-thirds of customer service chats in its first month", href: "https://www.vktr.com/the-wire/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month" },
+      { pub: "Customer Experience Dive, 2025", title: "Klarna changes its AI tune and again recruits humans for customer service", href: "https://www.customerexperiencedive.com/news/klarna-reinvests-human-talent-customer-service-AI-chatbot/747586/" },
+    ],
+  },
+  {
+    name: "A 5,000-person support team",
+    who: "Study by Stanford and MIT researchers, 2023",
+    situation: "5,179 support agents at a software company, answering customer chats.",
+    built: "AI that suggests replies while the agent works.",
+    changed: "14% more issues solved per hour on average, and 34% more for new and less experienced agents.",
+    sources: [
+      { pub: "NBER working paper 31161", title: "Generative AI at Work, by Brynjolfsson, Li and Raymond", href: "https://www.nber.org/papers/w31161" },
+    ],
+  },
+  {
+    name: "Drawings to Excel",
+    who: "From my work: Support Take-off",
+    situation: "Engineers measured about 300 structural drawings by hand in a 9-hour shift.",
+    built: "A tool that reads each drawing, calculates the side lengths and fills an Excel sheet. It uses plain rules, not AI.",
+    changed: "About 1.5 s to read each drawing, around 90% accuracy depending on drawing quality, and an engineer confirms every number.",
+    mine: true,
+    link: { text: "Read the Take-off case study", href: "/case-studies/support-take-off/" },
+  },
+];
 const faq = [
   [
     "Will it make things up?",
@@ -114,7 +147,7 @@ const faq = [
   title={"An AI agent that says \"I don't know\" instead of inventing your refund policy."}
   lede="An agent reads what comes in, works out the next step and finishes the job. If plain rules will do it cheaper, I'll tell you."
   action="Tell me about the job"
-  see={{ href: "#sorter", text: "Do you need AI?" }}
+  see={{ href: "#real", text: "See real results" }}
   caption="Answered from your own order data."
 >
 <div class="eg">
@@ -133,18 +166,7 @@ const faq = [
     </div>
   </section>
 
-  <section class="sheet sm" id="sorter" hidden>
-    <h2>Do you need AI for this?</h2>
-    <p class="sub">Think of one job, and answer for that job.</p>
-    <div class="quiz">
-      <form>
-        <fieldset><legend>What does it read?</legend><div class="opts"><label><input type="radio" name="input" id="input-messy" value="messy" checked><span>Emails, chats or PDFs</span></label><label><input type="radio" name="input" id="input-same" value="same"><span>Forms and sheets</span></label></div></fieldset>
-        <fieldset><legend>Could you write the steps down?</legend><div class="opts"><label><input type="radio" name="steps" id="steps-yes" value="yes" checked><span>Yes, always the same</span></label><label><input type="radio" name="steps" id="steps-no" value="no"><span>No, it depends</span></label></div></fieldset>
-        <fieldset><legend>What if it gets one wrong?</legend><div class="opts"><label><input type="radio" name="risk" id="risk-low" value="low" checked><span>Easy to undo</span></label><label><input type="radio" name="risk" id="risk-high" value="high"><span>Costly</span></label></div></fieldset>
-      </form>
-      <div class="answer" aria-live="polite"><span>Start with</span><strong></strong><p></p></div>
-    </div>
-  </section>
+  <Scenes id="real" heading="What AI changed at work" sub="Real cases with their sources, and one from my work." scenes={scenes} />
 
   <section class="sheet s0">
     <h2>Jobs an agent can do</h2>
@@ -167,20 +189,4 @@ const faq = [
 
   <Contact />
 </main>
-<script is:inline>
-const quiz = document.querySelector(".quiz");
-const answer = quiz.querySelector(".answer");
-const value = (name) => quiz.querySelector(`input[name="${name}"]:checked`).value;
-const pick = () => {
-  const check = value("risk") === "high" ? " A person approves each action before it goes out." : "";
-  if (value("steps") === "yes" && value("input") === "same") return ["Plain rules", "No AI needed. That's cheaper to run and easy to check." + check];
-  if (value("steps") === "yes") return ["Rules with AI reading", "AI turns the messy text into clean details, and plain rules do the rest." + check];
-  return ["An AI agent", "The next step depends on what it reads, so it needs to decide." + check];
-};
-const show = () => { const [title, text] = pick(); answer.querySelector("strong").textContent = title; answer.querySelector("p").textContent = text; };
-quiz.closest("section").hidden = false;
-quiz.addEventListener("change", show);
-quiz.querySelector("form").addEventListener("submit", (e) => e.preventDefault());
-show();
-</script>
 </Base>

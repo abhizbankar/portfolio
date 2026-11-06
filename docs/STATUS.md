@@ -12,6 +12,8 @@ On 2026-11-06 hosting moved from Vercel to Cloudflare (`1cc25c2` and the commit 
 
 Later on 2026-11-06, `5f83220` and `0c8bf89` went live with Wrangler: the Android tab bar no longer slides up and settles on load (`viewport-fit=cover`), and the tab bar keeps the tab of the section you are in, lighting Home only at the top of home. Checked in a local phone-sized Chromium: the tab marking on home, a service page and the case studies list. Checked live: `viewport-fit=cover` in the page and `site.js` matching the repo. Not checked on a real Android phone.
 
+On 2026-11-06 the redesign was merged into `main` (see `docs/decisions/0004-cobalt-redesign.md`): Cobalt & lemon colours, Fraunces headings, the original yellow tape and police lights, real cases with sources on the service pages in place of the quizzes, a phone pop for the project folders, lazy pictures that load in the background once the page is up, smooth open and close everywhere, and a new link preview card. The full check passed on the merged build. Not deployed yet: run the Wrangler deploy in `docs/DEPLOY.md`, then check the live site on a phone.
+
 Waiting on him:
 
 - Say whether Take-off reached its goal of more than 300 supports in a few hours.

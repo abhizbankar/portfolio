@@ -1,6 +1,7 @@
 // Retakes everything in Screenshots/ and the link preview. Run `npm run build` and `npm run serve` first. Needs an emoji font, or the hero chips lose their emoji.
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
 const { chromium } = createRequire(resolve(process.env.PLAYWRIGHT_FROM ?? "package.json"))("playwright-core");
 const BASE = process.env.BASE ?? "http://127.0.0.1:8123/";
@@ -68,12 +69,11 @@ await page.waitForTimeout(600);
 await page.screenshot({ path: `${OUT}15-phone-case-study.png` });
 await context.close();
 
-// The link preview: the hero, without the nav.
-const [preview, hero] = await open("light", 1200, 630);
-await hero.goto(BASE, { waitUntil: "networkidle" });
-await hero.addStyleTag({ content: ".nav, .up { display: none !important; }" });
-await hero.waitForTimeout(1200);
-await hero.screenshot({ path: "public/images/share.jpg", type: "jpeg", quality: 85 });
+// The link preview: its own card, drawn by scripts/share-card.html. A crop of the hero left a strip of the next sheet and small text.
+const [preview, card] = await open("light", 1200, 630);
+await card.goto(pathToFileURL(resolve("scripts/share-card.html")).href, { waitUntil: "networkidle" });
+await card.evaluate(() => document.fonts.ready);
+await card.screenshot({ path: "public/images/share.jpg", type: "jpeg", quality: 88 });
 await preview.close();
 
 await browser.close();

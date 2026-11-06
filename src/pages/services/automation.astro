@@ -3,6 +3,7 @@ import Contact from "../../components/Contact.astro";
 import CostFaq from "../../components/CostFaq.astro";
 import Perks from "../../components/Perks.astro";
 import Screen from "../../components/Screen.astro";
+import Scenes from "../../components/Scenes.astro";
 import ServiceHero from "../../components/ServiceHero.astro";
 import Steps from "../../components/Steps.astro";
 import Base from "../../layouts/Base.astro";
@@ -89,6 +90,37 @@ const cost = [
     "Every \"except when...\" in the task takes longer to build."
   ]
 ];
+const scenes = [
+  {
+    name: "NHS hiring paperwork",
+    who: "Kent Community Health NHS Foundation Trust",
+    situation: "Recruitment admin for a large NHS trust, done by hand.",
+    built: "Software that handles the routine steps of hiring.",
+    changed: "24,177 staff hours saved by April 2025, about the work of 12 full-time people.",
+    sources: [
+      { pub: "NHS Employers case study", title: "Using intelligent automation to transform recruitment processes", href: "https://www.nhsemployers.org/case-studies/using-intelligent-automation-transform-recruitment-processes" },
+    ],
+  },
+  {
+    name: "Hospital reminders",
+    who: "Barts Health NHS Trust, with the Behavioural Insights Team",
+    situation: "About 1 in 9 hospital appointments were missed.",
+    built: "Automatic reminder texts, reworded to say what a missed appointment costs the NHS.",
+    changed: "Missed appointments fell from 11.1% to 8.4%, at no extra cost.",
+    sources: [
+      { pub: "GOV.UK", title: "A zero cost way to reduce missed hospital appointments", href: "https://www.gov.uk/government/publications/reducing-missed-hospital-appointments-using-text-messages/a-zero-cost-way-to-reduce-missed-hospital-appointments" },
+    ],
+  },
+  {
+    name: "Emails into tickets",
+    who: "From my work: Inventive Helpdesk",
+    situation: "Client support arriving as loose emails in one inbox.",
+    built: "A platform that turns support emails into tracked tickets.",
+    changed: "Clients see only their own tickets, and meetings get booked from inside the ticket.",
+    mine: true,
+    link: { text: "Read the Helpdesk case study", href: "/case-studies/helpdesk/" },
+  },
+];
 const faq = [
   [
     "Will it replace my staff?",
@@ -153,6 +185,8 @@ const faq = [
       <div class="note helps"><h3>After</h3><p>The report is waiting on Monday morning. That person checks it instead of building it.</p></div>
     </div>
   </section>
+
+  <Scenes id="real" heading="What automation changed at work" sub="Real cases with their sources, and one from my work." scenes={scenes} tone="s1 plain" />
 
   <section class="sheet sm" id="cost" hidden>
     <h2>What is this one task costing you?</h2>
