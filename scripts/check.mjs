@@ -271,6 +271,10 @@ if (/script-src[^;]*'unsafe-inline'/.test(csp)) problems.push("CSP script-src st
   await page.waitForTimeout(200);
   const [pill2, slip2] = await Promise.all([".links .svc-btn", ".slip"].map((s) => page.locator(s).boundingBox()));
   if (slip2.x > pill2.x || slip2.x + slip2.width < pill2.x + pill2.width) problems.push("top bar: the open slip should follow the pill when the window is resized");
+  // A second press fades it out where it is; it once jumped to the right as it faded.
+  await page.click(".links .svc-btn");
+  const fading = await page.evaluate(() => new Promise(requestAnimationFrame).then(() => document.getElementById("slip").getBoundingClientRect().x));
+  if (Math.abs(fading - slip2.x) > 1) problems.push(`top bar: the slip moved from ${Math.round(slip2.x)} to ${Math.round(fading)}px as it closed`);
   await page.close();
 }
 
