@@ -10,7 +10,8 @@ const share = new URL("/images/share.jpg", Astro.site).href;
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- cover: Android Chrome draws behind the gesture bar, and without it the bottom tab bar rode its sliding chin on every load. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   {plain && <meta name="robots" content="noindex">}
   {!plain && <>
     <meta name="theme-color" content="#e4edf3" media="(prefers-color-scheme: light)">

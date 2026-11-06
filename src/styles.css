@@ -246,6 +246,8 @@ body { -webkit-user-select: none; user-select: none; }
 ::selection { color: #2a1f3d; background: var(--butter); }
 
 main { overflow-x: clip; }
+/* With viewport-fit=cover, a phone turned sideways would put text under its notch. The bottom bars pad themselves with safe-area-inset-bottom. */
+body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
 
 /* Hero */
 
