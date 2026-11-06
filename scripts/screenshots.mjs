@@ -1,4 +1,5 @@
 // Retakes everything in Screenshots/ and the link preview. Run `npm run build` and `npm run serve` first. Needs an emoji font, or the hero chips lose their emoji.
+import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -75,5 +76,22 @@ await card.goto(pathToFileURL(resolve("scripts/share-card.html")).href, { waitUn
 await card.evaluate(() => document.fonts.ready);
 await card.screenshot({ path: "public/images/share.jpg", type: "jpeg", quality: 88 });
 await preview.close();
+
+// Raster copies of public/favicon.svg. Google Search shows a globe without one of at least 48px, and iOS wants a 180px square.
+// favicon.ico is the 48px PNG behind a 22-byte ICO header, which every browser and crawler reads.
+const svg = readFileSync("public/favicon.svg", "utf8");
+for (const [size, path, fill] of [[48, null, "transparent"], [192, "public/icon-192.png", "transparent"], [180, "public/apple-touch-icon.png", "#2445c9"]]) {
+  const page = await browser.newPage({ viewport: { width: size, height: size } });
+  await page.setContent(`<body style="margin:0;background:${fill}">${svg.replace("<svg ", `<svg width="${size}" height="${size}" `)}</body>`);
+  const png = await page.screenshot({ path: path ?? undefined, omitBackground: fill === "transparent" });
+  if (!path) {
+    const head = Buffer.alloc(22);
+    head.writeUInt16LE(1, 2); head.writeUInt16LE(1, 4);  // an icon file holding one image
+    head.writeUInt8(48, 6); head.writeUInt8(48, 7); head.writeUInt16LE(1, 10); head.writeUInt16LE(32, 12);
+    head.writeUInt32LE(png.length, 14); head.writeUInt32LE(22, 18);
+    writeFileSync("public/favicon.ico", Buffer.concat([head, png]));
+  }
+  await page.close();
+}
 
 await browser.close();
