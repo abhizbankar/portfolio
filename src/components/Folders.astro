@@ -24,7 +24,7 @@ const { heading, first = false } = Astro.props;
         </div>
       </li>
       <li class="job j2">
-        <div class="papers"><Screen name="service-desk-assets" alt="IT asset list showing who holds each laptop and monitor." sizes="(max-width: 1200px) 300px, 340px" class="back" /><Screen name="service-desk-portal" alt="employee portal asking what the employee needs from IT, with their open tickets below." sizes="(max-width: 1200px) 300px, 340px" class="front" /></div>
+        <div class="papers"><Screen name="service-desk-assets" alt="IT asset list showing who holds each laptop and monitor." sizes="(max-width: 1200px) 300px, 340px" class="back" lazy={!first} /><Screen name="service-desk-portal" alt="employee portal asking what the employee needs from IT, with their open tickets below." sizes="(max-width: 1200px) 300px, 340px" class="front" lazy={!first} /></div>
         <div class="flap">
           <h3>IT Service Desk</h3>
           <p class="d">In progress for a client: one IT desk for a parent company and its 7 child companies. Employees will say what's broken or what they need, and one team will handle it.</p>
@@ -39,7 +39,7 @@ const { heading, first = false } = Astro.props;
         </div>
       </li>
       <li class="job j3">
-        <div class="papers"><Screen name="take-off-start" alt="Take-off start page with the three files to load." sizes="(max-width: 1200px) 300px, 340px" class="back" /><Screen name="take-off-mark-the-sides" alt="Support Take-off review screen, with the spec on the left, the drawing on the right, and two measured values waiting for confirmation along the bottom." sizes="(max-width: 1200px) 300px, 340px" class="front" /></div>
+        <div class="papers"><Screen name="take-off-start" alt="Take-off start page with the three files to load." sizes="(max-width: 1200px) 300px, 340px" class="back" lazy={!first} /><Screen name="take-off-mark-the-sides" alt="Support Take-off review screen, with the spec on the left, the drawing on the right, and two measured values waiting for confirmation along the bottom." sizes="(max-width: 1200px) 300px, 340px" class="front" lazy={!first} /></div>
         <div class="flap">
           <h3>Support Take-off</h3>
           <p class="d">Measuring structural drawings by hand eats whole shifts, and every calculation has to be right. This reads each drawing, calculates the lengths and fills an Excel sheet for an engineer to confirm. If it can't prove a number, it says why.</p>

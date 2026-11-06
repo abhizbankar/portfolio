@@ -17,7 +17,7 @@ const { id, heading, sub, scenes, tone = "sm" } = Astro.props;
           <dl>
             <dt>The situation</dt><dd>{scene.situation}</dd>
             <dt>{scene.mine ? "What I built" : "What they built"}</dt><dd>{scene.built}</dd>
-            <dt>What changed</dt><dd>{scene.changed}</dd>
+            <dt>What changed</dt><dd><mark>{scene.changed}</mark></dd>
           </dl>
           {scene.mine
             ? <p class="src"><a href={scene.link.href}>{scene.link.text}</a></p>

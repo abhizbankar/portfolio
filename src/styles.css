@@ -158,8 +158,9 @@
   .tape-zone::before, .tape-zone::after { animation: none; opacity: 0.55; }
 }
 
-/* The nav and tab bar stay put. The old page fades out, then the new one rises in, so two pages never show through each other and the screen never blinks empty. Browsers without this just change page. */
-@media (prefers-reduced-motion: no-preference) {
+/* The nav stays put. The old page fades out, then the new one rises in, so two pages never show through each other and the screen never blinks empty. Browsers without this just change page.
+   Not on phones: mobile Brave and Chrome drew the tab bar below the screen during the fade, then slid it back up. There the browser holds the old page until the new one paints, so nothing moves. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
   @view-transition { navigation: auto; }
   ::view-transition-old(root) { animation: page-out 0.14s ease-in both; }
   ::view-transition-new(root) { animation: page-in 0.32s 0.14s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
@@ -1010,7 +1011,7 @@ h1, h2, h3, .stats strong { letter-spacing: -0.015em; }
 @media (max-width: 860px) {
   .svc-hero { padding-top: 96px; padding-bottom: 72px; }
   .svc-body, .split, .calc, .quiz { grid-template-columns: minmax(0, 1fr); }
-  .svc-copy, .sheet > h2, .quiz.scenes > div > h2, .sheet .split > div > h2:first-child { text-align: center; }
+  .svc-copy, .sheet > h2, .quiz.real-cases > div > h2, .sheet .split > div > h2:first-child { text-align: center; }
   .svc-art { max-width: 340px; }
   .sb, .sm { transform: none; }
   .sheet .sub { margin-inline: auto; text-align: center; text-wrap: balance; }
@@ -1139,7 +1140,9 @@ body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
 .links .svc-btn svg { transition: transform 0.2s; width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 /* The top bar sets a slip under its right end. Phones raise it from the tab bar, further down. */
 .slip { width: min(26.25rem, calc(100vw - 24px)); }  /* grows with the text size; site.js reads it before the slip opens */
-.slip:popover-open { inset: 76px max(12px, calc(var(--gutter) - 20px)) auto auto; display: block; margin: 0; padding: 6px; border: 0; border-radius: 4px; color: var(--art); background: var(--paper); box-shadow: 0 14px 30px rgb(18 18 20 / 0.28); overflow: visible; transform: rotate(-0.4deg); }
+/* Placed on .slip, not :popover-open, so it keeps its spot and look while it fades out. */
+.slip:popover-open { display: block; }
+.slip { inset: 76px max(12px, calc(var(--gutter) - 20px)) auto auto; margin: 0; padding: 6px; border: 0; border-radius: 4px; color: var(--art); background: var(--paper); box-shadow: 0 14px 30px rgb(18 18 20 / 0.28); overflow: visible; transform: rotate(-0.4deg); }
 .slip::before { content: ""; position: absolute; top: -11px; left: 50%; width: 88px; height: 24px; margin-left: -44px; background: var(--tape); transform: rotate(-2deg); }
 /* One list at every size: a round icon in the What I build colour of each service, and the row you point at fills with it. No scrolling, ever. */
 .slip-cards { display: grid; }
@@ -1169,7 +1172,7 @@ body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
 .slip strong { display: block; font: 800 1.05rem/1.2 "Fraunces", Georgia, serif; }
 .slip span { display: block; margin-top: 2px; font-size: 0.9rem; line-height: 1.3; }
 /* Night mode: a dark slip with the same tape and colours, so it doesn't glare. */
-:root[data-theme="dark"] .slip:popover-open { color: var(--ink); background: var(--paper); box-shadow: 0 0 0 1px rgb(241 236 255 / 0.12), 0 14px 30px rgb(0 0 0 / 0.5); }
+:root[data-theme="dark"] .slip { color: var(--ink); background: var(--paper); box-shadow: 0 0 0 1px rgb(241 236 255 / 0.12), 0 14px 30px rgb(0 0 0 / 0.5); }
 :root[data-theme="dark"] .slip i { color: var(--art); }
 :root[data-theme="dark"] .slip a:hover, :root[data-theme="dark"] .slip a:focus-visible { background: color-mix(in srgb, var(--c) 22%, var(--paper)); }
 /* Who it's for: each kind of visitor with the jobs they bring as strips, so it's one list, not two. */
@@ -1230,7 +1233,7 @@ body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
   .dock svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .dock .on { color: var(--art); background: var(--butter); }
   .links .svc-btn { display: none; }
-  .slip:popover-open { inset: auto auto calc(78px + env(safe-area-inset-bottom)) 50%; width: min(calc(100% - 24px), 440px); transform: translateX(-50%) rotate(-0.4deg); }
+  .slip { inset: auto auto calc(78px + env(safe-area-inset-bottom)) 50%; width: min(calc(100% - 24px), 440px); transform: translateX(-50%) rotate(-0.4deg); }
   .slip::backdrop { inset: 0 0 calc(66px + env(safe-area-inset-bottom)); }
 }
 @media screen and (max-width: 767px) and (prefers-reduced-transparency: reduce) {
@@ -1248,10 +1251,13 @@ body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
 .real-cases:has(label:nth-child(4) input:checked) .real-case:nth-child(4) { display: block; }
 @supports not selector(:has(*)) { .real-case { display: block; } .real-case + .real-case { margin-top: 22px; padding-top: 18px; border-top: 2px dashed var(--dash); } .real-cases fieldset { display: none; } }
 .real-case dl { display: grid; gap: 4px; margin: 10px 0 0; }
-.real-case dt { margin-top: 10px; font-family: "Fraunces", Georgia, serif; font-size: 1.05rem; font-weight: 700; }
+/* Labels are chips like the Before and After notes: the situation in coral, the build in sky, the result in mint. */
+.real-case dt { justify-self: start; margin-top: 12px; padding: 2px 10px; border-radius: 2px; color: var(--art); background: var(--coral); font-family: "Fraunces", Georgia, serif; font-size: 1.02rem; font-weight: 700; transform: rotate(-1.2deg); }
+.real-case dt:nth-of-type(2) { background: var(--sky); transform: rotate(0.8deg); }
+.real-case dt:nth-of-type(3) { background: var(--mint); }
 .real-case dt:first-child { margin-top: 0; }
 .real-case dd { margin: 0; line-height: 1.45; }
-.real-case dt:nth-of-type(3), .real-case dt:nth-of-type(3) + dd { font-weight: 700; }  /* the result is the point */
+.real-case mark { color: inherit; font-weight: 700; background: linear-gradient(transparent 58%, color-mix(in srgb, var(--butter) 75%, transparent) 0); -webkit-box-decoration-break: clone; box-decoration-break: clone; }  /* the result is the point */
 .real-case .src { margin-top: 16px; padding-top: 12px; border-top: 2px dashed var(--dash); font-size: 0.92rem; }
 .real-case p.src a { display: inline-block; padding-block: 6px; font-weight: 700; }
 /* Each source: who published it, then the article's title, so a reader knows where the numbers come from before tapping. */
@@ -1263,7 +1269,7 @@ body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
 .real-case .src li a:hover { text-decoration: underline; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* Phones: the note sits above the buttons, so the case changes where the eye already is. */
-@media (max-width: 860px) { .real-cases > div:first-child { display: contents; } .real-cases fieldset { order: 1; margin-top: 0; } }
+@media (max-width: 860px) { .real-cases > div:first-child { display: contents; } .real-cases fieldset { order: 1; margin-top: 0; } .real-cases legend { width: 100%; text-align: center; } .real-cases .opts { justify-content: center; } }
 @media (prefers-reduced-motion: no-preference) {
   .real-case { animation: case-in 0.3s ease-out; }
 }
@@ -1277,7 +1283,7 @@ body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
   /* Case study screens fade in as they swap. */
   .viewer figure.on { animation: case-in 0.25s ease-out; }
   /* The full-screen viewer fades in and out. */
-  .big, .big::backdrop { transition: opacity 0.2s, display 0.2s allow-discrete, overlay 0.2s allow-discrete; }
-  .big:not([open]) { opacity: 0; }
-  @starting-style { .big[open], .big[open]::backdrop { opacity: 0; } }
+  dialog.big, dialog.big::backdrop { transition: opacity 0.2s, display 0.2s allow-discrete, overlay 0.2s allow-discrete; }
+  dialog.big:not([open]) { opacity: 0; }
+  @starting-style { dialog.big[open], dialog.big[open]::backdrop { opacity: 0; } }
 }
