@@ -89,19 +89,20 @@ if (slip.showPopover) {
   // From tablets up the slip hangs under the Services pill. Phones raise it from the tab bar, so CSS places it there.
   const wide = matchMedia("(min-width: 768px)");
   const pill = document.querySelector(".links .svc-btn");
-  const place = (opening) => {
+  // Placed only as it opens: clearing it on close let the fading slip jump to its CSS spot on the right.
+  const place = () => {
     slip.style.left = slip.style.right = "";
-    if (!opening || !wide.matches) return;
+    if (!wide.matches) return;
     const left = pill.getBoundingClientRect().left - 24;
     slip.style.left = `${Math.max(12, Math.min(left, innerWidth - parseFloat(getComputedStyle(slip).width) - 12))}px`;
     slip.style.right = "auto";
   };
   slip.addEventListener("beforetoggle", (e) => {
-    place(e.newState === "open");
+    if (e.newState === "open") place();
     buttons.forEach((button) => { button.ariaExpanded = String(e.newState === "open"); });  // screen readers hear open or closed
   });
   // A window resized while the slip is open moves the pill, so the slip follows it.
-  addEventListener("resize", () => { if (slip.matches(":popover-open")) place(true); });
+  addEventListener("resize", () => { if (slip.matches(":popover-open")) place(); });
   wide.addEventListener("change", shut);
 }
 
