@@ -25,12 +25,15 @@ if (HTMLScriptElement.supports?.("speculationrules")) {
   document.head.append(rules);
 }
 
-// The tab bar marks the section on screen: it lights once its top edge passes a line 60% down the screen and goes dark once its bottom edge does. At the very bottom of the page the last section lights, however short. With none, the page's own tab stays marked.
+// The tab bar marks where you are: a tab lights once its section's top edge passes a line 60% down the screen, and stays lit through sections that have no tab until the next tab's section starts. On home, Home is the hero's tab, so it lights only at the top. At the very bottom of the page the last section lights, however short. Before the first section, the page's own tab stays marked.
 const dock = document.querySelector(".dock");
 if (dock) {
   const tabs = [...dock.querySelectorAll("a, button")];
   const own = tabs.filter((tab) => tab.classList.contains("on"));
-  const spots = tabs.map((tab) => [tab, tab.matches(".svc-btn") ? document.getElementById("services") : tab.pathname === location.pathname && tab.hash && document.getElementById(tab.hash.slice(1))]).filter(([, section]) => section);
+  const sectionOf = (tab) => tab.matches(".svc-btn") ? document.getElementById("services")
+    : tab.matches(".home") ? location.pathname === "/" && document.getElementById("top")
+    : tab.pathname === location.pathname && tab.hash && document.getElementById(tab.hash.slice(1));
+  const spots = tabs.map((tab) => [tab, sectionOf(tab)]).filter(([, section]) => section);
   let hold = false;  // true while a tapped tab's scroll runs, so the mark doesn't flick through the sections between
   let queued = false;
   const mark = () => {
@@ -38,8 +41,8 @@ if (dock) {
     if (hold) return;
     const line = innerHeight * 0.6;
     const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-    // Tilted sheets overlap at their edges, so where two cover the line, the lower one, the one starting, wins.
-    const section = spots.filter(([, part]) => { const box = part.getBoundingClientRect(); return end ? box.bottom > 0 : box.top <= line && box.bottom > line; }).at(-1)?.[1];
+    // The section that started last wins, so a tilted sheet that overlaps the one above it takes over as soon as it starts.
+    const section = spots.map(([, part]) => [part, part.getBoundingClientRect().top]).filter(([, top]) => end || top <= line).sort((a, b) => a[1] - b[1]).at(-1)?.[0];
     const on = section ? spots.filter(([, part]) => part === section).map(([tab]) => tab) : own;
     tabs.forEach((tab) => tab.classList.toggle("on", on.includes(tab)));
   };
