@@ -16,6 +16,8 @@ themeButton.addEventListener("click", () => {
 });
 
 addEventListener("load", () => setTimeout(() => root.classList.add("smooth")));
+// Lazy pictures only start downloading as they scroll near, so on a phone they arrived after their frame. Once the page is up, fetch the rest in the background.
+addEventListener("load", () => document.querySelectorAll("img[loading=lazy]").forEach((img) => { img.loading = "eager"; }));
 
 // Chrome and Edge get the next page ready as a link is pressed, so it opens at once. Others ignore this.
 if (HTMLScriptElement.supports?.("speculationrules")) {
