@@ -17,17 +17,6 @@ themeButton.addEventListener("click", () => {
 
 addEventListener("load", () => setTimeout(() => root.classList.add("smooth")));
 
-// Vercel Web Analytics. Vercel only serves this on the live site, and a page prepared in advance isn't a visit until it opens.
-if (location.hostname === "abhizbankar.com") {
-  const countVisit = () => {
-    const analytics = document.createElement("script");
-    analytics.src = "/_vercel/insights/script.js";
-    document.head.append(analytics);
-  };
-  if (document.prerendering) document.addEventListener("prerenderingchange", countVisit, { once: true });
-  else countVisit();
-}
-
 // Chrome and Edge get the next page ready as a link is pressed, so it opens at once. Others ignore this.
 if (HTMLScriptElement.supports?.("speculationrules")) {
   const rules = document.createElement("script");

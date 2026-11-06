@@ -11,15 +11,15 @@ A static site of eight pages, built with Astro, with no server code. `npm run bu
 | Home page | Hero, What I build, Projects, how it works, About, tech tape, contact | `src/pages/index.astro` |
 | Service pages | What each service does, one tool to try, proof, and what makes it cost more | `src/pages/services/`, `src/components/` |
 | Case studies | A list of folders, then one page per project, with link tabs, screens and feature tiles | `src/pages/case-studies/`, `src/layouts/CaseStudy.astro` |
-| Old case study links | Sends `case-studies.html?project=` to the new pages | `public/case-studies.html` |
+| Old case study links | `case-studies.html?project=` from the first site gets a 301 to the case studies list, which sends it on to the project's page | `public/_redirects`, `src/pages/case-studies/index.astro` |
 | Page shell | Head tags, nav, back-to-top and the shared scripts, once | `src/layouts/Base.astro` |
 | Styling | Fonts, light and night colours, layout, phone rules, print rules | `src/styles.css` |
 | Tech tape | The animated police-tape tech stack on the home page, with a pause button | `src/styles.css`, `public/tape.js` |
 | Site behaviour | Night mode, smooth scrolling, back-to-top, the Home tab, the full-screen screen viewer, swipe progress bar, slider tabs and their one-time nudge, phone folds, opening the next page early, reveal animations | `public/site.js` |
 | Assets | Self-hosted fonts, product screens and `share.jpg`, the link preview | `public/fonts/`, `public/images/` |
-| Hosting rules | Build settings, security headers, 30-day cache on `/images` and `/fonts`, no deploys on push, and what stays off the public site | `vercel.json`, `.vercelignore` |
+| Hosting rules | What is served and on which domain, security headers, 30-day cache on `/images` and `/fonts`, and 301s for addresses without a trailing slash | `wrangler.jsonc`, `public/_headers`, `public/_redirects` |
 | Deploy | Runs by hand, after the checks | `.github/workflows/deploy.yml` |
-| Not found page | Served by Vercel for any unknown address | `src/pages/404.astro` |
+| Not found page | Served by Cloudflare for any unknown address, with a 404 status | `src/pages/404.astro` |
 | Search files | Search engine rules and the page list | `public/robots.txt`, `public/sitemap.xml` |
 | Browser check | Catches what can quietly break the site, on every page at seven screen widths | `scripts/check.mjs` |
 
@@ -36,13 +36,12 @@ Moving between pages uses the browser's own view transition: the old page goes a
 
 ## Data
 
-None. There is no database or form backend, and all content is in the HTML. Vercel Web Analytics counts visits on the live site, with its script served from the site's own address.
+None. There is no database or form backend, and all content is in the HTML. The pages run no analytics script. Cloudflare's dashboard counts requests to the Worker.
 
 ## External services
 
 | Service | Used for | Configuration |
 | --- | --- | --- |
-| Vercel | Hosting and Web Analytics | `vercel.json`, `.vercelignore`, `public/site.js`, [DEPLOY.md](DEPLOY.md) |
-| Cloudflare | DNS for `abhizbankar.com` | [DEPLOY.md](DEPLOY.md) |
+| Cloudflare | Hosting, the domain, DNS, email forwarding, and the www and https redirects | `wrangler.jsonc`, `public/_headers`, `public/_redirects`, [DEPLOY.md](DEPLOY.md) |
 
 Why it is built this way: see [decisions/](decisions/).

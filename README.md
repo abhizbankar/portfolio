@@ -4,7 +4,7 @@ Personal portfolio of a freelance full stack developer in Pune: what I build, a 
 
 ![The home page](Screenshots/01-home.png)
 
-It is live at `https://abhizbankar.com/` on Vercel.
+It is live at `https://abhizbankar.com/` on Cloudflare.
 
 ## Features
 
@@ -45,7 +45,7 @@ All 19 screens are in [Screenshots/](Screenshots/). Product screens show placeho
 | Animation | GSAP 3.15.1 and ScrollTrigger, in `public/vendor/` |
 | Fonts | Fraunces, Figtree and Anton, self-hosted |
 | Images | AVIF with a WebP fallback |
-| Hosting | Vercel |
+| Hosting | Cloudflare Workers static assets |
 | Checks | Playwright, GitHub Actions |
 
 ## Getting started
@@ -68,11 +68,11 @@ src/pages/            one file per page
 src/layouts/          the page shell, and the case study page
 src/components/       nav, contact, folders, service sections
 src/styles.css        shared styling, light and night colours, phone rules
-public/               fonts, images, GSAP, tape.js, site.js, sitemap, old link redirect
+public/               fonts, images, GSAP, tape.js, site.js, sitemap, headers and redirects
 scripts/check.mjs     browser check at seven screen widths
 scripts/screenshots.mjs  retakes everything in Screenshots/
 Screenshots/          every screen of the site, for this README
-vercel.json           build settings, security headers, cache rules, no deploys on push
+wrangler.jsonc        Cloudflare settings: what is served, the domain, the 404 page
 docs/                 architecture, development notes, deploy steps and decisions
 ```
 

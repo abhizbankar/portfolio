@@ -1,0 +1,15 @@
+// Cloudflare Workers settings. The site is static: Cloudflare serves dist/ as is, with no Worker code.
+// Run `npm run build` first. Headers are in public/_headers and redirects in public/_redirects.
+{
+  "name": "portfolio",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "abhizbankar.com", "custom_domain": true }],
+  // Only the real address serves the site, so search engines never find a second copy.
+  "workers_dev": false,
+  "preview_urls": false
+}
