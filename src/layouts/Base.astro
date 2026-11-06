@@ -39,13 +39,17 @@ const share = new URL("/images/share.jpg", Astro.site).href;
   {/* Chrome and Edge get the next page ready as a link is pressed, so it opens at once. Others ignore this. Screenshot links open in the viewer, not as pages. Static, so scripts/csp.mjs can hash it. */}
   <script is:inline type="speculationrules" set:html={JSON.stringify({ prerender: [{ where: { and: [{ href_matches: "/*" }, { not: { selector_matches: ".zoom" } }] }, eagerness: "moderate" }] })}></script>
   <script is:inline>
-    // Runs before paint so night mode never flashes white.
+    // Runs before paint so night mode never flashes white. The block keeps `saved` out of the page's global names.
+    {
     let saved = null;
     try { saved = localStorage.getItem("theme"); } catch {}
     document.documentElement.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     // Also before paint: the nav shows its script-only buttons from the first frame, so it never jumps when they appear.
     document.documentElement.classList.add("js");
+    // First visit with motion on: home's decorative hero pieces stay hidden from the first frame until site.js pops them in, so they never show, vanish, then reappear.
+    try { if (!sessionStorage.getItem("opened") && matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("intro"); } catch {}
     if (HTMLElement.prototype.hasOwnProperty("popover")) document.documentElement.classList.add("pop");
+    }
   </script>
   {!plain && <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>}
   <slot name="head" />

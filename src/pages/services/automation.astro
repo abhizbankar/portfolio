@@ -1,12 +1,14 @@
 ---
 import Contact from "../../components/Contact.astro";
 import CostFaq from "../../components/CostFaq.astro";
+import Example from "../../components/Example.astro";
 import Perks from "../../components/Perks.astro";
 import Screen from "../../components/Screen.astro";
 import Scenes from "../../components/Scenes.astro";
 import ServiceHero from "../../components/ServiceHero.astro";
 import Steps from "../../components/Steps.astro";
 import Base from "../../layouts/Base.astro";
+import { helpdeskCase } from "../../projects.js";
 
 const schema = {
   "@context": "https://schema.org",
@@ -63,12 +65,12 @@ const jobs = [
   [
     "📩",
     "Emails into tickets",
-    "One example from my work: Helpdesk turns support emails into tracked tickets."
+    "Helpdesk, which I built, turns support emails into tracked tickets."
   ],
   [
     "📐",
     "Calculations from drawings",
-    "One example from my work: Take-off reads engineering drawings, calculates the lengths and fills an Excel sheet."
+    "Take-off, which I built, reads engineering drawings, calculates the lengths and fills an Excel sheet."
   ],
   [
     "🔁",
@@ -111,15 +113,7 @@ const scenes = [
       { pub: "GOV.UK", title: "A zero cost way to reduce missed hospital appointments", href: "https://www.gov.uk/government/publications/reducing-missed-hospital-appointments-using-text-messages/a-zero-cost-way-to-reduce-missed-hospital-appointments" },
     ],
   },
-  {
-    name: "Emails into tickets",
-    who: "From my work: Inventive Helpdesk",
-    situation: "Client support arriving as loose emails in one inbox.",
-    built: "A platform that turns support emails into tracked tickets.",
-    changed: "Clients see only their own tickets, and meetings get booked from inside the ticket.",
-    mine: true,
-    link: { text: "Read the Helpdesk case study", href: "/case-studies/helpdesk/" },
-  },
+  helpdeskCase,
 ];
 const faq = [
   [
@@ -132,7 +126,7 @@ const faq = [
   ],
   [
     "Do I need AI for this?",
-    "Often not. For example, Take-off, a tool I built, makes no paid AI calls, because plain rules did the job. I'll tell you if you don't need it."
+    "Often not. For example, Take-off, a tool I built, uses plain rules instead of AI, so it runs offline at no cost per drawing. I'll tell you if you don't need it."
   ],
   [
     "Does my data leave my office?",
@@ -149,14 +143,7 @@ const faq = [
   see={{ href: "#cost", text: "Work out what it costs you" }}
   caption="The report arrives. Nobody built it."
 >
-<div class="eg">
-          <span class="eg-tag">Example: Monday sales report</span>
-          <ol class="flow">
-            <li>📥 Orders sheet arrives</li>
-            <li>📊 Report builds itself</li>
-            <li>✅ Emailed to your team</li>
-          </ol>
-        </div>
+<Example kind="auto" />
 </ServiceHero>
 <main>
   <section class="sheet s0">
@@ -222,18 +209,20 @@ const faq = [
   <Contact />
 </main>
 <script is:inline>
+{
 document.getElementById("cost").hidden = false;
 const n = (id) => { const input = document.getElementById(id); return Math.min(Number(input.max), Math.max(0, Number(input.value) || 0)); };
-const hours = (h) => Math.round(h).toLocaleString("en-IN");
+const count = (n, one) => Math.round(n).toLocaleString("en-IN") + (Math.round(n) === 1 ? ` ${one}` : ` ${one}s`);
 document.getElementById("calc").addEventListener("submit", (e) => e.preventDefault());
 const update = () => {
   const month = n("times") * n("mins") * n("people") / 60;
-  document.getElementById("r-month").textContent = hours(month) + " hours";
-  document.getElementById("r-year").textContent = hours(month * 12) + " hours";
-  document.getElementById("r-days").textContent = hours(month * 12 / 8) + " days";
+  document.getElementById("r-month").textContent = count(month, "hour");
+  document.getElementById("r-year").textContent = count(month * 12, "hour");
+  document.getElementById("r-days").textContent = count(month * 12 / 8, "day");
 };
 document.getElementById("calc").addEventListener("input", update);
 // Firefox keeps typed numbers through a reload without firing input.
 addEventListener("pageshow", update);
+}
 </script>
 </Base>

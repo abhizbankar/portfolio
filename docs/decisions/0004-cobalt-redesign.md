@@ -16,5 +16,5 @@ The service pages had quizzes ("Do you need AI for this?", "Not sure which step?
 ## Consequences
 
 - Other companies' names and figures now appear on the site, with sources. That replaces the earlier rule of examples only.
-- Six outside source links can go stale, and nothing checks them. Look at them now and then.
+- Seven outside source links can go stale, and nothing checks them. Look at them now and then.
 - A new colour goes in the `:root` and `:root[data-theme="dark"]` blocks, and `theme-color` in `Base.astro` and `site.js` must match `--bg`.

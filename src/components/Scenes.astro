@@ -4,13 +4,13 @@
 const { id, heading, sub, scenes, tone = "sm" } = Astro.props;
 ---
 <section class={`sheet ${tone}`} id={id}>
-  <div class="quiz real-cases">
+  <div class="real-cases">
     <div>
     <h2>{heading}</h2>
     <p class="sub">{sub}</p>
-    <fieldset><legend>Pick a case</legend><div class="opts">{scenes.map((scene, i) => <label><input type="radio" name={`${id}-case`} checked={i === 0}><span>{scene.name}</span></label>)}</div></fieldset>
+    <fieldset><legend>Pick a case</legend><div class="case-picks">{scenes.map((scene, i) => <label><input type="radio" name={`${id}-case`} checked={i === 0}><span>{scene.name}</span></label>)}</div></fieldset>
     </div>
-    <div class="answer">
+    <div class="case-note">
       {scenes.map((scene) => (
         <div class="real-case">
           <span>{scene.who}</span>

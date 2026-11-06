@@ -3,14 +3,12 @@ import Contact from "../components/Contact.astro";
 import Perks from "../components/Perks.astro";
 import Screen from "../components/Screen.astro";
 import Base from "./Base.astro";
+import { projects } from "../projects.js";
 
-const { meta, heading, lede, id, folder, problem, helps, live, screens, note, featuresHeading, features, ships, next, service } = Astro.props;
-const tabs = [
-  { folder: "j1", href: "/case-studies/helpdesk/", label: "Helpdesk" },
-  { folder: "j2", href: "/case-studies/it-service-desk/", label: "IT Desk" },
-  { folder: "j3", href: "/case-studies/support-take-off/", label: "Take-off" },
-];
-const current = Astro.url.pathname;
+const { meta, heading, lede, id, problem, helps, live, screens, note, featuresHeading, features, ships, service } = Astro.props;
+const href = (project) => `/case-studies/${project.slug}/`;
+const at = projects.findIndex((project) => href(project) === Astro.url.pathname);
+const next = projects[(at + 1) % projects.length];
 ---
 <Base title={meta.title} description={meta.description} schema={meta.schema}>
 <header class="cs-head" id="top">
@@ -20,8 +18,8 @@ const current = Astro.url.pathname;
 </header>
 <main>
   <section class="files">
-    <nav class="tabs" aria-label="Case studies">{tabs.map((tab) => <a class={`tab ${tab.folder}`} href={tab.href} aria-current={tab.href === current ? "page" : undefined}>{tab.label}</a>)}</nav>
-    <section class={`file ${folder}`} id={id}>
+    <nav class="tabs" aria-label="Case studies">{projects.map((project, i) => <a class={`tab j${i + 1}`} href={href(project)} aria-current={i === at ? "page" : undefined}>{project.tab}</a>)}</nav>
+    <section class={`file j${at + 1}`} id={id}>
       <div class="file-top">
         <div>
           <div class="story"><div class="note problem"><h2>The problem</h2><p>{problem}</p></div><div class="note helps"><h2>How it helps</h2><p>{helps}</p></div></div>
@@ -38,7 +36,7 @@ const current = Astro.url.pathname;
       <h2 class="perks-head">{featuresHeading}</h2>
       <Perks items={features} />
       {ships && <details class="fold ships" open><summary><h2>How it ships</h2></summary><p>{ships}</p></details>}
-      <p class="file-end"><a class="case" href={next.href}>Next: {next.title}</a> <a href={service.href}>{service.text}</a></p>
+      <p class="file-end"><a class="case" href={href(next)}>Next: {next.title}</a> <a href={service.href}>{service.text}</a></p>
     </section>
   </section>
   <script is:inline>// Inline and straight after the folder, so the screens never flash.

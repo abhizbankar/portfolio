@@ -1,6 +1,6 @@
 name: CI
 
-# The checks in docs/DEVELOPMENT.md, on every push. Uses no secrets.
+# The checks in docs/DEVELOPMENT.md, on pushes to main and on pull requests. Uses no secrets.
 
 on:
   push:

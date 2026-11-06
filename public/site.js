@@ -9,6 +9,12 @@ function showTheme() {
 }
 
 showTheme();
+// A page restored from the back/forward cache keeps the theme it had, so take up one chosen on another page since.
+addEventListener("pageshow", (e) => {
+  if (!e.persisted) return;
+  try { root.dataset.theme = localStorage.getItem("theme") || root.dataset.theme; } catch {}
+  showTheme();
+});
 let fading;
 themeButton.addEventListener("click", () => {
   // Fade every colour together, not just the page background. Reduced motion skips it in CSS.
@@ -58,15 +64,15 @@ if (dock) {
     scrollTo({ top: 0 });
   });
   let release;
-  const settle = () => { clearTimeout(release); hold = false; mark(); };
+  const letGo = () => { clearTimeout(release); hold = false; mark(); };
   spots.forEach(([tab]) => tab.addEventListener("click", () => {
     if (tab.matches(".svc-btn")) return;
     hold = true;
     tabs.forEach((other) => other.classList.toggle("on", other === tab));
     // Browsers without scrollend, or a tap that doesn't scroll, let go after a while.
     clearTimeout(release);
-    release = setTimeout(settle, 2500);
-    addEventListener("scrollend", settle, { once: true });
+    release = setTimeout(letGo, 2500);
+    addEventListener("scrollend", letGo, { once: true });
   }));
 }
 
@@ -74,6 +80,8 @@ const up = document.querySelector(".up");
 const showUp = () => up.classList.toggle("on", scrollY > 600);
 showUp();
 addEventListener("scroll", showUp, { passive: true });
+// The button hides at the top, so a keyboard user's focus would fall to the page. Hand it to the logo link, after the jump to #top, which would clear it.
+up.addEventListener("click", () => setTimeout(() => document.querySelector(".brand").focus({ preventScroll: true })));
 
 // Browsers without popovers keep the link to the services section on home.
 const slip = document.getElementById("slip");
@@ -106,6 +114,8 @@ if (slip.showPopover) {
   wide.addEventListener("change", shut);
 }
 
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
 // Only home and the case studies list have folders. The bar stays hidden without JavaScript, since it couldn't move.
 const bar = document.querySelector(".swipe-bar");
 if (bar) {
@@ -133,13 +143,12 @@ if (bar) {
     follow(e);
   });
   bar.addEventListener("pointermove", (e) => { if (bar.hasPointerCapture(e.pointerId)) follow(e); });
-  const settle = () => {
-    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    jobs.scrollTo({ left: room() * Math.round(jobs.scrollLeft / (room() || 1) * 2) / 2, behavior: calm ? "auto" : "smooth" });
-    resting = setTimeout(() => { jobs.style.scrollSnapType = ""; }, calm ? 0 : 400);
+  const snapToFolder = () => {
+    jobs.scrollTo({ left: room() * Math.round(jobs.scrollLeft / (room() || 1) * 2) / 2, behavior: calm.matches ? "auto" : "smooth" });
+    resting = setTimeout(() => { jobs.style.scrollSnapType = ""; }, calm.matches ? 0 : 400);
   };
-  bar.addEventListener("pointerup", settle);
-  bar.addEventListener("pointercancel", settle);
+  bar.addEventListener("pointerup", snapToFolder);
+  bar.addEventListener("pointercancel", snapToFolder);
 }
 
 // Tabs that jump a phone slider to one item and show which is in front. CSS only shows them on phones.
@@ -155,7 +164,7 @@ for (const pager of document.querySelectorAll(".pager")) {
     return stop;
   });
   track.append(...stops);
-  const go = (i) => track.scrollTo({ left: stops[i].offsetLeft, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  const go = (i) => track.scrollTo({ left: stops[i].offsetLeft, behavior: calm.matches ? "auto" : "smooth" });
   const buttons = items.map((item, i) => {
     const button = document.createElement("button");
     const title = item.querySelector("h3").textContent;
@@ -193,7 +202,6 @@ phone.addEventListener("change", setFolds);
 folds.forEach((fold) => fold.querySelector("summary").addEventListener("click", (e) => { if (!phone.matches) e.preventDefault(); }));
 
 // "Before you ask" questions, and the folded sections on phones, slide open and shut instead of jumping. A second tap mid-slide turns it around from where it is.
-const calm = matchMedia("(prefers-reduced-motion: reduce)");
 document.querySelectorAll(".faq details, details.fold").forEach((item) => {
   const summary = item.querySelector("summary");
   summary.addEventListener("click", (e) => {
@@ -215,7 +223,9 @@ document.querySelectorAll(".faq details, details.fold").forEach((item) => {
   });
 });
 
-// The page must read fine if GSAP fails to load, so nothing is hidden before GSAP runs.
+// The page must read fine if GSAP fails to load, so nothing is hidden before GSAP runs, except the hero's decorative pieces on a
+// first visit (`intro`, set in Base's head script). Dropping it here and GSAP hiding them below happen in one task, so no frame shows them.
+document.documentElement.classList.remove("intro");
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   gsap.config({ nullTargetWarn: false });
@@ -225,7 +235,7 @@ if (window.gsap && window.ScrollTrigger) {
     let opened = true;
     try { opened = sessionStorage.getItem("opened"); sessionStorage.setItem("opened", "1"); } catch {}
     if (!opened) {
-      gsap.from(".hero-copy > *", { y: 28, opacity: 0, duration: 0.45, stagger: 0.06, ease: "power3.out" });
+      // The text is not animated: it is drawn before this script runs, and hiding it then made it flash.
       gsap.from(".disc", { scale: 0.6, opacity: 0, duration: 0.55, stagger: 0.08, ease: "back.out(1.4)" });
       // Not the main screen: it is the first big thing on a phone, and it must not wait for this script.
       gsap.from(".piece:not(.p-main)", { y: -70, opacity: 0, duration: 0.5, stagger: 0.08, delay: 0.15, ease: "back.out(1.6)" });
@@ -245,6 +255,7 @@ if (window.gsap && window.ScrollTrigger) {
     if (["reload", "back_forward"].includes(performance.getEntriesByType("navigation")[0]?.type)) return;
     // GSAP bakes rotate and scale into transform, which would freeze the phone fan, so there the whole hand reveals as one.
     const hand = matchMedia("(max-width: 560px) and (pointer: coarse)").matches ? ".build" : ".card";
+    // scripts/check.mjs reads this list, and the print rule in styles.css repeats it.
     const reveal = `${hand}, .scraps li, .job, .steps li, .sheet figure, .trail li`;
     // Relative moves, so items with a CSS offset land where the CSS puts them and clearProps changes nothing.
     gsap.set(reveal, { opacity: 0, y: "+=44", transition: "none" });
