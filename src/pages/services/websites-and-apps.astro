@@ -1,12 +1,14 @@
 ---
 import Contact from "../../components/Contact.astro";
 import CostFaq from "../../components/CostFaq.astro";
+import Example from "../../components/Example.astro";
 import Perks from "../../components/Perks.astro";
 import Screen from "../../components/Screen.astro";
 import Scenes from "../../components/Scenes.astro";
 import ServiceHero from "../../components/ServiceHero.astro";
 import Steps from "../../components/Steps.astro";
 import Base from "../../layouts/Base.astro";
+import { helpdeskCase } from "../../projects.js";
 
 const schema = {
   "@context": "https://schema.org",
@@ -66,11 +68,6 @@ const jobs = [
     "Fixed hours each month, for the changes that keep piling up."
   ],
   [
-    "🔎",
-    "SEO and analytics setup",
-    "So people can find you, and you can see who came."
-  ],
-  [
     "♻️",
     "Rebuilds",
     "The old site or half-built app, rebuilt with its data intact."
@@ -111,15 +108,7 @@ const scenes = [
       { pub: "web.dev case study", title: "Milliseconds make millions", href: "https://web.dev/case-studies/milliseconds-make-millions" },
     ],
   },
-  {
-    name: "Emails into tickets",
-    who: "From my work: Inventive Helpdesk",
-    situation: "Client support arriving as loose emails in one inbox.",
-    built: "A platform that turns support emails into tracked tickets.",
-    changed: "Clients see only their own tickets, and meetings get booked from inside the ticket.",
-    mine: true,
-    link: { text: "Read the Helpdesk case study", href: "/case-studies/helpdesk/" },
-  },
+  helpdeskCase,
 ];
 const faq = [
   [
@@ -153,15 +142,7 @@ const faq = [
   see={{ href: "#steps", text: "Find your step" }}
   caption="One person's idea, online."
 >
-<div class="eg">
-          <span class="eg-tag">Example: a local bakery</span>
-          <div class="mini">
-            <span class="url">yourbakery.com</span>
-            <strong>Fresh bread, every morning</strong>
-            <span class="order">Order now</span>
-            <span class="menu">🥐 🍰 ☕</span>
-          </div>
-        </div>
+<Example kind="web" />
 </ServiceHero>
 <main>
   <section class="sheet s0" id="steps">

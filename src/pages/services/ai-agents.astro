@@ -1,6 +1,7 @@
 ---
 import Contact from "../../components/Contact.astro";
 import CostFaq from "../../components/CostFaq.astro";
+import Example from "../../components/Example.astro";
 import Perks from "../../components/Perks.astro";
 import Screen from "../../components/Screen.astro";
 import Scenes from "../../components/Scenes.astro";
@@ -47,32 +48,32 @@ const schema = {
 const jobs = [
   [
     "💬",
-    "Example: support agent",
+    "Support agent",
     "Answers \"Where's my order?\" and passes the angry customer to a person."
   ],
   [
     "🎫",
-    "Example: ticket sorter",
+    "Ticket sorter",
     "Reads a new ticket, checks past ones and has an answer ready before anyone opens it."
   ],
   [
     "📞",
-    "Example: sales call follow-up",
+    "Sales call follow-up",
     "Reads the call transcript, logs the details and drafts the follow-up email."
   ],
   [
     "🎯",
-    "Example: lead finder",
+    "Lead finder",
     "Finds prospects that match your profile and adds the good ones to your sales list."
   ],
   [
     "📱",
-    "Example: WhatsApp enquiries",
+    "WhatsApp enquiries",
     "Asks a lead a few questions, then books a slot or passes them to sales."
   ],
   [
     "🧾",
-    "Example: invoice reader",
+    "Invoice reader",
     "Reads invoices, matches purchase orders and flags the odd ones for approval."
   ]
 ];
@@ -98,7 +99,7 @@ const scenes = [
     built: "An AI assistant inside its support chat.",
     changed: "In its first month it handled two-thirds of chats. Customers were done in under 2 minutes instead of 11, and repeat questions fell by 25%. In 2025 Klarna started hiring people again for harder cases, after its CEO said quality had dropped.",
     sources: [
-      { pub: "Klarna press release, February 2024", title: "Klarna AI assistant handles two-thirds of customer service chats in its first month", href: "https://www.vktr.com/the-wire/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month" },
+      { pub: "VKTR, republishing Klarna's press release, February 2024", title: "Klarna AI assistant handles two-thirds of customer service chats in its first month", href: "https://www.vktr.com/the-wire/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month" },
       { pub: "Customer Experience Dive, 2025", title: "Klarna changes its AI tune and again recruits humans for customer service", href: "https://www.customerexperiencedive.com/news/klarna-reinvests-human-talent-customer-service-AI-chatbot/747586/" },
     ],
   },
@@ -150,11 +151,7 @@ const faq = [
   see={{ href: "#real", text: "See real results" }}
   caption="Answered from your own order data."
 >
-<div class="eg">
-          <span class="eg-tag">Example: customer support</span>
-          <p class="msg them">Where's my order?</p>
-          <p class="msg bot">🤖 It ships tomorrow. Want the tracking link?</p>
-        </div>
+<Example kind="ai" />
 </ServiceHero>
 <main>
   <section class="sheet sb">

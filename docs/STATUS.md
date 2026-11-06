@@ -2,7 +2,7 @@
 
 Where it stands (2026-11-06)
 
-All his design and copy requests so far are done. The site is in the private GitHub repo `abhizbankar/portfolio` and is live at `https://abhizbankar.com/`. Commit `4d510e3` went live on 2026-11-05 by hand with the Vercel CLI (see `docs/DEPLOY.md`), and was checked through Vercel: all 8 pages, the 404, the slash redirect and the security headers. The contact address `hello@abhizbankar.com` forwards to his Gmail through Cloudflare.
+All his design and copy requests so far are done. The site is in the private GitHub repo `abhizbankar/portfolio` and is live at `https://abhizbankar.com/`. Commit `4d510e3` went live on 2026-11-05 by hand with the Vercel CLI (hosting has since moved to Cloudflare, below), and was checked through Vercel: all 8 pages, the 404, the slash redirect and the security headers. The contact address `hello@abhizbankar.com` forwards to his Gmail through Cloudflare.
 
 Later on 2026-11-05, `f9d16bb` went live the same way (new "abhi." logo, back arrows, phone polish, the For you slider, Q&A and step notes, calculator limits), after passing the full check locally and in CI. Checked through Vercel: all 8 pages, the 404, the slash redirect, the security headers, and `site.js` matching the repo. The first try failed during a Vercel incident (`403 Reached the max retries per request limit`): when a deploy fails like that, check vercel-status.com before changing anything.
 
@@ -16,9 +16,10 @@ On 2026-11-06 the redesign was merged into `main` (see `docs/decisions/0004-coba
 
 Later on 2026-11-06, an audit's fixes went live with Wrangler in `ea51a3c` (version `cd27b3db`), after the full check passed locally: inline scripts run by hash instead of `'unsafe-inline'` (`scripts/csp.mjs`), with the speculation rules moved from `site.js` into `Base` so they can be hashed; `X-Frame-Options: DENY`; night-mode mint darkened to `#1b7250` for contrast (5.41:1); home uses the shared `Steps` component; sitemap dates bumped; `.npmrc` enforces the Node version on install; and the check now covers the CSP, night mode and pages missing from its list. Still to do from home: the live checks in `docs/DEPLOY.md`, and a look at night mode and the animations, since a script the CSP blocks would show there.
 
+On 2026-11-06 a functionality audit (4 probes) and two code reviews ran, and their fixes are in the working tree, not deployed yet (they will be deployed next). Fixed: phone Back and refresh on home landing about 1,500px high; the first-visit hero flashing; the calculator saying "1 hours"; reduced motion leaving some transitions running; back-to-top by keyboard losing focus; the desktop top bar not marking the current page; night mode going stale after a bfcache restore (not tested, because headless Chrome never restores from bfcache); the LinkedIn link; leaks in the viewer and `.s4` CSS; hard-coded colours, now tokens; dead CSS. Added `scripts/regressions.mjs`, `src/projects.js` and `src/components/Example.astro`. Copy was corrected to what he confirmed (see `CLAUDE.md`): IT Service Desk is for 5 companies, Take-off is live and runs offline, Helpdesk has a team of 40, Websites offers no SEO. He kept the pages' section order, and small screens will centre all text except the About timeline, lists, FAQ answers and calculator receipt rows.
+
 Waiting on him:
 
-- Say whether Take-off reached its goal of more than 300 supports in a few hours.
 - Optional: add the Cloudflare token and account ID from `docs/DEPLOY.md` to GitHub, so the Deploy button in Actions works. Until then deploys run by hand with Wrangler.
 - Open the live site on his phone (an iPhone if he can): tab bar, Services, the project slider and night mode. Automated phone profiles are not the same as a real phone.
 - Check that Cloudflare Web Analytics shows his own visit.

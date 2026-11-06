@@ -19,9 +19,9 @@ const icons = {
 <nav class="nav">
   <a class="brand" href={home ? "#top" : "/"} aria-label="Abhinav Bankar, home"><span class="logo" aria-hidden="true">abhi<i>.</i></span></a>
   <div class="links">
-    <a class="svc-link" href={`${base}#services`}>Services</a>
-    <button class="svc-btn" type="button" popovertarget="slip">Services<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button>
-    <a href={`${base}#work`}>Work</a>
+    <a class="svc-link" aria-current={inServices ? "page" : undefined} href={`${base}#services`}>Services</a>
+    <button class="svc-btn" aria-current={inServices ? "page" : undefined} type="button" popovertarget="slip">Services<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button>
+    <a aria-current={inWork ? "page" : undefined} href={`${base}#work`}>Work</a>
     <a href={`${base}#about`}>About</a>
     <a href="#contact">Contact</a>
     <button class="theme" id="theme" type="button" role="switch" aria-checked="false" aria-label="Night mode">

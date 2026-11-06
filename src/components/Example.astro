@@ -1,0 +1,36 @@
+---
+// The made-up job example on each What I build card, shown again in that service page's hero.
+const { kind } = Astro.props;
+---
+<div class="eg">
+  {kind === "auto" && <>
+    <span class="eg-tag">Example: Monday sales report</span>
+    <ol class="flow">
+      <li>📥 Orders sheet arrives</li>
+      <li>📊 Report builds itself</li>
+      <li>✅ Emailed to your team</li>
+    </ol>
+  </>}
+  {kind === "ai" && <>
+    <span class="eg-tag">Example: customer support</span>
+    <p class="msg them">Where's my order?</p>
+    <p class="msg bot">🤖 It ships tomorrow. Want the tracking link?</p>
+  </>}
+  {kind === "web" && <>
+    <span class="eg-tag">Example: a local bakery</span>
+    <div class="mini">
+      <span class="url">yourbakery.com</span>
+      <strong>Fresh bread, every morning</strong>
+      <span class="order">Order now</span>
+      <span class="menu">🥐 🍰 ☕</span>
+    </div>
+  </>}
+  {kind === "app" && <>
+    <span class="eg-tag">Example: field team app</span>
+    <ul class="jobs-list">
+      <li>🔧 Site visit <b>10:00</b></li>
+      <li>📦 Delivery <b>14:30</b></li>
+      <li>🧾 Invoice sent <b>Done</b></li>
+    </ul>
+  </>}
+</div>

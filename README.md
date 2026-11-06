@@ -17,7 +17,7 @@ It is live at `https://abhizbankar.com/` on Cloudflare.
 - **Phones:** their own short layouts, with an app-style tab bar (Home, Services, Work, About, Contact), card sets that peek at the next card so they read as swipeable, and sections that open with a tap, so nothing is cut
 - **Look:** bright cut-paper sheets in cobalt, navy and lemon, with yellow barrier tape, Fraunces headings and a mid-navy night mode
 - **Smooth everywhere:** questions slide open and shut, night mode fades every colour at once, menus and the screen viewer fade in and out, and reduced motion keeps all of it instant
-- **Smooth page changes:** the old page fades out and the new one rises in while the bars stay put, and a refresh or Back shows the page as it was left
+- **Smooth page changes:** on laptops the old page fades out and the new one rises in while the bars stay put (phones change page plainly), and a refresh or Back shows the page as it was left
 - **Almost no JavaScript shipped:** pages build to plain HTML, with no framework code in the browser
 - **No JavaScript needed:** every section, project and screen still reads with scripts off or the animation library blocked
 
@@ -26,7 +26,7 @@ It is live at `https://abhizbankar.com/` on Cloudflare.
 | Project | What it does |
 | --- | --- |
 | Inventive Helpdesk | Support emails turn into tickets. Clients see only their own, and meetings get booked from inside the ticket. |
-| IT Service Desk | In progress for a client: one IT desk for a parent company and its 7 child companies. Employees will say what's broken or what they need, and one team will handle it. |
+| IT Service Desk | In progress for a client: one IT desk for 5 companies. Employees will say what's broken or what they need, and one team will handle it. |
 | Support Take-off | Reads structural drawings of pipe supports, calculates the lengths and fills an Excel sheet for an engineer to confirm. If it can't prove a number, it says why. |
 
 ## Screenshots
@@ -68,10 +68,12 @@ Full setup and the checks CI runs: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). H
 ```
 src/pages/            one file per page
 src/layouts/          the page shell, and the case study page
-src/components/       nav, contact, folders, service sections
+src/components/       nav, contact, folders, service sections, the job example
+src/projects.js       the three projects and the Helpdesk real case, shared by several pages
 src/styles.css        shared styling, light and night colours, phone rules
 public/               fonts, images, GSAP, tape.js, site.js, sitemap, headers and redirects
 scripts/check.mjs     browser check at seven screen widths
+scripts/regressions.mjs  one test per bug from the 2026-11-06 audit, run by check.mjs
 scripts/csp.mjs       adds the inline script hashes to the CSP after each build
 scripts/screenshots.mjs  retakes everything in Screenshots/, and the link preview
 scripts/share-card.html  the link preview card, share.jpg

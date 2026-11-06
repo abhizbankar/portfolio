@@ -30,7 +30,7 @@ const features = [
   [
     "📩",
     "Email to ticket",
-    "Polls support mailboxes on a 2-minute schedule and turns emails into tickets, with threaded CC replies."
+    "Checks support mailboxes every 2 minutes and turns each email into a ticket, with CC replies kept in the thread."
   ],
   [
     "🔒",
@@ -45,7 +45,7 @@ const features = [
   [
     "⚡",
     "Live desk",
-    "Updates the desk live over Socket.IO, with notifications and an internal knowledge base."
+    "The person who reported an issue and the agent chat on the ticket, live over Socket.IO, with notifications and an internal knowledge base."
   ],
   [
     "🐞",
@@ -64,19 +64,17 @@ const features = [
   heading="Inventive Helpdesk"
   lede="Requests used to arrive by call and email, and nobody knew who had them."
   id="helpdesk"
-  folder="j1"
   problem="Support came in by call and email with no tracking. Nobody could tell when a request arrived or who was working on it."
-  helps="Requests now become tracked tickets. Clients see only their own, and the dashboard shows where work is stuck. I built this in-house platform alone, from frontend to release pipeline."
+  helps="Requests now become tracked tickets. A team of 40 tracks and solves its issues here, with no spreadsheets to keep up. Clients see only their own, and the dashboard shows where work is stuck. I built this in-house platform alone, from frontend to release pipeline."
   live="https://helpdesk.inventivebizsol.co.in"
   screens={screens}
   note="These screens use placeholder names and test data."
   featuresHeading="What it does"
   features={features}
-  ships="Every push runs 2,700+ automated tests, at 89% backend and 72% frontend coverage. Caching the Docker base image in GitHub Actions cut release time by 90%, from 16 minutes to under 2, and deployments have health checks and automatic rollback."
-  next={{ href: "/case-studies/it-service-desk/", title: "IT Service Desk" }}
+  ships="Every push runs 2,700+ automated tests, at 89% backend and 72% frontend coverage. Docker layer caching in GitHub Actions cut release time by 90%, from 16 minutes to under 2, and every deployment runs health checks and rolls back automatically if one fails."
   service={{ href: "/services/websites-and-apps/", text: "See Websites and apps" }}
 >
 <Fragment slot="stats">
-<h2 class="perks-head">The numbers</h2><ul class="stats"><li><strong>30 to 40</strong> tickets tracked a month</li><li><strong>2-minute</strong> schedule for checking support mailboxes</li><li><strong>4 roles</strong> agent, manager, admin and integration, with each client's tickets kept separate<span class="count" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li></ul>
+<h2 class="perks-head">The numbers</h2><ul class="stats"><li><strong>30 to 40</strong> tickets tracked a month</li><li><strong>40</strong> people tracking and solving issues in it</li><li><strong>Within 2 minutes</strong> a support email becomes a ticket</li><li><strong>4 roles</strong> agent, manager, admin and integration, with each client's tickets kept separate<span class="count" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li></ul>
 </Fragment>
 </CaseStudy>

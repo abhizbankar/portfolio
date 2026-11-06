@@ -3,7 +3,7 @@ import CaseStudy from "../../layouts/CaseStudy.astro";
 
 const meta = {
   title: "IT Service Desk Case Study | Abhinav Bankar",
-  description: "An IT service desk in progress for a parent company with 7 child companies. A case study by Abhinav Bankar, Pune.",
+  description: "An IT service desk in progress for a client with 5 companies. A case study by Abhinav Bankar, Pune.",
   schema: {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abhizbankar.com/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://abhizbankar.com/case-studies/"}, {"@type": "ListItem", "position": 3, "name": "IT Service Desk", "item": "https://abhizbankar.com/case-studies/it-service-desk/"}]}]},
 };
 const screens = [
@@ -36,7 +36,7 @@ const features = [
   [
     "🙋",
     "Self-service portal",
-    "Employees will raise and follow their own tickets."
+    "Employees will raise an incident or a request in a few plain questions, try a quick-fix article first, and follow each ticket: open, waiting on them, or resolved."
   ],
   [
     "📩",
@@ -46,7 +46,7 @@ const features = [
   [
     "💻",
     "IT assets",
-    "IT will track every device and who holds it."
+    "IT will see who holds every device, and each device will keep its history: issued, returned, repaired."
   ],
   [
     "📚",
@@ -56,7 +56,7 @@ const features = [
   [
     "💬",
     "Updates",
-    "Updates will go by email, plus WhatsApp where IT switches it on."
+    "Employees will get an email on every ticket change, plus WhatsApp where IT switches it on."
   ],
   [
     "🔑",
@@ -74,6 +74,26 @@ const features = [
     "Employees will accept each device issued to them."
   ],
   [
+    "🗂️",
+    "Catalog and approvals",
+    "Employees will pick what they need from a catalog, and requests that need a manager's approval will wait for it."
+  ],
+  [
+    "🧭",
+    "Routing",
+    "Tickets will go to the right IT team on their own, and IT can log one for an employee of any company."
+  ],
+  [
+    "🏢",
+    "Company separation",
+    "Each company will see only its own tickets and devices."
+  ],
+  [
+    "📊",
+    "Dashboard and history",
+    "IT will see where work is stuck and who has what, and every ticket will record who changed what."
+  ],
+  [
     "💡",
     "Quick fixes first",
     "Employees will see help articles before they raise a ticket."
@@ -83,19 +103,17 @@ const features = [
 <CaseStudy
   meta={meta}
   heading="IT Service Desk"
-  lede="Being built for a client: one IT desk for 7 child companies."
+  lede="Being built for a client: one IT desk for 5 companies."
   id="service-desk"
-  folder="j2"
   problem="A paid tool gives only basic help, and IT keeps its records in Excel and local files."
-  helps="In progress for a client: a parent company that manages 7 child companies. Employees will raise and follow their own tickets, and IT will track every device in one place. I'm building it from a clean copy of Helpdesk."
+  helps="In progress for a client with 5 companies. Employees will raise and follow their own tickets, and IT will track every device in one place. I'm building it from a clean copy of Helpdesk."
   screens={screens}
   note="These screens use placeholder names and test data."
   featuresHeading="What it will do"
   features={features}
-  next={{ href: "/case-studies/support-take-off/", title: "Support Take-off" }}
   service={{ href: "/services/websites-and-apps/", text: "See Websites and apps" }}
 >
 <Fragment slot="stats">
-<h2 class="perks-head">The numbers</h2><ul class="stats"><li><strong>7</strong> child companies, one desk<span class="count" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></li><li><strong>2 ways to ask</strong> something's broken, or I need something<span class="count" aria-hidden="true"><i></i><i></i></span></li><li><strong>4 device states</strong> in stock, issued, in repair, lost<span class="count" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li><li><strong>4 priority levels</strong> low, medium, high, critical<span class="count" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li></ul>
+<h2 class="perks-head">The numbers</h2><ul class="stats"><li><strong>5</strong> companies, one desk: one place for every employee to ask IT, and one place for IT to see it all<span class="count" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li><li><strong>2 ways to ask</strong> an incident (something's broken) or a service request (I need something)<span class="count" aria-hidden="true"><i></i><i></i></span></li><li><strong>4 device states</strong> in stock, issued, in repair, lost, so IT knows where each device is<span class="count" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li><li><strong>4 priority levels</strong> low, medium, high, critical, so IT sees what to take first<span class="count" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li></ul>
 </Fragment>
 </CaseStudy>

@@ -83,7 +83,6 @@
   box-shadow: 0 0 0 3px #111, 0 6px 12px rgb(0 0 0 / 0.45);
   cursor: pointer;
   transform: rotate(-8deg);
-  transition: transform 0.15s ease;
 }
 .tape-pause::before {
   content: "";
@@ -170,6 +169,9 @@
 }
 @keyframes page-out { to { opacity: 0; } }
 @keyframes page-in { from { opacity: 0; transform: translateY(10px); } }
+/* First visit: the hero's disc and small cards wait hidden from the first frame until site.js pops them in. If the script never runs, they show after 3 s. */
+.intro .disc, .intro .piece:not(.p-main) { opacity: 0; animation: intro-show 0s 3s forwards; }
+@keyframes intro-show { to { opacity: 1; } }
 
 /* Self-hosted so the page never waits on another server's stylesheet. */
 @font-face { font-family: "Fraunces"; src: url("/fonts/fraunces.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
@@ -200,6 +202,11 @@
   --s4: #c0a8ff;
   --s5: #ff9a8a;
   --sp: #141c3a;
+  --track: rgb(24 24 27 / 0.14);  /* the night switch's groove */
+  --meter: #e4e4e7;  /* the empty part of a calculator or stats meter */
+  --slip-shadow: 0 14px 30px rgb(18 18 20 / 0.28);
+  --slip-hover: 30%;  /* how much of a row's colour fills it when pointed at */
+  --swipe-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1f3d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6-5 6 5 6M15 6l5 6-5 6'/%3E%3C/svg%3E");  /* a data URI can't read var(), so each theme has its own stroke */
   --glass: rgb(235 240 251 / 0.76);
   --glass-line: rgb(255 255 255 / 0.85);
 }
@@ -227,6 +234,11 @@
   --s4: #5b45c9;
   --s5: #a63c3c;
   --sp: #1b2556;
+  --track: rgb(241 236 255 / 0.18);
+  --meter: rgb(241 236 255 / 0.2);
+  --slip-hover: 22%;
+  --slip-shadow: 0 0 0 1px rgb(241 236 255 / 0.12), 0 14px 30px rgb(0 0 0 / 0.5);
+  --swipe-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3f5ff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6-5 6 5 6M15 6l5 6-5 6'/%3E%3C/svg%3E");
   --glass: rgb(35 48 102 / 0.74);
   --glass-line: rgb(255 255 255 / 0.14);
 }
@@ -238,13 +250,13 @@
   html.smooth { scroll-behavior: smooth; }
 }
 
-html { scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+/* No scroll anchoring: on phones Chrome restored a Back or refresh from an element near the top of the screen, and the home page's tilted, animated cards put it about 1,500px too high. */
+html { scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; overflow-anchor: none; }
 
 body {
   margin: 0;
   color: var(--ink);
   background: var(--bg);
-  transition: background-color 0.3s;
   font: 500 1.0625rem/1.55 "Figtree", "Segoe UI", sans-serif;
   text-rendering: geometricPrecision;  /* keeps letter spacing even on the tilted sheets */
   overflow-x: hidden;
@@ -312,8 +324,7 @@ body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
 
 .theme { flex: none; display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 :root:not(.js) .theme { display: none; }
-.track { display: block; width: 62px; height: 34px; padding: 3px; border-radius: 17px; background: rgb(24 24 27 / 0.14); }
-:root[data-theme="dark"] .track { background: rgb(241 236 255 / 0.18); }
+.track { display: block; width: 62px; height: 34px; padding: 3px; border-radius: 17px; background: var(--track); }
 .knob { position: relative; display: block; width: 28px; height: 28px; border-radius: 50%; color: var(--art); background: var(--butter); box-shadow: 0 2px 5px rgb(0 0 0 / 0.3); transition: transform 0.25s ease; }
 :root[data-theme="dark"] .knob { background: var(--lilac); transform: translateX(28px); }
 .knob svg { position: absolute; inset: 5px; width: 18px; height: 18px; transition: opacity 0.2s; }
@@ -337,6 +348,8 @@ h1 { font-size: clamp(2.5rem, 5.7vw, 5.5rem); font-weight: 600; line-height: 0.9
 
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 28px; }
 .see { display: inline-block; padding-block: 11px; font-weight: 700; }
+/* The cost tool is hidden without scripts, so its link goes too. */
+:root:not(.js) .see[href="#cost"] { display: none; }
 
 /* Real product screens dropped onto two paper circles, with what they actually do pinned on top. */
 .scene { position: relative; width: 100%; max-width: 640px; aspect-ratio: 1; justify-self: end; }
@@ -362,7 +375,6 @@ img.piece { border: 4px solid var(--frame); border-radius: 10px; }
   box-shadow: 0 5px 0 var(--btn-edge);
   font-weight: 700;
   text-decoration: none;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 /* Sheets */
@@ -517,7 +529,7 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 600; line-height: 1.03;
 .stats li:nth-child(even) { transform: rotate(0.8deg); }
 .stats strong { display: block; font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 600; line-height: 1.1; }
 /* Drawn to scale from the figure beside it, so keep the width in step with the text. */
-.meter { display: block; margin-top: 10px; border-radius: 2px; background: var(--line, #e4e4e7); }
+.meter { display: block; margin-top: 10px; border-radius: 2px; background: var(--meter); }
 .meter i { display: block; width: var(--w); height: 8px; border-radius: 2px; background: var(--art); }
 .count { display: flex; gap: 5px; margin-top: 10px; }
 .count i { width: 18px; height: 18px; border-radius: 2px; background: var(--mint); box-shadow: 0 1px 2px rgb(24 24 27 / 0.3); }
@@ -536,13 +548,13 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 600; line-height: 1.03;
 .sheet figure { position: relative; transform: rotate(1.4deg); }
 /* Product screens open full screen on a tap. The page stays still behind, and the phone's own pinch zooms the screen. */
 .zoom { display: block; cursor: zoom-in; }
-.big { inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 16px; border: 0; background: #121214; }
-.big[open] { display: grid; place-items: center; }
-.big picture { display: contents; }
-.big img { width: auto; max-width: min(100%, 1440px); height: auto; max-height: 100%; border-radius: 6px; }
-.big button { position: fixed; top: 12px; right: 12px; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; color: var(--art); background: var(--butter); cursor: pointer; }
-.big svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
-:root:has(.big[open]) { overflow: hidden; }
+dialog.big { inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 16px; border: 0; background: #121214; }
+dialog.big[open] { display: grid; place-items: center; }
+dialog.big picture { display: contents; }
+dialog.big img { width: auto; max-width: min(100%, 1440px); height: auto; max-height: 100%; border-radius: 6px; }
+dialog.big button { position: fixed; top: 12px; right: 12px; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; color: var(--art); background: var(--butter); cursor: pointer; }
+dialog.big svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+:root:has(dialog.big[open]) { overflow: hidden; }
 .sheet figure img { border: 8px solid var(--frame); box-shadow: 0 14px 28px rgb(24 24 27 / 0.28); }
 .sheet figure::before {
   content: "";
@@ -604,7 +616,7 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 600; line-height: 1.03;
 .s0-head .ransom { font-size: clamp(1.2rem, 2.2vw, 1.8rem); font-weight: 700; }
 .ransom span { padding: 3px 12px; color: var(--art); background: var(--butter); clip-path: polygon(2% 8%, 34% 0, 67% 7%, 100% 2%, 97% 93%, 62% 100%, 28% 92%, 0 98%); transform: rotate(-3deg); }
 .ransom span:nth-child(2) { background: var(--mint); transform: rotate(2.5deg) translateY(4px); }
-.ransom .big { padding: 4px 18px 8px; color: var(--on-accent); background: var(--accent); font-family: "Fraunces", Georgia, serif; font-size: clamp(2.2rem, 6vw, 4.6rem); font-weight: 600; font-variation-settings: "SOFT" 100; line-height: 1.05; letter-spacing: -0.02em; border-radius: 6px; }
+.ransom .big { width: 100%; max-width: none; margin: 0; border: 0; padding: 4px 18px 8px; color: var(--on-accent); background: var(--accent); font-family: "Fraunces", Georgia, serif; font-size: clamp(2.2rem, 6vw, 4.6rem); font-weight: 600; font-variation-settings: "SOFT" 100; line-height: 1.05; letter-spacing: -0.02em; border-radius: 6px; }
 .also { margin-top: clamp(64px, 8vw, 96px); }
 /* Pinking-shear strips. Each one grows so every row ends flush with the cards below. The shadow sits on the list because clip-path cuts it off an item. */
 .scraps { --pinked: polygon(7px 0, calc(100% - 7px) 0, 100% 8.33%, calc(100% - 7px) 16.67%, 100% 25.00%, calc(100% - 7px) 33.33%, 100% 41.67%, calc(100% - 7px) 50.00%, 100% 58.33%, calc(100% - 7px) 66.67%, 100% 75.00%, calc(100% - 7px) 83.33%, 100% 91.67%, calc(100% - 7px) 100%, 7px 100%, 0 91.67%, 7px 83.33%, 0 75.00%, 7px 66.67%, 0 58.33%, 7px 50.00%, 0 41.67%, 7px 33.33%, 0 25.00%, 7px 16.67%, 0 8.33%); display: flex; flex-wrap: wrap; gap: 12px 8px; margin: 22px 0; padding: 0; list-style: none; filter: drop-shadow(0 3px 3px rgb(24 24 27 / 0.24)); }
@@ -649,7 +661,7 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 600; line-height: 1.03;
 /* A thin line with a pill handle in the colour of the folder in front. The handle shows the two ways it moves. */
 .swipe-bar { position: relative; width: 148px; height: 3px; margin: 10px auto; border-radius: 2px; background: color-mix(in srgb, var(--ink) 22%, transparent); cursor: grab; touch-action: none; }
 .swipe-bar::before { content: ""; position: absolute; inset: -21px -14px; }  /* a 44px target for a 3px line */
-.swipe-bar::after { content: ""; position: absolute; top: -11px; left: calc(var(--p, 0) * (100% - 40px)); width: 40px; height: 24px; border-radius: 12px; background: var(--butter) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1f3d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6-5 6 5 6M15 6l5 6-5 6'/%3E%3C/svg%3E") center / 18px no-repeat; box-shadow: 0 2px 6px rgb(18 18 20 / 0.32); transition: background-color 0.15s; }
+.swipe-bar::after { content: ""; position: absolute; top: -11px; left: calc(var(--p, 0) * (100% - 40px)); width: 40px; height: 24px; border-radius: 12px; background: var(--butter) var(--swipe-icon) center / 18px no-repeat; box-shadow: 0 2px 6px rgb(18 18 20 / 0.32); }
 .swipe-bar[data-at="1"]::after { background-color: var(--mint); }
 .swipe-bar[data-at="2"]::after { background-color: var(--lilac); }
 /* The bottom margin and reversed wrap keep each case study button on the same line, even if Check live wraps. */
@@ -762,7 +774,7 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 600; line-height: 1.03;
   .lede, .yes > p { margin-inline: auto; }
   .actions, .s0-head, .ransom, .scraps { justify-content: center; }
   .sheet, .s0, .s1, .sp, .s4, .s5, .tape-zone { transform: none; }
-  .s4 .d { text-align: center; text-wrap: balance; }
+  #about .d { text-align: center; text-wrap: balance; }
   .trail { transform: none; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sheet { grid-template-columns: minmax(0, 1fr); }
@@ -887,7 +899,7 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 600; line-height: 1.03;
 
 .lost { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; align-content: center; justify-items: center; min-height: 100svh; }
 
-/* Reveal items wait hidden until scrolled to, which would leave a printed page or PDF empty. */
+/* Reveal items (the list in site.js) wait hidden until scrolled to, which would leave a printed page or PDF empty. */
 @media print {
   .build, .card, .scraps li, .job, .steps li, .sheet figure, .trail li { opacity: 1 !important; transform: none !important; }
   .trail-line { clip-path: none !important; }
@@ -906,10 +918,9 @@ h1, h2, h3, .stats strong, .ransom span:not(.big), .steps li::before, .trail li:
 h1, h2, h3, .stats strong { letter-spacing: -0.015em; }
 
 /* Service pages. Everything below reuses the sheets, notes, steps and folders above. */
-:root { --sb: var(--butter); --sm: var(--mint); }
-.sb { display: block; background: var(--sb); transform: rotate(0.4deg) scale(1.02); }
-.sm { display: block; background: var(--sm); transform: rotate(-0.5deg) scale(1.02); }
-.s1.plain, .s4.plain { display: block; }
+.sb { display: block; background: var(--butter); transform: rotate(0.4deg) scale(1.02); }
+.sm { display: block; background: var(--mint); transform: rotate(-0.5deg) scale(1.02); }
+.s1.plain { display: block; }
 .sheet[hidden] { display: none; }
 
 .svc-hero { padding: 112px var(--gutter) 84px; }
@@ -927,7 +938,7 @@ h1, h2, h3, .stats strong { letter-spacing: -0.015em; }
 
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
 .sheet .sub { max-width: 34em; margin-top: 12px; font-size: 1.15rem; }
-.sheet > .perks, .sheet > .story, .sheet > .stats { margin-top: 28px; }
+.sheet > .perks { margin-top: 28px; }
 .sheet .perks > li { color: var(--art); background: var(--paper); box-shadow: 0 2px 5px rgb(24 24 27 / 0.14); }
 .sheet .stats li { color: var(--art); }
 .sheet .fl { font-size: 1.1rem; }
@@ -952,19 +963,19 @@ h1, h2, h3, .stats strong { letter-spacing: -0.015em; }
 .receipt .total strong { display: block; font-family: "Fraunces", Georgia, serif; font-size: clamp(2.6rem, 6vw, 3.6rem); font-weight: 600; line-height: 1; overflow-wrap: anywhere; }
 .receipt .total span { font-weight: 700; }
 
-/* Questions on slips of paper, answered on a taped note. */
-.quiz { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 56px); align-items: center; margin-top: 28px; }
-.quiz fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
-.quiz legend { padding: 0; margin-bottom: 8px; font-size: 1.1rem; font-weight: 700; }
-.opts { display: flex; flex-wrap: wrap; gap: 8px; }
-.opts label { position: relative; cursor: pointer; }
-.opts input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
-.opts span { display: grid; place-items: center; min-height: 44px; padding: 8px 16px; border: 2px solid var(--ink); border-radius: 10px; font-weight: 700; }
-.opts input:checked + span { color: var(--art); border-color: var(--art); background: var(--butter); }
-.opts input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
-.answer { position: relative; padding: 26px 24px 24px; border-radius: 3px; color: var(--art); background: var(--paper); box-shadow: 0 10px 18px rgb(24 24 27 / 0.22); transform: rotate(1deg); }
-.answer::before { content: ""; position: absolute; top: -12px; left: 50%; width: 92px; height: 24px; margin-left: -46px; background: var(--tape); box-shadow: 0 2px 4px rgb(0 0 0 / 0.2); opacity: 0.92; transform: rotate(-2deg); }
-.answer span { font-weight: 700; }
+/* Real cases: a button for each case, and the picked case on a taped note. */
+.real-cases { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.real-cases fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.real-cases legend { padding: 0; margin-bottom: 8px; font-size: 1.1rem; font-weight: 700; }
+.case-picks { display: flex; flex-wrap: wrap; gap: 8px; }
+.case-picks label { position: relative; cursor: pointer; }
+.case-picks input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.case-picks span { display: grid; place-items: center; min-height: 44px; padding: 8px 16px; border: 2px solid var(--ink); border-radius: 10px; font-weight: 700; }
+.case-picks input:checked + span { color: var(--art); border-color: var(--art); background: var(--butter); }
+.case-picks input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+.case-note { position: relative; padding: 26px 24px 24px; border-radius: 3px; color: var(--art); background: var(--paper); box-shadow: 0 10px 18px rgb(24 24 27 / 0.22); transform: rotate(1deg); }
+.case-note::before { content: ""; position: absolute; top: -12px; left: 50%; width: 92px; height: 24px; margin-left: -46px; background: var(--tape); box-shadow: 0 2px 4px rgb(0 0 0 / 0.2); opacity: 0.92; transform: rotate(-2deg); }
+.case-note span { font-weight: 700; }
 
 /* Website sizes: five even cards, and a level meter on each shows how big the job is. He didn't like the uneven staircase (2026-11-05). */
 .climb { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 34px 0 0; padding: 0; list-style: none; }
@@ -982,7 +993,7 @@ h1, h2, h3, .stats strong { letter-spacing: -0.015em; }
 .asks > h2 { text-align: center; }
 .faq { position: relative; max-width: 46rem; margin: 22px auto 0; padding: 6px; border-radius: 4px; color: var(--art); background: var(--paper); box-shadow: 0 3px 8px rgb(24 24 27 / 0.14); }
 .faq::before { content: ""; position: absolute; top: -11px; left: 50%; width: 88px; height: 24px; margin-left: -44px; background: var(--tape); transform: rotate(-2deg); }
-.faq details { border-radius: 6px; transition: background-color 0.28s; }
+.faq details { border-radius: 6px; }
 /* While a question slides shut it already looks shut: no tint, and a + again. */
 .faq details[open].closing { background: transparent; }
 .faq details[open].closing summary::after { content: "+"; background: var(--butter); }
@@ -999,8 +1010,7 @@ h1, h2, h3, .stats strong { letter-spacing: -0.015em; }
 .faq .costs { gap: 8px; margin: 0; padding: 0 14px 14px; }
 .faq .costs li { padding: 0; border: 0; }
 .faq .costs strong { font-size: 1rem; }
-.costs { display: grid; gap: 12px; margin-top: 18px; }
-.costs li { padding-top: 10px; border-top: 2px dashed var(--dash); }
+.costs { display: grid; }
 .costs strong { display: block; font-family: "Fraunces", Georgia, serif; font-size: 1.15rem; }
 
 .file-end { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 24px; font-weight: 700; }
@@ -1010,8 +1020,8 @@ h1, h2, h3, .stats strong { letter-spacing: -0.015em; }
 }
 @media (max-width: 860px) {
   .svc-hero { padding-top: 96px; padding-bottom: 72px; }
-  .svc-body, .split, .calc, .quiz { grid-template-columns: minmax(0, 1fr); }
-  .svc-copy, .sheet > h2, .quiz.real-cases > div > h2, .sheet .split > div > h2:first-child { text-align: center; }
+  .svc-body, .split, .calc, .real-cases { grid-template-columns: minmax(0, 1fr); }
+  .svc-copy, .sheet > h2, .real-cases > div > h2, .sheet .split > div > h2:first-child { text-align: center; }
   .svc-art { max-width: 340px; }
   .sb, .sm { transform: none; }
   .sheet .sub { margin-inline: auto; text-align: center; text-wrap: balance; }
@@ -1021,20 +1031,19 @@ h1, h2, h3, .stats strong { letter-spacing: -0.015em; }
   .pair { grid-template-columns: minmax(0, 1fr); }
   .fields label { grid-template-columns: minmax(0, 1fr) 96px; font-size: 1rem; }
   .svc-card { width: 86%; }
-  .opts label { flex: 1 1 auto; }
-  .opts span { padding-inline: 10px; }
+  .case-picks label { flex: 1 1 auto; }
+  .case-picks span { padding-inline: 10px; }
 }
 
-/* No browser tap box. Controls dim while pressed instead, so a tap still shows. */
+/* No browser tap box. Controls shrink slightly while pressed instead, so a tap still shows. */
 html { -webkit-tap-highlight-color: transparent; }
 /* A tap presses the control in slightly, like an app button. `scale` stacks with each item's own tilt. */
-a:active, button:active, summary:active, .opts label:active { scale: 0.97; }
+a:active, button:active, summary:active, .case-picks label:active { scale: 0.97; }
 
 /* Folded on phones only. On wider screens they read as plain sections. */
 .fold > summary { list-style: none; }
 .fold > summary::-webkit-details-marker { display: none; }
 .fold > summary h2 { display: block; }
-.fold .costs { margin-top: 18px; }
 .ships.fold > summary h2 { margin: 0 0 6px; }
 .split h2 + .fl, .split h2 + .perks { margin-top: 18px; }
 /* In half a page, three columns squeezed the text to a word per line. */
@@ -1088,22 +1097,20 @@ a:active, button:active, summary:active, .opts label:active { scale: 0.97; }
   .receipt .total { margin: 0; padding: 0; border: 0; text-align: right; }
   .receipt .total strong { font-size: 1.9rem; overflow-wrap: anywhere; }
 
-  /* The answer sits above the questions, so it changes in view as they tap. */
-  .quiz { gap: 16px; margin-top: 16px; }
-  .quiz .answer { padding: 16px 14px 12px; transform: none; }
-  .quiz legend { margin-bottom: 4px; font-size: 0.98rem; }
-  .opts { gap: 6px; }
-  .opts span { min-height: 44px; padding: 6px 8px; font-size: 0.93rem; text-align: center; }
-  .answer p { font-size: 0.97rem; line-height: 1.35; }
+  /* The case note sits above its buttons, so it changes in view as they tap. */
+  .real-cases { gap: 16px; }
+  .real-cases .case-note { padding: 16px 14px 12px; transform: none; }
+  .real-cases legend { margin-bottom: 4px; font-size: 0.98rem; }
+  .case-picks { gap: 6px; }
+  .case-picks span { min-height: 44px; padding: 6px 8px; font-size: 0.93rem; text-align: center; }
+  .case-note p { font-size: 0.97rem; line-height: 1.35; }
 
   /* Two paper strips that open with a tap. */
   .fold { border-radius: 4px; }
-  .sheet .fold { padding: 12px 14px; color: var(--art); background: var(--paper); box-shadow: 0 3px 8px rgb(24 24 27 / 0.14); --ink: var(--art); --dash: rgb(24 24 27 / 0.3); }
   .fold > summary { position: relative; min-height: 44px; display: flex; align-items: center; padding-right: 34px; cursor: pointer; }
   .tight .fold > summary h2 { margin: 0; font-size: 1.25rem; text-align: left; }
   .fold > summary::after { content: "+"; position: absolute; right: 2px; top: 50%; font: 800 1.6rem/1 "Fraunces", Georgia, serif; transform: translateY(-50%); }
   .fold[open] > summary::after { content: "\2212"; }
-  .fold .costs { margin-top: 8px; }
   .ships.fold { padding: 10px 14px; }
   .ships.fold > summary { color: var(--on-ink); }
   .cs-head { padding: 88px var(--gutter) 22px; }
@@ -1118,7 +1125,6 @@ a:active, button:active, summary:active, .opts label:active { scale: 0.97; }
 @media (max-width: 560px) {
   .tight .hero { min-height: 0; padding: 84px var(--gutter) 40px; }
   .tight .hero-body { gap: 18px; padding-top: 0; }
-  .tight .lede + .lede { margin-top: 6px; }
   .tight .scene { max-width: 270px; }
   .tight .also { margin-top: 30px; }
   .tight .yes > p { font-size: 1rem; line-height: 1.4; }
@@ -1131,26 +1137,32 @@ a:active, button:active, summary:active, .opts label:active { scale: 0.97; }
 /* Phones get a tab bar fixed to the bottom edge, so the site reads like an app. From tablets up, the links fit in the top bar. */
 .dock, .slip { display: none; }
 /* Services is the one link drawn as a yellow pill, so visitors find it first. It turns dark while its slip is open. */
-.links .svc-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; color: var(--art); background: var(--butter); box-shadow: 0 2px 0 rgb(24 24 27 / 0.18); font: inherit; cursor: pointer; transition: transform 0.15s; }  /* colours swap at once: fading text and fill together hid the word mid-way */
+.links .svc-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; color: var(--art); background: var(--butter); box-shadow: 0 2px 0 rgb(24 24 27 / 0.18); font: inherit; cursor: pointer; }  /* colours swap at once: fading text and fill together hid the word mid-way */
 .links .svc-btn:hover { transform: translateY(-1px); }
+/* Where you are, drawn without changing the bar's size: the site's butter highlighter under the word, and a ring inside the Services pill, which is butter already. */
+.links a[aria-current] { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--butter) 75%, transparent) 0) no-repeat; background-size: 100% 1.1em; background-position: 0 50%; }
+.links .svc-btn[aria-current] { box-shadow: 0 2px 0 rgb(24 24 27 / 0.18), inset 0 0 0 2px var(--art); }
 body:has(.slip:popover-open) .links .svc-btn { color: var(--on-ink); background: var(--ink); }
+/* Open, the pill is --ink, the same colour as the ring, so the ring takes the text colour to stay visible. */
+body:has(.slip:popover-open) .links .svc-btn[aria-current] { box-shadow: 0 2px 0 rgb(24 24 27 / 0.18), inset 0 0 0 2px var(--on-ink); }
+/* Night: the teal highlighter sinks into the navy, so the mark uses the light accent there. */
+:root[data-theme="dark"] .links a[aria-current] { background-image: linear-gradient(transparent 58%, color-mix(in srgb, var(--accent) 40%, transparent) 0); }
 body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
 /* Browsers without popovers keep the link to the services section. */
 :root:not(.pop) .svc-btn, .pop .svc-link { display: none; }
-.links .svc-btn svg { transition: transform 0.2s; width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.links .svc-btn svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 /* The top bar sets a slip under its right end. Phones raise it from the tab bar, further down. */
 .slip { width: min(26.25rem, calc(100vw - 24px)); }  /* grows with the text size; site.js reads it before the slip opens */
 /* Placed on .slip, not :popover-open, so it keeps its spot and look while it fades out. */
 .slip:popover-open { display: block; }
-.slip { inset: 76px max(12px, calc(var(--gutter) - 20px)) auto auto; margin: 0; padding: 6px; border: 0; border-radius: 4px; color: var(--art); background: var(--paper); box-shadow: 0 14px 30px rgb(18 18 20 / 0.28); overflow: visible; transform: rotate(-0.4deg); }
+.slip { inset: 76px max(12px, calc(var(--gutter) - 20px)) auto auto; margin: 0; padding: 6px; border: 0; border-radius: 4px; color: var(--art); background: var(--paper); box-shadow: var(--slip-shadow); overflow: visible; transform: rotate(-0.4deg); }
 .slip::before { content: ""; position: absolute; top: -11px; left: 50%; width: 88px; height: 24px; margin-left: -44px; background: var(--tape); transform: rotate(-2deg); }
 /* One list at every size: a round icon in the What I build colour of each service, and the row you point at fills with it. No scrolling, ever. */
 .slip-cards { display: grid; }
 .slip a { display: grid; grid-template-columns: 40px minmax(0, 1fr) 16px; column-gap: 12px; align-items: center; padding: 10px 12px; border-radius: 6px; color: inherit; text-decoration: none; overflow-wrap: break-word; }
 .slip a + a { margin-top: 2px; }
-.slip a { transition: background-color 0.15s; }
 .slip a::after { content: "\203A"; grid-column: 3; grid-row: 1 / span 2; font-size: 1.4rem; line-height: 1; opacity: 0.45; }
-.slip a:hover, .slip a:focus-visible { background: color-mix(in srgb, var(--c) 30%, var(--paper)); }
+.slip a:hover, .slip a:focus-visible { background: color-mix(in srgb, var(--c) var(--slip-hover), var(--paper)); }
 /* The page behind softens while the slip is open. The bars stay sharp, so Services can still close it. */
 .slip::backdrop { inset: 68px 0 0; background: rgb(18 18 20 / 0.18); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 /* The slip settles in instead of popping, and closes with a quick fade, short enough that Esc or a tap away never lags. */
@@ -1172,9 +1184,7 @@ body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
 .slip strong { display: block; font: 800 1.05rem/1.2 "Fraunces", Georgia, serif; }
 .slip span { display: block; margin-top: 2px; font-size: 0.9rem; line-height: 1.3; }
 /* Night mode: a dark slip with the same tape and colours, so it doesn't glare. */
-:root[data-theme="dark"] .slip { color: var(--ink); background: var(--paper); box-shadow: 0 0 0 1px rgb(241 236 255 / 0.12), 0 14px 30px rgb(0 0 0 / 0.5); }
 :root[data-theme="dark"] .slip i { color: var(--art); }
-:root[data-theme="dark"] .slip a:hover, :root[data-theme="dark"] .slip a:focus-visible { background: color-mix(in srgb, var(--c) 22%, var(--paper)); }
 /* Who it's for: each kind of visitor with the jobs they bring as strips, so it's one list, not two. */
 .who { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 22px; }
 .who > li { grid-template-columns: minmax(0, 1fr); justify-items: start; }
@@ -1241,9 +1251,8 @@ body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
 }
 
 /* Real cases: one note, one case showing at a time. Picking a button swaps the case with CSS only. */
-.quiz.real-cases { align-items: center; margin-top: 0; }
 .real-cases fieldset { margin-top: 26px; }
-.real-cases .opts { margin-top: 4px; }
+.real-cases .case-picks { margin-top: 4px; }
 .real-case { display: none; }
 .real-cases:has(label:nth-child(1) input:checked) .real-case:nth-child(1),
 .real-cases:has(label:nth-child(2) input:checked) .real-case:nth-child(2),
@@ -1269,7 +1278,7 @@ body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
 .real-case .src li a:hover { text-decoration: underline; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* Phones: the note sits above the buttons, so the case changes where the eye already is. */
-@media (max-width: 860px) { .real-cases > div:first-child { display: contents; } .real-cases fieldset { order: 1; margin-top: 0; } .real-cases legend { width: 100%; text-align: center; } .real-cases .opts { justify-content: center; } }
+@media (max-width: 860px) { .real-cases > div:first-child { display: contents; } .real-cases fieldset { order: 1; margin-top: 0; } .real-cases legend { width: 100%; text-align: center; } .real-cases .case-picks { justify-content: center; } }
 @media (prefers-reduced-motion: no-preference) {
   .real-case { animation: case-in 0.3s ease-out; }
 }
@@ -1277,7 +1286,16 @@ body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
 
 /* Everything that changes state glides, however briefly. Reduced motion keeps it all instant. */
 @media (prefers-reduced-motion: no-preference) {
-  .dock a, .dock button, .deck-tabs button, .pip-row button, .opts span, .picks button, .case, .faq summary::after { transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s; }
+  body { transition: background-color 0.3s; }
+  /* Small hover and press moves: the tape pause badge, the swipe handle, the Services pill and its chevron and slip rows. */
+  .tape-pause { transition: transform 0.15s ease; }
+  .swipe-bar::after { transition: background-color 0.15s; }
+  .links .svc-btn { transition: transform 0.15s; }
+  .links .svc-btn svg { transition: transform 0.2s; }
+  .slip a { transition: background-color 0.15s; }
+  .btn { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .faq details { transition: background-color 0.28s; }
+  .dock a, .dock button, .deck-tabs button, .pip-row button, .case-picks span, .picks button, .case, .faq summary::after { transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s; }
   /* Night mode: every colour fades together for a moment, instead of only the page background. site.js adds the class for 400ms. */
   .theme-fade *, .theme-fade *::before, .theme-fade *::after { transition: background-color 0.35s, color 0.35s, border-color 0.35s, fill 0.35s, stroke 0.35s, box-shadow 0.35s, transform 0.25s, opacity 0.2s !important; }
   /* Case study screens fade in as they swap. */
@@ -1286,4 +1304,31 @@ body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
   dialog.big, dialog.big::backdrop { transition: opacity 0.2s, display 0.2s allow-discrete, overlay 0.2s allow-discrete; }
   dialog.big:not([open]) { opacity: 0; }
   @starting-style { dialog.big[open], dialog.big[open]::backdrop { opacity: 0; } }
+}
+
+/* Small screens: all text centres, after every section's own rules. Left on purpose: the About trail, bullet and check lists, FAQ answers, the calculator's receipt rows, the source links, and the example mock-ups. */
+@media (max-width: 860px) {
+  body { text-align: center; }
+  .trail, .fl, .eg, .faq details > :not(summary), .receipt dl, .real-case .src ul { text-align: left; }
+  .file-end, .more, .count { justify-content: center; }
+  .tight .fold > summary { padding-left: 34px; }
+  .tight .fold > summary h2 { flex: 1; text-align: center; }
+}
+/* Four narrow columns squeezed these cards to two or three words a line from 861 to 1200px. */
+@media (min-width: 561px) and (max-width: 1200px) {
+  .build, .steps, .who { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Four numbers split 3 and 1 in the case study folder, so they sit two by two. */
+@media (min-width: 561px) and (max-width: 1200px) {
+  .stats:has(li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* An odd last job card sits in the middle, not alone at the left. The phone slider adds hidden .stop items after the cards, so "last" means the last real card. */
+@media (min-width: 561px) and (max-width: 860px) {
+  .perks > li:nth-child(odd):not(.stop):not(:has(~ li:not(.stop))) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 7px); }
+}
+@media (min-width: 861px) {
+  .split .perks > li:nth-child(odd):not(.stop):not(:has(~ li:not(.stop))) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 7px); }
+  .sheet > .perks:has(> li:nth-child(5):not(.stop)):not(:has(> li:nth-child(6):not(.stop))) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .sheet > .perks:has(> li:nth-child(5):not(.stop)):not(:has(> li:nth-child(6):not(.stop))) > li:not(.stop) { grid-column: span 2; }
+  .sheet > .perks:has(> li:nth-child(5):not(.stop)):not(:has(> li:nth-child(6):not(.stop))) > li:nth-child(4) { grid-column: 2 / span 2; }
 }

@@ -9,6 +9,7 @@ Abhinav Bankar's public portfolio, in the Paper design he picked on 2026-11-04, 
 - Fresh clone, or dependencies missing: follow **Setup** in `docs/DEVELOPMENT.md` first.
 - Before every commit, run the checks under **Tests and checks** there. They are the same as CI.
 - Inline scripts in `.astro` files need `is:inline`, or Astro bundles and defers them and the page flashes.
+- Only hide content from inside `site.js`, except home's `.disc` and `.piece:not(.p-main)`, which the `intro` class from Base's head script hides before first paint. Never hide the hero text. Details in `docs/SITE-RULES.md`.
 
 ## Layout
 
@@ -16,7 +17,8 @@ Abhinav Bankar's public portfolio, in the Paper design he picked on 2026-11-04, 
 - `src/styles.css`: all styling. Astro minifies it and gives it a hashed name.
 - `public/`: copied to the site as is: fonts, images, GSAP, `site.js`, `tape.js`, `sitemap.xml`, `robots.txt`, and Cloudflare's `_headers` and `_redirects`.
 - `Screenshots/`: every screen of the site, for the README. Not on the public site. Retake a shot when its screen changes visibly.
-- `scripts/check.mjs`: the browser check. `scripts/csp.mjs`: runs in `npm run build` and hashes inline scripts into `dist/_headers`. `scripts/screenshots.mjs`: retakes `Screenshots/`.
+- `src/projects.js`: the three projects and the Helpdesk real case; tabs, folder colours and Next links read from it. `src/components/Example.astro`: the job example on home and the service heroes.
+- `scripts/check.mjs`: the browser check, which also runs `scripts/regressions.mjs` (one test per audit bug; run alone with `node scripts/regressions.mjs`). `scripts/csp.mjs`: runs in `npm run build` and hashes inline scripts into `dist/_headers`. `scripts/screenshots.mjs`: retakes `Screenshots/`.
 - `docs/`: `ARCHITECTURE.md` (how it fits together), `DEVELOPMENT.md` (setup, running, testing, the image recipe), `DEPLOY.md` (going live), `SITE-RULES.md` (design and copy rules), `STATUS.md` (what is done and what is waiting on him), `decisions/` (why things are the way they are).
 
 ## Rules for this repo
@@ -24,7 +26,7 @@ Abhinav Bankar's public portfolio, in the Paper design he picked on 2026-11-04, 
 - Commit only when asked, and tell him before every push. Stage explicit paths, never `git add -A`.
 - No AI credit anywhere: no co-author or session trailers, no "Generated with" lines, no mention of AI tools in commits, PRs, tags, the README or code comments.
 - Verify by running, and look at screenshots yourself, before saying something works.
-- His public GitHub is `abhizbankar`, and the site links there. The old public repo on `old-account` is not this repo's remote.
+- His public GitHub is `abhizbankar`, and the site links there. His LinkedIn is `linkedin.com/in/abhinav-bankar`, not `abhizbankar` (that wrong address was on the site until 2026-11-06). The old public repo on `old-account` is not this repo's remote.
 - Never invent facts or numbers, and don't strengthen a claim. If a line needs a number you don't have, ask him. The confirmed numbers and client facts are in `CLAUDE.local.md` (git-ignored, on this machine only).
 - No client names in the site's copy except those he has approved (see `CLAUDE.local.md`). Names inside the app screenshots are fictional demo data.
 - Read `docs/SITE-RULES.md` before changing the site, and update `docs/STATUS.md` when something on it changes.

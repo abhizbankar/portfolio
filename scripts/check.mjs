@@ -1,13 +1,15 @@
 // Browser check for what can quietly break this site. Run `npm run build` and `npm run serve` first.
-// Playwright isn't a saved dependency. Install it first (see docs/DEVELOPMENT.md), or point PLAYWRIGHT_FROM
-// at any package.json that already has it.
+// playwright-core is a devDependency, so `npm ci` installs it (see docs/DEVELOPMENT.md). Set PLAYWRIGHT_FROM
+// to another package.json to use a copy installed elsewhere.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { phone, regressions } from "./regressions.mjs";
 import { resolve } from "node:path";
 
 const { chromium } = createRequire(resolve(process.env.PLAYWRIGHT_FROM ?? "package.json"))("playwright-core");
 const BASE = process.env.BASE ?? "http://127.0.0.1:8123/";
-const REVEAL = ".build, .card, .scraps li, .job, .steps li, .sheet figure, .trail li";
+// Read from site.js, which reveals .build on phones and .card elsewhere, then this list.
+const REVEAL = `.build, .card, ${readFileSync(new URL("../public/site.js", import.meta.url), "utf8").match(/const reveal = `\$\{hand\}, (.+)`;/)[1]}`;
 const PAGES = ["", "services/automation/", "services/websites-and-apps/", "services/ai-agents/", "case-studies/", "case-studies/helpdesk/", "case-studies/it-service-desk/", "case-studies/support-take-off/"];
 const problems = [];
 const browser = await chromium.launch();
@@ -37,8 +39,7 @@ for (const [width, height, touch] of [[320, 568, true], [360, 640, true], [390, 
       // Measured with the phone float off: off-centre folders sit lower on purpose while they slide.
       buttons: [...document.querySelectorAll(".flap .case")].map((a) => { const part = a.closest(".job > *"); part.style.animation = "none"; const top = a.getBoundingClientRect().top; part.style.animation = ""; return top; }),
       headingClear: [...document.querySelectorAll(".papers img")].every((img) => {
-        const heading = document.querySelector(".desk > h2, .swipe:not([hidden])");
-        return !heading || img.getBoundingClientRect().top >= document.querySelector(".desk > h2").getBoundingClientRect().bottom;
+        return !document.querySelector(".desk > h2, .swipe:not([hidden])") || img.getBoundingClientRect().top >= document.querySelector(".desk > h2").getBoundingClientRect().bottom;
       }),
     }), REVEAL);
     // Between these sizes the folders stack in a column, so level buttons don't apply.
@@ -159,7 +160,6 @@ for (const [width, height, touch] of [[320, 568, true], [360, 640, true], [390, 
 }
 
 // The page must read fine with scripts off or GSAP missing, so nothing may stay hidden.
-const phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
 const blocked = await browser.newContext(phone);
 await blocked.route(/\/vendor\//, (route) => route.abort());
 for (const [label, context] of [["GSAP blocked", blocked], ["scripts off", await browser.newContext({ ...phone, javaScriptEnabled: false })]]) {
@@ -206,7 +206,7 @@ if (/script-src[^;]*'unsafe-inline'/.test(csp)) problems.push("CSP script-src st
 
 // A refresh shows the page as it was left: items already on screen must not blank and rise in again.
 {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const page = await browser.newPage(phone);
   await page.goto(BASE, { waitUntil: "networkidle" });
   await page.evaluate(() => scrollTo({ top: document.querySelector("#work").offsetTop, behavior: "instant" }));
   await page.waitForTimeout(1500);
@@ -219,7 +219,7 @@ if (/script-src[^;]*'unsafe-inline'/.test(csp)) problems.push("CSP script-src st
 
 // A product screen opens full screen on a tap, on the same page, and closes again.
 {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const page = await browser.newPage(phone);
   page.on("pageerror", (error) => problems.push(`screen viewer: ${error.message}`));
   await page.goto(`${BASE}services/automation/`, { waitUntil: "networkidle" });
   await page.locator(".sheet .zoom").first().click();
@@ -280,7 +280,7 @@ if (/script-src[^;]*'unsafe-inline'/.test(csp)) problems.push("CSP script-src st
 
 // The project slider follows a held thumb, lands on a folder, and a vertical swipe on the folders moves the page.
 {
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const context = await browser.newContext(phone);
   const page = await context.newPage();
   const touch = await context.newCDPSession(page);
   await page.goto(BASE, { waitUntil: "networkidle" });
@@ -378,6 +378,9 @@ const redirects = await (await fetch(BASE + "_redirects")).text();
 for (const path of PAGES.filter(Boolean)) {
   if (!redirects.includes(`/${path.slice(0, -1)} /${path} 301\n`)) problems.push(`${path}: no 301 for the address without a slash in public/_redirects`);
 }
+
+// Bugs pinned by their own tests (scripts/regressions.mjs).
+await regressions(browser, BASE, problems);
 
 await browser.close();
 console.log(problems.join("\n") || "All checks passed.");
