@@ -1306,14 +1306,6 @@ body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
   @starting-style { dialog.big[open], dialog.big[open]::backdrop { opacity: 0; } }
 }
 
-/* Small screens: all text centres, after every section's own rules. Left on purpose: the About trail, bullet and check lists, FAQ answers, the calculator's receipt rows, the source links, and the example mock-ups. */
-@media (max-width: 860px) {
-  body { text-align: center; }
-  .trail, .fl, .eg, .faq details > :not(summary), .receipt dl, .real-case .src ul { text-align: left; }
-  .file-end, .more, .count { justify-content: center; }
-  .tight .fold > summary { padding-left: 34px; }
-  .tight .fold > summary h2 { flex: 1; text-align: center; }
-}
 /* Four narrow columns squeezed these cards to two or three words a line from 861 to 1200px. */
 @media (min-width: 561px) and (max-width: 1200px) {
   .build, .steps, .who { grid-template-columns: repeat(2, minmax(0, 1fr)); }

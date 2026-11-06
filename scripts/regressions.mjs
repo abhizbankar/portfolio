@@ -136,14 +136,14 @@ export async function regressions(browser, BASE, problems) {
     await context.close();
   }
 
-  // Where the layout stacks, all text centres on a phone (SITE-RULES), except the About trail, bullet lists, FAQ answers and receipt rows.
-  // Sample one element of each kind on home, a service page and a case study; "left" are the exceptions.
+  // On a phone, headings and the About paragraphs centre; other paragraphs and lists stay left (SITE-RULES). A rule for About once centred
+  // service page paragraphs too, and a later all-centre rule was rolled back on his call.
   {
     const page = await browser.newPage(phone);
     const samples = {
-      "": { center: ["h1", ".hero-copy .lede", "#about .d", ".build .card > p", ".steps li p", ".who li p", ".btn", "#contact h2", "#contact p"], left: [".trail h3", ".trail p", ".fl li"] },
-      "services/automation/": { center: ["h1", ".s4 .d", ".sheet .sub", ".tasks li p", ".steps li p", ".real-case dd", ".stats li", ".pair .note p", "#contact h2"], left: [".fl li", ".faq details p", ".receipt dd"] },
-      "case-studies/helpdesk/": { center: ["h1", ".cs-head .lede", ".note p", ".stats li", ".caption", ".perks li p", ".file-end a", "#contact h2"], left: [] },
+      "": { center: ["#about .d", "#about h2"], left: [".trail p", ".fl li"] },
+      "services/automation/": { center: ["h1"], left: [".s4 .d", ".faq details p", ".receipt dd"] },
+      "case-studies/helpdesk/": { center: ["h1"], left: [".perks li p"] },
     };
     for (const [path, { center, left }] of Object.entries(samples)) {
       await page.goto(`${BASE}${path}`, { waitUntil: "load" });
