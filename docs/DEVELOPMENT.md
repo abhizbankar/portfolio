@@ -59,7 +59,7 @@ await sharp(src).resize({ width: 800 }).avif(avif).toFile(`${out}-800.avif`);
 await sharp(src).resize({ width: 1200 }).webp({ quality: 90 }).toFile(`${out}.webp`);
 ```
 
-`public/images/share.jpg` is the 1200x630 link preview card (JPEG, quality 88), drawn by `scripts/share-card.html` with the site's fonts and a real product screen. `npm run screenshots` retakes it with the screenshots. Use a machine with an emoji font, or the hero chips in the screenshots lose their emoji.
+`npm run screenshots` also renders `public/favicon.ico`, `icon-192.png` and `apple-touch-icon.png` from `public/favicon.svg`, so edit the SVG and rerun it. `public/images/share.jpg` is the 1200x630 link preview card (JPEG, quality 88), drawn by `scripts/share-card.html` with the site's fonts and a real product screen. `npm run screenshots` retakes it with the screenshots. Use a machine with an emoji font, or the hero chips in the screenshots lose their emoji.
 
 ## Screenshots
 
