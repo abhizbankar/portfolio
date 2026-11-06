@@ -219,6 +219,14 @@ for (const [label, context] of [["GSAP blocked", blocked], ["scripts off", await
   await page.locator("#times").evaluate((input) => { input.closest("details")?.setAttribute("open", ""); input.focus(); });
   if (await page.locator(".dock").isVisible()) problems.push("tab bar: it should step aside while the keyboard is open");
   await page.locator("#times").blur();
+  // Home marks only the top of home. A section with no tab keeps the tab above it marked.
+  await page.goto(BASE, { waitUntil: "networkidle" });
+  const marked = () => page.locator(".dock .on:visible").allTextContents();
+  if ((await marked()).join() !== "Home") problems.push(`tab bar: at the top of home it marked ${await marked()}, not Home`);
+  await page.evaluate(() => scrollTo({ top: document.querySelector(".sheet.sp").getBoundingClientRect().top + scrollY - innerHeight * 0.3, behavior: "instant" }));
+  await page.waitForTimeout(300);
+  if ((await marked()).join() !== "Work") problems.push(`tab bar: on the section after Work it marked ${await marked()}, not Work`);
+  await page.goto(`${BASE}services/automation/`, { waitUntil: "networkidle" });
   await page.setViewportSize({ width: 768, height: 900 });
   if (await page.locator(".dock").isVisible()) problems.push("tab bar: should not show from tablets up");
   if ((await page.locator(".links a:visible").count()) !== 3) problems.push("tab bar: tablets and desktop should keep their three links");
