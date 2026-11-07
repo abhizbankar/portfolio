@@ -271,6 +271,31 @@ export async function regressions(browser, BASE, problems) {
     await page.close();
   }
 
+  // A phone fold slides shut to its real closed height. "How it ships" slid to summary plus border, missing its padding,
+  // then snapped 18px when it closed, jolting everything below it.
+  {
+    const page = await browser.newPage(phone);
+    await page.goto(`${BASE}case-studies/helpdesk/`, { waitUntil: "load" });
+    const summary = page.locator("details.ships > summary");
+    await summary.evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await summary.tap();
+    await page.waitForTimeout(500);
+    const closing = page.evaluate(() => new Promise((done) => {
+      const fold = document.querySelector("details.ships"), heights = [];
+      const frame = () => {
+        const running = fold.getAnimations().some((run) => run.playState === "running");
+        heights.push([fold.getBoundingClientRect().height, running]);
+        if (heights.length > 60 || (!running && heights.some(([, ran]) => ran))) done(heights); else requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    }));
+    await summary.tap();
+    const heights = await closing;
+    const lastSlid = heights.filter(([, ran]) => ran).at(-1)?.[0], settled = heights.at(-1)[0];
+    if (lastSlid === undefined || Math.abs(settled - lastSlid) > 2) problems.push(`How it ships on a phone: slid shut to ${Math.round(lastSlid)}px, then snapped to ${Math.round(settled)}px`);
+    await page.close();
+  }
+
   // Night mode switches in one frame on every screen. A cross-fade drew the old and new see-through nav over each other,
   // which washed its text out mid-way, and quick taps left the nav a step behind.
   for (const [name, options] of [["desktop", { viewport: { width: 1440, height: 900 } }], ["phone", phone]]) {
