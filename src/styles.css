@@ -609,9 +609,9 @@ dialog.big svg { width: 24px; height: 24px; fill: none; stroke: currentColor; st
   transition: opacity 0.2s, transform 0.2s, visibility 0.2s, background-color 0.2s;
 }
 .up.on { opacity: 1; visibility: visible; transform: rotate(-6deg); }
-/* Until the visitor scrolls or taps, the tab bar and this button change at once: after a refresh the browser restores the
+/* Until the visitor scrolls or taps, the tab bar, this button and the slider tabs change at once: after a refresh the browser restores the
    scroll after the page has drawn Home lit and this button hidden, and animating that correction looked like a glitch. */
-:root:not(.moved) .dock a, :root:not(.moved) .dock button, :root:not(.moved) .up { transition: none; }
+:root:not(.moved) .dock a, :root:not(.moved) .dock button, :root:not(.moved) .up, :root:not(.moved) .pager button { transition: none; }
 .up svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 @media (hover: hover) {
   .links a:hover { text-decoration: underline; }
@@ -760,10 +760,10 @@ dialog.big svg { width: 24px; height: 24px; fill: none; stroke: currentColor; st
 .trail li:nth-child(even)::before { left: 18%; background: var(--mint); }
 /* The last stop is an empty slot on the map, waiting for the visitor's project, with a button to start it. */
 .trail li.x::before { content: "+"; width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 3px dashed var(--art); color: var(--art); background: color-mix(in srgb, var(--paper) 55%, transparent); box-shadow: none; font-size: 1.35rem; }
-.trail span { font-size: 0.85rem; font-weight: 700; line-height: 1.2; opacity: 0.75; }
-.trail h3 { margin: 0; font-size: 1.05rem; line-height: 1.2; letter-spacing: -0.01em; }
+.trail span { font-size: 0.85rem; font-weight: 400; line-height: 1.2; opacity: 0.75; }
+.trail h3 { margin: 0; font-size: 1.05rem; font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; }  /* his call: no bold on the trail */
 .trail p { margin-top: 2px; font-size: 0.9rem; line-height: 1.35; }
-.trail .x a { display: inline-flex; align-items: center; min-height: 40px; margin-top: 6px; padding: 0 14px; border-radius: 999px; color: var(--on-ink); background: var(--art); font-size: 0.9rem; font-weight: 700; text-decoration: none; }
+.trail .x a { display: inline-flex; align-items: center; min-height: 40px; margin-top: 6px; padding: 0 14px; border-radius: 999px; color: var(--on-ink); background: var(--art); font-size: 0.9rem; font-weight: 400; text-decoration: none; }
 
 .tape-zone {
   margin-top: -26px;
@@ -1327,8 +1327,8 @@ body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
   .btn { transition: transform 0.15s ease, box-shadow 0.15s ease; }
   .faq details { transition: background-color 0.28s; }
   .dock a, .dock button, .deck-tabs button, .pip-row button, .case-picks span, .picks button, .case, .faq summary::after { transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s; }
-  /* Case study screens fade in as they swap. */
-  .viewer figure.on { animation: case-in 0.25s ease-out; }
+  /* Case study screens fade in as they swap, once a visitor picks one; on load the first one is simply there. */
+  .viewer.picked figure.on { animation: case-in 0.25s ease-out; }
   /* The full-screen viewer fades in and out. */
   dialog.big, dialog.big::backdrop { transition: opacity 0.2s, display 0.2s allow-discrete, overlay 0.2s allow-discrete; }
   dialog.big:not([open]) { opacity: 0; }

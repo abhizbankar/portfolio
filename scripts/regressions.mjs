@@ -278,6 +278,28 @@ export async function regressions(browser, BASE, problems) {
     await page.close();
   }
 
+  // The About trail's dotted line passes through every stop. It was drawn for six stops and drifted off them, ending
+  // beside the "+", after one stop was removed.
+  {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+    await page.goto(BASE, { waitUntil: "load" });
+    const missed = await page.evaluate(() => {
+      const path = document.querySelector(".trail-line path");
+      const matrix = path.getScreenCTM();
+      const total = path.getTotalLength();
+      const points = Array.from({ length: 400 }, (_, i) => new DOMPoint(path.getPointAtLength(total * i / 399).x, path.getPointAtLength(total * i / 399).y).matrixTransform(matrix));
+      return [...document.querySelectorAll(".trail li")].map((li, i) => {
+        const box = li.getBoundingClientRect();
+        const marker = getComputedStyle(li, "::before");
+        const x = box.left + parseFloat(marker.left) + parseFloat(marker.marginLeft) + parseFloat(marker.width) / 2;
+        const y = box.top + box.height / 2;
+        return [i + 1, Math.round(Math.min(...points.map((p) => Math.hypot(p.x - x, p.y - y))))];
+      }).filter(([, gap]) => gap > 10);
+    });
+    if (missed.length) problems.push(`About trail: the dotted line misses stops ${missed.map(([n, gap]) => `${n} by ${gap}px`).join(", ")}`);
+    await page.close();
+  }
+
   // Work from a service page lands on the projects from the first frame. Chrome scrolled to /#work only after the
   // page scripts loaded, so home's top showed first; on phones the slider tabs then grew the page and it jumped again.
   for (const [name, options] of [["desktop", { viewport: { width: 1440, height: 900 } }], ["phone", phone]]) {

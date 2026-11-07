@@ -70,7 +70,7 @@ document.querySelectorAll(".gallery").forEach((gallery) => {
     const pick = document.createElement("button");
     pick.type = "button";
     pick.textContent = screen.dataset.label;
-    pick.addEventListener("click", () => open(screen));
+    pick.addEventListener("click", () => { gallery.classList.add("picked"); open(screen); });
     picks.append(pick);
   });
   gallery.closest(".file-top").firstElementChild.append(nav);
