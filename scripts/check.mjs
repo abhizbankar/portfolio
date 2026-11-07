@@ -9,7 +9,7 @@ import { resolve } from "node:path";
 const { chromium } = createRequire(resolve(process.env.PLAYWRIGHT_FROM ?? "package.json"))("playwright-core");
 const BASE = process.env.BASE ?? "http://127.0.0.1:8123/";
 // Read from site.js, which reveals .build on phones and .card elsewhere, then this list.
-const REVEAL = `.build, .card, ${readFileSync(new URL("../public/site.js", import.meta.url), "utf8").match(/const reveal = `\$\{hand\}, (.+)`;/)[1]}`;
+const REVEAL = `.build, .card, ${readFileSync(new URL("../src/scripts/site.js", import.meta.url), "utf8").match(/const reveal = `\$\{hand\}, (.+)`;/)[1]}`;
 const PAGES = ["", "services/automation/", "services/websites-and-apps/", "services/ai-agents/", "case-studies/", "case-studies/helpdesk/", "case-studies/it-service-desk/", "case-studies/support-take-off/"];
 const problems = [];
 const browser = await chromium.launch();
@@ -39,7 +39,8 @@ for (const [width, height, touch] of [[320, 568, true], [360, 640, true], [390, 
       // Measured with the phone float off: off-centre folders sit lower on purpose while they slide.
       buttons: [...document.querySelectorAll(".flap .case")].map((a) => { const part = a.closest(".job > *"); part.style.animation = "none"; const top = a.getBoundingClientRect().top; part.style.animation = ""; return top; }),
       headingClear: [...document.querySelectorAll(".papers img")].every((img) => {
-        return !document.querySelector(".desk > h2, .swipe:not([hidden])") || img.getBoundingClientRect().top >= document.querySelector(".desk > h2").getBoundingClientRect().bottom;
+        const heading = document.querySelector(".desk > h2");
+        return !heading || img.getBoundingClientRect().top >= heading.getBoundingClientRect().bottom;
       }),
     }), REVEAL);
     // Between these sizes the folders stack in a column, so level buttons don't apply.
@@ -159,10 +160,10 @@ for (const [width, height, touch] of [[320, 568, true], [360, 640, true], [390, 
   await fresh.close();
 }
 
-// The page must read fine with scripts off or GSAP missing, so nothing may stay hidden.
+// The page must read fine with scripts off or site.js missing, so nothing may stay hidden.
 const blocked = await browser.newContext(phone);
-await blocked.route(/\/vendor\//, (route) => route.abort());
-for (const [label, context] of [["GSAP blocked", blocked], ["scripts off", await browser.newContext({ ...phone, javaScriptEnabled: false })]]) {
+await blocked.route(/\/site(\.[\w-]+)?\.js$/, (route) => route.abort());
+for (const [label, context] of [["site.js blocked", blocked], ["scripts off", await browser.newContext({ ...phone, javaScriptEnabled: false })]]) {
   for (const path of PAGES) {
     const page = await context.newPage();
     await page.goto(BASE + path, { waitUntil: "load" });
@@ -197,6 +198,8 @@ if (/script-src[^;]*'unsafe-inline'/.test(csp)) problems.push("CSP script-src st
   const page = await context.newPage();
   await page.goto(BASE, { waitUntil: "load" });
   await page.click("#theme");
+  // The switch runs inside a view transition, so the theme changes a frame or two after the click.
+  await page.waitForFunction(() => document.documentElement.dataset.theme === "dark", null, { timeout: 2000 }).catch(() => {});
   const theme = () => page.evaluate(() => [document.documentElement.dataset.theme, document.getElementById("theme").getAttribute("aria-checked")].join());
   if (await theme() !== "dark,true") problems.push(`night mode: the switch gave ${await theme()}`);
   await page.reload({ waitUntil: "load" });

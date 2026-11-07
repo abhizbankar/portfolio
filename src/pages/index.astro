@@ -5,6 +5,7 @@ import Folders from "../components/Folders.astro";
 import Screen from "../components/Screen.astro";
 import Steps from "../components/Steps.astro";
 import Base from "../layouts/Base.astro";
+import tapeJs from "../scripts/tape.js?url";
 
 const schema = {
   "@context": "https://schema.org",
@@ -13,7 +14,7 @@ const schema = {
   "name": "Abhinav Bankar",
   "url": "https://abhizbankar.com/",
   "jobTitle": "Freelance Full Stack Developer",
-  "description": "Freelance full stack developer in Pune building websites, web apps, automation and AI agents.",
+  "description": "Freelance full stack developer in Pune, working with clients anywhere, building websites, web apps, workflow automation and AI agents.",
   "email": "mailto:hello@abhizbankar.com",
   "image": "https://abhizbankar.com/images/photo.jpg",
   "address": {
@@ -45,7 +46,7 @@ const who = [
 const front = ["Next.js", "React", "TypeScript", "Zustand", "TipTap", "Socket.IO", "Python", "Frappe", "FastAPI", "MariaDB", "Redis"];
 const back = ["Docker", "GitHub Actions", "Vitest", "Playwright", "Sentry", "Entra ID", "OpenID Connect", "Microsoft Graph", "WhatsApp", "PyMuPDF", "openpyxl"];
 ---
-<Base title="Freelance Full Stack Developer in Pune | Abhinav Bankar" description="Freelance full stack developer in Pune building websites, web apps, automation and AI agents for students, small businesses and anyone with an idea." schema={schema} home>
+<Base title="Freelance Full Stack Developer in Pune | Abhinav Bankar" description="Freelance full stack developer in Pune, working with clients anywhere: portfolios, websites, web apps, automation and AI agents for students and businesses." schema={schema} home>
 <Fragment slot="head">
   <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/avif" imagesrcset="/images/helpdesk-dashboard-800.avif 800w, /images/helpdesk-dashboard.avif 1440w" imagesizes="(max-width: 860px) 300px, 500px" fetchpriority="high">
@@ -54,7 +55,7 @@ const back = ["Docker", "GitHub Actions", "Vitest", "Playwright", "Sentry", "Ent
   <div class="hero-body">
     <div class="hero-copy">
       <h1>Got an idea or something to fix? Let's build it.</h1>
-      <p class="lede">I'm Abhinav, a developer in Pune. It could be a website, an app, or a tool that takes over manual work, even on your own computer. Tell me what you need, and I'll handle it from start to finish.</p>
+      <p class="lede">I'm Abhinav, a freelance full stack developer in Pune, working with clients anywhere. It could be a website, a web app, or a tool that takes over manual work, even on your own computer. Tell me what you need, and I'll handle it from start to finish.</p>
       <p class="actions">
         <a class="btn" href="#contact">Tell me what you need</a>
         <a class="see" href="#work">See my work</a>
@@ -84,7 +85,7 @@ const back = ["Docker", "GitHub Actions", "Vitest", "Playwright", "Sentry", "Ent
       <li class="card c-auto">
         <Example kind="auto" />
         <h3>Automation</h3>
-        <p>The manual jobs your team repeats every day: reports, data entry, email and documents.</p>
+        <p>Workflow automation for the jobs your team repeats every day: reports, data entry, email and documents.</p>
         <a class="go" href="/services/automation/">See what I automate</a>
       </li>
       <li class="card c-ai">
@@ -96,14 +97,14 @@ const back = ["Docker", "GitHub Actions", "Vitest", "Playwright", "Sentry", "Ent
       <li class="card c-web">
         <Example kind="web" />
         <h3>Websites</h3>
-        <p>Business sites, landing pages and portfolios, editable by you on request.</p>
-        <a class="go" href="/services/websites-and-apps/">Find your step</a>
+        <p>Responsive business sites, landing pages and portfolios, editable by you on request.</p>
+        <a class="go" href="/services/websites-and-apps/">See the websites I build</a>
       </li>
       <li class="card c-app">
         <Example kind="app" />
         <h3>Apps</h3>
         <p>Web apps, customer portals, dashboards and internal tools.</p>
-        <a class="go" href="/services/websites-and-apps/">Websites and apps</a>
+        <a class="go" href="/services/websites-and-apps/">See the web apps I build</a>
       </li>
     </ul>
     <div class="also">
@@ -123,11 +124,11 @@ const back = ["Docker", "GitHub Actions", "Vitest", "Playwright", "Sentry", "Ent
   <article class="sheet s4" id="about">
     <div>
       <h2>About me</h2>
-      <p class="d">I'm Abhinav Bankar, a full stack developer based in Pune, India. I used to fix software. Now I build it, and I know what breaks.</p>
-      <p class="d">I work on web platforms full time at Inventive Business Solutions and take on freelance projects alongside.</p>
+      <p class="d">I'm Abhinav Bankar, a full stack developer based in Pune, India, working with clients anywhere. I used to fix software. Now I build it, and I know what breaks.</p>
+      <p class="d">My day job is building web platforms, and I take on freelance projects alongside it.</p>
     </div>
     <figure class="photo">
-      <img decoding="async" src="/images/photo.jpg" width="700" height="790" loading="lazy" alt="Abhinav Bankar">
+      <img decoding="async" src="/images/photo.jpg" width="700" height="790" fetchpriority="low" alt="Abhinav Bankar">
     </figure>
     <div class="trail">
       <svg class="trail-line" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true">
@@ -135,10 +136,9 @@ const back = ["Docker", "GitHub Actions", "Vitest", "Playwright", "Sentry", "Ent
       </svg>
       <ol>
         <li><span>Jan 2024</span><h3>Joined Capgemini</h3><p>Infrastructure Engineer, handling production server incidents and client infrastructure for Foot Locker.</p></li>
-        <li><span>Jun 2024</span><h3>Completed my Masters in Computer Applications 🎓</h3></li>
-        <li><span>Sep 2025</span><h3>Promoted to Software Analyst</h3></li>
+        <li><span>Jun 2024</span><h3>Completed my Master of Computer Applications (MCA) 🎓</h3></li>
         <li><span>Jun 2026</span><h3>Became a full-time developer</h3><p>Built a support platform on my own, and started freelancing.</p></li>
-        <li><span>Oct 2026</span><h3>Took on two more products</h3><p>IT Service Desk and Support Take-off.</p></li>
+        <li><span>Sep 2026</span><h3>Shipped two apps to production</h3><p>A third is in the works.</p></li>
         <li class="x"><span>Next</span><h3>Your project</h3><p><a href="#contact">Tell me what you're building</a></p></li>
       </ol>
     </div>
@@ -153,8 +153,6 @@ const back = ["Docker", "GitHub Actions", "Vitest", "Playwright", "Sentry", "Ent
   <Contact />
 </main>
 <Fragment slot="scripts">
-  <script is:inline src="/tape.js"></script>
-  <script is:inline src="/vendor/gsap.min.js"></script>
-  <script is:inline src="/vendor/ScrollTrigger.min.js"></script>
+  <script is:inline src={tapeJs}></script>
 </Fragment>
 </Base>

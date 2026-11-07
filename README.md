@@ -2,7 +2,7 @@
 
 Personal portfolio of a freelance full stack developer in Pune: what I build, a page for each service, three real projects with case studies, and how to get in touch.
 
-![The home page](Screenshots/01-home.png)
+![The home page](Screenshots/01-home.jpg)
 
 It is live at `https://abhizbankar.com/` on Cloudflare.
 
@@ -35,16 +35,16 @@ All 19 screens are in [Screenshots/](Screenshots/). Product screens show placeho
 
 | What I build | Projects |
 | --- | --- |
-| ![What I build](Screenshots/02-what-i-build.png) | ![Projects](Screenshots/03-projects.png) |
+| ![What I build](Screenshots/02-what-i-build.jpg) | ![Projects](Screenshots/03-projects.jpg) |
 | **Case study** | **Night mode** |
-| ![A case study](Screenshots/07-case-study-helpdesk.png) | ![Night mode](Screenshots/10-night-home.png) |
+| ![A case study](Screenshots/07-case-study-helpdesk.jpg) | ![Night mode](Screenshots/10-night-home.jpg) |
 
 ## Tech stack
 
 | Part | Built with |
 | --- | --- |
 | Pages | Astro 7, built to static HTML |
-| Animation | GSAP 3.15.1 and ScrollTrigger, in `public/vendor/` |
+| Animation | CSS (a scroll timeline for the About trail) and the Web Animations API in `src/scripts/site.js`, no library |
 | Fonts | Fraunces, Figtree and Anton, self-hosted |
 | Images | AVIF with a WebP fallback |
 | Hosting | Cloudflare Workers static assets |
@@ -71,7 +71,8 @@ src/layouts/          the page shell, and the case study page
 src/components/       nav, contact, folders, service sections, the job example
 src/projects.js       the three projects and the Helpdesk real case, shared by several pages
 src/styles.css        shared styling, light and night colours, phone rules
-public/               fonts, images, GSAP, tape.js, site.js, sitemap, headers and redirects
+src/scripts/          site.js and tape.js, shipped with hashed names
+public/               fonts, images, sitemap, headers and redirects
 scripts/check.mjs     browser check at seven screen widths
 scripts/regressions.mjs  one test per bug from the 2026-11-06 audit, run by check.mjs
 scripts/csp.mjs       adds the inline script hashes to the CSP after each build

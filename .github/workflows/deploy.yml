@@ -18,13 +18,15 @@ jobs:
   deploy:
     needs: checks
     runs-on: ubuntu-latest
+    # Only the steps that need the Cloudflare keys see them, so packages run by npm ci and the build can't read them.
     env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       SITE_URL: ${{ vars.SITE_URL }}
     steps:
       - uses: actions/checkout@v6
       - name: Stop early if a required value is missing
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID SITE_URL; do
             test -n "${!name}" || { echo "$name is not set"; exit 1; }
@@ -36,7 +38,11 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx wrangler@4.152.0 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       - name: Confirm the new build is live
         run: |
-          test "$(curl -fsS "$SITE_URL/site.js" | sha256sum)" = "$(sha256sum < public/site.js)"
+          site=$(curl -fsS "$SITE_URL/" | grep -o '/_astro/site\.[^"]*\.js')
+          test "$(curl -fsS "$SITE_URL$site" | sha256sum)" = "$(sha256sum < src/scripts/site.js)"
           curl -fsS "$SITE_URL/" | grep -q '/_astro/'

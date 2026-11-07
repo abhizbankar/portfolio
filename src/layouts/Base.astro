@@ -1,6 +1,8 @@
 ---
 import "../styles.css";
 import Nav from "../components/Nav.astro";
+// Imported as URLs, so each build gives them a hashed name under /_astro/, which caches for a year.
+import siteJs from "../scripts/site.js?url";
 
 const { title, description, schema, home = false, plain = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -61,8 +63,12 @@ const share = new URL("/images/share.jpg", Astro.site).href;
   <a class="up" href="#top" aria-label="Back to top">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </a>
+  <script is:inline>
+    // Chrome scrolls to a link's #section only after the page scripts below load, so /#work first drew the top of home. Jump there now; a refresh or Back keeps its own scroll.
+    if (location.hash && performance.getEntriesByType("navigation")[0]?.type === "navigate") document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+  </script>
   <slot name="scripts" />
-  <script is:inline src="/site.js"></script>
+  <script is:inline src={siteJs}></script>
 </>}
 </body>
 </html>

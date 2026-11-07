@@ -26,33 +26,36 @@ async function settle(page) {
   });
 }
 
+// JPEG, not PNG: a fifth of the size, and the shots are retaken often.
+const JPEG = { type: "jpeg", quality: 85 };
+
 const pages = {
   light: [
-    ["case-studies/helpdesk/", "07-case-study-helpdesk.png"],
-    ["case-studies/it-service-desk/", "08-case-study-service-desk.png"],
-    ["case-studies/support-take-off/", "09-case-study-take-off.png"],
-    ["services/automation/", "16-service-automation.png"],
-    ["services/websites-and-apps/", "17-service-websites.png"],
-    ["services/ai-agents/", "18-service-ai-agents.png"],
-    ["case-studies/", "19-case-studies-list.png"],
+    ["case-studies/helpdesk/", "07-case-study-helpdesk.jpg"],
+    ["case-studies/it-service-desk/", "08-case-study-service-desk.jpg"],
+    ["case-studies/support-take-off/", "09-case-study-take-off.jpg"],
+    ["services/automation/", "16-service-automation.jpg"],
+    ["services/websites-and-apps/", "17-service-websites.jpg"],
+    ["services/ai-agents/", "18-service-ai-agents.jpg"],
+    ["case-studies/", "19-case-studies-list.jpg"],
   ],
-  dark: [["case-studies/helpdesk/", "12-night-case-study.png"]],
+  dark: [["case-studies/helpdesk/", "12-night-case-study.jpg"]],
 };
 
 for (const scheme of ["light", "dark"]) {
   const [context, page] = await open(scheme, 1440, 900);
   await page.goto(BASE, { waitUntil: "networkidle" });
   await page.waitForTimeout(1200);
-  await page.screenshot({ path: OUT + (scheme === "light" ? "01-home.png" : "10-night-home.png") });
+  await page.screenshot({ ...JPEG, path: OUT + (scheme === "light" ? "01-home.jpg" : "10-night-home.jpg") });
   await settle(page);
   const sections = scheme === "light"
-    ? [[".sheet.s0", "02-what-i-build.png"], ["#work", "03-projects.png"], [".sheet.sp", "04-how-we-work.png"], ["#about", "05-about.png"], ["#contact", "06-contact.png"]]
-    : [["#work", "11-night-projects.png"]];
-  for (const [selector, file] of sections) await page.locator(selector).first().screenshot({ path: OUT + file });
+    ? [[".sheet.s0", "02-what-i-build.jpg"], ["#work", "03-projects.jpg"], [".sheet.sp", "04-how-we-work.jpg"], ["#about", "05-about.jpg"], ["#contact", "06-contact.jpg"]]
+    : [["#work", "11-night-projects.jpg"]];
+  for (const [selector, file] of sections) await page.locator(selector).first().screenshot({ ...JPEG, path: OUT + file });
   for (const [path, file] of pages[scheme]) {
     await page.goto(BASE + path, { waitUntil: "networkidle" });
     await page.waitForTimeout(500);
-    await page.screenshot({ path: OUT + file, fullPage: true });
+    await page.screenshot({ ...JPEG, path: OUT + file, fullPage: true });
   }
   await context.close();
 }
@@ -61,13 +64,13 @@ for (const scheme of ["light", "dark"]) {
 const [context, page] = await open("light", 390, 844, { isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
 await page.goto(BASE, { waitUntil: "networkidle" });
 await page.waitForTimeout(1200);
-await page.screenshot({ path: `${OUT}13-phone-home.png` });
+await page.screenshot({ ...JPEG, path: `${OUT}13-phone-home.jpg` });
 await page.evaluate(() => document.querySelector("#work").scrollIntoView({ behavior: "instant" }));
 await page.waitForTimeout(1600);
-await page.screenshot({ path: `${OUT}14-phone-projects.png` });
+await page.screenshot({ ...JPEG, path: `${OUT}14-phone-projects.jpg` });
 await page.goto(`${BASE}case-studies/helpdesk/`, { waitUntil: "networkidle" });
 await page.waitForTimeout(600);
-await page.screenshot({ path: `${OUT}15-phone-case-study.png` });
+await page.screenshot({ ...JPEG, path: `${OUT}15-phone-case-study.jpg` });
 await context.close();
 
 // The link preview: its own card, drawn by scripts/share-card.html. A crop of the hero left a strip of the next sheet and small text.

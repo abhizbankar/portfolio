@@ -17,7 +17,7 @@ const schema = {
       "name": "AI agents for business",
       "serviceType": "AI agent development",
       "url": "https://abhizbankar.com/services/ai-agents/",
-      "description": "AI agents that read what comes in, work out the next step and hand unsure cases to a person.",
+      "description": "Custom AI agents and assistants that read what comes in, pick the next step from approved tools and hand unsure cases to a person.",
       "provider": {
         "@id": "https://abhizbankar.com/#person"
       },
@@ -97,7 +97,7 @@ const scenes = [
     who: "Klarna, 2024 to 2025",
     situation: "Millions of shoppers asking about payments and refunds.",
     built: "An AI assistant inside its support chat.",
-    changed: "In its first month it handled two-thirds of chats. Customers were done in under 2 minutes instead of 11, and repeat questions fell by 25%. In 2025 Klarna started hiring people again for harder cases, after its CEO said quality had dropped.",
+    changed: "By Klarna's own figures, in its first month it handled two-thirds of chats. Customers were done in under 2 minutes instead of 11, and repeat questions fell by 25%. In 2025 its CEO said focusing on cost had lowered quality, and Klarna started recruiting people again. The assistant still handles most chats, and customers can always ask for a person.",
     sources: [
       { pub: "VKTR, republishing Klarna's press release, February 2024", title: "Klarna AI assistant handles two-thirds of customer service chats in its first month", href: "https://www.vktr.com/the-wire/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month" },
       { pub: "Customer Experience Dive, 2025", title: "Klarna changes its AI tune and again recruits humans for customer service", href: "https://www.customerexperiencedive.com/news/klarna-reinvests-human-talent-customer-service-AI-chatbot/747586/" },
@@ -105,12 +105,12 @@ const scenes = [
   },
   {
     name: "A 5,000-person support team",
-    who: "Study by Stanford and MIT researchers, 2023",
-    situation: "5,179 support agents at a software company, answering customer chats.",
-    built: "AI that suggests replies while the agent works.",
-    changed: "14% more issues solved per hour on average, and 34% more for new and less experienced agents.",
+    who: "Study by Stanford and MIT researchers, published 2025",
+    situation: "5,172 support agents at one Fortune 500 software company, answering customer chats.",
+    built: "AI that suggests replies while the agent works. The agent can use, edit or ignore each one.",
+    changed: "15% more issues solved per hour on average. New and less experienced agents gained the most; the most experienced gained little.",
     sources: [
-      { pub: "NBER working paper 31161", title: "Generative AI at Work, by Brynjolfsson, Li and Raymond", href: "https://www.nber.org/papers/w31161" },
+      { pub: "The Quarterly Journal of Economics, 2025", title: "Generative AI at Work, by Brynjolfsson, Li and Raymond", href: "https://doi.org/10.1093/qje/qjae044" },
     ],
   },
   {
@@ -118,7 +118,7 @@ const scenes = [
     who: "From my work: Support Take-off",
     situation: "Engineers measured about 300 structural drawings by hand in a 9-hour shift.",
     built: "A tool that reads each drawing, calculates the side lengths and fills an Excel sheet. It uses plain rules, not AI.",
-    changed: "About 1.5 s to read each drawing, around 90% accuracy depending on drawing quality, and an engineer confirms every number.",
+    changed: "About 1.5 s to read each drawing, around 90% accuracy depending on drawing quality, 70% less manual work, and an engineer confirms every number.",
     mine: true,
     link: { text: "Read the Take-off case study", href: "/case-studies/support-take-off/" },
   },
@@ -126,7 +126,7 @@ const scenes = [
 const faq = [
   [
     "Will it make things up?",
-    "It can. Left alone, an AI will invent a return policy that doesn't exist. So I'd point it at your own documents, limit what it can do, and send unsure cases to a person."
+    "It can. Left alone, an AI can give a confident answer with nothing behind it, like a return policy that doesn't exist. So I'd point it at your own documents, limit what it can do, and send unsure cases to a person."
   ],
   [
     "Does my data go to an AI company?",
@@ -134,7 +134,7 @@ const faq = [
   ],
   [
     "Agent or chatbot?",
-    "A chatbot answers. An agent also acts: it updates a record, books a slot or sends a reply."
+    "A chatbot mostly answers questions. An agent can also act, through tools you approve: it updates a record, books a slot or sends a reply. Many products mix the two."
   ],
   [
     "Will it replace my support team?",
@@ -142,11 +142,11 @@ const faq = [
   ]
 ];
 ---
-<Base title="AI Agents for Business in Pune | Abhinav Bankar" description="What an AI agent is, when plain rules are better, and examples of what agents can do. By Abhinav Bankar, a freelance full stack developer in Pune." schema={schema}>
+<Base title="AI Agent Development in Pune | Abhinav Bankar" description="Custom AI agents and assistants that answer from your documents, sort email and update your tools, with a person for unsure cases. By Abhinav Bankar, Pune." schema={schema}>
 <ServiceHero
   tint="t-ai"
   title={"An AI agent that says \"I don't know\" instead of inventing your refund policy."}
-  lede="An agent reads what comes in, works out the next step and finishes the job. If plain rules will do it cheaper, I'll tell you."
+  lede="I build custom AI agents and assistants for business work. An agent reads what comes in, picks the next step from the tools you allow, and finishes the job. If plain rules will do it cheaper, I'll tell you."
   action="Tell me about the job"
   see={{ href: "#real", text: "See real results" }}
   caption="Answered from your own order data."
@@ -158,8 +158,8 @@ const faq = [
     <h2>What an AI agent is</h2>
     <p class="sub">Most jobs need plain rules. Some need an agent. Start with the simpler one.</p>
     <div class="pair">
-      <div class="note helps"><h3>Plain rules</h3><p>The same steps every time. Cheap to run, easy to check, and it can't invent anything.</p></div>
-      <div class="note problem"><h3>AI agent</h3><p>Decides its own next steps from what it reads. It copes with messy requests, costs money each time it runs, and needs checks.</p></div>
+      <div class="note helps"><h3>Plain rules</h3><p>The same steps every time. Cheap to run, easy to test, and it never makes up an answer. It still needs clean input and correct rules.</p></div>
+      <div class="note problem"><h3>AI agent</h3><p>Picks its next step from what it reads, using only the tools and limits you approve. It copes with messy requests, costs money each time it runs, and needs checks.</p></div>
     </div>
   </section>
 
