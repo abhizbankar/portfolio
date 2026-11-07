@@ -22,6 +22,8 @@ On 2026-11-07, from his notes and a phone screen recording: the "everything" str
 
 Later on 2026-11-07 the phone and tablet nav (under 768px) changed, his pick from a preview: the bottom tab bar is gone, and a lemon hamburger beside the night switch opens a full-screen menu with Home, Services (folds open to the three services), Work, About and Contact, the current place marked in the accent colour with a dot, and his "Idea in, app out" graffiti filling the room under the links (it hides when there's no room). Desktop is unchanged. The check now tests the menu instead of the tab bar. Not yet live.
 
+The seven commits from `b21d540` to `ae79b5d` (night mode in one frame, "Masters in Computers", the refresh and trail fixes, true black night mode, and the hamburger menu with the "IDEA IN, APP OUT" graffiti) passed CI and went live on 2026-11-07 as Cloudflare version `2875eede`. Checked live: pages 200, old addresses 301, unknown 404, the CSP, HSTS and COOP headers, the hashed `site.js` matching the source, the new copy and `theme-color` #000000, every page loading without errors in Chromium, WebKit and Firefox, and the menu opening and closing with Esc on a phone in Chromium and WebKit. Next for him: request indexing again for all 8 pages, since the pages changed.
+
 Waiting on him:
 
 - Optional: add the Cloudflare token and account ID from `docs/DEPLOY.md` to GitHub, so the Deploy button in Actions works. Until then deploys run by hand with Wrangler.
