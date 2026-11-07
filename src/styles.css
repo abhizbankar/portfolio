@@ -218,36 +218,36 @@
   --glass-line: rgb(255 255 255 / 0.85);
 }
 
-/* Night: mid navy, not black, so the sheets stay bright and the trim never reads as heavy. The yellow sheet turns teal, because dark yellow reads as brown. */
+/* Night: true black. The page is pure black; the sheets lying on it are black tinted with their own hues (set with the sheet rules further down), so sections read as different coloured sheets. Cards, folders and notes are rich jewel tones. Cobalt and the lemon tape stay. The yellow paper turns teal, because dark yellow reads as brown. */
 :root[data-theme="dark"] {
-  --ink: #f3f5ff;
-  --bg: #233066;
-  --accent: #b4c8ff;
-  --on-accent: #0d1440;
-  --btn-edge: #6f8ae0;
-  --frame: #eef1fb;
-  --paper: #34428a;
-  --tape: rgb(255 210 31 / 0.8);
-  --sky: #3358c8;
-  --butter: #0f6f82;
-  --mint: #1b7250;
-  --lilac: #5b45c9;
-  --coral: #a63c3c;
-  --art: #f3f5ff;
-  --on-ink: #233066;
-  --dash: rgb(243 245 255 / 0.3);
-  --s0: #2a3675;
-  --s1: #3358c8;
-  --s4: #5b45c9;
-  --s5: #a63c3c;
-  --sp: #1b2556;
-  --track: rgb(241 236 255 / 0.18);
-  --meter: rgb(241 236 255 / 0.2);
-  --slip-hover: 22%;
-  --slip-shadow: 0 0 0 1px rgb(241 236 255 / 0.12), 0 14px 30px rgb(0 0 0 / 0.5);
-  --swipe-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3f5ff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6-5 6 5 6M15 6l5 6-5 6'/%3E%3C/svg%3E");
-  --glass: rgb(35 48 102 / 0.74);
-  --glass-line: rgb(255 255 255 / 0.14);
+  --ink: #f2f2f5;
+  --bg: #000;
+  --accent: #3d5ef2;
+  --on-accent: #fff;
+  --btn-edge: #22359a;
+  --frame: #eceef2;
+  --paper: #1b2142;
+  --tape: rgb(255 210 31 / 0.9);
+  --sky: #2456b8;
+  --butter: #0d6a7c;
+  --mint: #136d49;
+  --lilac: #5b3fc4;
+  --coral: #b0365a;
+  --art: #f2f2f5;
+  --on-ink: #000;
+  --dash: rgb(242 242 245 / 0.28);
+  --s0: #0d1240;
+  --s1: #04223a;
+  --s4: #1c0d33;
+  --s5: #230b16;
+  --sp: transparent;  /* the page behind is black; see-through so the sheet above can spill its light onto it */
+  --track: rgb(242 242 245 / 0.16);
+  --meter: rgb(242 242 245 / 0.22);
+  --slip-hover: 30%;
+  --slip-shadow: 0 0 0 1px rgb(242 242 245 / 0.14), 0 14px 30px rgb(0 0 0 / 0.8);
+  --swipe-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f2f2f5' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6-5 6 5 6M15 6l5 6-5 6'/%3E%3C/svg%3E");
+  --glass: rgb(0 0 0 / 0.62);
+  --glass-line: rgb(255 255 255 / 0.12);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -333,7 +333,48 @@ body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
 :root:not(.js) .theme { display: none; }
 .track { display: block; width: 62px; height: 34px; padding: 3px; border-radius: 17px; background: var(--track); }
 .knob { position: relative; display: block; width: 28px; height: 28px; border-radius: 50%; color: var(--art); background: var(--butter); box-shadow: 0 2px 5px rgb(0 0 0 / 0.3); transition: transform 0.25s ease; }
-:root[data-theme="dark"] .knob { background: var(--lilac); transform: translateX(28px); }
+:root[data-theme="dark"] .knob { background: var(--accent); transform: translateX(28px); }
+/* True black at night: the hero, the steps sheet and the tape band are bare black; every other sheet is black tinted with its own hue. No lines between sections: light spreads across each seam in the hue of the sheet below it, reflecting onto the sheet above, and a sheet that ends on bare black spills its hue onto it. Many stops keep the dark gradients from banding. WhatsApp keeps its own green, one step calmer than neon, with dark text. */
+:root[data-theme="dark"] .sheet:not(.sp) { isolation: isolate; background: var(--tint); box-shadow: none; }
+:root[data-theme="dark"] .sheet:not(.sp)::before, :root[data-theme="dark"] .sheet:not(.sp):has(+ .sp)::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; pointer-events: none; }
+:root[data-theme="dark"] .sheet:not(.sp)::before {
+  top: -180px;
+  height: 360px;
+  background: radial-gradient(ellipse 62% 50% at 50% 50%,
+    color-mix(in srgb, var(--seam) 15.4%, transparent) 0%, color-mix(in srgb, var(--seam) 12.1%, transparent) 18%,
+    color-mix(in srgb, var(--seam) 8.25%, transparent) 36%, color-mix(in srgb, var(--seam) 4.95%, transparent) 54%,
+    color-mix(in srgb, var(--seam) 2.2%, transparent) 72%, color-mix(in srgb, var(--seam) 0.55%, transparent) 88%, transparent 100%);
+}
+:root[data-theme="dark"] .sheet:not(.sp):has(+ .sp)::after {
+  top: 100%;
+  height: 180px;
+  background: radial-gradient(ellipse 62% 100% at 50% 0,
+    color-mix(in srgb, var(--seam) 12.1%, transparent) 0%, color-mix(in srgb, var(--seam) 8.25%, transparent) 25%,
+    color-mix(in srgb, var(--seam) 4.4%, transparent) 50%, color-mix(in srgb, var(--seam) 1.65%, transparent) 75%, transparent 100%);
+}
+:root[data-theme="dark"] .sp { box-shadow: none; }
+/* The tape band shares --sp, which is see-through at night, so it keeps its own black and draws the lilac spill from the About sheet itself: the sheet's spill sits under the band. */
+:root[data-theme="dark"] .tape-zone { background: #000; box-shadow: none; }
+:root[data-theme="dark"] .s4 + .tape-zone {
+  background: radial-gradient(ellipse 62% 150px at 50% 0,
+    color-mix(in srgb, #7b5cf0 12.1%, transparent) 0%, color-mix(in srgb, #7b5cf0 8.25%, transparent) 25%,
+    color-mix(in srgb, #7b5cf0 4.4%, transparent) 50%, color-mix(in srgb, #7b5cf0 1.65%, transparent) 75%, transparent 100%) #000;
+}
+:root[data-theme="dark"] .s0 { --tint: #0d1240; --seam: #3d5ef2; }
+:root[data-theme="dark"] .s1 { --tint: #04223a; --seam: #3f8fe0; }
+:root[data-theme="dark"] .s4 { --tint: #1c0d33; --seam: #7b5cf0; }
+:root[data-theme="dark"] .s5 { --tint: #230b16; --seam: #e0607a; }
+:root[data-theme="dark"] .sb { --tint: #032724; --seam: #14a3a3; }
+:root[data-theme="dark"] .sm { --tint: #081f10; --seam: #2fbf7f; }
+@media (max-width: 560px) {
+  :root[data-theme="dark"] .sheet:not(.sp)::before { top: -130px; height: 260px; }
+  :root[data-theme="dark"] .sheet:not(.sp):has(+ .sp)::after { height: 130px; }
+}
+:root[data-theme="dark"] .btn.wa { color: #03200f; background: #1daa61; box-shadow: 0 5px 0 #0e6b3b; }
+@media (hover: hover) { :root[data-theme="dark"] .btn.wa:hover { box-shadow: 0 3px 0 #0e6b3b; } }
+/* Deep night colours vanish on the near-black, so the slider tabs and the size meters mix in some ink to stay visible. */
+:root[data-theme="dark"] .pip-row button::after { background: color-mix(in srgb, var(--c), var(--ink) 40%); }
+:root[data-theme="dark"] .climb li::before { background: linear-gradient(90deg, var(--art) calc(var(--n) * 20%), var(--meter) 0); }
 .knob svg { position: absolute; inset: 5px; width: 18px; height: 18px; transition: opacity 0.2s; }
 .sun { fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .moon { fill: currentColor; opacity: 0; }
