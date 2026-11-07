@@ -167,13 +167,9 @@
   ::view-transition-old(site-nav), ::view-transition-old(site-dock) { display: none; }
   ::view-transition-new(site-nav), ::view-transition-new(site-dock) { animation: none; }
 }
-/* Night mode: site.js swaps the theme inside a view transition, so the whole screen cross-fades as one picture. Fading each
-   element's colour lagged on nested text, which stayed grey after the page had changed. The bars fade with the page here. */
-@media (prefers-reduced-motion: no-preference) {
-  .theme-swap::view-transition-old(root), .theme-swap::view-transition-old(site-nav), .theme-swap::view-transition-old(site-dock) { display: block; animation: none; }
-  .theme-swap::view-transition-new(root), .theme-swap::view-transition-new(site-nav), .theme-swap::view-transition-new(site-dock) { animation: theme-in 0.3s ease-out both; }
-}
-@keyframes theme-in { from { opacity: 0; } }
+/* Night mode switches in one frame (site.js). Fading each element's colour lagged on nested text, and a cross-fade drew the
+   old and new see-through nav over each other, which washed its text out mid-way. */
+.theme-swap, .theme-swap :not(.knob), .theme-swap *::before, .theme-swap *::after { transition: none !important; }  /* the switch's knob still slides */
 @keyframes page-out { to { opacity: 0; } }
 @keyframes page-in { from { opacity: 0; transform: translateY(10px); } }
 /* First visit: the hero's disc and small cards wait hidden from the first frame until site.js pops them in. If the script never runs, they show after 3 s. */

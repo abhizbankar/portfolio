@@ -18,19 +18,15 @@ addEventListener("pageshow", (e) => {
   try { root.dataset.theme = localStorage.getItem("theme") || root.dataset.theme; } catch {}
   showTheme();
 });
-let latestSwap;
+// The whole page switches in one frame. `.theme-swap` turns off colour transitions while the new colours are worked out,
+// so no element fades on its own, and reading offsetHeight applies them before the class comes off again.
 themeButton.addEventListener("click", () => {
-  const flip = () => {
-    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-    showTheme();
-    try { localStorage.setItem("theme", root.dataset.theme); } catch {}
-  };
-  // The whole screen cross-fades as one picture (see .theme-swap in styles.css). Without view transitions, or with reduced motion, it switches at once.
-  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return flip();
   root.classList.add("theme-swap");
-  // A quick second tap starts a new transition; only the latest one may take the class off, or it falls back to the default fade.
-  const swap = latestSwap = document.startViewTransition(flip);
-  swap.finished.finally(() => { if (latestSwap === swap) root.classList.remove("theme-swap"); });
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  showTheme();
+  try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+  void document.body.offsetHeight;
+  root.classList.remove("theme-swap");
 });
 
 // The tab bar and back-to-top button animate only once the visitor moves the page themselves (see .moved in styles.css).
