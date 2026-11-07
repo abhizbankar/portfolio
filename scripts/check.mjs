@@ -168,7 +168,7 @@ for (const [label, context] of [["site.js blocked", blocked], ["scripts off", aw
     const page = await context.newPage();
     await page.goto(BASE + path, { waitUntil: "load" });
     if (label === "scripts off" && await page.locator(".sm:visible:has(form)").count()) problems.push(`${label} on ${path}: a tool shows with nothing to run it`);
-    if (label === "scripts off" && !(await page.locator(".dock .svc-link").isVisible())) problems.push(`${label} on ${path}: the Services tab has no way in`);
+    if (label === "scripts off" && (await page.locator(".links a:visible").count()) !== 4) problems.push(`${label} on ${path}: the top bar should keep its four links when there is no menu`);
     if (label === "scripts off" && await page.locator("details.fold:not([open])").count()) problems.push(`${label} on ${path}: a fold is shut with nothing to open it`);
     const hidden = await page.locator(REVEAL).evaluateAll((els) => els.filter((el) => getComputedStyle(el).opacity !== "1").length);
     if (hidden) problems.push(`${label} on ${path || "home"}: ${hidden} items stayed hidden`);
@@ -232,38 +232,86 @@ if (/script-src[^;]*'unsafe-inline'/.test(csp)) problems.push("CSP script-src st
   await page.close();
 }
 
-// Phones get the tab bar, and tablets and desktop keep their links. Nothing may hide behind the bar.
+// Phones and tablets get the hamburger menu, and from 768px the top bar keeps its links.
 {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-  page.on("pageerror", (error) => problems.push(`tab bar: ${error.message}`));
+  const context = await browser.newContext(phone);
+  const page = await context.newPage();
+  page.on("pageerror", (error) => problems.push(`menu: ${error.message}`));
   await page.goto(`${BASE}services/automation/`, { waitUntil: "networkidle" });
-  if ((await page.locator(".dock > :visible").count()) !== 5) problems.push("tab bar: should show five tabs on a phone");
-  if (!(await page.locator(".dock .svc-btn.on").isVisible())) problems.push("tab bar: Services should be marked on a service page");
-  await page.click(".dock .svc-btn");
-  if ((await page.locator(".slip a:visible").count()) !== 3) problems.push("tab bar: Services should open the three service pages");
-  await page.keyboard.press("Escape");
-  // The slip fades out in 0.14s, so give it a moment.
-  await page.locator(".slip").waitFor({ state: "hidden", timeout: 1000 }).catch(() => problems.push("tab bar: Esc should close the slip"));
-  await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+  const menu = page.locator("#menu");
+  const burger = page.locator(".burger");
+  const focused = () => page.evaluate(() => document.activeElement?.matches(".burger") ? "burger" : document.activeElement?.closest("#menu") ? "menu" : document.activeElement?.tagName);
+  if (await page.locator(".links a:visible").count()) problems.push("menu: phones should show the hamburger, not the top bar links");
+  await burger.click();
+  if (!(await menu.evaluate((m) => m.open)) || (await burger.getAttribute("aria-expanded")) !== "true") problems.push("menu: the hamburger should open it and say so");
+  if (await focused() !== "menu") problems.push(`menu: focus should move into it, not stay on ${await focused()}`);
+  if (await page.evaluate(() => getComputedStyle(document.documentElement).overflow) !== "hidden") problems.push("menu: the page behind should not scroll while it is open");
+  // On a service page Services opens itself and marks the service.
+  if ((await page.locator(".m-svc").getAttribute("aria-expanded")) !== "true" || !(await page.locator(".m-svc[aria-current]").count())) problems.push("menu: on a service page Services should be open and marked");
+  if ((await page.locator('.m-svcs a[aria-current="page"]').textContent())?.startsWith("Automation") !== true) problems.push("menu: the Automation page should mark Automation");
+  await page.click(".m-svc");
   await page.waitForTimeout(300);
-  const covered = await page.evaluate(() => document.querySelector(".elsewhere").getBoundingClientRect().bottom > document.querySelector(".dock").getBoundingClientRect().top);
-  if (covered) problems.push("tab bar: it covers the last links on the page");
-  const pinned = await page.evaluate(() => Math.abs(innerHeight - document.querySelector(".dock").getBoundingClientRect().bottom) < 1);
-  if (!pinned) problems.push("tab bar: it should sit on the bottom edge");
-  await page.locator("#times").evaluate((input) => { input.closest("details")?.setAttribute("open", ""); input.focus(); });
-  if (await page.locator(".dock").isVisible()) problems.push("tab bar: it should step aside while the keyboard is open");
-  await page.locator("#times").blur();
-  // Home marks only the top of home. A section with no tab keeps the tab above it marked.
+  if ((await page.locator(".m-svc").getAttribute("aria-expanded")) !== "false" || await page.locator(".m-svcs a:visible").count()) problems.push("menu: Services should fold shut on a tap");
+  await page.click(".m-svc");
+  await page.waitForTimeout(300);
+  if ((await page.locator(".m-svcs a:visible").count()) !== 3) problems.push("menu: Services should open the three service pages");
+  // Tab from the last item comes back to the first, and Shift+Tab from the first goes to the last.
+  await page.locator(".m-contact").focus();
+  await page.keyboard.press("Tab");
+  if (!(await page.locator(".menu-x").evaluate((x) => x === document.activeElement))) problems.push("menu: Tab from the last link should wrap to the close button");
+  await page.keyboard.press("Shift+Tab");
+  if (!(await page.locator(".m-contact").evaluate((x) => x === document.activeElement))) problems.push("menu: Shift+Tab from the close button should wrap to the last link");
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(300);
+  if (await menu.evaluate((m) => m.open) || (await burger.getAttribute("aria-expanded")) !== "false") problems.push("menu: Esc should close it");
+  if (await focused() !== "burger") problems.push(`menu: focus should return to the hamburger, not ${await focused()}`);
+  await burger.click();
+  await page.click(".menu-x");
+  if (await menu.evaluate((m) => m.open)) problems.push("menu: the X should close it");
+  // A link closes the menu and goes there.
+  await burger.click();
+  await page.click('#menu a[href="/#about"]');
+  await page.waitForURL(/\/#about$/).catch(() => problems.push(`menu: About should open home at About, not ${page.url()}`));
+  // Home marks only the top of home. A section with no link keeps the link above it marked; a #section link scrolls there.
   await page.goto(BASE, { waitUntil: "networkidle" });
-  const marked = () => page.locator(".dock .on:visible").allTextContents();
-  if ((await marked()).join() !== "Home") problems.push(`tab bar: at the top of home it marked ${await marked()}, not Home`);
+  const marked = () => page.locator(".menu-list > [aria-current]").allTextContents();
+  if ((await marked()).join() !== "Home") problems.push(`menu: at the top of home it marked ${await marked()}, not Home`);
+  await burger.click();
+  await page.click('#menu a[href="#work"]');
+  await page.waitForTimeout(1200);
+  if (await menu.evaluate((m) => m.open)) problems.push("menu: a link should close it");
+  const workTop = await page.evaluate(() => Math.round(document.getElementById("work").getBoundingClientRect().top));
+  if (Math.abs(workTop) > 120) problems.push(`menu: Work should scroll to the projects, which sat at ${workTop}px`);
   await page.evaluate(() => scrollTo({ top: document.querySelector(".sheet.sp").getBoundingClientRect().top + scrollY - innerHeight * 0.3, behavior: "instant" }));
   await page.waitForTimeout(300);
-  if ((await marked()).join() !== "Work") problems.push(`tab bar: on the section after Work it marked ${await marked()}, not Work`);
+  if ((await marked()).join() !== "Work") problems.push(`menu: on the section after Work it marked ${await marked()}, not Work`);
+  // The artwork fills the room under the links without touching them, and goes when there is no room.
+  for (const [width, height, want] of [[320, 568, "fits"], [390, 844, "shows"], [740, 360, "fits"]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto(BASE, { waitUntil: "load" });
+    for (const services of [false, true]) {
+      await burger.click();
+      if (services) await page.click(".m-svc");
+      await page.waitForTimeout(400);
+      const art = await page.evaluate(() => {
+        const svg = document.querySelector(".menu-art").getBoundingClientRect();
+        return { shown: getComputedStyle(document.querySelector(".menu-art")).display !== "none", top: svg.top, bottom: svg.bottom, height: svg.height, list: document.querySelector(".menu-list").getBoundingClientRect().bottom };
+      });
+      const where = `menu art at ${width}x${height}${services ? " with Services open" : ""}`;
+      if (art.shown && (art.top < art.list || art.bottom > height || art.height < 100)) problems.push(`${where}: it should sit whole under the links (top ${Math.round(art.top)}, links end ${Math.round(art.list)}, ${Math.round(art.height)}px tall)`);
+      if (want === "shows" && !services && !art.shown) problems.push(`${where}: it should show`);
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(250);
+    }
+  }
+  await context.close();
+}
+{
+  const page = await browser.newPage({ viewport: { width: 768, height: 900 } });
+  page.on("pageerror", (error) => problems.push(`top bar: ${error.message}`));
   await page.goto(`${BASE}services/automation/`, { waitUntil: "networkidle" });
-  await page.setViewportSize({ width: 768, height: 900 });
-  if (await page.locator(".dock").isVisible()) problems.push("tab bar: should not show from tablets up");
-  if ((await page.locator(".links a:visible").count()) !== 3) problems.push("tab bar: tablets and desktop should keep their three links");
+  if (await page.locator(".burger").isVisible()) problems.push("top bar: the hamburger should not show from 768px up");
+  if ((await page.locator(".links a:visible").count()) !== 3) problems.push("top bar: tablets and desktop should keep their three links");
   await page.click(".links .svc-btn");
   if ((await page.locator(".slip a:visible").count()) !== 3) problems.push("top bar: Services should open the three service pages");
   if ((await page.locator(".links .svc-btn").getAttribute("aria-expanded")) !== "true") problems.push("top bar: Services should tell screen readers it is open");

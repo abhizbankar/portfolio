@@ -31,57 +31,67 @@ themeButton.addEventListener("click", () => {
   root.classList.remove("theme-swap");
 });
 
-// The tab bar and back-to-top button animate only once the visitor moves the page themselves (see .moved in styles.css).
+// The back-to-top button animates only once the visitor moves the page themselves (see .moved in styles.css).
 for (const type of ["pointerdown", "keydown", "wheel", "touchstart"]) addEventListener(type, () => root.classList.add("moved"), { once: true, passive: true });
 
 addEventListener("load", () => setTimeout(() => root.classList.add("smooth")));
 // Lazy pictures only start downloading as they scroll near, so on a phone they arrived after their frame. Once the page is up, fetch the rest in the background.
 addEventListener("load", () => document.querySelectorAll("img[loading=lazy]").forEach((img) => { img.loading = "eager"; }));
+// The menu's artwork is drawn in Anton, which only home uses, so fetch it now rather than show a stand-in font on the first open.
+addEventListener("load", () => document.fonts?.load("1em Anton"));
 
-// The tab bar marks where you are: a tab lights once its section's top edge passes a line 60% down the screen, and stays lit through sections that have no tab until the next tab's section starts. On home, Home is the hero's tab, so it lights only at the top. At the very bottom of the page the last section lights, however short. Before the first section, the page's own tab stays marked.
-const dock = document.querySelector(".dock");
-if (dock) {
-  const tabs = [...dock.querySelectorAll("a, button")];
-  const own = tabs.filter((tab) => tab.classList.contains("on"));
-  const sectionOf = (tab) => tab.matches(".svc-btn") ? document.getElementById("services")
-    : tab.matches(".home") ? location.pathname === "/" && document.getElementById("top")
+// Phones and tablets: the hamburger opens the menu over the whole page. As a modal dialog it takes focus, keeps it inside, and Esc closes it.
+const menu = document.getElementById("menu");
+const burger = document.querySelector(".burger");
+if (menu?.showModal) {
+  burger.addEventListener("click", () => { menu.showModal(); burger.ariaExpanded = "true"; });
+  menu.querySelector(".menu-x").addEventListener("click", () => menu.close());
+  menu.addEventListener("close", () => { burger.ariaExpanded = "false"; burger.focus({ preventScroll: true }); });
+  // A modal still lets Tab leave for the browser's own bar, so wrap from the last item to the first and back.
+  menu.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab") return;
+    const items = menu.querySelectorAll("a, button");
+    const edge = e.shiftKey ? items[0] : items[items.length - 1];
+    if (document.activeElement === edge) { e.preventDefault(); (e.shiftKey ? items[items.length - 1] : items[0]).focus(); }
+  });
+  // A link closes the menu and then goes where it points, so a section on this page scrolls into view.
+  menu.addEventListener("click", (e) => { if (e.target.closest("a")) menu.close(); });
+  // A page restored by Back, or a window widened past the menu's sizes, must not keep it open.
+  const shut = () => { if (menu.open) menu.close(); };
+  addEventListener("pagehide", shut);
+  matchMedia("(min-width: 768px)").addEventListener("change", shut);
+
+  // The menu marks where you are: a link lights once its section's top edge passes a line 60% down the screen, and stays lit through sections that have no link until the next one starts. On home, Home is the hero's link, so it lights only at the top. At the very bottom of the page the last section lights, however short. Before the first section, the page's own link stays marked.
+  const tabs = [...menu.querySelectorAll(".menu-list > a, .m-svc")];
+  const own = tabs.filter((tab) => tab.ariaCurrent);
+  const svc = menu.querySelector(".m-svc");
+  svc.addEventListener("click", () => { svc.ariaExpanded = String(svc.ariaExpanded !== "true"); });
+  const sectionOf = (tab) => tab.matches(".m-home") ? location.pathname === "/" && document.getElementById("top")
+    : tab === svc ? location.pathname === "/" && document.getElementById("services")
     : tab.pathname === location.pathname && tab.hash && document.getElementById(tab.hash.slice(1));
   const spots = tabs.map((tab) => [tab, sectionOf(tab)]).filter(([, section]) => section);
-  let hold = false;  // true while a tapped tab's scroll runs, so the mark doesn't flick through the sections between
   let queued = false;
   const mark = () => {
     queued = false;
-    if (hold) return;
     const line = innerHeight * 0.6;
     const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
     // The section that started last wins, so a tilted sheet that overlaps the one above it takes over as soon as it starts.
     const section = spots.map(([, part]) => [part, part.getBoundingClientRect().top]).filter(([, top]) => end || top <= line).sort((a, b) => a[1] - b[1]).at(-1)?.[0];
     const on = section ? spots.filter(([, part]) => part === section).map(([tab]) => tab) : own;
-    tabs.forEach((tab) => tab.classList.toggle("on", on.includes(tab)));
+    tabs.forEach((tab) => { tab.ariaCurrent = on.includes(tab) ? (own.includes(tab) ? "page" : "location") : null; });
   };
   if (spots.length) {
     addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
     addEventListener("resize", mark);
     mark();
   }
-  // Home is always the first tab. On home it glides to the top and keeps the address clean.
-  dock.querySelector(".home").addEventListener("click", (e) => {
+  // On home, Home glides to the top and keeps the address clean.
+  menu.querySelector(".m-home").addEventListener("click", (e) => {
     if (location.pathname !== "/") return;
     e.preventDefault();
     if (location.hash) history.pushState(null, "", "/");
     scrollTo({ top: 0 });
   });
-  let release;
-  const letGo = () => { clearTimeout(release); hold = false; mark(); };
-  spots.forEach(([tab]) => tab.addEventListener("click", () => {
-    if (tab.matches(".svc-btn")) return;
-    hold = true;
-    tabs.forEach((other) => other.classList.toggle("on", other === tab));
-    // Browsers without scrollend, or a tap that doesn't scroll, let go after a while.
-    clearTimeout(release);
-    release = setTimeout(letGo, 2500);
-    addEventListener("scrollend", letGo, { once: true });
-  }));
 }
 
 const up = document.querySelector(".up");
@@ -102,7 +112,7 @@ if (slip.showPopover) {
   // Close it at once before the page change is captured, or the slip and its blur fade over the next page.
   addEventListener("pageswap", () => { slip.style.transition = "none"; shut(); });
   addEventListener("pageshow", () => { slip.style.transition = ""; });
-  // From tablets up the slip hangs under the Services pill. Phones raise it from the tab bar, so CSS places it there.
+  // The slip hangs under the Services pill, which shows from 768px up; smaller screens list the services in the menu.
   const wide = matchMedia("(min-width: 768px)");
   const pill = document.querySelector(".links .svc-btn");
   // Placed only as it opens: clearing it on close let the fading slip jump to its CSS spot on the right.

@@ -158,14 +158,14 @@
 }
 
 /* The nav stays put. The old page fades out, then the new one rises in, so two pages never show through each other and the screen never blinks empty. Browsers without this just change page.
-   Not on phones: mobile Brave and Chrome drew the tab bar below the screen during the fade, then slid it back up. There the browser holds the old page until the new one paints, so nothing moves. */
+   Not on phones: mobile Brave and Chrome drew the old bottom tab bar below the screen during the fade, then slid it back up. There the browser holds the old page until the new one paints, so nothing moves. */
 @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
   @view-transition { navigation: auto; }
   ::view-transition-old(root) { animation: page-out 0.14s ease-in both; }
   ::view-transition-new(root) { animation: page-in 0.32s 0.14s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
   /* The see-through bars cross-faded with themselves, which pulsed them dim then bright. Show the new one at once. */
-  ::view-transition-old(site-nav), ::view-transition-old(site-dock) { display: none; }
-  ::view-transition-new(site-nav), ::view-transition-new(site-dock) { animation: none; }
+  ::view-transition-old(site-nav) { display: none; }
+  ::view-transition-new(site-nav) { animation: none; }
 }
 /* Night mode switches in one frame (site.js). Fading each element's colour lagged on nested text, and a cross-fade drew the
    old and new see-through nav over each other, which washed its text out mid-way. */
@@ -650,9 +650,9 @@ dialog.big svg { width: 24px; height: 24px; fill: none; stroke: currentColor; st
   transition: opacity 0.2s, transform 0.2s, visibility 0.2s, background-color 0.2s;
 }
 .up.on { opacity: 1; visibility: visible; transform: rotate(-6deg); }
-/* Until the visitor scrolls or taps, the tab bar, this button and the slider tabs change at once: after a refresh the browser restores the
-   scroll after the page has drawn Home lit and this button hidden, and animating that correction looked like a glitch. */
-:root:not(.moved) .dock a, :root:not(.moved) .dock button, :root:not(.moved) .up, :root:not(.moved) .pager button { transition: none; }
+/* Until the visitor scrolls or taps, this button and the slider tabs change at once: after a refresh the browser restores the
+   scroll after the page has drawn this button hidden, and animating that correction looked like a glitch. */
+:root:not(.moved) .up, :root:not(.moved) .pager button { transition: none; }
 .up svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 @media (hover: hover) {
   .links a:hover { text-decoration: underline; }
@@ -1206,8 +1206,8 @@ a:active, button:active, summary:active, .case-picks label:active { scale: 0.97;
   .tight .stats { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Phones get a tab bar fixed to the bottom edge, so the site reads like an app. From tablets up, the links fit in the top bar. */
-.dock, .slip { display: none; }
+/* Phones and tablets get a hamburger that opens the menu over the whole page. From 768px up, the links fit in the top bar. */
+.slip, .burger { display: none; }
 /* Services is the one link drawn as a yellow pill, so visitors find it first. It turns dark while its slip is open. */
 .links .svc-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; color: var(--art); background: var(--butter); box-shadow: 0 2px 0 rgb(24 24 27 / 0.18); font: inherit; cursor: pointer; }  /* colours swap at once: fading text and fill together hid the word mid-way */
 .links .svc-btn:hover { transform: translateY(-1px); }
@@ -1223,7 +1223,7 @@ body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
 /* Browsers without popovers keep the link to the services section. */
 :root:not(.pop) .svc-btn, .pop .svc-link { display: none; }
 .links .svc-btn svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-/* The top bar sets a slip under its right end. Phones raise it from the tab bar, further down. */
+/* The top bar sets a slip under its right end. */
 .slip { width: min(26.25rem, calc(100vw - 24px)); }  /* grows with the text size; site.js reads it before the slip opens */
 /* Placed on .slip, not :popover-open, so it keeps its spot and look while it fades out. */
 .slip:popover-open { display: block; }
@@ -1289,37 +1289,76 @@ body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
   :is(.who, .tasks).nudge > li:not(.stop) { animation: nudge 1s 0.2s ease-in-out; }
 }
 @keyframes nudge { 45% { translate: -44px; } }
+/* Below 768px the top bar holds the logo, the night switch and a lemon hamburger, the same pill as the desktop Services button.
+   With scripts off there is no menu, so the links stay in the bar instead. */
 @media screen and (max-width: 767px) {
-  .links a { display: none; }
-  .up { bottom: calc(80px + env(safe-area-inset-bottom)); }
-  .tight #contact { padding-bottom: 116px; }
-  .dock {
-    view-transition-name: site-dock;
-    position: fixed;
-    z-index: 50;
-    inset: auto 0 0;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 2px;
-    padding: 5px max(5px, calc(50% - 220px)) calc(5px + env(safe-area-inset-bottom));
-    border-top: 1px solid var(--glass-line);
-    background: color-mix(in srgb, var(--bg) 92%, transparent);
-    box-shadow: 0 -6px 20px rgb(18 18 20 / 0.14);
-    -webkit-backdrop-filter: blur(16px) saturate(170%);
-    backdrop-filter: blur(16px) saturate(170%);
-  }
-  .dock a, .dock button { display: grid; justify-items: center; align-content: center; gap: 2px; min-width: 0; min-height: 54px; padding: 0; border: 0; border-radius: 17px; color: inherit; background: none; font: inherit; font-size: 0.75rem; font-weight: 700; line-height: 1; text-decoration: none; cursor: pointer; }
-  .dock [hidden] { display: none; }
-  /* The on-screen keyboard shifts fixed items on iPhones, and the bar would float over the form. */
-  body:has(input[type="number"]:focus) .dock { display: none; }
-  .dock svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .dock .on { color: var(--art); background: var(--butter); }
-  .links .svc-btn { display: none; }
-  .slip { inset: auto auto calc(78px + env(safe-area-inset-bottom)) 50%; width: min(calc(100% - 24px), 440px); transform: translateX(-50%) rotate(-0.4deg); }
-  .slip::backdrop { inset: 0 0 calc(66px + env(safe-area-inset-bottom)); }
+  .js .links a, .links .svc-btn { display: none; }
+  .js .burger { display: grid; }
+  .theme { margin-left: auto; }
 }
-@media screen and (max-width: 767px) and (prefers-reduced-transparency: reduce) {
-  .dock { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.burger, .menu-x { place-items: center; width: 54px; height: 44px; padding: 0; border: 0; border-radius: 999px; color: var(--art); background: var(--butter); box-shadow: 0 2px 0 rgb(24 24 27 / 0.18); cursor: pointer; }
+.burger .lines { display: grid; gap: 4px; width: 20px; }
+.burger i { display: block; height: 2.5px; border-radius: 2px; background: currentColor; }
+.menu-x { display: grid; }
+.menu-x svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+
+/* The menu covers the whole page, with its own top row where the bar was, so the hamburger seems to turn into the X.
+   A column: the top row and the links keep their size, and the artwork takes whatever height is left. */
+dialog.nav-menu { inset: 0; flex-direction: column; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0 0 calc(24px + env(safe-area-inset-bottom)); border: 0; color: var(--ink); background: var(--bg); overflow: auto; overscroll-behavior: contain; }
+dialog.nav-menu[open] { display: flex; }
+dialog.nav-menu::backdrop { background: none; }
+:root:has(dialog.nav-menu[open]) { overflow: hidden; }
+.menu-top {
+  --side: calc((100% - min(100% - 24px, 100% - 2 * var(--gutter) + 40px)) / 2);  /* the nav's margin, so the logo and X sit where the bar's do */
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  flex: none;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px calc(var(--side) + 11px) 12px calc(var(--side) + 21px);
+  background: var(--bg);
+}
+@media (max-width: 560px) { .menu-top { padding-inline: calc(var(--side) + 13px); } }
+@media (max-width: 359px) { .menu-top { padding-inline: calc(var(--side) + 9px); } }
+
+/* A plain list on the page itself: big Fraunces links with a thin rule between, no cards. The place you're on turns the accent colour and gets a dot. */
+.menu-list, .menu-foot { width: min(calc(100% - 40px), 440px); margin-inline: auto; }
+.menu-list { flex: none; margin-top: 8px; }
+.menu-list > a, .m-svc { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 64px; padding: 8px 2px; border: 0; border-bottom: 1px solid var(--dash); color: inherit; background: none; font: 800 1.75rem/1.1 "Fraunces", Georgia, serif; letter-spacing: -0.01em; text-align: left; text-decoration: none; cursor: pointer; }
+.m-svc .chev { order: 1; width: 14px; height: 14px; margin-left: auto; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.m-svc[aria-expanded="true"] .chev { rotate: 180deg; }
+.menu-list [aria-current] { color: var(--accent); }
+.menu-list > [aria-current]::after, .m-svcs [aria-current] strong::after { content: ""; display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.m-svcs [aria-current] strong::after { margin-left: 8px; vertical-align: 0.15em; }
+/* Services opens in place: its row grows from nothing, so nothing jumps, and shut links can't take focus. */
+.m-svcs { display: grid; grid-template-rows: 0fr; visibility: hidden; }
+.m-svcs > div { min-height: 0; overflow: hidden; }
+.m-svc[aria-expanded="true"] + .m-svcs { grid-template-rows: 1fr; visibility: visible; }
+.m-svcs a { display: block; padding: 12px 2px; color: inherit; text-decoration: none; }
+.m-svcs a:first-child { padding-top: 16px; }
+.m-svcs a:last-child { padding-bottom: 18px; border-bottom: 1px solid var(--dash); }
+.m-svcs strong { display: block; font: 700 1.2rem/1.25 "Fraunces", Georgia, serif; }
+.m-svcs span { display: block; margin-top: 2px; font-size: 0.92rem; line-height: 1.35; opacity: 0.8; }
+/* The graffiti fills the room left under the links, at most 440px tall, keeping its shape. It never pushes the links: with
+   too little room (a phone on its side, or Services open on a short screen) it shrinks, then goes. */
+.menu-foot { display: grid; flex: 1 1 0; place-items: center; min-height: 0; margin-top: 12px; container-type: size; }
+.menu-art { display: block; width: 100%; height: 100%; max-height: 440px; }
+@container (max-height: 119px) { .menu-art { display: none; } }
+/* On the true black night page the coral haze turned brown and the cobalt went dim: glow in violet and pink, and lift the cobalt. */
+:root[data-theme="dark"] .menu-art ellipse[fill="#c0a8ff"] { fill: #7b5cf0; opacity: 0.5; }
+:root[data-theme="dark"] .menu-art ellipse[fill="#ff9a8a"] { fill: #e0407a; }
+:root[data-theme="dark"] .menu-art [fill="#2445c9"] { fill: #3d5ef2; }
+:root[data-theme="dark"] .menu-art [stroke="#2445c9"] { stroke: #3d5ef2; }
+
+/* The sheet unrolls from the top in 0.22 s and rolls back up, never fading, so two layers never show through each other. */
+@media (prefers-reduced-motion: no-preference) {
+  dialog.nav-menu { clip-path: inset(0 0 100% 0); transition: clip-path 0.16s ease-in, overlay 0.16s allow-discrete, display 0.16s allow-discrete; }
+  dialog.nav-menu[open] { clip-path: inset(0); transition-duration: 0.22s; transition-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+  @starting-style { dialog.nav-menu[open] { clip-path: inset(0 0 100% 0); } }
+  .m-svcs { transition: grid-template-rows 0.22s cubic-bezier(0.2, 0.7, 0.3, 1), visibility 0.22s; }
+  .m-svc .chev { transition: rotate 0.2s; }
 }
 
 /* Real cases: one note, one case showing at a time. Picking a button swaps the case with CSS only. */
@@ -1367,7 +1406,7 @@ body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
   .slip a { transition: background-color 0.15s; }
   .btn { transition: transform 0.15s ease, box-shadow 0.15s ease; }
   .faq details { transition: background-color 0.28s; }
-  .dock a, .dock button, .deck-tabs button, .pip-row button, .case-picks span, .picks button, .case, .faq summary::after { transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s; }
+  .deck-tabs button, .pip-row button, .case-picks span, .picks button, .case, .faq summary::after { transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s; }
   /* Case study screens fade in as they swap, once a visitor picks one; on load the first one is simply there. */
   .viewer.picked figure.on { animation: case-in 0.25s ease-out; }
   /* The full-screen viewer fades in and out. */

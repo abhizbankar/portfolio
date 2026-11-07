@@ -6,15 +6,17 @@ const path = Astro.url.pathname;
 const inServices = path.startsWith("/services/");
 const inWork = path.startsWith("/case-studies/");
 const icons = {
-  home: '<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>',
-  services: '<rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/>',
-  work: '<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>',
-  about: '<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.2-4 4-5.5 7.5-5.5s6.3 1.5 7.5 5.5"/>',
   automation: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.2"/>',
   websites: '<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M6.5 6.8h.01M9 6.8h.01"/>',
   ai: '<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',
-  contact: '<path d="M4 6.5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H10l-4.5 3.2V17H6a2 2 0 0 1-2-2z"/>',
 };
+// The Services slip and the phone menu list the same three.
+const services = [
+  { cls: "s-auto", href: "/services/automation/", icon: icons.automation, name: "Automation", note: "Reports, data entry, email and documents" },
+  { cls: "s-web", href: "/services/websites-and-apps/", icon: icons.websites, name: "Websites and apps", note: "Business sites, web apps and customer portals" },
+  { cls: "s-ai", href: "/services/ai-agents/", icon: icons.ai, name: "AI agents", note: "Assistants and agents that sort email and update your tools" },
+];
+const here = (on) => (on ? "page" : undefined);
 ---
 <nav class="nav">
   <a class="brand" href={home ? "#top" : "/"} aria-label="abhi, Abhinav Bankar, home"><span class="logo" aria-hidden="true">abhi<i>.</i></span></a>
@@ -32,20 +34,97 @@ const icons = {
         </span>
       </span>
     </button>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><span class="lines" aria-hidden="true"><i></i><i></i><i></i></span></button>
   </div>
 </nav>
-<nav class="dock" aria-label="Main">
-  <a class="home" class:list={{ on: home }} href="/"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.home}></svg>Home</a>
-  <a class="svc-link" class:list={{ on: inServices }} href={`${base}#services`}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.services}></svg>Services</a>
-  <button class="svc-btn" class:list={{ on: inServices }} type="button" popovertarget="slip"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.services}></svg>Services</button>
-  <a class:list={{ on: inWork }} href={`${base}#work`}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.work}></svg>Work</a>
-  <a href={`${base}#about`}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.about}></svg>About</a>
-  <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.contact}></svg>Contact</a>
-</nav>
+{/* Phones and tablets: the hamburger opens this over the whole page. site.js marks where you are with aria-current. */}
+<dialog class="nav-menu" id="menu" aria-label="Menu">
+  <div class="menu-top">
+    <span class="logo" aria-hidden="true">abhi<i>.</i></span>
+    <button class="menu-x" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <nav class="menu-list" aria-label="Main">
+    <a class="m-home" aria-current={here(home)} href="/">Home</a>
+    {/* Shut until tapped, except on a service page, where it opens on that service. */}
+    <button class="m-svc" type="button" aria-expanded={inServices ? "true" : "false"} aria-controls="m-svcs" aria-current={here(inServices)}>Services<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button>
+    <div class="m-svcs" id="m-svcs"><div>
+      {services.map((s) => <a aria-current={here(path === s.href)} href={s.href}><strong>{s.name}</strong><span>{s.note}</span></a>)}
+    </div></div>
+    <a class="m-work" aria-current={here(inWork)} href={`${base}#work`}>Work</a>
+    <a class="m-about" href={`${base}#about`}>About</a>
+    <a class="m-contact" href="#contact">Contact</a>
+  </nav>
+  {/* "Idea in, app out", sprayed on. Inline, not an <img>, so its words use the page's Anton. Ids start ga- so they clash with nothing else on the page. */}
+  <div class="menu-foot">
+    <svg class="menu-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="ga-rough" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/>
+        </filter>
+        <filter id="ga-mist" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+        <filter id="ga-speck" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="9"/>
+          <feColorMatrix values="0 0 0 0 0.98  0 0 0 0 0.87  0 0 0 0 0.38  0 0 0 9 -6.2"/>
+        </filter>
+        <radialGradient id="ga-fadeG"><stop offset="0.35" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+        <mask id="ga-fade"><rect x="10" y="60" width="340" height="300" fill="url(#ga-fadeG)"/></mask>
+        <linearGradient id="ga-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe45c"/><stop offset="0.55" stop-color="#ffb347"/><stop offset="1" stop-color="#ff7a8a"/></linearGradient>
+        <radialGradient id="ga-bulb" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#fff7c2"/><stop offset="0.5" stop-color="#ffe45c"/><stop offset="1" stop-color="#ffb347"/></radialGradient>
+        <linearGradient id="ga-screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb5ff"/><stop offset="1" stop-color="#c0a8ff"/></linearGradient>
+      </defs>
+      <ellipse cx="130" cy="200" rx="100" ry="70" fill="#c0a8ff" opacity="0.45" filter="url(#ga-mist)"/>
+      <ellipse cx="240" cy="270" rx="95" ry="60" fill="#ff9a8a" opacity="0.4" filter="url(#ga-mist)"/>
+      <rect x="10" y="60" width="340" height="300" filter="url(#ga-speck)" opacity="0.5" mask="url(#ga-fade)"/>
+      <g filter="url(#ga-rough)" transform="rotate(-10 72 82)">
+        <g stroke="#ffe45c" stroke-width="5" stroke-linecap="round">
+          <path d="M72 14 v14"/><path d="M28 34 l10 10"/><path d="M116 34 l-10 10"/><path d="M14 80 h14"/><path d="M130 80 h-14"/>
+        </g>
+        <path d="M72 42 a34 34 0 0 1 20 61 c-4 3 -6 8 -6 13 h-28 c0 -5 -2 -10 -6 -13 a34 34 0 0 1 20 -61 z" fill="url(#ga-bulb)" stroke="#141c3a" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M64 104 v-12 l4 -6 l4 6 l4 -6 l4 6 v12" fill="none" stroke="#141c3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="57" y="120" width="30" height="8" rx="3" fill="#8ee0b8" stroke="#141c3a" stroke-width="4"/>
+        <rect x="60" y="131" width="24" height="8" rx="3" fill="#8ee0b8" stroke="#141c3a" stroke-width="4"/>
+        <path d="M60 58 q-8 8 -6 20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+      </g>
+      <path d="M150 70 C 230 50 320 90 316 170" fill="none" stroke="#2445c9" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12" filter="url(#ga-rough)"/>
+      <g transform="rotate(-7 180 220)">
+        <g font-family="Anton, Impact, sans-serif" font-size="76" letter-spacing="1" fill="#2445c9" transform="translate(7 7)">
+          <text x="40" y="212">IDEA IN,</text><text x="40" y="292">APP OUT</text>
+        </g>
+        <g font-family="Anton, Impact, sans-serif" font-size="76" letter-spacing="1" filter="url(#ga-rough)">
+          <g stroke="#141c3a" stroke-width="10" stroke-linejoin="round" fill="#141c3a"><text x="40" y="212">IDEA IN,</text><text x="40" y="292">APP OUT</text></g>
+          <g fill="url(#ga-fill)"><text x="40" y="212">IDEA IN,</text><text x="40" y="292">APP OUT</text></g>
+        </g>
+        <g stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.85"><path d="M50 152 l0 18"/><path d="M50 232 l0 18"/></g>
+        <g fill="#ff7a8a" filter="url(#ga-rough)">
+          <rect x="78" y="286" width="6" height="34" rx="3"/><circle cx="81" cy="321" r="5"/>
+          <rect x="170" y="288" width="5" height="22" rx="2.5"/><circle cx="172.5" cy="311" r="4"/>
+        </g>
+      </g>
+      <g filter="url(#ga-rough)" transform="translate(8 6) rotate(9 300 330)">
+        <rect x="270" y="270" width="64" height="110" rx="12" fill="#2445c9" stroke="#141c3a" stroke-width="5"/>
+        <rect x="278" y="284" width="48" height="80" rx="5" fill="url(#ga-screen)"/>
+        <rect x="292" y="275" width="20" height="4" rx="2" fill="#141c3a"/>
+        <rect x="284" y="292" width="36" height="9" rx="3" fill="#ffe45c"/>
+        <rect x="284" y="306" width="24" height="7" rx="3" fill="#fff"/>
+        <rect x="284" y="318" width="30" height="7" rx="3" fill="#fff" opacity="0.85"/>
+        <rect x="284" y="332" width="16" height="16" rx="4" fill="#8ee0b8"/><rect x="304" y="332" width="16" height="16" rx="4" fill="#ff9a8a"/>
+        <rect x="294" y="370" width="16" height="4" rx="2" fill="#8fb5ff"/>
+        <rect x="276" y="378" width="5" height="18" rx="2.5" fill="#2445c9"/><circle cx="278.5" cy="396" r="4" fill="#2445c9"/>
+      </g>
+      <g filter="url(#ga-rough)">
+        <path d="M186 22 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 l13 -5 z" fill="#8ee0b8" stroke="#141c3a" stroke-width="3"/>
+        <path d="M30 330 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z" fill="#ffe45c" stroke="#141c3a" stroke-width="2.5"/>
+      </g>
+      <g fill="#2445c9" opacity="0.9">
+        <circle cx="60" cy="372" r="4"/><circle cx="74" cy="386" r="2.5"/><circle cx="48" cy="390" r="2"/>
+        <circle cx="336" cy="200" r="3.5"/><circle cx="346" cy="216" r="2"/><circle cx="324" cy="222" r="1.6"/>
+      </g>
+    </svg>
+  </div>
+</dialog>
 <div class="slip" id="slip" popover>
   <div class="slip-cards">
-    <a class="s-auto" href="/services/automation/"><i><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.automation}></svg></i><strong>Automation</strong><span>Reports, data entry, email and documents</span></a>
-    <a class="s-web" href="/services/websites-and-apps/"><i><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.websites}></svg></i><strong>Websites and apps</strong><span>Business sites, web apps and customer portals</span></a>
-    <a class="s-ai" href="/services/ai-agents/"><i><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.ai}></svg></i><strong>AI agents</strong><span>Assistants and agents that sort email and update your tools</span></a>
+    {services.map((s) => <a class={s.cls} href={s.href}><i><svg viewBox="0 0 24 24" aria-hidden="true" set:html={s.icon}></svg></i><strong>{s.name}</strong><span>{s.note}</span></a>)}
   </div>
 </div>

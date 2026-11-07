@@ -14,7 +14,7 @@ It is live at `https://abhizbankar.com/` on Cloudflare.
 - **About:** a short timeline of my work so far
 - **Contact:** email and WhatsApp, with no form to fill in
 - **Night mode:** follows the device, and remembers the choice
-- **Phones:** their own short layouts, with an app-style tab bar (Home, Services, Work, About, Contact), card sets that peek at the next card so they read as swipeable, and sections that open with a tap, so nothing is cut
+- **Phones:** their own short layouts, with a hamburger that opens a full-screen menu (Home, Services, Work, About, Contact, and a graffiti sign-off), card sets that peek at the next card so they read as swipeable, and sections that open with a tap, so nothing is cut
 - **Look:** bright cut-paper sheets in cobalt, navy and lemon, with yellow barrier tape, Fraunces headings and a mid-navy night mode
 - **Smooth everywhere:** questions slide open and shut, night mode fades every colour at once, menus and the screen viewer fade in and out, and reduced motion keeps all of it instant
 - **Smooth page changes:** on laptops the old page fades out and the new one rises in while the bars stay put (phones change page plainly), and a refresh or Back shows the page as it was left
