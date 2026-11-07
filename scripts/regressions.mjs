@@ -29,11 +29,9 @@ export async function regressions(browser, BASE, problems) {
 
   // A first visit to home never flashes the hero: the text is there from the first frame and stays, and the
   // decorative pieces are hidden from the first frame until they pop in. GSAP ran after the first paint, so
-  // everything showed, vanished, then faded in. With GSAP blocked, the pieces still show.
-  for (const [label, size, blockGsap] of [["phone", phone, false], ["desktop", { viewport: { width: 1280, height: 800 } }, false], ["GSAP blocked", phone, true]]) {
+  // everything showed, vanished, then faded in.
+  for (const [label, size] of [["phone", phone], ["desktop", { viewport: { width: 1280, height: 800 } }]]) {
     const context = await browser.newContext(size);
-    // A late route call can throw once the page is closed; that must not kill the whole check.
-    if (blockGsap) await context.route(/\/vendor\//, (route) => route.abort().catch(() => {}));
     await context.addInitScript(() => {
       window.__frames = [];
       const look = () => {
@@ -51,21 +49,31 @@ export async function regressions(browser, BASE, problems) {
     if (!frames.length) { problems.push(`hero on ${label}: no frames were recorded, so the hero could not be checked`); await context.close(); continue; }
     const [first, last] = [frames[0], frames.at(-1)];
     if (frames.some(([text]) => text < 1)) problems.push(`hero on ${label}: the heading faded (lowest opacity ${Math.min(...frames.map(([t]) => t))})`);
-    if (!blockGsap && (first[1] > 0 || first[2] > 0)) problems.push(`hero on ${label}: the pieces showed on the first frame (piece ${first[1]}, disc ${first[2]}) before popping in`);
+    if ((first[1] > 0 || first[2] > 0)) problems.push(`hero on ${label}: the pieces showed on the first frame (piece ${first[1]}, disc ${first[2]}) before popping in`);
     if (last[1] < 1 || last[2] < 1) problems.push(`hero on ${label}: the pieces ended hidden (piece ${last[1]}, disc ${last[2]})`);
     await context.close();
   }
 
-  // If both scripts fail, the hero's CSS fallback still shows the disc and the small cards after 3 s.
+  // If site.js fails, the hero's CSS fallback still shows the disc and the small cards after 3 s.
   {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
-    await context.route(/\/(site\.js|vendor\/)/, (route) => route.abort().catch(() => {}));
+    // A late route call can throw once the page is closed; that must not kill the whole check.
+    await context.route(/\/site(\.[\w-]+)?\.js$/, (route) => route.abort().catch(() => {}));
     const page = await context.newPage();
     await page.goto(BASE, { waitUntil: "load" });
     await page.waitForTimeout(3500);
     const shown = await page.evaluate(() => [".disc", ".piece:not(.p-main)"].map((sel) => { const el = document.querySelector(sel); return el ? +getComputedStyle(el).opacity : null; }));
-    if (shown.some((o) => o !== 1)) problems.push(`hero with site.js and GSAP blocked: after 3.5 s the disc and pieces had opacity ${shown.join(" and ")}, wanted 1`);
+    if (shown.some((o) => o !== 1)) problems.push(`hero with site.js blocked: after 3.5 s the disc and pieces had opacity ${shown.join(" and ")}, wanted 1`);
     await context.close();
+  }
+
+  // The About trail draws itself on scroll in CSS. Astro's minifier once folded a timeline into the shorthand, which browsers drop.
+  {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    await page.goto(BASE, { waitUntil: "load" });
+    const run = await page.locator(".trail-line").evaluate((el) => { const s = getComputedStyle(el); return `${s.animationName} ${s.animationTimeline}`; });
+    if (run !== "draw --trail") problems.push(`trail: the line's animation is "${run}", wanted "draw --trail"`);
+    await page.close();
   }
 
   // His LinkedIn is linkedin.com/in/abhinav-bankar everywhere: each page's Contact link, and home's structured data. abhizbankar is only his GitHub.
@@ -202,6 +210,79 @@ export async function regressions(browser, BASE, problems) {
       if (marked.join() !== (want ?? "")) problems.push(`top bar on /${path}: marked "${marked.join()}", wanted "${want ?? ""}"`);
     }
     if (links.length !== projects.length) problems.push(`top bar: found ${links.length} case study pages, wanted ${projects.length}`);
+    await page.close();
+  }
+
+  // A phone refresh or page switch mid-page shows the right tab and the back-to-top button at once. The page arrives with Home lit and the
+  // button hidden, and their transitions played the correction: the light slid from Home to the section and the button faded in.
+  {
+    const context = await browser.newContext(phone);
+    await context.addInitScript(() => {
+      if (sessionStorage.getItem("probe") !== "1") return;
+      window.__moving = [];
+      const t0 = performance.now();
+      const look = () => {
+        window.__moving.push(...document.getAnimations().filter((a) => a.effect?.target?.closest?.(".dock, .up")).map((a) => `${a.effect.target.className || a.effect.target.tagName} ${a.transitionProperty ?? a.animationName}`));
+        if (performance.now() - t0 < 600) requestAnimationFrame(look);
+      };
+      requestAnimationFrame(look);
+    });
+    const page = await context.newPage();
+    await page.goto(BASE, { waitUntil: "networkidle" });
+    await page.evaluate(() => { scrollTo(0, 2600); sessionStorage.setItem("probe", "1"); });
+    await page.waitForTimeout(500);
+    await page.reload({ waitUntil: "load" });
+    await page.waitForTimeout(800);
+    const moving = [...new Set(await page.evaluate(() => window.__moving))];
+    if (moving.length) problems.push(`phone refresh: the tab bar or back-to-top button animated into place (${moving.join(", ")})`);
+    // The same on a page switch: About in the tab bar of a service page opens home at About.
+    await page.goto(`${BASE}services/automation/`, { waitUntil: "load" });
+    await page.evaluate(() => sessionStorage.setItem("probe", "1"));
+    await page.locator('.dock a[href="/#about"]').tap();
+    await page.waitForURL(/#about$/);
+    await page.waitForTimeout(800);
+    const switched = [...new Set(await page.evaluate(() => window.__moving ?? []))];
+    if (switched.length) problems.push(`phone page switch: the tab bar or back-to-top button animated into place (${switched.join(", ")})`);
+    await context.close();
+  }
+
+  // Switching day and night changes everything in step. Each element faded its own colour, so text nested inside other
+  // elements restarted from its parent's half-faded colour and stayed grey after the page had changed.
+  {
+    const page = await browser.newPage(phone);
+    await page.goto(BASE, { waitUntil: "load" });
+    await page.waitForTimeout(300);
+    const label = () => page.evaluate(() => getComputedStyle(document.querySelectorAll(".dock a")[3]).color);
+    await page.click("#theme");
+    await page.waitForTimeout(450);
+    const early = await label();
+    await page.waitForTimeout(1000);
+    const settled = await label();
+    if (early !== settled) problems.push(`night switch: tab labels still fading 450ms after the click (${early}, then ${settled})`);
+    await page.close();
+  }
+
+  // Work from a service page lands on the projects from the first frame. Chrome scrolled to /#work only after the
+  // page scripts loaded, so home's top showed first; on phones the slider tabs then grew the page and it jumped again.
+  for (const [name, options] of [["desktop", { viewport: { width: 1440, height: 900 } }], ["phone", phone]]) {
+    const page = await browser.newPage(options);
+    await page.addInitScript(() => {
+      if (location.pathname !== "/") return;
+      window.__tops = [];
+      const start = performance.now();
+      const frame = () => {
+        const work = document.getElementById("work");
+        if (work) window.__tops.push(Math.round(work.getBoundingClientRect().top));
+        if (performance.now() - start < 1200) requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    });
+    await page.goto(`${BASE}services/automation/`, { waitUntil: "load" });
+    await page.locator('a[href="/#work"]:visible').first().click();
+    await page.waitForURL(/#work$/);
+    await page.waitForTimeout(1400);
+    const tops = [...new Set(await page.evaluate(() => window.__tops))];
+    if (tops.length > 1) problems.push(`${name} Work link: the projects moved after the page appeared (top at ${tops.join(", ")}px)`);
     await page.close();
   }
 }

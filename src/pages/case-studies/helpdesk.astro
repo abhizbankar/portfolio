@@ -2,8 +2,8 @@
 import CaseStudy from "../../layouts/CaseStudy.astro";
 
 const meta = {
-  title: "Inventive Helpdesk Case Study | Abhinav Bankar",
-  description: "How support emails became tracked tickets, with each client's work kept separate. A case study by Abhinav Bankar, Pune.",
+  title: "Inventive Helpdesk: Helpdesk Platform | Abhinav Bankar",
+  description: "How support emails became tracked tickets, with each client's work kept separate and Teams meetings booked from the ticket. By Abhinav Bankar, Pune.",
   schema: {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abhizbankar.com/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://abhizbankar.com/case-studies/"}, {"@type": "ListItem", "position": 3, "name": "Inventive Helpdesk", "item": "https://abhizbankar.com/case-studies/helpdesk/"}]}]},
 };
 const screens = [
@@ -44,7 +44,7 @@ const features = [
   ],
   [
     "⚡",
-    "Live desk",
+    "Live chat on tickets",
     "The person who reported an issue and the agent chat on the ticket, live over Socket.IO, with notifications and an internal knowledge base."
   ],
   [
@@ -71,10 +71,10 @@ const features = [
   note="These screens use placeholder names and test data."
   featuresHeading="What it does"
   features={features}
-  ships="Every push runs 2,700+ automated tests, at 89% backend and 72% frontend coverage. Docker layer caching in GitHub Actions cut release time by 90%, from 16 minutes to under 2, and every deployment runs health checks and rolls back automatically if one fails."
+  ships="Every push runs 2,700+ automated tests, at 89% backend and 72% frontend coverage. Docker layer caching in GitHub Actions cut release time from 16 minutes to under 2, and every deployment runs health checks and rolls back automatically if one fails."
   service={{ href: "/services/websites-and-apps/", text: "See Websites and apps" }}
 >
 <Fragment slot="stats">
-<h2 class="perks-head">The numbers</h2><ul class="stats"><li><strong>30 to 40</strong> tickets tracked a month</li><li><strong>40</strong> people tracking and solving issues in it</li><li><strong>Within 2 minutes</strong> a support email becomes a ticket</li><li><strong>4 roles</strong> agent, manager, admin and integration, with each client's tickets kept separate<span class="count" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li></ul>
+<h2 class="perks-head">The numbers</h2><ul class="stats"><li><strong>30 to 40</strong> tickets tracked a month</li><li><strong>40</strong> people tracking and solving issues in it</li><li><strong>Every 2 minutes</strong> support mailboxes are checked, and each new email becomes a ticket</li><li><strong>4 roles</strong> agent, manager, admin and integration, with each client's tickets kept separate<span class="count" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li></ul>
 </Fragment>
 </CaseStudy>

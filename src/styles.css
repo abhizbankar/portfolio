@@ -167,14 +167,23 @@
   ::view-transition-old(site-nav), ::view-transition-old(site-dock) { display: none; }
   ::view-transition-new(site-nav), ::view-transition-new(site-dock) { animation: none; }
 }
+/* Night mode: site.js swaps the theme inside a view transition, so the whole screen cross-fades as one picture. Fading each
+   element's colour lagged on nested text, which stayed grey after the page had changed. The bars fade with the page here. */
+@media (prefers-reduced-motion: no-preference) {
+  .theme-swap::view-transition-old(root), .theme-swap::view-transition-old(site-nav), .theme-swap::view-transition-old(site-dock) { display: block; animation: none; }
+  .theme-swap::view-transition-new(root), .theme-swap::view-transition-new(site-nav), .theme-swap::view-transition-new(site-dock) { animation: theme-in 0.3s ease-out both; }
+}
+@keyframes theme-in { from { opacity: 0; } }
 @keyframes page-out { to { opacity: 0; } }
 @keyframes page-in { from { opacity: 0; transform: translateY(10px); } }
 /* First visit: the hero's disc and small cards wait hidden from the first frame until site.js pops them in. If the script never runs, they show after 3 s. */
 .intro .disc, .intro .piece:not(.p-main) { opacity: 0; animation: intro-show 0s 3s forwards; }
 @keyframes intro-show { to { opacity: 1; } }
+/* Home's reveal items wait here, 44px low, until site.js sees them scroll near. Only site.js adds it. */
+.unseen { opacity: 0; translate: 0 44px; }
 
 /* Self-hosted so the page never waits on another server's stylesheet. */
-@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
 @font-face { font-family: "Figtree"; src: url("/fonts/figtree.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
 @font-face { font-family: "Anton"; src: url("/fonts/anton.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
@@ -193,6 +202,8 @@
   --mint: #8ee0b8;
   --lilac: #c0a8ff;
   --coral: #ff9a8a;
+  --live: #22c55e;  /* status lights on the project folders */
+  --soon: #f5a524;
   --gutter: max(clamp(20px, 7vw, 104px), calc((100vw - 1560px) / 2));  /* content stops at 1560px and centres on big screens */
   --art: #141c3a;
   --on-ink: #fff;
@@ -602,6 +613,9 @@ dialog.big svg { width: 24px; height: 24px; fill: none; stroke: currentColor; st
   transition: opacity 0.2s, transform 0.2s, visibility 0.2s, background-color 0.2s;
 }
 .up.on { opacity: 1; visibility: visible; transform: rotate(-6deg); }
+/* Until the visitor scrolls or taps, the tab bar and this button change at once: after a refresh the browser restores the
+   scroll after the page has drawn Home lit and this button hidden, and animating that correction looked like a glitch. */
+:root:not(.moved) .dock a, :root:not(.moved) .dock button, :root:not(.moved) .up { transition: none; }
 .up svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 @media (hover: hover) {
   .links a:hover { text-decoration: underline; }
@@ -615,8 +629,10 @@ dialog.big svg { width: 24px; height: 24px; fill: none; stroke: currentColor; st
 .ransom { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; filter: drop-shadow(0 4px 5px rgb(24 24 27 / 0.28)); }
 .s0-head .ransom { font-size: clamp(1.2rem, 2.2vw, 1.8rem); font-weight: 700; }
 .ransom span { padding: 3px 12px; color: var(--art); background: var(--butter); clip-path: polygon(2% 8%, 34% 0, 67% 7%, 100% 2%, 97% 93%, 62% 100%, 28% 92%, 0 98%); transform: rotate(-3deg); }
+/* A zero-height row break, so "everything" starts its own line while its strip stays as wide as the word. */
+.ransom::after { content: ""; order: 1; flex-basis: 100%; margin-top: -6px; }
 .ransom span:nth-child(2) { background: var(--mint); transform: rotate(2.5deg) translateY(4px); }
-.ransom .big { width: 100%; max-width: none; margin: 0; border: 0; padding: 4px 18px 8px; color: var(--on-accent); background: var(--accent); font-family: "Fraunces", Georgia, serif; font-size: clamp(2.2rem, 6vw, 4.6rem); font-weight: 600; font-variation-settings: "SOFT" 100; line-height: 1.05; letter-spacing: -0.02em; border-radius: 6px; }
+.ransom .big { order: 2; padding: 4px 18px 8px; color: var(--on-accent); background: var(--accent); font-family: "Fraunces", Georgia, serif; font-size: clamp(2.2rem, 6vw, 4.6rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.02em; border-radius: 6px; }
 .also { margin-top: clamp(64px, 8vw, 96px); }
 /* Pinking-shear strips. Each one grows so every row ends flush with the cards below. The shadow sits on the list because clip-path cuts it off an item. */
 .scraps { --pinked: polygon(7px 0, calc(100% - 7px) 0, 100% 8.33%, calc(100% - 7px) 16.67%, 100% 25.00%, calc(100% - 7px) 33.33%, 100% 41.67%, calc(100% - 7px) 50.00%, 100% 58.33%, calc(100% - 7px) 66.67%, 100% 75.00%, calc(100% - 7px) 83.33%, 100% 91.67%, calc(100% - 7px) 100%, 7px 100%, 0 91.67%, 7px 83.33%, 0 75.00%, 7px 66.67%, 0 58.33%, 7px 50.00%, 0 41.67%, 7px 33.33%, 0 25.00%, 7px 16.67%, 0 8.33%); display: flex; flex-wrap: wrap; gap: 12px 8px; margin: 22px 0; padding: 0; list-style: none; filter: drop-shadow(0 3px 3px rgb(24 24 27 / 0.24)); }
@@ -654,6 +670,10 @@ dialog.big svg { width: 24px; height: 24px; fill: none; stroke: currentColor; st
   --dash: rgb(24 24 27 / 0.3);
 }
 .flap::before { content: ""; position: absolute; top: -24px; left: 0; width: 42%; height: 25px; border-radius: 10px 10px 0 0; background: var(--folder); }
+/* Each project's status sits on its folder tab as a pill: a green light for live work, amber for work in progress. The light is still on purpose: an endless glow repaints every frame, which costs phones battery and broke the swipe test. */
+.flap .state { position: absolute; top: -20px; left: 21%; translate: -50% 0; display: flex; align-items: center; gap: 6px; margin: 0; padding: 2px 10px 2px 8px; border-radius: 99px; color: var(--on-ink); background: var(--ink); font-size: 0.78rem; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+.flap .state::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--soon); }
+.flap .state.live::before { background: var(--live); box-shadow: 0 0 6px var(--live); }
 .flap h3 { margin: 0 0 6px; font-size: clamp(1.45rem, 2vw, 1.9rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
 .flap .d { font-size: 1rem; }
 .flap .fl { font-size: 0.95rem; }
@@ -711,6 +731,17 @@ dialog.big svg { width: 24px; height: 24px; fill: none; stroke: currentColor; st
 .trail { justify-self: center; width: min(100%, 540px); padding: 22px 0; background: var(--butter); transform: rotate(-0.8deg); }
 .trail::before { background: var(--paper); }
 .trail-line { position: absolute; top: 22px; left: 0; width: 100%; height: calc(100% - 44px); overflow: visible; }
+/* The path draws itself down the map as the visitor scrolls: from the trail's top passing 75% down the screen to its bottom passing the same line.
+   Driven by scroll position, with no script. Browsers without scroll timelines, and reduced motion, show it drawn. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .trail { view-timeline: --trail; }
+    .trail-line { animation: draw linear both; }
+    /* Its own rule, so the minifier can't fold the timeline into the shorthand. */
+    .trail > .trail-line { animation-timeline: --trail; animation-range: entry-crossing 25vh entry-crossing calc(100% + 25vh); }
+  }
+}
+@keyframes draw { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }  /* both ends: inset() to none would jump at half way */
 .trail-line path { fill: none; stroke: var(--art); stroke-width: 2.5; stroke-dasharray: 2 8; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: 0.6; }
 .trail ol { position: relative; display: grid; grid-auto-rows: 1fr; margin: 0; padding: 0; list-style: none; counter-reset: stop; }
 .trail li { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 6px 18px 6px calc(18% + 30px); counter-increment: stop; }
@@ -750,7 +781,7 @@ dialog.big svg { width: 24px; height: 24px; fill: none; stroke: currentColor; st
 /* WhatsApp's own green, with dark text because white on it is too faint to read. */
 .btn.wa { display: inline-flex; justify-content: center; align-items: center; gap: 10px; color: #062e23; background: #25d366; box-shadow: 0 5px 0 #128c7e; }
 .wa svg { flex: none; width: 24px; height: 24px; fill: currentColor; }
-.s5 h2 { max-width: 16em; margin-inline: auto; font-size: clamp(2.2rem, 5.6vw, 4.75rem); }
+.s5 h2, .lost h1 { max-width: 16em; margin-inline: auto; font-size: clamp(2.2rem, 5.6vw, 4.75rem); }
 .mail { margin-top: 8px; font-size: clamp(1.25rem, 2.4vw, 1.75rem); font-weight: 700; overflow-wrap: anywhere; }
 .elsewhere { display: flex; justify-content: center; gap: 24px; margin-top: 2px; font-weight: 700; }
 
@@ -795,7 +826,6 @@ dialog.big svg { width: 24px; height: 24px; fill: none; stroke: currentColor; st
   .logo { font-size: 1.6rem; }
   .links { display: contents; font-size: 0.95rem; }
   .links a { padding: 12px 4px; }
-  .scene { max-width: 340px; }
   .chip { font-size: 0.75rem; }
   .also { margin-top: 52px; }
   /* Check live drops under the button here. Every folder saves that row so the three buttons stay level. */
@@ -851,7 +881,8 @@ dialog.big svg { width: 24px; height: 24px; fill: none; stroke: currentColor; st
 
 /* Phones slide only the What I build cards, who it's for and the project folders. Everything else stacks, so the page isn't a row of sliders. A mouse can't swipe, so narrow desktop windows keep the grid. */
 @media (max-width: 560px) and (pointer: coarse) {
-  .pager:not([hidden]) { display: flex; }
+  /* Shown from the first frame, before site.js adds the tabs, so the page doesn't grow under a visitor (or under a /#work landing). */
+  .js .pager { display: flex; min-height: 44px; }
   .build, .who, .tasks { position: relative; display: flex; margin-inline: calc(var(--gutter) * -1); overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
   /* One swipe moves one card. --step is the card width plus its overlap or gap. */
   .stop { position: absolute; top: 0; left: calc(var(--i) * var(--step)); display: block; width: 1px; height: 1px; scroll-snap-align: start; scroll-snap-stop: always; }
@@ -899,9 +930,9 @@ dialog.big svg { width: 24px; height: 24px; fill: none; stroke: currentColor; st
 
 .lost { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; align-content: center; justify-items: center; min-height: 100svh; }
 
-/* Reveal items (the list in site.js) wait hidden until scrolled to, which would leave a printed page or PDF empty. */
+/* Reveal items wait hidden until scrolled to, which would leave a printed page or PDF empty. */
 @media print {
-  .build, .card, .scraps li, .job, .steps li, .sheet figure, .trail li { opacity: 1 !important; transform: none !important; }
+  .unseen { opacity: 1 !important; translate: none !important; }
   .trail-line { clip-path: none !important; }
   .nav, .up, .tabs { display: none; }
   .viewer figure, .viewer figcaption { display: block !important; }
@@ -914,7 +945,7 @@ dialog.big svg { width: 24px; height: 24px; fill: none; stroke: currentColor; st
 }
 
 /* Headings use Fraunces at 600 with its soft axis turned up, so the letters look rounded, like paper cut with scissors. */
-h1, h2, h3, .stats strong, .ransom span:not(.big), .steps li::before, .trail li::before, .receipt .total strong { font-family: "Fraunces", Georgia, serif; font-variation-settings: "SOFT" 100; }
+h1, h2, h3, .stats strong, .ransom span:not(.big), .steps li::before, .trail li::before, .receipt .total strong { font-family: "Fraunces", Georgia, serif; }
 h1, h2, h3, .stats strong { letter-spacing: -0.015em; }
 
 /* Service pages. Everything below reuses the sheets, notes, steps and folders above. */
@@ -1026,13 +1057,17 @@ h1, h2, h3, .stats strong { letter-spacing: -0.015em; }
   .sb, .sm { transform: none; }
   .sheet .sub { margin-inline: auto; text-align: center; text-wrap: balance; }
   .link-row { justify-content: center; }
+  .split .fl li { text-align: center; }
+  /* Stacked, the calculator keeps its three boxes in one row with the labels above, so no label sits a screen away from its box. */
+  .fields { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .fields label { grid-template-columns: minmax(0, 1fr); align-content: end; gap: 6px; text-align: center; }
+}
+/* Below 440px the office list's lines wrap, and centred two-line items look ragged, so they read left. */
+@media (max-width: 440px) {
+  .split .fl li { text-align: left; }
 }
 @media (max-width: 560px) {
-  .pair { grid-template-columns: minmax(0, 1fr); }
-  .fields label { grid-template-columns: minmax(0, 1fr) 96px; font-size: 1rem; }
-  .svc-card { width: 86%; }
   .case-picks label { flex: 1 1 auto; }
-  .case-picks span { padding-inline: 10px; }
 }
 
 /* No browser tap box. Controls shrink slightly while pressed instead, so a tap still shows. */
@@ -1296,8 +1331,6 @@ body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
   .btn { transition: transform 0.15s ease, box-shadow 0.15s ease; }
   .faq details { transition: background-color 0.28s; }
   .dock a, .dock button, .deck-tabs button, .pip-row button, .case-picks span, .picks button, .case, .faq summary::after { transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s; }
-  /* Night mode: every colour fades together for a moment, instead of only the page background. site.js adds the class for 400ms. */
-  .theme-fade *, .theme-fade *::before, .theme-fade *::after { transition: background-color 0.35s, color 0.35s, border-color 0.35s, fill 0.35s, stroke 0.35s, box-shadow 0.35s, transform 0.25s, opacity 0.2s !important; }
   /* Case study screens fade in as they swap. */
   .viewer figure.on { animation: case-in 0.25s ease-out; }
   /* The full-screen viewer fades in and out. */
@@ -1309,12 +1342,13 @@ body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
 /* Four narrow columns squeezed these cards to two or three words a line from 861 to 1200px. */
 @media (min-width: 561px) and (max-width: 1200px) {
   .build, .steps, .who { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-/* Four numbers split 3 and 1 in the case study folder, so they sit two by two. */
-@media (min-width: 561px) and (max-width: 1200px) {
+  /* Two across, the What I build cards sit straight and level like the cards under them: tilted and staggered, the pairs looked crooked. */
+  .build > .card { transform: none; }
+  .flap .more { justify-content: center; }
+  /* Four numbers split 3 and 1 in the case study folder, so they sit two by two. */
   .stats:has(li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-/* An odd last job card sits in the middle, not alone at the left. The phone slider adds hidden .stop items after the cards, so "last" means the last real card. */
+/* An odd last card in a two-a-row list (jobs, case study features) sits in the middle, not alone at the left. The phone slider adds hidden .stop items after the cards, so "last" means the last real card. */
 @media (min-width: 561px) and (max-width: 860px) {
   .perks > li:nth-child(odd):not(.stop):not(:has(~ li:not(.stop))) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 7px); }
 }

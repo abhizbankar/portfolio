@@ -1,11 +1,14 @@
 const root = document.documentElement;
 const themeButton = document.getElementById("theme");
+// Base.astro's two theme-color tags hold the day and night colours, in that order.
+const tints = [...document.querySelectorAll('meta[name="theme-color"]')];
+const [dayTint, nightTint] = tints.map((meta) => meta.content);
 
 function showTheme() {
   const dark = root.dataset.theme === "dark";
   themeButton.setAttribute("aria-checked", dark);
   // Both tags, because each only applies to one system colour setting.
-  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => { meta.content = dark ? "#233066" : "#ebf0fb"; });
+  tints.forEach((meta) => { meta.content = dark ? nightTint : dayTint; });
 }
 
 showTheme();
@@ -15,16 +18,23 @@ addEventListener("pageshow", (e) => {
   try { root.dataset.theme = localStorage.getItem("theme") || root.dataset.theme; } catch {}
   showTheme();
 });
-let fading;
+let latestSwap;
 themeButton.addEventListener("click", () => {
-  // Fade every colour together, not just the page background. Reduced motion skips it in CSS.
-  root.classList.add("theme-fade");
-  clearTimeout(fading);
-  fading = setTimeout(() => root.classList.remove("theme-fade"), 400);
-  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-  showTheme();
-  try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+  const flip = () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    showTheme();
+    try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+  };
+  // The whole screen cross-fades as one picture (see .theme-swap in styles.css). Without view transitions, or with reduced motion, it switches at once.
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return flip();
+  root.classList.add("theme-swap");
+  // A quick second tap starts a new transition; only the latest one may take the class off, or it falls back to the default fade.
+  const swap = latestSwap = document.startViewTransition(flip);
+  swap.finished.finally(() => { if (latestSwap === swap) root.classList.remove("theme-swap"); });
 });
+
+// The tab bar and back-to-top button animate only once the visitor moves the page themselves (see .moved in styles.css).
+for (const type of ["pointerdown", "keydown", "wheel", "touchstart"]) addEventListener(type, () => root.classList.add("moved"), { once: true, passive: true });
 
 addEventListener("load", () => setTimeout(() => root.classList.add("smooth")));
 // Lazy pictures only start downloading as they scroll near, so on a phone they arrived after their frame. Once the page is up, fetch the rest in the background.
@@ -223,49 +233,56 @@ document.querySelectorAll(".faq details, details.fold").forEach((item) => {
   });
 });
 
-// The page must read fine if GSAP fails to load, so nothing is hidden before GSAP runs, except the hero's decorative pieces on a
-// first visit (`intro`, set in Base's head script). Dropping it here and GSAP hiding them below happen in one task, so no frame shows them.
-document.documentElement.classList.remove("intro");
-if (window.gsap && window.ScrollTrigger) {
-  gsap.registerPlugin(ScrollTrigger);
-  gsap.config({ nullTargetWarn: false });
+// Home only, the one page with the trail: the hero opening and the scroll reveals. Without this script, or with reduced motion,
+// everything shows where it rests. Nothing is hidden before this point except the hero's decorative pieces on a first visit
+// (`intro`, set in Base's head script). Dropping it and starting their pop-in happen in one task, so no frame shows them.
+root.classList.remove("intro");
+if (document.querySelector(".trail") && !calm.matches && root.animate) {
+  // Back-out curves fitted to the GSAP eases these replaced, back.out(1.3) to back.out(1.6).
+  const back = (lift) => `cubic-bezier(0.34, ${lift}, 0.66, 1)`;
+  // Each item holds its `from` look through its delay, then ends where the CSS puts it. Only `translate` and `scale` move, so CSS tilts stay.
+  const play = (items, from, duration, delay, stagger, easing) => items.forEach((el, i) => el.animate(from, { duration, delay: delay + i * stagger, easing, fill: "backwards" }));
 
-  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-    // The opening plays once per visit, so a refresh or a return shows the page straight away.
-    let opened = true;
-    try { opened = sessionStorage.getItem("opened"); sessionStorage.setItem("opened", "1"); } catch {}
-    if (!opened) {
-      // The text is not animated: it is drawn before this script runs, and hiding it then made it flash.
-      gsap.from(".disc", { scale: 0.6, opacity: 0, duration: 0.55, stagger: 0.08, ease: "back.out(1.4)" });
-      // Not the main screen: it is the first big thing on a phone, and it must not wait for this script.
-      gsap.from(".piece:not(.p-main)", { y: -70, opacity: 0, duration: 0.5, stagger: 0.08, delay: 0.15, ease: "back.out(1.6)" });
-    }
+  // The opening plays once per visit, so a refresh or a return shows the page straight away.
+  let opened = true;
+  try { opened = sessionStorage.getItem("opened"); sessionStorage.setItem("opened", "1"); } catch {}
+  // After 3 s the CSS fallback has already shown the pieces (a very slow connection), so popping them in again would flash them.
+  if (!opened && performance.now() < 2800) {
+    // The text is not animated: it is drawn before this script runs, and hiding it then made it flash.
+    play(document.querySelectorAll(".disc"), { opacity: [0, 1], scale: [0.6, 1] }, 550, 0, 80, back(1.48));
+    // Not the main screen: it is the first big thing on a phone, and it must not wait for this script.
+    play(document.querySelectorAll(".piece:not(.p-main)"), { opacity: [0, 1], translate: ["0 -70px", "0 0"] }, 500, 150, 80, back(1.54));
+  }
 
-    // The trail draws itself down the page as the visitor scrolls.
-    if (document.querySelector(".trail")) {
-      gsap.fromTo(".trail-line", { clipPath: "inset(0 0 100% 0)" }, {
-        clipPath: "inset(0 0 0% 0)",
-        ease: "none",
-        scrollTrigger: { trigger: ".trail", start: "top 75%", end: "bottom 75%", scrub: 0.6 },
-      });
-    }
-
-    // A refresh or Back shows the page as it was left. Hiding what was already on screen blanked it, then rebuilt it in front of the visitor.
-    // Decided by how the page opened, not by position: Safari restores the scroll after this runs.
-    if (["reload", "back_forward"].includes(performance.getEntriesByType("navigation")[0]?.type)) return;
-    // GSAP bakes rotate and scale into transform, which would freeze the phone fan, so there the whole hand reveals as one.
+  // A refresh or Back shows the page as it was left. Hiding what was already on screen blanked it, then rebuilt it in front of the visitor.
+  // Decided by how the page opened, not by position: Safari restores the scroll after this runs.
+  if (!["reload", "back_forward"].includes(performance.getEntriesByType("navigation")[0]?.type)) {
+    // Phones show the cards as one fanned hand, so the hand rises as one.
     const hand = matchMedia("(max-width: 560px) and (pointer: coarse)").matches ? ".build" : ".card";
-    // scripts/check.mjs reads this list, and the print rule in styles.css repeats it.
+    // scripts/check.mjs reads this list.
     const reveal = `${hand}, .scraps li, .job, .steps li, .sheet figure, .trail li`;
-    // Relative moves, so items with a CSS offset land where the CSS puts them and clearProps changes nothing.
-    gsap.set(reveal, { opacity: 0, y: "+=44", transition: "none" });
-    ScrollTrigger.batch(reveal, {
-      start: "top bottom+=44",  // items sit 44px low until revealed, so this fires as they enter the screen
-      once: true,
+    let waiting = [...document.querySelectorAll(reveal)];
+    waiting.forEach((el) => el.classList.add("unseen"));
+    let queued = false;
+    // By vertical position, not IntersectionObserver: folders and scraps off the side of a phone slider never intersect, so they'd stay hidden.
+    const check = () => {
+      queued = false;
+      // Hidden items sit 44px low, so this lets them in as their resting place enters the screen. Items already passed come too.
+      const batch = waiting.filter((el) => el.getBoundingClientRect().top < innerHeight + 44);
+      if (!batch.length) return;
+      waiting = waiting.filter((el) => !batch.includes(el));
+      batch.forEach((el) => el.classList.remove("unseen"));
       // A section link jumps past many items at once, so cap the queue or the ones on screen wait over a second.
-      onEnter: (batch) => gsap.to(batch, { opacity: 1, y: "-=44", duration: 0.7, stagger: Math.min(0.1, 0.4 / batch.length), ease: "back.out(1.3)", clearProps: "all" }),
-    });
-  });
+      play(batch, { opacity: [0, 1], translate: ["0 44px", "0 0"] }, 700, 0, Math.min(100, 400 / batch.length), back(1.44));
+      if (!waiting.length) ["scroll", "resize"].forEach((type) => removeEventListener(type, soon));
+    };
+    const soon = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+    addEventListener("scroll", soon, { passive: true });
+    addEventListener("resize", soon);
+    // Fonts and pictures can move items into view without a scroll.
+    addEventListener("load", check);
+    check();
+  }
 }
 
 // Product screens open full screen on a tap, where the phone's own pinch zooms them. Without this script the link opens the image itself.

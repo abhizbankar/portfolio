@@ -16,9 +16,9 @@ const schema = {
     {
       "@type": "Service",
       "name": "Business automation",
-      "serviceType": "Business automation",
+      "serviceType": "Business process automation",
       "url": "https://abhizbankar.com/services/automation/",
-      "description": "Tools that take over repeated work: Excel reports, files moved between servers, and emails turned into tickets.",
+      "description": "Workflow automation that takes over repeated work: Excel reports, files moved between servers, and emails turned into tickets.",
       "provider": {
         "@id": "https://abhizbankar.com/#person"
       },
@@ -97,7 +97,7 @@ const scenes = [
     name: "NHS hiring paperwork",
     who: "Kent Community Health NHS Foundation Trust",
     situation: "Recruitment admin for a large NHS trust, done by hand.",
-    built: "Software that handles the routine steps of hiring.",
+    built: "Robotic process automation (RPA) for the routine steps of hiring, as part of a full review of how they recruit.",
     changed: "24,177 staff hours saved by April 2025, about the work of 12 full-time people.",
     sources: [
       { pub: "NHS Employers case study", title: "Using intelligent automation to transform recruitment processes", href: "https://www.nhsemployers.org/case-studies/using-intelligent-automation-transform-recruitment-processes" },
@@ -105,10 +105,10 @@ const scenes = [
   },
   {
     name: "Hospital reminders",
-    who: "Barts Health NHS Trust, with the Behavioural Insights Team",
-    situation: "About 1 in 9 hospital appointments were missed.",
-    built: "Automatic reminder texts, reworded to say what a missed appointment costs the NHS.",
-    changed: "Missed appointments fell from 11.1% to 8.4%, at no extra cost.",
+    who: "Barts Health NHS Trust, with the Behavioural Insights Team, 2013",
+    situation: "About 1 in 9 appointments at five of its clinics were missed.",
+    built: "The wording of the reminder texts it already sent automatically, to say what a missed appointment costs the NHS.",
+    changed: "Missed appointments fell from 11.1% to 8.4% in the first trial, at no extra cost.",
     sources: [
       { pub: "GOV.UK", title: "A zero cost way to reduce missed hospital appointments", href: "https://www.gov.uk/government/publications/reducing-missed-hospital-appointments-using-text-messages/a-zero-cost-way-to-reduce-missed-hospital-appointments" },
     ],
@@ -126,19 +126,19 @@ const faq = [
   ],
   [
     "Do I need AI for this?",
-    "Often not. For example, Take-off, a tool I built, uses plain rules instead of AI, so it runs offline at no cost per drawing. I'll tell you if you don't need it."
+    "Often not. When the steps are known, plain rules are cheaper and easier to test. For example, Take-off, a tool I built, uses plain rules instead of AI, so it runs offline at no cost per drawing. I'll tell you if you don't need it."
   ],
   [
     "Does my data leave my office?",
-    "It can stay on your own PC. For example, Take-off, a tool I built, runs that way, so no drawing leaves it."
+    "It can stay on your own PC, if the tool runs there. For example, Take-off, a tool I built, runs that way, so no drawing leaves it. A tool that uses an online service sends that service the data it works on, and we agree what that is first."
   ]
 ];
 ---
-<Base title="Business Automation in Pune | Abhinav Bankar" description="Repeated work handed to a small tool: Excel reports, files moved between servers, emails turned into tickets. Built by Abhinav Bankar in Pune." schema={schema}>
+<Base title="Business Process Automation in Pune | Abhinav Bankar" description="Workflow automation for repeated office work: Excel reports, data entry, files moved between servers, emails turned into tickets. By Abhinav Bankar in Pune." schema={schema}>
 <ServiceHero
   tint="t-auto"
   title="That Excel job someone does every Monday? Hand it to a tool."
-  lede="If someone on your team repeats a task every week, I can build a tool that does it. They stop copying and pasting, and start checking the result."
+  lede="If someone on your team repeats a task every week, I can automate it: reports, data entry, files or email. They stop copying and pasting, and start checking the result."
   action="Tell me about the task"
   see={{ href: "#cost", text: "Work out what it costs you" }}
   caption="The report arrives. Nobody built it."
@@ -158,7 +158,7 @@ const faq = [
         </ul>
       </div>
       <div>
-        <h2>Jobs I can hand to a tool</h2>
+        <h2>Tasks I can automate</h2>
         <Perks items={jobs} slide />
       </div>
     </div>
@@ -177,7 +177,7 @@ const faq = [
 
   <section class="sheet sm" id="cost" hidden>
     <h2>What is this one task costing you?</h2>
-    <p class="sub">Put in your own numbers. These are only a starting example.</p>
+    <p class="sub">Put in your own numbers. These are only a starting example, and the result is an estimate of time spent, not a quote.</p>
     <div class="calc">
       <form class="fields" id="calc">
         <label for="times">Times a month, per person <input id="times" type="number" min="0" max="10000" value="20" inputmode="numeric"></label>

@@ -1,6 +1,6 @@
 # Portfolio
 
-Abhinav Bankar's public portfolio, in the Paper design he picked on 2026-11-04, recoloured Cobalt & lemon on 2026-11-06. Static site built with Astro 7: pages in `src/pages/`, shared parts in `src/components/` and `src/layouts/`, styling in `src/styles.css`. `npm run build` writes plain HTML to `dist/`, and the pages ship no framework code. `tape.js` and `site.js` (night mode, animations, phone sliders), GSAP 3.15.1 and ScrollTrigger, and fonts are in `public/`. The pages load nothing from other sites, except the Cloudflare Web Analytics script that Cloudflare adds when it serves them.
+Abhinav Bankar's public portfolio, in the Paper design he picked on 2026-11-04, recoloured Cobalt & lemon on 2026-11-06. Static site built with Astro 7: pages in `src/pages/`, shared parts in `src/components/` and `src/layouts/`, styling in `src/styles.css`. `npm run build` writes plain HTML to `dist/`, and the pages ship no framework code. `src/scripts/tape.js` and `src/scripts/site.js` (night mode, animations, phone sliders) ship as files with hashed names under `/_astro/`; fonts are in `public/`; the animations use the browser's own animation APIs and CSS, with no library. The pages load nothing from other sites, except the Cloudflare Web Analytics script that Cloudflare adds when it serves them.
 
 @docs/LESSONS.md
 
@@ -15,7 +15,8 @@ Abhinav Bankar's public portfolio, in the Paper design he picked on 2026-11-04, 
 
 - `src/pages/`: one file per page. `src/layouts/` and `src/components/` hold everything pages share.
 - `src/styles.css`: all styling. Astro minifies it and gives it a hashed name.
-- `public/`: copied to the site as is: fonts, images, GSAP, `site.js`, `tape.js`, `sitemap.xml`, `robots.txt`, and Cloudflare's `_headers` and `_redirects`.
+- `src/scripts/`: `site.js` and `tape.js`, loaded with `?url` imports so each build gives them a hashed, year-cached name. `astro.config.mjs` stops Vite inlining them as `data:` URLs, which the CSP would block.
+- `public/`: copied to the site as is: fonts, images, `sitemap.xml`, `robots.txt`, and Cloudflare's `_headers` and `_redirects`.
 - `Screenshots/`: every screen of the site, for the README. Not on the public site. Retake a shot when its screen changes visibly.
 - `src/projects.js`: the three projects and the Helpdesk real case; tabs, folder colours and Next links read from it. `src/components/Example.astro`: the job example on home and the service heroes.
 - `scripts/check.mjs`: the browser check, which also runs `scripts/regressions.mjs` (one test per audit bug; run alone with `node scripts/regressions.mjs`). `scripts/csp.mjs`: runs in `npm run build` and hashes inline scripts into `dist/_headers`. `scripts/screenshots.mjs`: retakes `Screenshots/`.
