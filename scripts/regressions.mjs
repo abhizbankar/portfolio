@@ -112,7 +112,7 @@ export async function regressions(browser, BASE, problems) {
     await page.close();
   }
 
-  // With reduced motion on, nothing animates: pressing, hovering, opening the Services slip and switching night mode
+  // With reduced motion on, nothing animates: pressing, hovering, opening the Services slip or the phone menu and switching night mode
   // run no CSS transition, and no CSS animation runs with a length, on phone and desktop, on any page.
   for (const [size, label] of [[phone, "390"], [{ viewport: { width: 1440, height: 900 } }, "1440"]]) {
     const context = await browser.newContext({ ...size, reducedMotion: "reduce" });
@@ -137,6 +137,14 @@ export async function regressions(browser, BASE, problems) {
         found.push(...await moving("Services open"));
         await page.waitForTimeout(300);
         await hover(".slip a", "slip row hover");
+      }
+      if (await page.locator(".burger").isVisible()) {
+        await page.click(".burger");
+        found.push(...await moving("menu open"));
+        await page.click(".m-svc");
+        found.push(...await moving("menu Services"));
+        await page.keyboard.press("Escape");
+        found.push(...await moving("menu close"));
       }
       if (found.length) problems.push(`reduced motion at ${label}px on /${path}: ${[...new Set(found)].join("; ")}`);
       await page.close();
@@ -213,8 +221,8 @@ export async function regressions(browser, BASE, problems) {
     await page.close();
   }
 
-  // A phone refresh or page switch mid-page shows the right tab and the back-to-top button at once. The page arrives with Home lit and the
-  // button hidden, and their transitions played the correction: the light slid from Home to the section and the button faded in.
+  // A phone refresh or page switch mid-page shows the back-to-top button at once. The page arrives with the button hidden, and its
+  // transition played the correction: it faded in.
   {
     const context = await browser.newContext(phone);
     await context.addInitScript(() => {
@@ -222,7 +230,7 @@ export async function regressions(browser, BASE, problems) {
       window.__moving = [];
       const t0 = performance.now();
       const look = () => {
-        window.__moving.push(...document.getAnimations().filter((a) => a.effect?.target?.closest?.(".dock, .up")).map((a) => `${a.effect.target.className || a.effect.target.tagName} ${a.transitionProperty ?? a.animationName}`));
+        window.__moving.push(...document.getAnimations().filter((a) => a.effect?.target?.closest?.(".up")).map((a) => `${a.effect.target.className || a.effect.target.tagName} ${a.transitionProperty ?? a.animationName}`));
         if (performance.now() - t0 < 600) requestAnimationFrame(look);
       };
       requestAnimationFrame(look);
@@ -234,15 +242,16 @@ export async function regressions(browser, BASE, problems) {
     await page.reload({ waitUntil: "load" });
     await page.waitForTimeout(800);
     const moving = [...new Set(await page.evaluate(() => window.__moving))];
-    if (moving.length) problems.push(`phone refresh: the tab bar or back-to-top button animated into place (${moving.join(", ")})`);
-    // The same on a page switch: About in the tab bar of a service page opens home at About.
+    if (moving.length) problems.push(`phone refresh: the back-to-top button animated into place (${moving.join(", ")})`);
+    // The same on a page switch: About in the menu of a service page opens home at About.
     await page.goto(`${BASE}services/automation/`, { waitUntil: "load" });
     await page.evaluate(() => sessionStorage.setItem("probe", "1"));
-    await page.locator('.dock a[href="/#about"]').tap();
+    await page.locator(".burger").tap();
+    await page.locator('#menu a[href="/#about"]').tap();
     await page.waitForURL(/#about$/);
     await page.waitForTimeout(800);
     const switched = [...new Set(await page.evaluate(() => window.__moving ?? []))];
-    if (switched.length) problems.push(`phone page switch: the tab bar or back-to-top button animated into place (${switched.join(", ")})`);
+    if (switched.length) problems.push(`phone page switch: the back-to-top button animated into place (${switched.join(", ")})`);
     await context.close();
   }
 
@@ -252,13 +261,13 @@ export async function regressions(browser, BASE, problems) {
     const page = await browser.newPage(phone);
     await page.goto(BASE, { waitUntil: "load" });
     await page.waitForTimeout(300);
-    const label = () => page.evaluate(() => getComputedStyle(document.querySelectorAll(".dock a")[3]).color);
+    const label = () => page.evaluate(() => getComputedStyle(document.querySelector(".brand .logo")).color);
     await page.click("#theme");
     await page.waitForTimeout(450);
     const early = await label();
     await page.waitForTimeout(1000);
     const settled = await label();
-    if (early !== settled) problems.push(`night switch: tab labels still fading 450ms after the click (${early}, then ${settled})`);
+    if (early !== settled) problems.push(`night switch: the logo still fading 450ms after the click (${early}, then ${settled})`);
     await page.close();
   }
 
@@ -316,6 +325,7 @@ export async function regressions(browser, BASE, problems) {
       requestAnimationFrame(frame);
     });
     await page.goto(`${BASE}services/automation/`, { waitUntil: "load" });
+    if (await page.locator(".burger").isVisible()) await page.click(".burger");
     await page.locator('a[href="/#work"]:visible').first().click();
     await page.waitForURL(/#work$/);
     await page.waitForTimeout(1400);

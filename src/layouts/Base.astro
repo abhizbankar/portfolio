@@ -12,7 +12,7 @@ const share = new URL("/images/share.jpg", Astro.site).href;
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <!-- cover: Android Chrome draws behind the gesture bar, and without it the bottom tab bar rode its sliding chin on every load. -->
+  <!-- cover: Android Chrome draws behind the gesture bar; the menu and back-to-top keep clear of it with env(safe-area-inset-bottom). -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   {plain && <meta name="robots" content="noindex">}
   {!plain && <>
