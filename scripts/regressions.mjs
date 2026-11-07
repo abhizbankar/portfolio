@@ -262,6 +262,22 @@ export async function regressions(browser, BASE, problems) {
     await page.close();
   }
 
+  // Night mode switches in one frame on every screen. A cross-fade drew the old and new see-through nav over each other,
+  // which washed its text out mid-way, and quick taps left the nav a step behind.
+  for (const [name, options] of [["desktop", { viewport: { width: 1440, height: 900 } }], ["phone", phone]]) {
+    const page = await browser.newPage(options);
+    await page.goto(`${BASE}services/automation/`, { waitUntil: "load" });
+    await page.evaluate(() => scrollTo(0, 900));
+    await page.waitForTimeout(500);
+    await page.click("#theme");
+    await page.waitForTimeout(60);  // a view transition starts a frame or two after the click
+    const fading = await page.evaluate(() => document.getAnimations()
+      .filter((a) => a.effect?.pseudoElement?.startsWith("::view-transition") || (a instanceof CSSTransition && !a.effect.target?.classList?.contains("knob")))
+      .map((a) => a.effect.pseudoElement ?? `${a.effect.target?.className} ${a.transitionProperty}`));
+    if (fading.length) problems.push(`${name} night switch: still fading a frame after the click (${[...new Set(fading)].slice(0, 4).join(", ")})`);
+    await page.close();
+  }
+
   // Work from a service page lands on the projects from the first frame. Chrome scrolled to /#work only after the
   // page scripts loaded, so home's top showed first; on phones the slider tabs then grew the page and it jumped again.
   for (const [name, options] of [["desktop", { viewport: { width: 1440, height: 900 } }], ["phone", phone]]) {
