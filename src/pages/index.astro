@@ -80,7 +80,7 @@ const back = ["Docker", "GitHub Actions", "Vitest", "Playwright", "Sentry", "Ent
       <h2>What I build</h2>
       <p class="ransom"><span>pretty</span> <span>much</span> <span class="big">everything</span></p>
     </header>
-    <div class="pager deck-tabs" data-track=".build" role="group" aria-label="Choose a service" hidden></div>
+    <div class="pager deck-tabs" data-track=".build" role="group" aria-label="Choose a service" hidden>{["Automation", "AI agents", "Websites", "Apps"].map((tab, i) => <button type="button" aria-current={String(i === 0)}>{tab}</button>)}</div>
     <ul class="build">
       <li class="card c-auto">
         <Example kind="auto" />
@@ -110,7 +110,7 @@ const back = ["Docker", "GitHub Actions", "Vitest", "Playwright", "Sentry", "Ent
     <div class="also">
       <h3 class="perks-head">This is for you if…</h3>
       <ul class="perks who">{who.map(([icon, title, text, examples]) => <li><span>{icon}</span><h3>{title}</h3><p>{text}</p><ul class="scraps">{examples.map((example) => <li>{example}</li>)}</ul></li>)}</ul>
-      <div class="pager pip-row" data-track=".who" role="group" aria-label="Choose who it's for" hidden></div>
+      <div class="pager pip-row" data-track=".who" role="group" aria-label="Choose who it's for" hidden>{who.map(([icon, title], i) => <button type="button" aria-label={title} aria-current={String(i === 0)}>{icon}</button>)}</div>
       <div class="yes">
         <p>Don't see yours? Tell me what you need. If I'm not the right person for it, I'll say so.</p>
       </div>
@@ -132,7 +132,7 @@ const back = ["Docker", "GitHub Actions", "Vitest", "Playwright", "Sentry", "Ent
     </figure>
     <div class="trail">
       <svg class="trail-line" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M10 50C10 100 18 100 18 150S10 200 10 250 18 300 18 350 10 400 10 450 18 500 18 550"/>
+        <path d="M10 60C10 120 18 120 18 180S10 240 10 300 18 360 18 420 10 480 10 540"/>
       </svg>
       <ol>
         <li><span>Jan 2024</span><h3>Joined Capgemini</h3><p>Infrastructure Engineer, handling production server incidents and client infrastructure for Foot Locker.</p></li>

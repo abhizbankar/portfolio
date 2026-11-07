@@ -1,4 +1,6 @@
 const root = document.documentElement;
+// A refresh or Back shows the page as it was left, so first-visit motion (reveals, slider nudges) stays still.
+const returning = ["reload", "back_forward"].includes(performance.getEntriesByType("navigation")[0]?.type);
 const themeButton = document.getElementById("theme");
 // Base.astro's two theme-color tags hold the day and night colours, in that order.
 const tints = [...document.querySelectorAll('meta[name="theme-color"]')];
@@ -171,28 +173,19 @@ for (const pager of document.querySelectorAll(".pager")) {
   });
   track.append(...stops);
   const go = (i) => track.scrollTo({ left: stops[i].offsetLeft, behavior: calm.matches ? "auto" : "smooth" });
-  const buttons = items.map((item, i) => {
-    const button = document.createElement("button");
-    const title = item.querySelector("h3").textContent;
-    button.type = "button";
-    const tab = item.querySelector(":scope > span")?.textContent ?? title;
-    button.textContent = tab;
-    // A label must include what the tab shows, so voice control can find it. Emoji don't count.
-    button.setAttribute("aria-label", /[\p{L}\d]/u.test(tab) && !title.toLowerCase().includes(tab.toLowerCase()) ? `${tab}: ${title}` : title);
-    button.addEventListener("click", () => go(i));
-    return button;
-  });
+  // The tab buttons are in the HTML, so they're there from the first frame; a tab's label is its card's title.
+  const buttons = [...pager.children];
+  buttons.forEach((button, i) => button.addEventListener("click", () => go(i)));
   const current = () => Math.min(Math.round(track.scrollLeft / (stops[1]?.offsetLeft || 1)), items.length - 1);
   const showCurrent = () => {
     const now = current();
     buttons.forEach((button, i) => button.setAttribute("aria-current", i === now));
   };
-  pager.append(...buttons);
   pager.hidden = false;
   showCurrent();
   track.addEventListener("scroll", showCurrent, { passive: true });
-  // Played once, when the row is mostly on screen. CSS limits it to the rows that need it.
-  new IntersectionObserver(([entry], watch) => {
+  // Played once, when the row is mostly on screen, and not again after a refresh. CSS limits it to the rows that need it.
+  if (!returning) new IntersectionObserver(([entry], watch) => {
     if (!entry.isIntersecting) return;
     watch.disconnect();
     track.classList.add("nudge");
@@ -252,7 +245,7 @@ if (document.querySelector(".trail") && !calm.matches && root.animate) {
 
   // A refresh or Back shows the page as it was left. Hiding what was already on screen blanked it, then rebuilt it in front of the visitor.
   // Decided by how the page opened, not by position: Safari restores the scroll after this runs.
-  if (!["reload", "back_forward"].includes(performance.getEntriesByType("navigation")[0]?.type)) {
+  if (!returning) {
     // Phones show the cards as one fanned hand, so the hand rises as one.
     const hand = matchMedia("(max-width: 560px) and (pointer: coarse)").matches ? ".build" : ".card";
     // scripts/check.mjs reads this list.

@@ -1,4 +1,4 @@
 ---
 const { items, slide = false } = Astro.props;
 ---
-<ul class:list={["perks", { tasks: slide }]}>{items.map(([icon, title, text]) => <li><span>{icon}</span><h3>{title}</h3><p>{text}</p></li>)}</ul>{slide && <div class="pager pip-row" data-track=".tasks" role="group" aria-label="Choose a job" hidden></div>}
+<ul class:list={["perks", { tasks: slide }]}>{items.map(([icon, title, text]) => <li><span>{icon}</span><h3>{title}</h3><p>{text}</p></li>)}</ul>{slide && <div class="pager pip-row" data-track=".tasks" role="group" aria-label="Choose a job" hidden>{items.map(([icon, title], i) => <button type="button" aria-label={title} aria-current={String(i === 0)}>{icon}</button>)}</div>}
