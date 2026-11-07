@@ -220,8 +220,10 @@ document.querySelectorAll(".faq details, details.fold").forEach((item) => {
     const closing = item.open && !item.classList.contains("closing");
     item.getAnimations().forEach((run) => run.cancel());
     item.classList.toggle("closing", closing);
+    // Measure the real end height, padding included: adding up parts missed the fold's padding, so it slid 18px short and then snapped.
+    item.open = !closing;
+    const to = item.offsetHeight;
     item.open = true;
-    const to = closing ? summary.offsetHeight + item.offsetHeight - item.clientHeight : item.offsetHeight;
     item.style.overflow = "hidden";
     const run = item.animate({ height: [`${from}px`, `${to}px`] }, { duration: 280, easing: "cubic-bezier(0.2, 0.7, 0.3, 1)" });
     run.onfinish = () => {
