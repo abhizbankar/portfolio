@@ -198,6 +198,7 @@
   --mint: #8ee0b8;
   --lilac: #c0a8ff;
   --coral: #ff9a8a;
+  --ring: color-mix(in srgb, var(--ink) 18%, transparent);  /* the outline of the phone bar's round buttons */
   --live: #22c55e;  /* status lights on the project folders */
   --soon: #f5a524;
   --gutter: max(clamp(20px, 7vw, 104px), calc((100vw - 1560px) / 2));  /* content stops at 1560px and centres on big screens */
@@ -1289,16 +1290,21 @@ body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
   :is(.who, .tasks).nudge > li:not(.stop) { animation: nudge 1s 0.2s ease-in-out; }
 }
 @keyframes nudge { 45% { translate: -44px; } }
-/* Below 768px the top bar holds the logo, the night switch and a lemon hamburger, the same pill as the desktop Services button.
+/* Below 768px the top bar holds the logo and two matching round outlined buttons, night mode and the menu, his pick on 2026-11-07,
+   so the logo leads. Night mode there is a sun or moon in a ring instead of the sliding switch; it is still a switch for screen readers.
    With scripts off there is no menu, so the links stay in the bar instead. */
 @media screen and (max-width: 767px) {
   .js .links a, .links .svc-btn { display: none; }
   .js .burger { display: grid; }
   .theme { margin-left: auto; }
+  .track { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1.5px solid var(--ring); border-radius: 50%; background: none; }
+  .knob, :root[data-theme="dark"] .knob { width: 26px; height: 26px; color: var(--ink); background: none; box-shadow: none; transform: none; }
+  .knob svg { inset: 3px; width: 20px; height: 20px; }
 }
-.burger, .menu-x { place-items: center; width: 54px; height: 44px; padding: 0; border: 0; border-radius: 999px; color: var(--art); background: var(--butter); box-shadow: 0 2px 0 rgb(24 24 27 / 0.18); cursor: pointer; }
-.burger .lines { display: grid; gap: 4px; width: 20px; }
-.burger i { display: block; height: 2.5px; border-radius: 2px; background: currentColor; }
+.burger, .menu-x { place-items: center; width: 44px; height: 44px; padding: 0; border: 1.5px solid var(--ring); border-radius: 50%; color: var(--ink); background: none; box-shadow: none; cursor: pointer; }
+.burger .lines { display: grid; gap: 5px; width: 18px; }
+.burger i { display: block; height: 2px; border-radius: 2px; background: currentColor; }
+.burger i:nth-child(2) { width: 11px; justify-self: end; }
 .menu-x { display: grid; }
 .menu-x svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
 
@@ -1323,34 +1329,37 @@ dialog.nav-menu::backdrop { background: none; }
 @media (max-width: 560px) { .menu-top { padding-inline: calc(var(--side) + 13px); } }
 @media (max-width: 359px) { .menu-top { padding-inline: calc(var(--side) + 9px); } }
 
-/* A plain list on the page itself: big Fraunces links with a thin rule between, no cards. The place you're on turns the accent colour and gets a dot. */
+/* Straight paper strips, one width, centred, each its own colour, with one even gap (--g) that also spaces the services when
+   Services opens. Sizes follow the screen's height, never under 44px to tap. The place you're on gets a ring inside its strip. */
 .menu-list, .menu-foot { width: min(calc(100% - 40px), 440px); margin-inline: auto; }
-.menu-list { flex: none; margin-top: 8px; }
-.menu-list > a, .m-svc { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 64px; padding: 8px 2px; border: 0; border-bottom: 1px solid var(--dash); color: inherit; background: none; font: 800 1.75rem/1.1 "Fraunces", Georgia, serif; letter-spacing: -0.01em; text-align: left; text-decoration: none; cursor: pointer; }
-.m-svc .chev { order: 1; width: 14px; height: 14px; margin-left: auto; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.menu-list { --g: clamp(8px, 1.4vh, 12px); display: grid; flex: none; justify-items: center; margin-top: clamp(8px, 2.4vh, 20px); }
+.menu-list > * + * { margin-top: var(--g); }
+.menu-list > .m-svcs { margin-top: 0; }
+.menu-list > a, .m-svc, .m-svcs a { --strip: #fff; position: relative; display: grid; place-items: center; width: min(80%, 300px); min-height: clamp(44px, 6.2vh, 54px); padding: 4px 40px; border: 0; border-radius: 4px; color: #141c3a; background: var(--strip); box-shadow: 0 3px 0 rgb(20 28 58 / 0.18); font: 600 clamp(1.3rem, 3.6vh, 1.55rem)/1.1 "Fraunces", Georgia, serif; text-align: center; text-decoration: none; cursor: pointer; }
+.m-svc { --strip: #f7dd5f; }
+.menu-list > .m-work { --strip: #2445c9; color: #fff; }
+.menu-list > .m-about { --strip: #ff9a8a; }
+.menu-list > .m-contact { --strip: #8fe0bd; }
+.menu-list [aria-current] { box-shadow: 0 3px 0 rgb(20 28 58 / 0.18), inset 0 0 0 4px var(--strip), inset 0 0 0 6px currentColor; }
+.m-svc .chev { position: absolute; right: 16px; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .m-svc[aria-expanded="true"] .chev { rotate: 180deg; }
-.menu-list [aria-current] { color: var(--accent); }
-.menu-list > [aria-current]::after, .m-svcs [aria-current] strong::after { content: ""; display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-.m-svcs [aria-current] strong::after { margin-left: 8px; vertical-align: 0.15em; }
-/* Services opens in place: its row grows from nothing, so nothing jumps, and shut links can't take focus. */
-.m-svcs { display: grid; grid-template-rows: 0fr; visibility: hidden; }
-.m-svcs > div { min-height: 0; overflow: hidden; }
+/* Services opens in place: its row grows from nothing, so nothing jumps, and shut links can't take focus. The gap above each
+   service is a margin inside the clipped row, so a shut row adds no gap. */
+.m-svcs { display: grid; grid-template-rows: 0fr; width: 100%; visibility: hidden; }
+.m-svcs > div { display: grid; justify-items: center; min-height: 0; overflow: hidden; }
 .m-svc[aria-expanded="true"] + .m-svcs { grid-template-rows: 1fr; visibility: visible; }
-.m-svcs a { display: block; padding: 12px 2px; color: inherit; text-decoration: none; }
-.m-svcs a:first-child { padding-top: 16px; }
-.m-svcs a:last-child { padding-bottom: 18px; border-bottom: 1px solid var(--dash); }
-.m-svcs strong { display: block; font: 700 1.2rem/1.25 "Fraunces", Georgia, serif; }
-.m-svcs span { display: block; margin-top: 2px; font-size: 0.92rem; line-height: 1.35; opacity: 0.8; }
-/* The graffiti fills the room left under the links, at most 440px tall, keeping its shape. It never pushes the links: with
-   too little room (a phone on its side, or Services open on a short screen) it shrinks, then goes. */
+.m-svcs a { --strip: #fcefa6; width: min(66%, 250px); min-height: 44px; margin-top: var(--g); padding-inline: 14px; box-shadow: 0 2px 0 rgb(20 28 58 / 0.14); font-size: clamp(1.05rem, 2.6vh, 1.15rem); }
+/* One sticker fills the room left under the links. It shrinks with that room, drops its hint, then goes, so it never pushes the links. */
 .menu-foot { display: grid; flex: 1 1 0; place-items: center; min-height: 0; margin-top: 12px; container-type: size; }
-.menu-art { display: block; width: 100%; height: 100%; max-height: 440px; }
-@container (max-height: 119px) { .menu-art { display: none; } }
-/* On the true black night page the coral haze turned brown and the cobalt went dim: glow in violet and pink, and lift the cobalt. */
-:root[data-theme="dark"] .menu-art ellipse[fill="#c0a8ff"] { fill: #7b5cf0; opacity: 0.5; }
-:root[data-theme="dark"] .menu-art ellipse[fill="#ff9a8a"] { fill: #e0407a; }
-:root[data-theme="dark"] .menu-art [fill="#2445c9"] { fill: #3d5ef2; }
-:root[data-theme="dark"] .menu-art [stroke="#2445c9"] { stroke: #3d5ef2; }
+.mm { display: grid; justify-items: center; gap: 1.6cqh; padding: 0; border: 0; color: var(--ink); background: none; font: inherit; cursor: pointer; }
+.mm-one { display: grid; justify-items: center; gap: 1.6cqh; }
+.mm-one[hidden] { display: none; }
+.mm-art { height: min(112px, 40cqh); filter: drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 8px 10px rgb(20 28 58 / 0.25)); }
+.mm-art svg { display: block; width: auto; height: 100%; }  /* sized by height, so wide stickers come out as big as tall ones */
+.mm-cap { max-width: 90cqw; padding: 7px 12px; border-radius: 6px; color: #141c3a; background: #fff; box-shadow: 0 3px 8px rgb(20 28 58 / 0.16); font: 600 clamp(0.85rem, 6cqh, 0.95rem)/1.25 "Fraunces", Georgia, serif; text-align: center; }
+.mm small { font-size: 0.75rem; opacity: 0.6; }
+@container (max-height: 200px) { .mm small { display: none; } }
+@container (max-height: 150px) { .mm { display: none; } }
 
 /* The sheet unrolls from the top in 0.22 s and rolls back up, never fading, so two layers never show through each other. */
 @media (prefers-reduced-motion: no-preference) {
@@ -1359,7 +1368,9 @@ dialog.nav-menu::backdrop { background: none; }
   @starting-style { dialog.nav-menu[open] { clip-path: inset(0 0 100% 0); } }
   .m-svcs { transition: grid-template-rows 0.22s cubic-bezier(0.2, 0.7, 0.3, 1), visibility 0.22s; }
   .m-svc .chev { transition: rotate 0.2s; }
+  .mm-one:not([hidden]) { animation: mm-in 0.25s cubic-bezier(0.2, 0.7, 0.3, 1.4); }
 }
+@keyframes mm-in { from { scale: 0.85; opacity: 0; } }
 
 /* Real cases: one note, one case showing at a time. Picking a button swaps the case with CSS only. */
 .real-cases fieldset { margin-top: 26px; }
