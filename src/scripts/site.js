@@ -37,8 +37,6 @@ for (const type of ["pointerdown", "keydown", "wheel", "touchstart"]) addEventLi
 addEventListener("load", () => setTimeout(() => root.classList.add("smooth")));
 // Lazy pictures only start downloading as they scroll near, so on a phone they arrived after their frame. Once the page is up, fetch the rest in the background.
 addEventListener("load", () => document.querySelectorAll("img[loading=lazy]").forEach((img) => { img.loading = "eager"; }));
-// The menu's artwork is drawn in Anton, which only home uses, so fetch it now rather than show a stand-in font on the first open.
-addEventListener("load", () => document.fonts?.load("1em Anton"));
 
 // Phones and tablets: the hamburger opens the menu over the whole page. As a modal dialog it takes focus, keeps it inside, and Esc closes it.
 const menu = document.getElementById("menu");
@@ -50,10 +48,17 @@ if (menu?.showModal) {
   // A modal still lets Tab leave for the browser's own bar, so wrap from the last item to the first and back.
   menu.addEventListener("keydown", (e) => {
     if (e.key !== "Tab") return;
-    const items = menu.querySelectorAll("a, button");
+    // Only what shows: the sticker goes when there's no room for it.
+    const items = [...menu.querySelectorAll("a, button")].filter((item) => item.getClientRects().length);
     const edge = e.shiftKey ? items[0] : items[items.length - 1];
     if (document.activeElement === edge) { e.preventDefault(); (e.shiftKey ? items[items.length - 1] : items[0]).focus(); }
   });
+  // The sticker under the links: a random one, and each tap shows a different one.
+  const stickers = menu.querySelectorAll(".mm-one");
+  let sticker = 0;
+  const showSticker = (next) => { stickers[sticker].hidden = true; stickers[sticker = next].hidden = false; };
+  showSticker(Math.floor(Math.random() * stickers.length));
+  menu.querySelector(".mm").addEventListener("click", () => showSticker((sticker + 1 + Math.floor(Math.random() * (stickers.length - 1))) % stickers.length));
   // A link closes the menu and then goes where it points, so a section on this page scrolls into view.
   menu.addEventListener("click", (e) => { if (e.target.closest("a")) menu.close(); });
   // A page restored by Back, or a window widened past the menu's sizes, must not keep it open.

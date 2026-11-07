@@ -255,12 +255,12 @@ if (/script-src[^;]*'unsafe-inline'/.test(csp)) problems.push("CSP script-src st
   await page.click(".m-svc");
   await page.waitForTimeout(300);
   if ((await page.locator(".m-svcs a:visible").count()) !== 3) problems.push("menu: Services should open the three service pages");
-  // Tab from the last item comes back to the first, and Shift+Tab from the first goes to the last.
-  await page.locator(".m-contact").focus();
+  // Tab from the last item (the sticker) comes back to the first, and Shift+Tab from the first goes to the last.
+  await page.locator(".mm").focus();
   await page.keyboard.press("Tab");
-  if (!(await page.locator(".menu-x").evaluate((x) => x === document.activeElement))) problems.push("menu: Tab from the last link should wrap to the close button");
+  if (!(await page.locator(".menu-x").evaluate((x) => x === document.activeElement))) problems.push("menu: Tab from the sticker should wrap to the close button");
   await page.keyboard.press("Shift+Tab");
-  if (!(await page.locator(".m-contact").evaluate((x) => x === document.activeElement))) problems.push("menu: Shift+Tab from the close button should wrap to the last link");
+  if (!(await page.locator(".mm").evaluate((x) => x === document.activeElement))) problems.push("menu: Shift+Tab from the close button should wrap to the sticker");
   await page.keyboard.press("Escape");
   await page.waitForTimeout(300);
   if (await menu.evaluate((m) => m.open) || (await burger.getAttribute("aria-expanded")) !== "false") problems.push("menu: Esc should close it");
@@ -285,7 +285,8 @@ if (/script-src[^;]*'unsafe-inline'/.test(csp)) problems.push("CSP script-src st
   await page.evaluate(() => scrollTo({ top: document.querySelector(".sheet.sp").getBoundingClientRect().top + scrollY - innerHeight * 0.3, behavior: "instant" }));
   await page.waitForTimeout(300);
   if ((await marked()).join() !== "Work") problems.push(`menu: on the section after Work it marked ${await marked()}, not Work`);
-  // The artwork fills the room under the links without touching them, and goes when there is no room.
+  // The strips sit one even gap apart, open or shut. The sticker sits whole under the links, goes when there is no room, and a
+  // tap shows a different one. When it goes, Tab skips it.
   for (const [width, height, want] of [[320, 568, "fits"], [390, 844, "shows"], [740, 360, "fits"]]) {
     await page.setViewportSize({ width, height });
     await page.goto(BASE, { waitUntil: "load" });
@@ -293,13 +294,27 @@ if (/script-src[^;]*'unsafe-inline'/.test(csp)) problems.push("CSP script-src st
       await burger.click();
       if (services) await page.click(".m-svc");
       await page.waitForTimeout(400);
-      const art = await page.evaluate(() => {
-        const svg = document.querySelector(".menu-art").getBoundingClientRect();
-        return { shown: getComputedStyle(document.querySelector(".menu-art")).display !== "none", top: svg.top, bottom: svg.bottom, height: svg.height, list: document.querySelector(".menu-list").getBoundingClientRect().bottom };
+      const where = `menu at ${width}x${height}${services ? " with Services open" : ""}`;
+      const gaps = await page.evaluate(() => {
+        const boxes = [...document.querySelectorAll(".menu-list > a, .m-svc, .m-svcs a")].filter((el) => el.checkVisibility({ visibilityProperty: true })).map((el) => el.getBoundingClientRect()).sort((a, b) => a.top - b.top);
+        return boxes.slice(1).map((box, i) => Math.round(box.top - boxes[i].bottom));
       });
-      const where = `menu art at ${width}x${height}${services ? " with Services open" : ""}`;
-      if (art.shown && (art.top < art.list || art.bottom > height || art.height < 100)) problems.push(`${where}: it should sit whole under the links (top ${Math.round(art.top)}, links end ${Math.round(art.list)}, ${Math.round(art.height)}px tall)`);
-      if (want === "shows" && !services && !art.shown) problems.push(`${where}: it should show`);
+      if (gaps.length !== (services ? 7 : 4) || Math.max(...gaps) - Math.min(...gaps) > 1) problems.push(`${where}: the strips should sit one even gap apart, not ${gaps.join(", ")}px`);
+      const art = await page.evaluate(() => {
+        const box = document.querySelector(".mm").getBoundingClientRect();
+        return { shown: !!document.querySelector(".mm").getClientRects().length, top: box.top, bottom: box.bottom, list: document.querySelector(".menu-list").getBoundingClientRect().bottom };
+      });
+      if (art.shown && (art.top < art.list || art.bottom > height)) problems.push(`${where}: the sticker should sit whole under the links (top ${Math.round(art.top)}, links end ${Math.round(art.list)}, bottom ${Math.round(art.bottom)})`);
+      if (want === "shows" && !services && !art.shown) problems.push(`${where}: the sticker should show`);
+      if (art.shown) {
+        const before = await page.locator(".mm-one:not([hidden])").innerHTML();
+        await page.click(".mm");
+        if (await page.locator(".mm-one:not([hidden])").count() !== 1 || await page.locator(".mm-one:not([hidden])").innerHTML() === before) problems.push(`${where}: a tap on the sticker should show one different sticker`);
+      } else {
+        await page.locator(".m-contact").focus();
+        await page.keyboard.press("Tab");
+        if (!(await page.locator(".menu-x").evaluate((x) => x === document.activeElement))) problems.push(`${where}: with the sticker gone, Tab from Contact should wrap to the close button`);
+      }
       await page.keyboard.press("Escape");
       await page.waitForTimeout(250);
     }

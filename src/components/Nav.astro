@@ -16,6 +16,17 @@ const services = [
   { cls: "s-web", href: "/services/websites-and-apps/", icon: icons.websites, name: "Websites and apps", note: "Business sites, web apps and customer portals" },
   { cls: "s-ai", href: "/services/ai-agents/", icon: icons.ai, name: "AI agents", note: "Assistants and agents that sort email and update your tools" },
 ];
+// The menu's stickers: homages drawn for this site, no meme images copied.
+const stickers = [
+  { cap: "oiia oiia", art: '<svg viewBox="0 0 200 240" aria-hidden="true"><defs><radialGradient id="mm-fur" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#b8bcc6"/><stop offset="1" stop-color="#7d828e"/></radialGradient></defs><path d="M150 205c32-6 44-34 30-58-8-14-22-14-24-4" fill="none" stroke="#7d828e" stroke-width="14" stroke-linecap="round"/><ellipse cx="100" cy="170" rx="58" ry="62" fill="url(#mm-fur)"/><ellipse cx="100" cy="185" rx="30" ry="38" fill="#e4e6eb"/><ellipse cx="74" cy="226" rx="18" ry="10" fill="#c9ccd4"/><ellipse cx="126" cy="226" rx="18" ry="10" fill="#c9ccd4"/><path d="M44 62 52 6l42 34zM156 62 148 6l-42 34z" fill="#8a8f9b"/><path d="M54 52 58 22l22 18zM146 52l-4-30-22 18z" fill="#f2a7b5"/><ellipse cx="100" cy="84" rx="64" ry="56" fill="url(#mm-fur)"/><path d="M70 46q8 6 6 16M100 40v18M130 46q-8 6-6 16" stroke="#6b707c" stroke-width="5" stroke-linecap="round" fill="none"/><ellipse cx="76" cy="84" rx="13" ry="15" fill="#fff"/><ellipse cx="124" cy="84" rx="13" ry="15" fill="#fff"/><ellipse cx="78" cy="87" rx="8" ry="11" fill="#141c3a"/><ellipse cx="122" cy="87" rx="8" ry="11" fill="#141c3a"/><circle cx="81" cy="82" r="3" fill="#fff"/><circle cx="125" cy="82" r="3" fill="#fff"/><path d="M93 104h14l-7 8z" fill="#f2a7b5"/><path d="M100 112q-7 10-16 4M100 112q7 10 16 4" stroke="#141c3a" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="100" cy="122" rx="9" ry="11" fill="#141c3a"/><ellipse cx="100" cy="126" rx="6" ry="5" fill="#f2a7b5"/><path d="M60 106l-34-6M60 114l-34 6M140 106l34-6M140 114l34 6" stroke="#eef0f4" stroke-width="2.5" stroke-linecap="round"/></svg>' },
+  { cap: "such code. very ship. wow.", art: '<svg viewBox="0 0 220 220" aria-hidden="true"><path d="M40 92 30 18l52 40z" fill="#d9893c"/><path d="M180 92l10-74-52 40z" fill="#d9893c"/><path d="M46 78 42 36l28 24z" fill="#f6d9b8"/><path d="M174 78l4-42-28 24z" fill="#f6d9b8"/><ellipse cx="110" cy="118" rx="80" ry="72" fill="#e39b4e"/><path d="M42 140c10 46 46 66 68 66s58-20 68-66c-18 14-40 6-50-10h-36c-10 16-32 24-50 10z" fill="#fbecd9"/><ellipse cx="70" cy="102" rx="12" ry="6" fill="#fbecd9"/><ellipse cx="150" cy="102" rx="12" ry="6" fill="#fbecd9"/><path d="M68 118q10-10 20 0" stroke="#2b1d12" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="146" cy="118" rx="9" ry="10" fill="#2b1d12"/><circle cx="149" cy="114" r="3" fill="#fff"/><ellipse cx="110" cy="146" rx="13" ry="9" fill="#2b1d12"/><path d="M110 155v10M110 165q-12 10-24 2M110 165q12 10 24 2" stroke="#2b1d12" stroke-width="4" fill="none" stroke-linecap="round"/></svg>' },
+  { cap: "Explained the bug to the duck. Fixed.", art: '<svg viewBox="0 0 220 200" aria-hidden="true"><ellipse cx="118" cy="138" rx="86" ry="52" fill="#ffd21f"/><path d="M196 118c18-8 20 22 2 30" fill="#ffd21f"/><path d="M70 124q30 28 64 4" stroke="#e8b400" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="74" cy="72" r="46" fill="#ffd21f"/><path d="M28 76c-26-2-34 14-6 22 10 3 22 0 28-6z" fill="#ff8a1f"/><circle cx="84" cy="62" r="9" fill="#141c3a"/><circle cx="87" cy="59" r="3" fill="#fff"/><ellipse cx="96" cy="84" rx="12" ry="7" fill="#ffb3a0" opacity=".7"/></svg>' },
+  { cap: "Pushed to production. Going to sleep.", art: '<svg viewBox="0 0 240 200" aria-hidden="true"><rect x="62" y="30" width="116" height="84" rx="8" fill="#2a3150"/><rect x="70" y="38" width="100" height="66" rx="3" fill="#3d5ef2"/><path d="M80 54h36M80 68h56M80 82h28" stroke="#cdd7ff" stroke-width="6" stroke-linecap="round"/><path d="M38 112h164l20 26H18z" fill="#c7ccd6"/><path d="M196 158c26 2 34-22 18-34" stroke="#7d828e" stroke-width="13" fill="none" stroke-linecap="round"/><ellipse cx="128" cy="150" rx="84" ry="36" fill="#9aa0ac"/><path d="M46 132 40 88l34 24zM104 112l18-30 6 38z" fill="#7d828e"/><path d="M50 122 47 100l16 12zM110 110l9-16 3 20z" fill="#f2a7b5"/><ellipse cx="84" cy="140" rx="48" ry="36" fill="#b4b9c4"/><path d="M58 140q9 8 18 0M92 140q9 8 18 0" stroke="#141c3a" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M79 152h10l-5 5z" fill="#f2a7b5"/><path d="M84 157q-5 6-11 3M84 157q5 6 11 3" stroke="#141c3a" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="68" cy="182" rx="18" ry="9" fill="#c9ccd4"/><ellipse cx="104" cy="184" rx="18" ry="9" fill="#c9ccd4"/><g font-family="Georgia,serif" font-weight="700" fill="#3d5ef2"><text x="186" y="64" font-size="30">z</text><text x="206" y="40" font-size="23">z</text><text x="222" y="20" font-size="16">z</text></g></svg>' },
+  { cap: "Compiling…", art: '<svg viewBox="0 0 220 220" aria-hidden="true"><path d="M80 64c-10-14 10-22 0-38M110 60c-10-14 10-22 0-38M140 64c-10-14 10-22 0-38" stroke="#b8bfd0" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M160 104h14a26 26 0 0 1 0 52h-14" stroke="#e8743a" stroke-width="14" fill="none"/><path d="M46 84h120v86a26 26 0 0 1-26 26H72a26 26 0 0 1-26-26z" fill="#ff9a6a"/><rect x="46" y="84" width="120" height="16" rx="4" fill="#e8743a"/><path d="M74 132l-12 12 12 12M138 132l12 12-12 12M116 126l-20 36" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
+  { cap: "It's not a bug. It's a feature.", art: '<svg viewBox="0 0 230 210" aria-hidden="true"><path d="M58 120 26 108M58 142l-34 4M66 162l-28 18M132 120l28-14M132 142l30 2M124 162l24 18" stroke="#141c3a" stroke-width="6" stroke-linecap="round"/><path d="M82 72 66 46M108 72l14-26" stroke="#141c3a" stroke-width="5" stroke-linecap="round"/><circle cx="64" cy="42" r="6" fill="#141c3a"/><circle cx="124" cy="42" r="6" fill="#141c3a"/><ellipse cx="95" cy="138" rx="50" ry="58" fill="#ff5a5f"/><path d="M95 82v114" stroke="#141c3a" stroke-width="5"/><circle cx="74" cy="122" r="9" fill="#141c3a"/><circle cx="116" cy="122" r="9" fill="#141c3a"/><circle cx="76" cy="160" r="8" fill="#141c3a"/><circle cx="114" cy="160" r="8" fill="#141c3a"/><circle cx="95" cy="86" r="26" fill="#141c3a"/><circle cx="86" cy="82" r="7" fill="#fff"/><circle cx="104" cy="82" r="7" fill="#fff"/><circle cx="88" cy="83" r="3.5" fill="#141c3a"/><circle cx="106" cy="83" r="3.5" fill="#141c3a"/><circle cx="170" cy="96" r="30" fill="#dff1ff" fill-opacity=".7" stroke="#3d5ef2" stroke-width="9"/><path d="M190 118l24 26" stroke="#3d5ef2" stroke-width="12" stroke-linecap="round"/><path d="M158 84q8-8 18-6" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>' },
+  { cap: "Shipped on a Friday. Brave.", art: '<svg viewBox="0 0 220 230" aria-hidden="true"><path d="M92 170c-6 24 4 40 18 52 14-12 24-28 18-52z" fill="#ffb02e"/><path d="M100 170c-2 16 2 26 10 34 8-8 12-18 10-34z" fill="#ffe45c"/><path d="M74 138 46 170l34-6zM146 138l28 32-34-6z" fill="#3d5ef2"/><path d="M110 14c34 26 42 80 32 150H78C68 94 76 40 110 14z" fill="#f2f4f8"/><path d="M110 14c14 11 24 26 30 44H80c6-18 16-33 30-44z" fill="#ff5a5f"/><circle cx="110" cy="96" r="20" fill="#3d5ef2" stroke="#9fb2ff" stroke-width="6"/><rect x="96" y="150" width="28" height="18" rx="4" fill="#9aa1ae"/></svg>' },
+  { cap: "It works on my machine.", art: '<svg viewBox="0 0 240 190" aria-hidden="true"><rect x="38" y="20" width="164" height="112" rx="10" fill="#2a3150"/><rect x="50" y="32" width="140" height="88" rx="4" fill="#0f172a"/><path d="M64 54h40M64 70h70M64 86h52" stroke="#3fb950" stroke-width="6" stroke-linecap="round"/><circle cx="160" cy="96" r="22" fill="#3fb950"/><path d="M149 96l8 8 15-16" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 132h200l14 30H6z" fill="#c7ccd6"/><rect x="96" y="140" width="48" height="8" rx="4" fill="#9aa1ae"/><path d="M6 162h228v6a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z" fill="#9aa1ae"/></svg>' },
+];
 const here = (on) => (on ? "page" : undefined);
 ---
 <nav class="nav">
@@ -48,79 +59,18 @@ const here = (on) => (on ? "page" : undefined);
     {/* Shut until tapped, except on a service page, where it opens on that service. */}
     <button class="m-svc" type="button" aria-expanded={inServices ? "true" : "false"} aria-controls="m-svcs" aria-current={here(inServices)}>Services<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button>
     <div class="m-svcs" id="m-svcs"><div>
-      {services.map((s) => <a aria-current={here(path === s.href)} href={s.href}><strong>{s.name}</strong><span>{s.note}</span></a>)}
+      {services.map((s) => <a aria-current={here(path === s.href)} href={s.href}>{s.name}</a>)}
     </div></div>
     <a class="m-work" aria-current={here(inWork)} href={`${base}#work`}>Work</a>
     <a class="m-about" href={`${base}#about`}>About</a>
     <a class="m-contact" href="#contact">Contact</a>
   </nav>
-  {/* "Idea in, app out", sprayed on. Inline, not an <img>, so its words use the page's Anton. Ids start ga- so they clash with nothing else on the page. */}
+  {/* A sticker under the links: tap for another. Drawn here, not copied from the memes. site.js shows a random one. */}
   <div class="menu-foot">
-    <svg class="menu-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-      <defs>
-        <filter id="ga-rough" x="-10%" y="-10%" width="120%" height="120%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
-          <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/>
-        </filter>
-        <filter id="ga-mist" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
-        <filter id="ga-speck" x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="9"/>
-          <feColorMatrix values="0 0 0 0 0.98  0 0 0 0 0.87  0 0 0 0 0.38  0 0 0 9 -6.2"/>
-        </filter>
-        <radialGradient id="ga-fadeG"><stop offset="0.35" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
-        <mask id="ga-fade"><rect x="10" y="60" width="340" height="300" fill="url(#ga-fadeG)"/></mask>
-        <linearGradient id="ga-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe45c"/><stop offset="0.55" stop-color="#ffb347"/><stop offset="1" stop-color="#ff7a8a"/></linearGradient>
-        <radialGradient id="ga-bulb" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#fff7c2"/><stop offset="0.5" stop-color="#ffe45c"/><stop offset="1" stop-color="#ffb347"/></radialGradient>
-        <linearGradient id="ga-screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb5ff"/><stop offset="1" stop-color="#c0a8ff"/></linearGradient>
-      </defs>
-      <ellipse cx="130" cy="200" rx="100" ry="70" fill="#c0a8ff" opacity="0.45" filter="url(#ga-mist)"/>
-      <ellipse cx="240" cy="270" rx="95" ry="60" fill="#ff9a8a" opacity="0.4" filter="url(#ga-mist)"/>
-      <rect x="10" y="60" width="340" height="300" filter="url(#ga-speck)" opacity="0.5" mask="url(#ga-fade)"/>
-      <g filter="url(#ga-rough)" transform="rotate(-10 72 82)">
-        <g stroke="#ffe45c" stroke-width="5" stroke-linecap="round">
-          <path d="M72 14 v14"/><path d="M28 34 l10 10"/><path d="M116 34 l-10 10"/><path d="M14 80 h14"/><path d="M130 80 h-14"/>
-        </g>
-        <path d="M72 42 a34 34 0 0 1 20 61 c-4 3 -6 8 -6 13 h-28 c0 -5 -2 -10 -6 -13 a34 34 0 0 1 20 -61 z" fill="url(#ga-bulb)" stroke="#141c3a" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M64 104 v-12 l4 -6 l4 6 l4 -6 l4 6 v12" fill="none" stroke="#141c3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="57" y="120" width="30" height="8" rx="3" fill="#8ee0b8" stroke="#141c3a" stroke-width="4"/>
-        <rect x="60" y="131" width="24" height="8" rx="3" fill="#8ee0b8" stroke="#141c3a" stroke-width="4"/>
-        <path d="M60 58 q-8 8 -6 20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
-      </g>
-      <path d="M150 70 C 230 50 320 90 316 170" fill="none" stroke="#2445c9" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12" filter="url(#ga-rough)"/>
-      <g transform="rotate(-7 180 220)">
-        <g font-family="Anton, Impact, sans-serif" font-size="76" letter-spacing="1" fill="#2445c9" transform="translate(7 7)">
-          <text x="40" y="212">IDEA IN,</text><text x="40" y="292">APP OUT</text>
-        </g>
-        <g font-family="Anton, Impact, sans-serif" font-size="76" letter-spacing="1" filter="url(#ga-rough)">
-          <g stroke="#141c3a" stroke-width="10" stroke-linejoin="round" fill="#141c3a"><text x="40" y="212">IDEA IN,</text><text x="40" y="292">APP OUT</text></g>
-          <g fill="url(#ga-fill)"><text x="40" y="212">IDEA IN,</text><text x="40" y="292">APP OUT</text></g>
-        </g>
-        <g stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.85"><path d="M50 152 l0 18"/><path d="M50 232 l0 18"/></g>
-        <g fill="#ff7a8a" filter="url(#ga-rough)">
-          <rect x="78" y="286" width="6" height="34" rx="3"/><circle cx="81" cy="321" r="5"/>
-          <rect x="170" y="288" width="5" height="22" rx="2.5"/><circle cx="172.5" cy="311" r="4"/>
-        </g>
-      </g>
-      <g filter="url(#ga-rough)" transform="translate(8 6) rotate(9 300 330)">
-        <rect x="270" y="270" width="64" height="110" rx="12" fill="#2445c9" stroke="#141c3a" stroke-width="5"/>
-        <rect x="278" y="284" width="48" height="80" rx="5" fill="url(#ga-screen)"/>
-        <rect x="292" y="275" width="20" height="4" rx="2" fill="#141c3a"/>
-        <rect x="284" y="292" width="36" height="9" rx="3" fill="#ffe45c"/>
-        <rect x="284" y="306" width="24" height="7" rx="3" fill="#fff"/>
-        <rect x="284" y="318" width="30" height="7" rx="3" fill="#fff" opacity="0.85"/>
-        <rect x="284" y="332" width="16" height="16" rx="4" fill="#8ee0b8"/><rect x="304" y="332" width="16" height="16" rx="4" fill="#ff9a8a"/>
-        <rect x="294" y="370" width="16" height="4" rx="2" fill="#8fb5ff"/>
-        <rect x="276" y="378" width="5" height="18" rx="2.5" fill="#2445c9"/><circle cx="278.5" cy="396" r="4" fill="#2445c9"/>
-      </g>
-      <g filter="url(#ga-rough)">
-        <path d="M186 22 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 l13 -5 z" fill="#8ee0b8" stroke="#141c3a" stroke-width="3"/>
-        <path d="M30 330 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z" fill="#ffe45c" stroke="#141c3a" stroke-width="2.5"/>
-      </g>
-      <g fill="#2445c9" opacity="0.9">
-        <circle cx="60" cy="372" r="4"/><circle cx="74" cy="386" r="2.5"/><circle cx="48" cy="390" r="2"/>
-        <circle cx="336" cy="200" r="3.5"/><circle cx="346" cy="216" r="2"/><circle cx="324" cy="222" r="1.6"/>
-      </g>
-    </svg>
+    <button class="mm" type="button">
+      {stickers.map((s, i) => <span class="mm-one" hidden={i > 0}><span class="mm-art" set:html={s.art}></span><span class="mm-cap">{s.cap}</span></span>)}
+      <small>Tap for another</small>
+    </button>
   </div>
 </dialog>
 <div class="slip" id="slip" popover>
