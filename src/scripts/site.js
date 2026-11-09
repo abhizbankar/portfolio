@@ -1,6 +1,6 @@
 const root = document.documentElement;
 // A refresh or Back shows the page as it was left, so first-visit motion (reveals, slider nudges) stays still.
-const returning = ["reload", "back_forward"].includes(performance.getEntriesByType("navigation")[0]?.type);
+const returning = ["reload", "back_forward"].includes((performance.getEntriesByType("navigation")[0] || {}).type);
 const themeButton = document.getElementById("theme");
 // Base.astro's two theme-color tags hold the day and night colours, in that order.
 const tints = [...document.querySelectorAll('meta[name="theme-color"]')];
@@ -41,10 +41,10 @@ addEventListener("load", () => document.querySelectorAll("img[loading=lazy]").fo
 // Phones and tablets: the hamburger opens the menu over the whole page. As a modal dialog it takes focus, keeps it inside, and Esc closes it.
 const menu = document.getElementById("menu");
 const burger = document.querySelector(".burger");
-if (menu?.showModal) {
-  burger.addEventListener("click", () => { menu.showModal(); burger.ariaExpanded = "true"; });
+if (menu && menu.showModal) {
+  burger.addEventListener("click", () => { menu.showModal(); burger.setAttribute("aria-expanded", "true"); });
   menu.querySelector(".menu-x").addEventListener("click", () => menu.close());
-  menu.addEventListener("close", () => { burger.ariaExpanded = "false"; burger.focus({ preventScroll: true }); });
+  menu.addEventListener("close", () => { burger.setAttribute("aria-expanded", "false"); burger.focus({ preventScroll: true }); });
   // A modal still lets Tab leave for the browser's own bar, so wrap from the last item to the first and back.
   menu.addEventListener("keydown", (e) => {
     if (e.key !== "Tab") return;
@@ -68,9 +68,9 @@ if (menu?.showModal) {
 
   // The menu marks where you are: a link lights once its section's top edge passes a line 60% down the screen, and stays lit through sections that have no link until the next one starts. On home, Home is the hero's link, so it lights only at the top. At the very bottom of the page the last section lights, however short. Before the first section, the page's own link stays marked.
   const tabs = [...menu.querySelectorAll(".menu-list > a, .m-svc")];
-  const own = tabs.filter((tab) => tab.ariaCurrent);
+  const own = tabs.filter((tab) => tab.hasAttribute("aria-current"));
   const svc = menu.querySelector(".m-svc");
-  svc.addEventListener("click", () => { svc.ariaExpanded = String(svc.ariaExpanded !== "true"); });
+  svc.addEventListener("click", () => { svc.setAttribute("aria-expanded", String(svc.getAttribute("aria-expanded") !== "true")); });
   const sectionOf = (tab) => tab.matches(".m-home") ? location.pathname === "/" && document.getElementById("top")
     : tab === svc ? location.pathname === "/" && document.getElementById("services")
     : tab.pathname === location.pathname && tab.hash && document.getElementById(tab.hash.slice(1));
@@ -81,9 +81,9 @@ if (menu?.showModal) {
     const line = innerHeight * 0.6;
     const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
     // The section that started last wins, so a tilted sheet that overlaps the one above it takes over as soon as it starts.
-    const section = spots.map(([, part]) => [part, part.getBoundingClientRect().top]).filter(([, top]) => end || top <= line).sort((a, b) => a[1] - b[1]).at(-1)?.[0];
+    const section = spots.map(([, part]) => [part, part.getBoundingClientRect().top]).filter(([, top]) => end || top <= line).sort((a, b) => a[1] - b[1]).slice(-1).map(([part]) => part)[0];
     const on = section ? spots.filter(([, part]) => part === section).map(([tab]) => tab) : own;
-    tabs.forEach((tab) => { tab.ariaCurrent = on.includes(tab) ? (own.includes(tab) ? "page" : "location") : null; });
+    tabs.forEach((tab) => { if (on.includes(tab)) tab.setAttribute("aria-current", own.includes(tab) ? "page" : "location"); else tab.removeAttribute("aria-current"); });
   };
   if (spots.length) {
     addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
@@ -110,7 +110,7 @@ up.addEventListener("click", () => setTimeout(() => document.querySelector(".bra
 const slip = document.getElementById("slip");
 if (slip.showPopover) {
   const buttons = document.querySelectorAll(".svc-btn");
-  buttons.forEach((button) => { button.ariaExpanded = "false"; });
+  buttons.forEach((button) => { button.setAttribute("aria-expanded", "false"); });
   // A page restored by Back must not reopen with the slip showing.
   const shut = () => { if (slip.matches(":popover-open")) slip.hidePopover(); };
   addEventListener("pagehide", shut);
@@ -130,7 +130,7 @@ if (slip.showPopover) {
   };
   slip.addEventListener("beforetoggle", (e) => {
     if (e.newState === "open") place();
-    buttons.forEach((button) => { button.ariaExpanded = String(e.newState === "open"); });  // screen readers hear open or closed
+    buttons.forEach((button) => { button.setAttribute("aria-expanded", String(e.newState === "open")); });  // screen readers hear open or closed
   });
   // A window resized while the slip is open moves the pill, so the slip follows it.
   addEventListener("resize", () => { if (slip.matches(":popover-open")) place(); });
@@ -182,7 +182,7 @@ for (const pager of document.querySelectorAll(".pager")) {
   const stops = items.map((item, i) => {
     const stop = document.createElement("li");
     stop.className = "stop";
-    stop.ariaHidden = "true";
+    stop.setAttribute("aria-hidden", "true");
     stop.style.setProperty("--i", i);
     return stop;
   });
@@ -191,7 +191,7 @@ for (const pager of document.querySelectorAll(".pager")) {
   // The tab buttons are in the HTML, so they're there from the first frame; a tab's label is its card's title.
   const buttons = [...pager.children];
   buttons.forEach((button, i) => button.addEventListener("click", () => go(i)));
-  const current = () => Math.min(Math.round(track.scrollLeft / (stops[1]?.offsetLeft || 1)), items.length - 1);
+  const current = () => Math.min(Math.round(track.scrollLeft / ((stops[1] && stops[1].offsetLeft) || 1)), items.length - 1);
   const showCurrent = () => {
     const now = current();
     buttons.forEach((button, i) => button.setAttribute("aria-current", i === now));
@@ -219,7 +219,7 @@ folds.forEach((fold) => fold.querySelector("summary").addEventListener("click", 
 document.querySelectorAll(".faq details, details.fold").forEach((item) => {
   const summary = item.querySelector("summary");
   summary.addEventListener("click", (e) => {
-    if (calm.matches || !item.animate || (item.matches(".fold") && !phone.matches)) return;
+    if (calm.matches || !item.getAnimations || (item.matches(".fold") && !phone.matches)) return;
     e.preventDefault();
     const from = item.offsetHeight;
     const closing = item.open && !item.classList.contains("closing");
@@ -307,7 +307,8 @@ if (zooms.length && window.HTMLDialogElement) {
     const picture = zoom.querySelector("picture").cloneNode(true);
     picture.querySelector("source").sizes = "100vw";  // the 1440px file, so pinching stays sharp
     picture.querySelector("img").removeAttribute("loading");
-    big.querySelector("picture")?.remove();
+    const shown = big.querySelector("picture");
+    if (shown) shown.remove();
     big.append(picture);
     big.showModal();
   }));

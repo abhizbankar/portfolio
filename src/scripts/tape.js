@@ -8,7 +8,7 @@ zone.classList.add("taped");
 // rebuilds when it would run short: after Anton replaces the fallback font, or after the window grows or zooms out.
 const fill = (tape) => {
   const set = tape.querySelector(".tape-set");
-  const need = set?.offsetWidth ? Math.ceil(Math.max(innerWidth, screen.width) * 1.2 / set.offsetWidth) : 1;  // 0 wide when reduced motion hides the strips
+  const need = set && set.offsetWidth ? Math.ceil(Math.max(innerWidth, screen.width) * 1.2 / set.offsetWidth) : 1;  // 0 wide when reduced motion hides the strips
   if (set && need <= +tape.dataset.copies) return;
   const setHtml = `<div class="tape-set">${tape.dataset.items.split(",").map((item) => `<span>${item}</span>`).join("")}</div>`;
   tape.innerHTML = `<div class="tape-track">${setHtml.repeat(2 * need)}</div>`;
@@ -25,7 +25,7 @@ const pause = document.createElement("button");
 pause.type = "button";
 pause.className = "tape-pause";
 const label = (text) => {
-  pause.ariaLabel = text;
+  pause.setAttribute("aria-label", text);
   pause.title = text;
 };
 label("Pause tape");

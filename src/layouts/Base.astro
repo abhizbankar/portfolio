@@ -51,6 +51,14 @@ const share = new URL("/images/share.jpg", Astro.site).href;
     // First visit with motion on: home's decorative hero pieces stay hidden from the first frame until site.js pops them in, so they never show, vanish, then reappear.
     try { if (!sessionStorage.getItem("opened") && matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("intro"); } catch {}
     if (HTMLElement.prototype.hasOwnProperty("popover")) document.documentElement.classList.add("pop");
+    // Smart TVs from about 2021 run Chrome 79, which ignores gap in flex rows, and CSS can't test for it: measure it
+    // with two empty items 1px apart, and if they touch, styles.css spaces those rows with margins under .no-fgap.
+    const probe = document.createElement("div");
+    probe.style.cssText = "display:flex;flex-direction:column;row-gap:1px;position:absolute";
+    probe.append(document.createElement("div"), document.createElement("div"));
+    document.documentElement.append(probe);
+    if (!probe.scrollHeight) document.documentElement.classList.add("no-fgap");
+    probe.remove();
     }
   </script>
   {!plain && <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>}
@@ -65,7 +73,10 @@ const share = new URL("/images/share.jpg", Astro.site).href;
 </a>
   <script is:inline>
     // Chrome scrolls to a link's #section only after the page scripts below load, so /#work first drew the top of home. Jump there now; a refresh or Back keeps its own scroll.
-    if (location.hash && performance.getEntriesByType("navigation")[0]?.type === "navigate") document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+    {
+    const spot = location.hash && document.getElementById(location.hash.slice(1));
+    if (spot && (performance.getEntriesByType("navigation")[0] || {}).type === "navigate") spot.scrollIntoView({ behavior: "instant" });
+    }
   </script>
   <slot name="scripts" />
   <script is:inline src={siteJs}></script>
