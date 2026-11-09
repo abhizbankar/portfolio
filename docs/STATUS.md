@@ -1,6 +1,6 @@
 # Status
 
-Where it stands (2026-11-07)
+Where it stands (2026-11-09)
 
 All his design and copy requests so far are done. The site is in the private GitHub repo `abhizbankar/portfolio` and is live at `https://abhizbankar.com/`. Commit `4d510e3` went live on 2026-11-05 by hand with the Vercel CLI (hosting has since moved to Cloudflare, below), and was checked through Vercel: all 8 pages, the 404, the slash redirect and the security headers. The contact address `hello@abhizbankar.com` forwards to his Gmail through Cloudflare.
 
@@ -26,9 +26,12 @@ The seven commits from `b21d540` to `ae79b5d` (night mode in one frame, "Masters
 
 Still on 2026-11-07, live as Cloudflare version `9b70d284` after CI passed: on phones "How it ships" no longer snaps 20px as it closes (the fold measured its shut height without its padding; a regression test covers it), the bar's night and menu buttons became a matching pair of round outlined buttons, and the menu was redone as five straight coloured strips with even gaps, Services opening to three pale strips, and a tap-for-another meme sticker in place of the graffiti. Checked live: the DEPLOY.md checks, and the menu opening, Services, the sticker tap and Esc on an iPhone 15 in WebKit and a Pixel 7 in Chromium, with no errors.
 
+On 2026-11-09, from his photos of the site on his LG smart TV (webOS, about Chrome 79 by the features that failed): nav links, buttons and link pairs ran together, the hero circle, the tape's police lights and the case study card backgrounds were missing, and neither script ran. A friend's Bootstrap site looked fine on the same TV because its spacing comes from padding. Fixed, not yet live: CSS is lowered for Chrome 79 at build, every newer feature the TV showed missing has a fallback, flex rows get margins where `gap` is ignored, the scripts no longer use `?.` or `.at()`, and old browsers get a solid nav bar instead of the costly blur. Big screens past 2400px now zoom the whole page (1.25x at 2560 up to 4x at 8K) instead of leaving a small island, with full-size screens. The check now covers 3840px, a no-flex-gap pass and the script syntax. Not tested on the real TV or a real Chrome 79 (downloading one was blocked), and the slowness on the TV is unmeasured: the blur is the main suspect.
+
 Waiting on him:
 
 - Optional: add the Cloudflare token and account ID from `docs/DEPLOY.md` to GitHub, so the Deploy button in Actions works. Until then deploys run by hand with Wrangler.
+- After the TV fix goes live: open it on the LG TV again, and note the webOS version (Settings, General, About This TV).
 - Open the live site on his phone (an iPhone if he can): the menu and its artwork, Services, the project slider and night mode. Automated phone profiles are not the same as a real phone.
 - Check that Cloudflare Web Analytics shows his own visit.
 - The real questions clients ask, when he has them. The answers under "Before you ask" on the service pages are drafts.

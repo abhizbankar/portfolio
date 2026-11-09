@@ -2,7 +2,8 @@
 // Each screen ships as AVIF at two sizes, with a WebP fallback. See docs/DEVELOPMENT.md.
 // Screens on the first screen decode with the page, so they never paint as an empty white frame first.
 // `zoom` makes it a link to the full image, which site.js opens full screen for pinching.
+// From 2400px styles.css zooms the whole page, which srcset ignores, so big screens ask for the full-size file.
 const { name, alt, sizes, lazy = true, high = false, zoom = false, class: className } = Astro.props;
 const Wrap = zoom ? "a" : Fragment;
 ---
-<Wrap {...(zoom ? { class: "zoom", href: `/images/${name}.webp` } : {})}><picture><source type="image/avif" srcset={`/images/${name}-800.avif 800w, /images/${name}.avif 1440w`} sizes={sizes}><img decoding={lazy ? "async" : undefined} fetchpriority={high ? "high" : undefined} class={className} src={`/images/${name}.webp`} width="1200" height="750" loading={lazy ? "lazy" : undefined} alt={alt}></picture></Wrap>
+<Wrap {...(zoom ? { class: "zoom", href: `/images/${name}.webp` } : {})}><picture><source type="image/avif" srcset={`/images/${name}-800.avif 800w, /images/${name}.avif 1440w`} sizes={`(min-width: 2400px) 1440px, ${sizes}`}><img decoding={lazy ? "async" : undefined} fetchpriority={high ? "high" : undefined} class={className} src={`/images/${name}.webp`} width="1200" height="750" loading={lazy ? "lazy" : undefined} alt={alt}></picture></Wrap>

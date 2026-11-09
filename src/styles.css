@@ -201,7 +201,8 @@
   --ring: color-mix(in srgb, var(--ink) 18%, transparent);  /* the outline of the phone bar's round buttons */
   --live: #22c55e;  /* status lights on the project folders */
   --soon: #f5a524;
-  --gutter: max(clamp(20px, 7vw, 104px), calc((100vw - 1560px) / 2));  /* content stops at 1560px and centres on big screens */
+  --z: 1;  /* the page zoom on big screens, set at the end of this file */
+  --gutter: max(clamp(20px, 7vw, 104px), calc((100vw / var(--z) - 1560px) / 2));  /* content stops at 1560px and centres on big screens */
   --art: #141c3a;
   --on-ink: #fff;
   --dash: rgb(20 28 58 / 0.25);
@@ -337,7 +338,9 @@ body { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
 :root[data-theme="dark"] .knob { background: var(--accent); transform: translateX(28px); }
 /* True black at night: the hero, the steps sheet and the tape band are bare black; every other sheet is black tinted with its own hue. No lines between sections: light spreads across each seam in the hue of the sheet below it, reflecting onto the sheet above, and a sheet that ends on bare black spills its hue onto it. Many stops keep the dark gradients from banding. WhatsApp keeps its own green, one step calmer than neon, with dark text. */
 :root[data-theme="dark"] .sheet:not(.sp) { isolation: isolate; background: var(--tint); box-shadow: none; }
-:root[data-theme="dark"] .sheet:not(.sp)::before, :root[data-theme="dark"] .sheet:not(.sp):has(+ .sp)::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; pointer-events: none; }
+/* Two rules, not one list: a browser without :has() drops a whole list that holds it, glow included. */
+:root[data-theme="dark"] .sheet:not(.sp)::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; pointer-events: none; }
+:root[data-theme="dark"] .sheet:not(.sp):has(+ .sp)::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; pointer-events: none; }
 :root[data-theme="dark"] .sheet:not(.sp)::before {
   top: -180px;
   height: 360px;
@@ -520,7 +523,7 @@ img.piece { border: 4px solid var(--frame); border-radius: 10px; }
   font-weight: 600;
 }
 /* No tape: each note has its top corner folded down, like a used notepad page. */
-.steps li::after { content: ""; position: absolute; top: 0; right: 0; width: 31px; height: 31px; border-bottom-left-radius: 4px; background: linear-gradient(45deg, color-mix(in srgb, var(--c, var(--butter)) 70%, #000) 50%, transparent 0); }
+.steps li::after { content: ""; position: absolute; top: 0; right: 0; width: 31px; height: 31px; border-bottom-left-radius: 4px; background: linear-gradient(45deg, rgb(0 0 0 / 0.3) 50%, transparent 0); background: linear-gradient(45deg, color-mix(in srgb, var(--c, var(--butter)) 70%, #000) 50%, transparent 0); }
 .steps h3 { margin: 0; font-size: 1.2rem; line-height: 1.2; }
 .steps p { margin-top: 6px; font-size: 0.97rem; line-height: 1.45; }
 
@@ -585,7 +588,7 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 600; line-height: 1.03;
 .count i:nth-child(even) { transform: rotate(5deg); }
 .perks-head { margin: 34px 0 14px; font-size: clamp(1.5rem, 2.4vw, 2rem); }
 .perks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
-.perks > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-content: start; gap: 2px 12px; padding: 14px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); background: color-mix(in srgb, var(--paper) 70%, var(--sky)); box-shadow: 0 6px 14px rgb(0 0 0 / 0.12); }
+.perks > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-content: start; gap: 2px 12px; padding: 14px; border-radius: 8px; border: 1px solid var(--dash); border-color: color-mix(in srgb, var(--ink) 14%, transparent); background: var(--paper); background: color-mix(in srgb, var(--paper) 70%, var(--sky)); box-shadow: 0 6px 14px rgb(0 0 0 / 0.12); }
 .perks span { grid-row: span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--paper); font-size: 1.3rem; box-shadow: 0 2px 5px rgb(24 24 27 / 0.14); }
 .perks h3 { margin: 0; font-family: "Fraunces", Georgia, serif; font-size: 1.1rem; line-height: 1.25; }
 .perks p { font-size: 0.97rem; line-height: 1.4; }
@@ -709,7 +712,7 @@ dialog.big svg { width: 24px; height: 24px; fill: none; stroke: currentColor; st
 }
 .flap::before { content: ""; position: absolute; top: -24px; left: 0; width: 42%; height: 25px; border-radius: 10px 10px 0 0; background: var(--folder); }
 /* Each project's status sits on its folder tab as a pill: a green light for live work, amber for work in progress. The light is still on purpose: an endless glow repaints every frame, which costs phones battery and broke the swipe test. */
-.flap .state { position: absolute; top: -20px; left: 21%; translate: -50% 0; display: flex; align-items: center; gap: 6px; margin: 0; padding: 2px 10px 2px 8px; border-radius: 99px; color: var(--on-ink); background: var(--ink); font-size: 0.78rem; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+.flap .state { position: absolute; top: -20px; left: 21%; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; margin: 0; padding: 2px 10px 2px 8px; border-radius: 99px; color: var(--on-ink); background: var(--ink); font-size: 0.78rem; font-weight: 700; line-height: 1.3; white-space: nowrap; }
 .flap .state::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--soon); }
 .flap .state.live::before { background: var(--live); box-shadow: 0 0 6px var(--live); }
 .flap h3 { margin: 0 0 6px; font-size: clamp(1.45rem, 2vw, 1.9rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
@@ -801,7 +804,7 @@ dialog.big svg { width: 24px; height: 24px; fill: none; stroke: currentColor; st
 }
 .trail li:nth-child(even)::before { left: 18%; background: var(--mint); }
 /* The last stop is an empty slot on the map, waiting for the visitor's project, with a button to start it. */
-.trail li.x::before { content: "+"; width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 3px dashed var(--art); color: var(--art); background: color-mix(in srgb, var(--paper) 55%, transparent); box-shadow: none; font-size: 1.35rem; }
+.trail li.x::before { content: "+"; width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 3px dashed var(--art); color: var(--art); background: var(--paper); background: color-mix(in srgb, var(--paper) 55%, transparent); box-shadow: none; font-size: 1.35rem; }
 .trail span { font-size: 0.85rem; font-weight: 400; line-height: 1.2; opacity: 0.75; }
 .trail h3 { margin: 0; font-size: 1.05rem; font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; }  /* his call: no bold on the trail */
 .trail p { margin-top: 2px; font-size: 0.9rem; line-height: 1.35; }
@@ -966,7 +969,7 @@ dialog.big svg { width: 24px; height: 24px; fill: none; stroke: currentColor; st
   to { rotate: -4deg; scale: 0.88; }
 }
 
-.lost { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; align-content: center; justify-items: center; min-height: 100svh; }
+.lost { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; align-content: center; justify-items: center; min-height: 100vh; min-height: 100svh; }
 
 /* Reveal items wait hidden until scrolled to, which would leave a printed page or PDF empty. */
 @media print {
@@ -1067,7 +1070,7 @@ h1, h2, h3, .stats strong { letter-spacing: -0.015em; }
 .faq details[open].closing { background: transparent; }
 .faq details[open].closing summary::after { content: "+"; background: var(--butter); }
 .faq details + details { border-top: 2px dashed var(--dash); }
-.faq details[open] { border-color: transparent; background: color-mix(in srgb, var(--butter) 22%, var(--paper)); }
+.faq details[open] { border-color: transparent; background: var(--paper); background: color-mix(in srgb, var(--butter) 22%, var(--paper)); }
 .faq details[open] + details { border-color: transparent; }
 .faq summary { position: relative; display: flex; align-items: center; min-height: 52px; padding: 12px 52px 12px 14px; font: 800 1.08rem/1.3 "Fraunces", Georgia, serif; list-style: none; cursor: pointer; }
 .faq summary::-webkit-details-marker { display: none; }
@@ -1213,13 +1216,13 @@ a:active, button:active, summary:active, .case-picks label:active { scale: 0.97;
 .links .svc-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; color: var(--art); background: var(--butter); box-shadow: 0 2px 0 rgb(24 24 27 / 0.18); font: inherit; cursor: pointer; }  /* colours swap at once: fading text and fill together hid the word mid-way */
 .links .svc-btn:hover { transform: translateY(-1px); }
 /* Where you are, drawn without changing the bar's size: the site's butter highlighter under the word, and a ring inside the Services pill, which is butter already. */
-.links a[aria-current] { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--butter) 75%, transparent) 0) no-repeat; background-size: 100% 1.1em; background-position: 0 50%; }
+.links a[aria-current] { background: linear-gradient(transparent 58%, var(--butter) 0) no-repeat; background: linear-gradient(transparent 58%, color-mix(in srgb, var(--butter) 75%, transparent) 0) no-repeat; background-size: 100% 1.1em; background-position: 0 50%; }
 .links .svc-btn[aria-current] { box-shadow: 0 2px 0 rgb(24 24 27 / 0.18), inset 0 0 0 2px var(--art); }
 body:has(.slip:popover-open) .links .svc-btn { color: var(--on-ink); background: var(--ink); }
 /* Open, the pill is --ink, the same colour as the ring, so the ring takes the text colour to stay visible. */
 body:has(.slip:popover-open) .links .svc-btn[aria-current] { box-shadow: 0 2px 0 rgb(24 24 27 / 0.18), inset 0 0 0 2px var(--on-ink); }
 /* Night: the teal highlighter sinks into the navy, so the mark uses the light accent there. */
-:root[data-theme="dark"] .links a[aria-current] { background-image: linear-gradient(transparent 58%, color-mix(in srgb, var(--accent) 40%, transparent) 0); }
+:root[data-theme="dark"] .links a[aria-current] { background-image: linear-gradient(transparent 58%, rgb(61 94 242 / 0.4) 0); background-image: linear-gradient(transparent 58%, color-mix(in srgb, var(--accent) 40%, transparent) 0); }
 body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
 /* Browsers without popovers keep the link to the services section. */
 :root:not(.pop) .svc-btn, .pop .svc-link { display: none; }
@@ -1388,13 +1391,13 @@ dialog.nav-menu::backdrop { background: none; }
 .real-case dt:nth-of-type(3) { background: var(--mint); }
 .real-case dt:first-child { margin-top: 0; }
 .real-case dd { margin: 0; line-height: 1.45; }
-.real-case mark { color: inherit; font-weight: 700; background: linear-gradient(transparent 58%, color-mix(in srgb, var(--butter) 75%, transparent) 0); -webkit-box-decoration-break: clone; box-decoration-break: clone; }  /* the result is the point */
+.real-case mark { color: inherit; font-weight: 700; background: linear-gradient(transparent 58%, var(--butter) 0); background: linear-gradient(transparent 58%, color-mix(in srgb, var(--butter) 75%, transparent) 0); -webkit-box-decoration-break: clone; box-decoration-break: clone; }  /* the result is the point */
 .real-case .src { margin-top: 16px; padding-top: 12px; border-top: 2px dashed var(--dash); font-size: 0.92rem; }
 .real-case p.src a { display: inline-block; padding-block: 6px; font-weight: 700; }
 /* Each source: who published it, then the article's title, so a reader knows where the numbers come from before tapping. */
 .real-case .src b { display: block; margin-bottom: 6px; font-size: 0.85rem; }
 .real-case .src ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.real-case .src li a { position: relative; display: block; padding: 8px 34px 8px 12px; border-radius: 6px; background: color-mix(in srgb, var(--sky) 22%, var(--paper)); line-height: 1.3; text-decoration: none; }
+.real-case .src li a { position: relative; display: block; padding: 8px 34px 8px 12px; border-radius: 6px; background: var(--paper); background: color-mix(in srgb, var(--sky) 22%, var(--paper)); line-height: 1.3; text-decoration: none; }
 .real-case .src li a span { display: block; margin-bottom: 1px; font-size: 0.8rem; font-weight: 700; opacity: 0.8; }
 .real-case .src li a svg { position: absolute; top: 50%; right: 10px; width: 16px; height: 16px; margin-top: -8px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .real-case .src li a:hover { text-decoration: underline; }
@@ -1444,4 +1447,60 @@ dialog.nav-menu::backdrop { background: none; }
   .sheet > .perks:has(> li:nth-child(5):not(.stop)):not(:has(> li:nth-child(6):not(.stop))) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .sheet > .perks:has(> li:nth-child(5):not(.stop)):not(:has(> li:nth-child(6):not(.stop))) > li:not(.stop) { grid-column: span 2; }
   .sheet > .perks:has(> li:nth-child(5):not(.stop)):not(:has(> li:nth-child(6):not(.stop))) > li:nth-child(4) { grid-column: 2 / span 2; }
+}
+
+/* Older browsers, such as smart TVs from about 2021, which run Chrome 79. The hero art boxes are squares by aspect-ratio
+   (Chrome 88), so without it they had no height and the paper circles vanished: a padding spacer stands in. */
+@supports not (aspect-ratio: 1) {
+  .scene::before { content: ""; display: block; padding-top: 100%; }
+  @media (min-width: 561px) {
+    .svc-art::before { content: ""; padding-top: 100%; grid-area: 1 / 1; }
+    .svc-art > .card { grid-area: 1 / 1; }
+  }
+}
+/* Flex gap needs Chrome 84, so on those TVs every row below ran its items together ("ServicesWorkAboutContact").
+   Base's head script measures flex gap and sets .no-fgap when it is missing; these margins stand in for it.
+   Grid gap works there. scripts/check.mjs turns flex gap off and fails if any row's items touch. */
+.no-fgap .links > * + * { margin-left: clamp(14px, 2.4vw, 30px); }
+.no-fgap .elsewhere > * + * { margin-left: 24px; }
+.no-fgap .tabs > * + * { margin-left: 6px; }
+.no-fgap .count > * + * { margin-left: 5px; }
+.no-fgap .eg > * + * { margin-top: 8px; }
+.no-fgap .btn.wa svg { margin-right: 10px; }
+.no-fgap .flap .state::before { margin-right: 6px; }
+.no-fgap .links .svc-btn svg { margin-left: 6px; }
+/* Rows that wrap: a right margin between items and a bottom margin under each line. The row doesn't take it back with a
+   negative margin, which would replace margins rows already have (.scraps) and pull the next block over it. */
+.no-fgap .actions { --rg: 16px; --cg: 24px; }
+.no-fgap .ransom { --rg: 6px; --cg: 8px; }
+.no-fgap .scraps { --rg: 12px; --cg: 8px; }
+.no-fgap .more { --rg: 4px; --cg: 20px; }
+.no-fgap .picks, .no-fgap .case-picks { --rg: 8px; --cg: 8px; }
+.no-fgap .link-row, .no-fgap .file-end { --rg: 8px; --cg: 20px; }
+.no-fgap .actions > *, .no-fgap .ransom > *, .no-fgap .scraps > *, .no-fgap .more > *, .no-fgap .picks > *, .no-fgap .case-picks > *, .no-fgap .link-row > *, .no-fgap .file-end > * { margin-bottom: var(--rg); }
+.no-fgap .actions > :not(:last-child), .no-fgap .ransom > :not(:last-child), .no-fgap .scraps > :not(:last-child), .no-fgap .more > :not(:last-child), .no-fgap .picks > :not(:last-child), .no-fgap .case-picks > :not(:last-child), .no-fgap .link-row > :not(:last-child), .no-fgap .file-end > :not(:last-child) { margin-right: var(--cg); }
+/* Those browsers run on slow TV chips: the nav's blur redraws on every scroll frame, so it gets a solid bar there. */
+.no-fgap .nav { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* Big screens: past 2400px the whole page scales up as one, so a 4K, ultrawide or cinema screen shows the design
+   larger instead of a small island in the middle. The layout stays between about 1920 and 2400px wide. zoom also
+   multiplies vw and vh, so rules that use them bare (the gutter, the hero, the 404 page, the trail) divide by --z. */
+@supports (zoom: 2) {
+  @media (min-width: 2400px) { :root { --z: 1.25; } }
+  @media (min-width: 2880px) { :root { --z: 1.5; } }
+  @media (min-width: 3360px) { :root { --z: 1.75; } }
+  @media (min-width: 3840px) { :root { --z: 2; } }
+  @media (min-width: 4800px) { :root { --z: 2.5; } }
+  @media (min-width: 5760px) { :root { --z: 3; } }
+  @media (min-width: 7680px) { :root { --z: 4; } }
+  @media (min-width: 2400px) {
+    html { zoom: var(--z); }
+    .hero { min-height: calc(94vh / var(--z)); }
+    .lost { min-height: calc(100vh / var(--z)); }
+  }
+}
+@supports (zoom: 2) and (animation-timeline: view()) {
+  @media (min-width: 2400px) and (prefers-reduced-motion: no-preference) {
+    .trail > .trail-line { animation-range: entry-crossing calc(25vh / var(--z)) entry-crossing calc(100% + 25vh / var(--z)); }
+  }
 }

@@ -14,7 +14,7 @@ const PAGES = ["", "services/automation/", "services/websites-and-apps/", "servi
 const problems = [];
 const browser = await chromium.launch();
 
-for (const [width, height, touch] of [[320, 568, true], [360, 640, true], [390, 844, true], [800, 900, false], [1440, 900, false], [1920, 1080, false], [2560, 1440, false]]) {
+for (const [width, height, touch] of [[320, 568, true], [360, 640, true], [390, 844, true], [800, 900, false], [1440, 900, false], [1920, 1080, false], [2560, 1440, false], [3840, 2160, false]]) {
   const context = await browser.newContext({ viewport: { width, height }, isMobile: touch, hasTouch: touch });
 
   for (const path of [...PAGES, "404.html"]) {
@@ -25,7 +25,8 @@ for (const [width, height, touch] of [[320, 568, true], [360, 640, true], [390, 
     page.on("request", (r) => /^https?:/.test(r.url()) && !r.url().startsWith(BASE) && problems.push(`${label}: outside request ${r.url()}`));
     await page.goto(BASE + path, { waitUntil: "networkidle" });
     await page.evaluate(async () => {
-      for (let y = 0; y < document.body.scrollHeight; y += 300) {
+      // documentElement, not body: under the big-screen zoom body.scrollHeight is half the real scroll.
+      for (let y = 0; y < document.documentElement.scrollHeight; y += 300) {
         scrollTo({ top: y, behavior: "instant" });
         await new Promise((done) => setTimeout(done, 60));
       }
@@ -175,6 +176,31 @@ for (const [label, context] of [["site.js blocked", blocked], ["scripts off", aw
     await page.close();
   }
 }
+
+// Smart TVs from about 2021 run Chrome 79, which ignores gap in flex rows. Turn flex gap off as it would be there, with the
+// .no-fgap margins on, and fail if any row's items that had space between them now touch.
+const tv = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+for (const width of [1280, 1920]) {
+  await tv.setViewportSize({ width, height: 720 });
+  for (const path of PAGES) {
+    await tv.goto(BASE + path, { waitUntil: "load" });
+    const touching = await tv.evaluate(() => {
+      const flexRows = [...document.querySelectorAll("*")].filter((el) => getComputedStyle(el).display.includes("flex") && (parseFloat(getComputedStyle(el).columnGap) || 0) + (parseFloat(getComputedStyle(el).rowGap) || 0) > 0);
+      const items = (row) => [...row.children].filter((item) => item.getBoundingClientRect().width && getComputedStyle(item).position !== "absolute");
+      const before = flexRows.map((row) => items(row).map((item) => item.getBoundingClientRect()));
+      document.documentElement.classList.add("no-fgap");
+      flexRows.forEach((row) => row.style.setProperty("gap", "0", "important"));
+      return flexRows.flatMap((row, i) => {
+        const now = items(row).map((item) => item.getBoundingClientRect());
+        const space = (boxes, j) => Math.max(boxes[j].left - boxes[j - 1].right, boxes[j].top - boxes[j - 1].bottom);
+        const j = now.findIndex((box, j) => j > 0 && j < before[i].length && space(before[i], j) >= 4 && space(now, j) < space(before[i], j) / 2);
+        return j > 0 ? [`.${[...row.classList].join(".") || row.tagName.toLowerCase()}`] : [];
+      });
+    });
+    if (touching.length) problems.push(`no flex gap, ${path || "home"} at ${width}: items touch in ${touching.join(", ")} (add a .no-fgap margin in styles.css)`);
+  }
+}
+await tv.close();
 
 // Inline scripts run only by their hash in the CSP (scripts/csp.mjs). The local server sends no headers, so add the built ones.
 const served = (await fetch(BASE)).headers.get("content-security-policy");
@@ -412,6 +438,13 @@ if (/script-src[^;]*'unsafe-inline'/.test(csp)) problems.push("CSP script-src st
 }
 
 const html = await Promise.all(PAGES.map(async (path) => (await fetch(BASE + path)).text()));
+
+// Chrome 79 (those TVs) rejects a whole script over one ?., ?? or ||=, has no .at(), and ignores ARIA properties such as
+// el.ariaExpanded (use setAttribute), so no script may use them.
+const newSyntax = /\?\.(?!\d)|\?\?|\|\|=|&&=|\.at\(|\.aria[A-Z]/;
+const scripts = ["site.js", "tape.js"].map((file) => [file, readFileSync(new URL(`../src/scripts/${file}`, import.meta.url), "utf8")]);
+html.forEach((page, i) => [...page.matchAll(/<script(?![^>]*\b(?:src|type)=)[^>]*>([\s\S]*?)<\/script>/g)].forEach(([, code]) => scripts.push([`an inline script on ${PAGES[i] || "home"}`, code])));
+for (const [name, code] of scripts) if (newSyntax.test(code)) problems.push(`${name}: uses ?., ??, ||=, .at() or an ARIA property, which Chrome 79 can't run`);
 
 // Every page in the sitemap must have a title of its own and point at itself.
 const sitemap = await (await fetch(`${BASE}sitemap.xml`)).text();
