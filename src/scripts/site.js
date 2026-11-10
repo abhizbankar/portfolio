@@ -106,28 +106,27 @@ addEventListener("scroll", showUp, { passive: true });
 // The button hides at the top, so a keyboard user's focus would fall to the page. Hand it to the logo link, after the jump to #top, which would clear it.
 up.addEventListener("click", () => setTimeout(() => document.querySelector(".brand").focus({ preventScroll: true })));
 
-// Browsers without popovers keep the link to the services section on home.
 const slip = document.getElementById("slip");
+const buttons = document.querySelectorAll(".svc-btn");
+buttons.forEach((button) => { button.setAttribute("aria-expanded", "false"); });
+// The slip hangs under the Services pill, which shows from 768px up; smaller screens list the services in the menu.
+const wide = matchMedia("(min-width: 768px)");
+const pill = document.querySelector(".links .svc-btn");
+// Placed only as it opens: clearing it on close let the fading slip jump to its CSS spot on the right.
+const place = () => {
+  slip.style.left = slip.style.right = "";
+  if (!wide.matches) return;
+  const left = pill.getBoundingClientRect().left - 24;
+  slip.style.left = `${Math.max(12, Math.min(left, innerWidth - parseFloat(getComputedStyle(slip).width) - 12))}px`;
+  slip.style.right = "auto";
+};
 if (slip.showPopover) {
-  const buttons = document.querySelectorAll(".svc-btn");
-  buttons.forEach((button) => { button.setAttribute("aria-expanded", "false"); });
   // A page restored by Back must not reopen with the slip showing.
   const shut = () => { if (slip.matches(":popover-open")) slip.hidePopover(); };
   addEventListener("pagehide", shut);
   // Close it at once before the page change is captured, or the slip and its blur fade over the next page.
   addEventListener("pageswap", () => { slip.style.transition = "none"; shut(); });
   addEventListener("pageshow", () => { slip.style.transition = ""; });
-  // The slip hangs under the Services pill, which shows from 768px up; smaller screens list the services in the menu.
-  const wide = matchMedia("(min-width: 768px)");
-  const pill = document.querySelector(".links .svc-btn");
-  // Placed only as it opens: clearing it on close let the fading slip jump to its CSS spot on the right.
-  const place = () => {
-    slip.style.left = slip.style.right = "";
-    if (!wide.matches) return;
-    const left = pill.getBoundingClientRect().left - 24;
-    slip.style.left = `${Math.max(12, Math.min(left, innerWidth - parseFloat(getComputedStyle(slip).width) - 12))}px`;
-    slip.style.right = "auto";
-  };
   slip.addEventListener("beforetoggle", (e) => {
     if (e.newState === "open") place();
     buttons.forEach((button) => { button.setAttribute("aria-expanded", String(e.newState === "open")); });  // screen readers hear open or closed
@@ -135,6 +134,27 @@ if (slip.showPopover) {
   // A window resized while the slip is open moves the pill, so the slip follows it.
   addEventListener("resize", () => { if (slip.matches(":popover-open")) place(); });
   wide.addEventListener("change", shut);
+} else {
+  // No popovers before Chrome 114 (2021 TVs run 79): the pill opens the slip with a class, and a click outside or Escape shuts it.
+  const toggle = (open) => {
+    slip.classList.toggle("open", open);
+    if (open) place();  // after showing it, so its width can be measured
+    buttons.forEach((button) => { button.setAttribute("aria-expanded", String(open)); });
+  };
+  buttons.forEach((button) => button.addEventListener("click", (e) => {
+    toggle(!slip.classList.contains("open"));
+    // Opened from the keyboard or a TV remote's OK key (no pointer, so detail is 0): go to the first service.
+    if (slip.classList.contains("open") && !e.detail) slip.querySelector("a").focus();
+  }));
+  document.addEventListener("click", (e) => { if (!slip.contains(e.target) && !e.target.closest(".svc-btn")) toggle(false); });
+  addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !slip.classList.contains("open")) return;
+    if (slip.contains(document.activeElement)) pill.focus();
+    toggle(false);
+  });
+  addEventListener("pagehide", () => toggle(false));
+  addEventListener("resize", () => { if (slip.classList.contains("open")) place(); });
+  wide.addEventListener("change", () => toggle(false));
 }
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)");

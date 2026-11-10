@@ -1218,19 +1218,21 @@ a:active, button:active, summary:active, .case-picks label:active { scale: 0.97;
 /* Where you are, drawn without changing the bar's size: the site's butter highlighter under the word, and a ring inside the Services pill, which is butter already. */
 .links a[aria-current] { background: linear-gradient(transparent 58%, var(--butter) 0) no-repeat; background: linear-gradient(transparent 58%, color-mix(in srgb, var(--butter) 75%, transparent) 0) no-repeat; background-size: 100% 1.1em; background-position: 0 50%; }
 .links .svc-btn[aria-current] { box-shadow: 0 2px 0 rgb(24 24 27 / 0.18), inset 0 0 0 2px var(--art); }
-body:has(.slip:popover-open) .links .svc-btn { color: var(--on-ink); background: var(--ink); }
+.links .svc-btn[aria-expanded="true"] { color: var(--on-ink); background: var(--ink); }
 /* Open, the pill is --ink, the same colour as the ring, so the ring takes the text colour to stay visible. */
-body:has(.slip:popover-open) .links .svc-btn[aria-current] { box-shadow: 0 2px 0 rgb(24 24 27 / 0.18), inset 0 0 0 2px var(--on-ink); }
+.links .svc-btn[aria-expanded="true"][aria-current] { box-shadow: 0 2px 0 rgb(24 24 27 / 0.18), inset 0 0 0 2px var(--on-ink); }
 /* Night: the teal highlighter sinks into the navy, so the mark uses the light accent there. */
 :root[data-theme="dark"] .links a[aria-current] { background-image: linear-gradient(transparent 58%, rgb(61 94 242 / 0.4) 0); background-image: linear-gradient(transparent 58%, color-mix(in srgb, var(--accent) 40%, transparent) 0); }
-body:has(.slip:popover-open) .links .svc-btn svg { transform: rotate(180deg); }
-/* Browsers without popovers keep the link to the services section. */
-:root:not(.pop) .svc-btn, .pop .svc-link { display: none; }
+.links .svc-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+/* With scripts off, Services is a link to the services section; with them on, the pill opens the slip. */
+:root:not(.js) .svc-btn, .js .svc-link { display: none; }
 .links .svc-btn svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 /* The top bar sets a slip under its right end. */
 .slip { width: min(26.25rem, calc(100vw - 24px)); }  /* grows with the text size; site.js reads it before the slip opens */
 /* Placed on .slip, not :popover-open, so it keeps its spot and look while it fades out. */
 .slip:popover-open { display: block; }
+/* Browsers without popovers (TVs on Chrome 79) open it with a class from site.js, over the nav like the top layer would. */
+.slip.open { display: block; position: fixed; z-index: 60; }
 .slip { inset: 76px max(12px, calc(var(--gutter) - 20px)) auto auto; margin: 0; padding: 6px; border: 0; border-radius: 4px; color: var(--art); background: var(--paper); box-shadow: var(--slip-shadow); overflow: visible; transform: rotate(-0.4deg); }
 .slip::before { content: ""; position: absolute; top: -11px; left: 50%; width: 88px; height: 24px; margin-left: -44px; background: var(--tape); transform: rotate(-2deg); }
 /* One list at every size: a round icon in the What I build colour of each service, and the row you point at fills with it. No scrolling, ever. */

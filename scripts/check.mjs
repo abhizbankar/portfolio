@@ -201,6 +201,43 @@ for (const width of [1280, 1920]) {
   }
 }
 await tv.close();
+// Those TVs have no popovers either (Chrome 114), so Services once jumped to home instead of opening its slip.
+{
+  // Reduced motion drops the :popover-open fade rules, which Chrome 79 ignores but this Chrome would apply to the class-opened slip.
+  const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion: "reduce" });
+  await context.addInitScript(() => { for (const key of ["popover", "showPopover", "hidePopover", "togglePopover"]) delete HTMLElement.prototype[key]; });
+  // This Chrome still acts on the popover attributes in the HTML, which Chrome 79 ignores, so serve the pages without them.
+  await context.route(`${BASE}**`, async (route) => {
+    try {
+      const response = await route.fetch();
+      if (!(response.headers()["content-type"] ?? "").includes("html")) return await route.fulfill({ response });
+      await route.fulfill({ response, body: (await response.text()).replace(/ popover(target="slip")?(?=[ >])/g, "") });
+    } catch {
+      await route.continue().catch(() => {});  // a page already closed can't take either; otherwise let the request through unchanged
+    }
+  });
+  const page = await context.newPage();
+  page.on("pageerror", (error) => problems.push(`no popovers: ${error.message}`));
+  await page.goto(`${BASE}case-studies/`, { waitUntil: "load" });
+  const open = () => page.evaluate(() => {
+    const link = document.querySelector(".slip a").getBoundingClientRect();
+    return document.elementFromPoint(link.left + link.width / 2, link.top + link.height / 2)?.closest(".slip") !== null;
+  });
+  if (!(await page.locator(".links .svc-btn").isVisible())) problems.push("no popovers: the Services pill should show");
+  else {
+    await page.click(".links .svc-btn");
+    if (!(await open()) || (await page.locator(".links .svc-btn").getAttribute("aria-expanded")) !== "true") problems.push("no popovers: Services should open its slip on top of the page");
+    const [pill, slip] = await Promise.all([".links .svc-btn", ".slip"].map((s) => page.locator(s).boundingBox()));
+    if (slip.x > pill.x || slip.x + slip.width < pill.x + pill.width) problems.push("no popovers: the slip should open under the pill");
+    await page.mouse.click(640, 600);
+    if (await page.locator(".slip").isVisible()) problems.push("no popovers: a click outside should close the slip");
+    await page.click(".links .svc-btn");
+    await page.keyboard.press("Escape");
+    if (await page.locator(".slip").isVisible()) problems.push("no popovers: Escape should close the slip");
+    if (!page.url().endsWith("case-studies/")) problems.push(`no popovers: Services left the page for ${page.url()}`);
+  }
+  await context.close();
+}
 
 // Inline scripts run only by their hash in the CSP (scripts/csp.mjs). The local server sends no headers, so add the built ones.
 const served = (await fetch(BASE)).headers.get("content-security-policy");
