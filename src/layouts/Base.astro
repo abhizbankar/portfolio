@@ -50,7 +50,6 @@ const share = new URL("/images/share.jpg", Astro.site).href;
     document.documentElement.classList.add("js");
     // First visit with motion on: home's decorative hero pieces stay hidden from the first frame until site.js pops them in, so they never show, vanish, then reappear.
     try { if (!sessionStorage.getItem("opened") && matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("intro"); } catch {}
-    if (HTMLElement.prototype.hasOwnProperty("popover")) document.documentElement.classList.add("pop");
     // Smart TVs from about 2021 run Chrome 79, which ignores gap in flex rows, and CSS can't test for it: measure it
     // with two empty items 1px apart, and if they touch, styles.css spaces those rows with margins under .no-fgap.
     const probe = document.createElement("div");
