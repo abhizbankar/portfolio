@@ -30,6 +30,9 @@ On 2026-11-09, from his photos of the site on his LG smart TV (webOS, about Chro
 
 On 2026-11-10 he reported the TV looked right, except that Services jumped to home's service cards instead of opening its slip. Popovers need Chrome 114; browsers without them now open the slip from `site.js`, and the check tests that with popovers removed. Live from `21a691f` the same day after CI passed: the live `site.js` and stylesheet match the build, the DEPLOY.md addresses answer as expected, and on the live site Services opens its slip both with popovers removed and in current Chromium.
 
+
+On 2026-11-14, from his report that "Desktop site" mode on his phone looked wrong on another site: the same check here found home's headline 849px down on a phone in that mode (980x2176), 465px on an upright iPad Pro and 720px on a portrait monitor, under a band of empty colour, because the hero filled the screen and centred its content. On screens taller than wide from 561px the hero now fits its content, with even space above and below; a regression test covers the three screens. The full check passed, and Lighthouse on home locally gave 100 on all four scores on phone and desktop. The other seven pages were already fine on those screens.
+
 Waiting on him:
 
 - Optional: add the Cloudflare token and account ID from `docs/DEPLOY.md` to GitHub, so the Deploy button in Actions works. Until then deploys run by hand with Wrangler.

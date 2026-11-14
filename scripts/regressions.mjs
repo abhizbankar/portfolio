@@ -358,6 +358,25 @@ export async function regressions(browser, BASE, problems) {
     if (tops.length > 1) problems.push(`${name} Work link: the projects moved after the page appeared (top at ${tops.join(", ")}px)`);
     await page.close();
   }
+
+  await tallScreens(browser, BASE, problems);
+}
+
+// A screen taller than wide shows the home headline near the top. The hero filled 94% of the screen and centred
+// its content, so a phone in "Desktop site" mode (980x2176), an upright iPad Pro or a portrait monitor showed
+// the headline 465 to 849px down, below a band of empty colour.
+export async function tallScreens(browser, BASE, problems) {
+  for (const [label, size] of [
+    ["a phone in Desktop site mode", { viewport: { width: 980, height: 2176 }, hasTouch: true }],
+    ["an upright iPad Pro", { viewport: { width: 1024, height: 1366 }, isMobile: true, hasTouch: true }],
+    ["a portrait monitor", { viewport: { width: 1080, height: 1920 } }],
+  ]) {
+    const page = await browser.newPage(size);
+    await page.goto(BASE, { waitUntil: "load" });
+    const top = await page.evaluate(() => Math.round(document.querySelector(".hero-copy h1").getBoundingClientRect().top));
+    if (top > 300) problems.push(`home on ${label}: the headline starts ${top}px down, below empty space`);
+    await page.close();
+  }
 }
 
 // Run alone: node scripts/regressions.mjs
