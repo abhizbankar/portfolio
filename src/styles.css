@@ -985,6 +985,12 @@ dialog.big svg { width: 24px; height: 24px; fill: none; stroke: currentColor; st
   .hero { min-height: 0; }
 }
 
+/* Screens taller than wide (a phone's "Desktop site" mode, an upright tablet, a portrait monitor): filling the
+   screen left the headline halfway down, so the hero fits its content. Phones have their own hero rules. */
+@media (orientation: portrait) and (min-width: 561px) {
+  .hero { min-height: 0; padding-bottom: 96px; }
+}
+
 /* Headings use Fraunces at 600 with its soft axis turned up, so the letters look rounded, like paper cut with scissors. */
 h1, h2, h3, .stats strong, .ransom span:not(.big), .steps li::before, .trail li::before, .receipt .total strong { font-family: "Fraunces", Georgia, serif; }
 h1, h2, h3, .stats strong { letter-spacing: -0.015em; }
