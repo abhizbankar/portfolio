@@ -33,6 +33,8 @@ On 2026-11-10 he reported the TV looked right, except that Services jumped to ho
 
 On 2026-11-14, from his report that "Desktop site" mode on his phone looked wrong on another site: the same check here found home's headline 849px down on a phone in that mode (980x2176), 465px on an upright iPad Pro and 720px on a portrait monitor, under a band of empty colour, because the hero filled the screen and centred its content. On screens taller than wide from 561px the hero now fits its content, with even space above and below; a regression test covers the three screens. The full check passed, and Lighthouse on home locally gave 100 on all four scores on phone and desktop. The other seven pages were already fine on those screens. Live from `4d92da3` the same day as Cloudflare version `b97ce84b`, after CI passed: the DEPLOY.md checks pass, the live stylesheet carries the new rule, and on the live site the headline starts 120px down on all three tall screens, with laptop and phone unchanged.
 
+On 2026-11-30 the WhatsApp link in `Contact` moved to his new number, the new number. The build has it on all 8 pages. Not yet live.
+
 Waiting on him:
 
 - Optional: add the Cloudflare token and account ID from `docs/DEPLOY.md` to GitHub, so the Deploy button in Actions works. Until then deploys run by hand with Wrangler.

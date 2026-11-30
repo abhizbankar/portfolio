@@ -1,6 +1,6 @@
 # Abhinav Bankar, portfolio
 
-Personal portfolio of a freelance full stack developer in Pune: what I build, a page for each service, three real projects with case studies, and how to get in touch.
+The code behind abhizbankar.com, my portfolio as a freelance full stack developer in Pune: what I build, a page for each service, three real projects with case studies, and how to get in touch.
 
 ![The home page](Screenshots/01-home.jpg)
 
@@ -14,12 +14,13 @@ It is live at `https://abhizbankar.com/` on Cloudflare.
 - **About:** a short timeline of my work so far
 - **Contact:** email and WhatsApp, with no form to fill in
 - **Night mode:** follows the device, and remembers the choice
-- **Phones:** their own short layouts, with a hamburger that opens a full-screen menu (Home, Services, Work, About, Contact, and a graffiti sign-off), card sets that peek at the next card so they read as swipeable, and sections that open with a tap, so nothing is cut
-- **Look:** bright cut-paper sheets in cobalt, navy and lemon, with yellow barrier tape, Fraunces headings and a mid-navy night mode
+- **Phones:** their own short layouts, with a hamburger that opens a full-screen menu of coloured strips (Home, Services, Work, About, Contact, and a meme sticker that changes when tapped), card sets that peek at the next card so they read as swipeable, and sections that open with a tap, so nothing is cut
+- **Look:** bright cut-paper sheets in cobalt, navy and lemon, with yellow barrier tape, Fraunces headings and a true black night mode
 - **Smooth everywhere:** questions slide open and shut, night mode fades every colour at once, menus and the screen viewer fade in and out, and reduced motion keeps all of it instant
 - **Smooth page changes:** on laptops the old page fades out and the new one rises in while the bars stay put (phones change page plainly), and a refresh or Back shows the page as it was left
 - **Almost no JavaScript shipped:** pages build to plain HTML, with no framework code in the browser
-- **No JavaScript needed:** every section, project and screen still reads with scripts off or the animation library blocked
+- **No JavaScript needed:** every section, project and screen still reads with scripts off or `site.js` blocked
+- **Old and big screens:** works in browsers as old as Chrome 79, as on older smart TVs, and scales the whole page up on screens wider than 2400px
 
 ## Projects
 
@@ -73,8 +74,8 @@ src/projects.js       the three projects and the Helpdesk real case, shared by s
 src/styles.css        shared styling, light and night colours, phone rules
 src/scripts/          site.js and tape.js, shipped with hashed names
 public/               fonts, images, sitemap, headers and redirects
-scripts/check.mjs     browser check at seven screen widths
-scripts/regressions.mjs  one test per bug from the 2026-11-06 audit, run by check.mjs
+scripts/check.mjs     browser check at eight screen widths, 320 to 3840px
+scripts/regressions.mjs  one test per bug found since 2026-11-06, run by check.mjs
 scripts/csp.mjs       adds the inline script hashes to the CSP after each build
 scripts/screenshots.mjs  retakes everything in Screenshots/, and the link preview
 scripts/share-card.html  the link preview card, share.jpg
