@@ -552,7 +552,7 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 600; line-height: 1.03;
 .tabs a { display: block; padding: 14px clamp(14px, 2.6vw, 34px) 22px; border-radius: 12px 12px 0 0; color: var(--art); background: var(--folder); font: 800 clamp(1.05rem, 1.7vw, 1.3rem)/1.2 "Fraunces", Georgia, serif; text-align: center; text-decoration: none; opacity: 0.86; transform: translateY(10px); transition: transform 0.2s, opacity 0.2s; }
 .tabs a[aria-current="page"] { opacity: 1; transform: none; }
 .file { position: relative; margin: -8px 0 40px; padding: clamp(22px, 4vw, 52px); border-radius: 0 10px 10px 10px; color: var(--art); background: var(--folder); box-shadow: 0 14px 28px rgb(24 24 27 / 0.2); --ink: var(--art); }
-.file-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.file-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); align-items: center; }  /* the screen sits mid-height beside the story, which runs much taller on narrow desktops like a phone in desktop mode */
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .gallery img { width: 100%; height: auto; aspect-ratio: auto 8 / 5; border: 6px solid var(--frame); border-radius: 14px; box-shadow: 0 8px 16px rgb(24 24 27 / 0.22); }
 .gallery figcaption, .caption { margin-top: 10px; font-size: 1rem; font-weight: 600; }
@@ -848,7 +848,11 @@ dialog.big svg { width: 24px; height: 24px; fill: none; stroke: currentColor; st
   .picks { justify-content: center; }
   .screen-cap { text-align: center; }
   .perks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tabs a { flex: 1; padding-inline: 6px; }
+  /* Five folder tabs don't fit a phone, so they become cards that wrap onto centred rows, the current one outlined. Nothing is cut off. */
+  .tabs { flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 22px; }
+  .tabs a { flex: 0 1 auto; padding: 10px 16px; border-radius: 12px; white-space: nowrap; opacity: 1; transform: none; box-shadow: 0 2px 6px rgb(24 24 27 / 0.15); }
+  .tabs a[aria-current="page"] { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .file { margin-top: 0; border-radius: 10px; }
   /* Stacked layouts centre headings and short standalone items. Paragraphs, lists and steps stay left because they read better that way. */
   .hero-copy, .s0-head, .yes, .cs-head, .desk > h2, .swipe, .sp > h2, .s4 h2, .also > .perks-head { text-align: center; }
   .lede, .yes > p { margin-inline: auto; }
