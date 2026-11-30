@@ -61,6 +61,7 @@ const share = new URL("/images/share.jpg", Astro.site).href;
     }
   </script>
   {!plain && <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>}
+  {!plain && <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>}
   <slot name="head" />
 </head>
 <body class:list={[{ tight: !plain }]}>

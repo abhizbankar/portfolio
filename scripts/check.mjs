@@ -10,7 +10,7 @@ const { chromium } = createRequire(resolve(process.env.PLAYWRIGHT_FROM ?? "packa
 const BASE = process.env.BASE ?? "http://127.0.0.1:8123/";
 // Read from site.js, which reveals .build on phones and .card elsewhere, then this list.
 const REVEAL = `.build, .card, ${readFileSync(new URL("../src/scripts/site.js", import.meta.url), "utf8").match(/const reveal = `\$\{hand\}, (.+)`;/)[1]}`;
-const PAGES = ["", "services/automation/", "services/websites-and-apps/", "services/ai-agents/", "case-studies/", "case-studies/helpdesk/", "case-studies/it-service-desk/", "case-studies/support-take-off/"];
+const PAGES = ["", "services/automation/", "services/websites-and-apps/", "services/ai-agents/", "case-studies/", "case-studies/helpdesk/", "case-studies/it-service-desk/", "case-studies/support-take-off/", "case-studies/medhrix/", "case-studies/vivahspot/"];
 const problems = [];
 const browser = await chromium.launch();
 
@@ -37,15 +37,16 @@ for (const [width, height, touch] of [[320, 568, true], [360, 640, true], [390, 
       sideways: document.documentElement.scrollWidth - innerWidth,
       navSpill: [...document.querySelectorAll(".nav a, .nav button")].some((el) => el.getBoundingClientRect().right > document.querySelector(".nav").getBoundingClientRect().right),
       broken: [...document.images].filter((img) => img.complete && !img.naturalWidth).length,
-      // Measured with the phone float off: off-centre folders sit lower on purpose while they slide.
-      buttons: [...document.querySelectorAll(".flap .case")].map((a) => { const part = a.closest(".job > *"); part.style.animation = "none"; const top = a.getBoundingClientRect().top; part.style.animation = ""; return top; }),
+      // Measured with the phone float off: off-centre folders sit lower on purpose while they slide. Keyed by the folder's row, since five folders wrap on desktop.
+      buttons: [...document.querySelectorAll(".flap .case")].map((a) => { const part = a.closest(".job > *"); part.style.animation = "none"; const top = a.getBoundingClientRect().top; const row = Math.round(a.closest(".job").getBoundingClientRect().top); part.style.animation = ""; return [row, top]; }),
       headingClear: [...document.querySelectorAll(".papers img")].every((img) => {
         const heading = document.querySelector(".desk > h2");
         return !heading || img.getBoundingClientRect().top >= heading.getBoundingClientRect().bottom;
       }),
     }), REVEAL);
     // Between these sizes the folders stack in a column, so level buttons don't apply.
-    if ((touch || width > 1200) && result.buttons.length && Math.max(...result.buttons) - Math.min(...result.buttons) > 1) {
+    const rows = Object.values(Object.groupBy(result.buttons, ([row]) => row)).map((r) => r.map(([, top]) => top));
+    if ((touch || width > 1200) && rows.some((tops) => Math.max(...tops) - Math.min(...tops) > 1)) {
       problems.push(`${label}: case study buttons aren't level`);
     }
     if (result.hidden) problems.push(`${label}: ${result.hidden} items never revealed`);
@@ -425,7 +426,7 @@ if (/script-src[^;]*'unsafe-inline'/.test(csp)) problems.push("CSP script-src st
   await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: at(box.x + box.width * 0.9) });
   await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
   await page.waitForTimeout(900);
-  if ((await page.locator(".swipe-bar").getAttribute("data-at")) !== "2") problems.push("project slider: letting go near the end should land on the last folder");
+  if ((await page.locator(".swipe-bar").getAttribute("data-at")) !== "4") problems.push("project slider: letting go near the end should land on the last folder");
   const jobs = await page.locator(".jobs").boundingBox();
   const y = Math.min(jobs.y + jobs.height - 30, 800);  // start the swipe on the folders, inside the screen
   const before = await page.evaluate(() => scrollY);

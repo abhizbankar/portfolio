@@ -1,0 +1,117 @@
+---
+import CaseStudy from "../../layouts/CaseStudy.astro";
+
+const meta = {
+  title: "Vivah Spot Wedding Planner App Case Study | Abhinav Bankar",
+  description: "A wedding planner app in progress: families plan each function together, and vendors get enquiries with the date filled in. By Abhinav Bankar, Pune.",
+  schema: {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abhizbankar.com/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://abhizbankar.com/case-studies/"}, {"@type": "ListItem", "position": 3, "name": "Vivah Spot", "item": "https://abhizbankar.com/case-studies/vivahspot/"}]}]},
+};
+const screens = [
+  {
+    "label": "For vendors",
+    "name": "vivahspot-landing",
+    "alt": "Vivah Spot page for vendors: wedding enquiries, with the date already filled in.",
+    "caption": "Vendors will see enquiries with the date already filled in."
+  },
+  {
+    "label": "Mobile app",
+    "name": "vivahspot-app",
+    "alt": "Three screens of the Vivah Spot mobile app: the wedding home, finding vendors, and a chat with a quote and a site visit.",
+    "caption": "Families will plan the whole wedding from their phone."
+  },
+  {
+    "label": "Sign in",
+    "name": "vivahspot-sign-in",
+    "alt": "The app's welcome screen, the phone number sign-in, and the home screen after signing in.",
+    "caption": "Sign-in will take a phone number and a code, with no password."
+  },
+  {
+    "label": "Plan",
+    "name": "vivahspot-plan",
+    "alt": "The wedding home, the wedding cost with confirmed vendors, and the Wedding function with its date and guests.",
+    "caption": "Every function will keep its own date, time and vendors."
+  },
+  {
+    "label": "Vendors",
+    "name": "vivahspot-vendors",
+    "alt": "Finding vendors for the wedding date, the venue list, and a venue's page.",
+    "caption": "Families will see which vendors are free on their date."
+  },
+  {
+    "label": "Chat",
+    "name": "vivahspot-chat",
+    "alt": "An enquiry chat with a quote and a site visit, in dark and light, and the time picker for a function.",
+    "caption": "The quote and the site visit will sit in the chat."
+  },
+  {
+    "label": "Dark and light",
+    "name": "vivahspot-themes",
+    "alt": "The home screen in dark and in light, and a function page in dark.",
+    "caption": "The app will follow the phone's dark or light setting."
+  }
+];
+const features = [
+  [
+    "📅",
+    "Enquiries with a date",
+    "Every enquiry will arrive with the date, time slot and guest count for each function: Haldi, Mehendi, Sangeet, the wedding and the reception."
+  ],
+  [
+    "🪔",
+    "Muhurat calendar",
+    "Hindu muhurat days for 2026 and 2027 are marked on the calendar, so vendors see the busy dates coming."
+  ],
+  [
+    "💬",
+    "One chat, start to finish",
+    "The quote, the site visit and the agreement will all happen in one chat."
+  ],
+  [
+    "💌",
+    "Invitations",
+    "Invitation cards will print names in Devanagari or English, and guests will reply from a web page, with no app to install."
+  ],
+  [
+    "🔏",
+    "Agreements that hold",
+    "Every agreement will be kept in a tamper-evident chain, so nobody can quietly change it later."
+  ],
+  [
+    "👨‍👩‍👧",
+    "Family planning",
+    "The couple and their families will plan together, each function with its own date, venue and vendors."
+  ],
+  [
+    "🙈",
+    "Private numbers",
+    "Phone numbers will stay hidden in chat, even when typed out in words."
+  ],
+  [
+    "📍",
+    "Nearby vendors",
+    "Distances to each vendor will be worked out from India Post pincodes."
+  ],
+  [
+    "📶",
+    "Weak signal",
+    "A tap retried on a weak signal will never send twice."
+  ]
+];
+---
+<CaseStudy
+  meta={meta}
+  heading="Vivah Spot"
+  lede="Being built for a client: a wedding app for Indian families and the local vendors they hire."
+  id="vivahspot"
+  problem="Families plan a wedding over calls with vendor after vendor, and each vendor has to ask the same questions before quoting: which day, which function, how many guests."
+  helps="In progress for a client: a wedding app for Indian families and the local vendors they hire. The family plans every function together, and each vendor gets a clear request with the date, time slot and guest count, then replies with a quote and an agreement. It starts in one area and will grow across the state."
+  screens={screens}
+  note="These screens use placeholder names and test data."
+  featuresHeading="What it will do"
+  features={features}
+  service={{ href: "/services/websites-and-apps/#mobile", text: "See Mobile apps" }}
+>
+<Fragment slot="stats">
+<h2 class="perks-head">The numbers</h2><ul class="stats"><li><strong>4 time slots</strong> morning, noon, evening and night, so every enquiry says exactly when<span class="count" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li><li><strong>5 stages, one chat</strong> new, replied, quote sent, site visit, agreed<span class="count" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li><li><strong>0 apps</strong> for guests to install: they reply to the invitation from a web page</li></ul>
+</Fragment>
+</CaseStudy>

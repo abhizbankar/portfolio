@@ -14,11 +14,11 @@ Abhinav Bankar's public portfolio, in the Paper design he picked on 2026-11-04, 
 ## Layout
 
 - `src/pages/`: one file per page. `src/layouts/` and `src/components/` hold everything pages share.
-- `src/styles.css`: all styling. Astro minifies it and gives it a hashed name.
+- `src/styles.css`: all styling. Astro minifies it and writes it into each page (`inlineStylesheets` in `astro.config.mjs`), because as a file it blocked the first paint for a round trip.
 - `src/scripts/`: `site.js` and `tape.js`, loaded with `?url` imports so each build gives them a hashed, year-cached name. `astro.config.mjs` stops Vite inlining them as `data:` URLs, which the CSP would block.
 - `public/`: copied to the site as is: fonts, images, `sitemap.xml`, `robots.txt`, and Cloudflare's `_headers` and `_redirects`.
 - `Screenshots/`: every screen of the site, for the README. Not on the public site. Retake a shot when its screen changes visibly.
-- `src/projects.js`: the three projects and the Helpdesk real case; tabs, folder colours and Next links read from it. `src/components/Example.astro`: the job example on home and the service heroes.
+- `src/projects.js`: the five projects and the Helpdesk real case; tabs, folder colours and Next links read from it. `src/components/Example.astro`: the job example on home and the service heroes.
 - `scripts/check.mjs`: the browser check, which also runs `scripts/regressions.mjs` (one test per audit bug; run alone with `node scripts/regressions.mjs`). `scripts/csp.mjs`: runs in `npm run build` and hashes inline scripts into `dist/_headers`. `scripts/screenshots.mjs`: retakes `Screenshots/`.
 - `.claude/settings.json`: the build, serve, check and screenshot commands run without asking; `git push` and every Wrangler command always ask.
 - `docs/`: `ARCHITECTURE.md` (how it fits together), `DEVELOPMENT.md` (setup, running, testing, the image recipe), `DEPLOY.md` (going live), `SITE-RULES.md` (design and copy rules), `STATUS.md` (what is done and what is waiting on him), `decisions/` (why things are the way they are).

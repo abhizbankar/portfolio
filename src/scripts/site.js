@@ -100,7 +100,14 @@ if (menu && menu.showModal) {
 }
 
 const up = document.querySelector(".up");
-const showUp = () => up.classList.toggle("on", scrollY > 600);
+// On touch screens the button floats over the text, so it shows only while the visitor scrolls back up (his pick, 2026-11-30).
+const touch = matchMedia("(pointer: coarse)");
+let lastY = scrollY;
+let rising = false;
+const showUp = () => {
+  if (Math.abs(scrollY - lastY) > 8) { rising = scrollY < lastY; lastY = scrollY; }  // 8px ignores a thumb's jitter
+  up.classList.toggle("on", scrollY > 600 && (!touch.matches || rising));
+};
 showUp();
 addEventListener("scroll", showUp, { passive: true });
 // The button hides at the top, so a keyboard user's focus would fall to the page. Hand it to the logo link, after the jump to #top, which would clear it.
@@ -164,10 +171,11 @@ const bar = document.querySelector(".swipe-bar");
 if (bar) {
   const jobs = document.querySelector(".jobs");
   const room = () => jobs.scrollWidth - jobs.clientWidth;
+  const gaps = jobs.children.length - 1;  // folder stops after the first
   const showSwipe = () => {
     const p = jobs.scrollLeft / (room() || 1);
     bar.style.setProperty("--p", p);
-    bar.dataset.at = Math.round(p * 2);
+    bar.dataset.at = Math.round(p * gaps);
   };
   bar.hidden = false;
   showSwipe();
@@ -187,7 +195,7 @@ if (bar) {
   });
   bar.addEventListener("pointermove", (e) => { if (bar.hasPointerCapture(e.pointerId)) follow(e); });
   const snapToFolder = () => {
-    jobs.scrollTo({ left: room() * Math.round(jobs.scrollLeft / (room() || 1) * 2) / 2, behavior: calm.matches ? "auto" : "smooth" });
+    jobs.scrollTo({ left: room() * Math.round(jobs.scrollLeft / (room() || 1) * gaps) / gaps, behavior: calm.matches ? "auto" : "smooth" });
     resting = setTimeout(() => { jobs.style.scrollSnapType = ""; }, calm.matches ? 0 : 400);
   };
   bar.addEventListener("pointerup", snapToFolder);

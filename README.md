@@ -1,6 +1,6 @@
 # Abhinav Bankar, portfolio
 
-The code behind abhizbankar.com, my portfolio as a freelance full stack developer in Pune: what I build, a page for each service, three real projects with case studies, and how to get in touch.
+The code behind abhizbankar.com, my portfolio as a freelance full stack developer in Pune: what I build, a page for each service, five real projects with case studies, and how to get in touch.
 
 ![The home page](Screenshots/01-home.jpg)
 
@@ -8,9 +8,9 @@ It is live at `https://abhizbankar.com/` on Cloudflare.
 
 ## Features
 
-- **What I build:** automation, AI agents, websites and apps, each with a small real-world example and its own page
+- **What I build:** automation, AI agents, websites, web apps and mobile apps, each with a small real-world example and its own page
 - **Service pages:** what each service does, real results from other companies with their sources, proof, and what makes it cost more
-- **Projects:** three real products, each opening a case study with its screens, numbers and features. Tap a screen to see it full screen and pinch to zoom
+- **Projects:** five real products, each opening a case study with its screens, numbers and features. Tap a screen to see it full screen and pinch to zoom
 - **About:** a short timeline of my work so far
 - **Contact:** email and WhatsApp, with no form to fill in
 - **Night mode:** follows the device, and remembers the choice
@@ -26,9 +26,11 @@ It is live at `https://abhizbankar.com/` on Cloudflare.
 
 | Project | What it does |
 | --- | --- |
-| Inventive Helpdesk | Support emails turn into tickets. Clients see only their own, and meetings get booked from inside the ticket. |
+| Custom Helpdesk Portal | Support emails turn into tickets. Clients see only their own, and meetings get booked from inside the ticket. |
 | IT Service Desk | In progress for a client: one IT desk for 5 companies. Employees will say what's broken or what they need, and one team will handle it. |
 | Support Take-off | Reads structural drawings of pipe supports, calculates the lengths and fills an Excel sheet for an engineer to confirm. If it can't prove a number, it says why. |
+| Medhrix | A live landing page for an architecture software startup: a 3D house builds itself as you scroll, and the waitlist emails each sign-up to the team. |
+| Vivah Spot | In progress for a client: a wedding app where families plan every function together and local vendors get enquiries with the date, slot and guests filled in. |
 
 ## Screenshots
 
@@ -70,7 +72,7 @@ Full setup and the checks CI runs: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). H
 src/pages/            one file per page
 src/layouts/          the page shell, and the case study page
 src/components/       nav, contact, folders, service sections, the job example
-src/projects.js       the three projects and the Helpdesk real case, shared by several pages
+src/projects.js       the five projects and the Helpdesk real case, shared by several pages
 src/styles.css        shared styling, light and night colours, phone rules
 src/scripts/          site.js and tape.js, shipped with hashed names
 public/               fonts, images, sitemap, headers and redirects
