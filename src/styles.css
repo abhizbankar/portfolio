@@ -691,6 +691,8 @@ dialog.big svg { width: 24px; height: 24px; fill: none; stroke: currentColor; st
 .j1 { --folder: var(--butter); }
 .j2 { --folder: var(--mint); }
 .j3 { --folder: var(--lilac); }
+.j4 { --folder: var(--coral); }
+.j5 { --folder: var(--butter); }  /* sky is the Projects sheet itself, so the fifth folder repeats the first colour */
 .papers { position: relative; margin-inline: 5%; }
 .papers img { display: block; width: 100%; height: auto; border: 5px solid var(--frame); border-radius: 10px; box-shadow: 0 6px 14px rgb(24 24 27 / 0.25); transition: transform 0.3s ease; }
 .papers .back { position: absolute; inset: 0; transform: rotate(3deg) translate(3%, -5%); }
@@ -725,10 +727,16 @@ dialog.big svg { width: 24px; height: 24px; fill: none; stroke: currentColor; st
 .swipe-bar::after { content: ""; position: absolute; top: -11px; left: calc(var(--p, 0) * (100% - 40px)); width: 40px; height: 24px; border-radius: 12px; background: var(--butter) var(--swipe-icon) center / 18px no-repeat; box-shadow: 0 2px 6px rgb(18 18 20 / 0.32); }
 .swipe-bar[data-at="1"]::after { background-color: var(--mint); }
 .swipe-bar[data-at="2"]::after { background-color: var(--lilac); }
+.swipe-bar[data-at="3"]::after { background-color: var(--coral); }
+.swipe-bar[data-at="4"]::after { background-color: var(--butter); }
 /* The bottom margin and reversed wrap keep each case study button on the same line, even if Check live wraps. */
 .flap .more { flex-wrap: wrap-reverse; gap: 4px 14px; margin-top: auto; padding-top: 14px; font-size: 0.95rem; }
 @media (min-width: 1201px) {
   .jobs { transform: rotate(0.7deg); }  /* cancels the sheet's tilt so the buttons sit level */
+  /* Six half columns, so the row of two under the three sits centred. Same folder width as three columns. */
+  .jobs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .job { grid-column: span 2; }
+  .job:nth-child(4) { grid-column: 2 / span 2; }
 }
 @media (max-width: 1200px) {
   .jobs { grid-template-columns: minmax(0, 1fr); gap: 56px; }

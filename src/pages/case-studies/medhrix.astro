@@ -1,0 +1,89 @@
+---
+import CaseStudy from "../../layouts/CaseStudy.astro";
+
+const meta = {
+  title: "Medhrix Landing Page Case Study | Abhinav Bankar",
+  description: "A startup's landing page: a 3D house that builds as you scroll, and a waitlist that emails each sign-up to the team. By Abhinav Bankar, Pune.",
+  schema: {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abhizbankar.com/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://abhizbankar.com/case-studies/"}, {"@type": "ListItem", "position": 3, "name": "Medhrix", "item": "https://abhizbankar.com/case-studies/medhrix/"}]}]},
+};
+const screens = [
+  {
+    "label": "First screen",
+    "name": "medhrix-hero",
+    "alt": "Medhrix landing page with a 3D house beside the headline: BIM that keeps up with you.",
+    "caption": "The product, shown before it ships."
+  },
+  {
+    "label": "3D tour",
+    "name": "medhrix-story",
+    "alt": "Step 2 of the tour: the house's walls stand up in 3D as you scroll.",
+    "caption": "Scrolling builds the house, one step at a time."
+  },
+  {
+    "label": "Waitlist",
+    "name": "medhrix-waitlist",
+    "alt": "Medhrix waitlist form asking for a name, a work email and what best describes the visitor.",
+    "caption": "Joining takes a name, an email and one pick."
+  }
+];
+const features = [
+  [
+    "🏠",
+    "3D house tour",
+    "A house goes from its first wall to a shared 3D model as you scroll, in four steps."
+  ],
+  [
+    "📝",
+    "Waitlist form",
+    "Visitors leave a name, an email, what describes them, and an optional phone and message. Each field is checked as they type."
+  ],
+  [
+    "📬",
+    "Straight to the team",
+    "Each sign-up arrives as an email the team can reply to, and the visitor gets a thank-you. Nothing is stored anywhere else."
+  ],
+  [
+    "🛡️",
+    "Bot protection",
+    "Cloudflare Turnstile checks for a person, usually without a puzzle, and a hidden field catches simple bots."
+  ],
+  [
+    "⚡",
+    "Fast on a slow phone",
+    "The first screen paints from one small download, and the 3D engine loads only when the visitor moves."
+  ],
+  [
+    "🌗",
+    "Light and dark",
+    "Follows the device, and remembers the visitor's choice."
+  ],
+  [
+    "📱",
+    "Phones",
+    "The features become a deck to swipe through."
+  ],
+  [
+    "🧭",
+    "Old browsers",
+    "Browsers too old to show the page get clear steps to update, not a broken page."
+  ]
+];
+---
+<CaseStudy
+  meta={meta}
+  heading="Medhrix"
+  lede="A landing page for a startup building architectural design software."
+  id="medhrix"
+  problem="A startup building web-based architectural design software needed to show its product before launch, and to collect the people who want it."
+  helps="The page tells the product's story with a 3D house that builds itself as you scroll, then takes waitlist sign-ups. Each one reaches the team by email, with the visitor as the reply address."
+  live="https://medhrix.in"
+  screens={screens}
+  note="These screens are from the live page."
+  featuresHeading="What it does"
+  features={features}
+  service={{ href: "/services/websites-and-apps/", text: "See Websites and apps" }}
+>
+<Fragment slot="stats">
+<h2 class="perks-head">The numbers</h2><ul class="stats"><li><strong>4 steps</strong> from the first wall to a shared 3D model<span class="count" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li><li><strong>2 emails</strong> for every sign-up: the details to the team, and a thank-you to the visitor<span class="count" aria-hidden="true"><i></i><i></i></span></li><li><strong>0</strong> sign-ups stored: each one lives only in the team's inbox</li></ul>
+</Fragment>
+</CaseStudy>

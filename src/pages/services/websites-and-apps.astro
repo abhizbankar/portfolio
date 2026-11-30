@@ -15,10 +15,10 @@ const schema = {
   "@graph": [
     {
       "@type": "Service",
-      "name": "Websites and web apps",
-      "serviceType": "Web development",
+      "name": "Websites, web apps and mobile apps",
+      "serviceType": "Web and Android app development",
       "url": "https://abhizbankar.com/services/websites-and-apps/",
-      "description": "Portfolios, brand sites, online stores, web apps, PWAs and team platforms.",
+      "description": "Portfolios, brand sites, online stores, web apps, PWAs, Android apps and team platforms.",
       "provider": {
         "@id": "https://abhizbankar.com/#person"
       },
@@ -110,6 +110,17 @@ const scenes = [
   },
   helpdeskCase,
 ];
+const mobile = [
+  ["🚀", "Published on Google Play", "I build, sign and publish it, with the store listing ready, and fix anything Google asks for until it's approved."],
+  ["🔑", "Yours to keep", "It's published under your own Google Play account, the same way your domain and logins stay in your name."],
+  ["🖥️", "An admin panel too", "A web dashboard for you or your team on the same backend, so the app and the panel always show the same data."],
+  ["🔐", "Sign-in by code", "A one-time code by SMS or WhatsApp, and an optional fingerprint or face lock."],
+  ["🔔", "Notifications", "Reminders and updates that reach people even when the app is closed."],
+  ["📍", "Phone features", "Location, contacts, camera and gallery, and sharing to WhatsApp, where the app needs them."],
+  ["📶", "Built for weak signal", "A tap retried on a patchy connection never sends twice."],
+  ["🗣️", "Indian languages", "Text in Devanagari as well as English."],
+  ["🛟", "After launch", "App updates and Google Play policy changes, covered by support or the AMC."]
+];
 const faq = [
   [
     "Can I edit the site myself?",
@@ -121,7 +132,7 @@ const faq = [
   ],
   [
     "Is a PWA the same as an app?",
-    "Nearly. It runs in the browser, and on most phones you can add it to the home screen and open it like an app, with no app store. What it can do depends on the phone and browser."
+    "Nearly. It runs in the browser, and on most phones you can add it to the home screen and open it like an app, with no app store. What it can do depends on the phone and browser. When you need the app stores, I build a mobile app instead."
   ],
   [
     "What if you disappear?",
@@ -133,11 +144,11 @@ const faq = [
   ]
 ];
 ---
-<Base title="Website and Web App Development in Pune | Abhinav Bankar" description="Website and custom web app development in Pune: portfolios, business sites, online stores, web apps and team platforms. By Abhinav Bankar, freelance developer." schema={schema}>
+<Base title="Websites, Web and Mobile Apps in Pune | Abhinav Bankar" description="Websites, web apps and mobile apps in Pune: portfolios, business sites, online stores, Android apps and team platforms. By Abhinav Bankar." schema={schema}>
 <ServiceHero
   tint="t-web"
   title="From a one-page portfolio to a platform your whole team logs into."
-  lede="Websites and custom web apps, built, launched and looked after by one developer. You message the person who wrote the code, and that's who fixes it."
+  lede="Websites, custom web apps and mobile apps, built, launched and looked after by one developer. You message the person who wrote the code, and that's who fixes it."
   action="Tell me what you need"
   see={{ href: "#steps", text: "Find your step" }}
   caption="One person's idea, online."
@@ -168,14 +179,21 @@ const faq = [
     </div>
   </section>
 
+  <section class="sheet s0" id="mobile">
+    <h2>Mobile apps for Android</h2>
+    <p class="sub">Built with React Native, so an iPhone version can follow from the same code when you need it.</p>
+    <Perks items={mobile} />
+    <p class="link-row"><a class="case" href="/case-studies/vivahspot/">Vivah Spot, a mobile app in progress</a></p>
+  </section>
+
   <section class="sheet s4">
     <div>
       <h2>One platform, built alone</h2>
-      <p class="d">Support used to arrive by call and email, and nobody knew who had it. I built Inventive Helpdesk on my own, from frontend to release.</p>
+      <p class="d">Support used to arrive by call and email, and nobody knew who had it. I built Custom Helpdesk Portal on my own, from frontend to release.</p>
       <ul class="stats"><li><strong>30 to 40</strong> tickets tracked a month</li><li><strong>4 roles</strong> with each client's tickets kept separate</li></ul>
       <p class="link-row"><a class="case" href="/case-studies/helpdesk/">Read the Helpdesk case study</a> <a href="/case-studies/it-service-desk/">IT Service Desk, in progress</a></p>
     </div>
-    <figure><Screen zoom name="helpdesk-dashboard" alt="Inventive Helpdesk dashboard with open tickets and a priority breakdown." sizes="(max-width: 860px) 90vw, 50vw" /></figure>
+    <figure><Screen zoom name="helpdesk-dashboard" alt="Custom Helpdesk Portal dashboard with open tickets and a priority breakdown." sizes="(max-width: 860px) 90vw, 50vw" /></figure>
   </section>
 
   <section class="sheet s0">

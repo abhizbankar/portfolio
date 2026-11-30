@@ -5,7 +5,7 @@ import Base from "../../layouts/Base.astro";
 
 const schema = {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abhizbankar.com/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://abhizbankar.com/case-studies/"}]}]};
 ---
-<Base title="Web App and Automation Case Studies | Abhinav Bankar, Pune" description="How Abhinav Bankar, a full stack developer in Pune, built a helpdesk platform and a CAD drawing measurement tool, and is building an IT service desk portal." schema={schema}>
+<Base title="Web App and Automation Case Studies | Abhinav Bankar, Pune" description="Case studies by Abhinav Bankar, a developer in Pune: a helpdesk platform, a CAD measuring tool, a startup's landing page, an IT desk and a wedding app." schema={schema}>
 <script is:inline slot="head">
   // Links from the first site, case-studies.html?project=…, are redirected here with their query (public/_redirects).
   {
@@ -20,7 +20,7 @@ const schema = {"@context": "https://schema.org", "@graph": [{"@type": "Breadcru
   <p class="lede">The problem behind each project, how it helps, and the numbers.</p>
 </header>
 <main>
-  <Folders heading="Two live, one in progress" first />
+  <Folders heading="Three live, two in progress" first />
   <Contact />
 </main>
 </Base>

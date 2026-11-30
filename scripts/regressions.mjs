@@ -221,6 +221,19 @@ export async function regressions(browser, BASE, problems) {
     await page.close();
   }
 
+  // On a phone the back-to-top button covered text as it floated, so it shows only while scrolling back up.
+  {
+    const context = await browser.newContext(phone);
+    const page = await context.newPage();
+    await page.goto(`${BASE}services/websites-and-apps/`, { waitUntil: "load" });
+    for (const y of [800, 1600, 2400]) { await page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), y); await page.waitForTimeout(100); }
+    if (await page.locator(".up.on").count()) problems.push("phone back to top: showed while scrolling down");
+    await page.evaluate(() => scrollTo({ top: 2000, behavior: "instant" }));
+    await page.waitForTimeout(100);
+    if (!(await page.locator(".up.on").count())) problems.push("phone back to top: didn't show while scrolling up");
+    await context.close();
+  }
+
   // A phone refresh or page switch mid-page shows the back-to-top button at once. The page arrives with the button hidden, and its
   // transition played the correction: it faded in.
   {

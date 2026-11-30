@@ -6,12 +6,12 @@ const { heading, first = false } = Astro.props;
 ---
 <section class="sheet s1 desk" id="work">
     <h2>{heading}</h2>
-    <p class="swipe">Swipe to see all three</p>
+    <p class="swipe">Swipe to see all five</p>
     <ul class="jobs">
       <li class="job j1">
-        <div class="papers"><Screen name="helpdesk-meetings" alt="Helpdesk meetings screen with a button to schedule a meeting." sizes="(max-width: 1200px) 300px, 340px" class="back" lazy={!first} high={first} /><Screen name="helpdesk-dashboard" alt="Inventive Helpdesk dashboard showing open tickets, where work is stuck, and tickets by priority." sizes="(max-width: 1200px) 300px, 340px" class="front" lazy={false} /></div>
+        <div class="papers"><Screen name="helpdesk-meetings" alt="Helpdesk meetings screen with a button to schedule a meeting." sizes="(max-width: 1200px) 300px, 340px" class="back" lazy={!first} high={first} /><Screen name="helpdesk-dashboard" alt="Custom Helpdesk Portal dashboard showing open tickets, where work is stuck, and tickets by priority." sizes="(max-width: 1200px) 300px, 340px" class="front" lazy={false} /></div>
         <div class="flap">
-          <h3>Inventive Helpdesk</h3>
+          <h3>Custom Helpdesk Portal</h3>
           <p class="state live">Live</p>
           <p class="d">Support emails turn into tickets. Clients see only their own, and meetings get booked from inside the ticket.</p>
           <ul class="fl">
@@ -53,6 +53,38 @@ const { heading, first = false } = Astro.props;
             <li>Stays on your own PC</li>
           </ul>
           <p class="more"><a class="case" href="/case-studies/support-take-off/">Read the case study</a></p>
+        </div>
+      </li>
+      <li class="job j4">
+        <div class="papers"><Screen name="medhrix-waitlist" alt="Medhrix waitlist form asking for a name, a work email and what best describes the visitor." sizes="(max-width: 1200px) 300px, 340px" class="back" lazy /><Screen name="medhrix-hero" alt="Medhrix landing page with a 3D house beside the headline: BIM that keeps up with you." sizes="(max-width: 1200px) 300px, 340px" class="front" lazy /></div>
+        <div class="flap">
+          <h3>Medhrix</h3>
+          <p class="state live">Live</p>
+          <p class="d">A landing page for a startup building architectural design software. A house builds itself in 3D as you scroll, and visitors join the waitlist. Each sign-up reaches the team by email.</p>
+          <ul class="fl">
+            <li>3D house tour as you scroll</li>
+            <li>Waitlist form, emailed to the team</li>
+            <li>Bot protection</li>
+            <li>Light and dark themes</li>
+            <li>A clear notice on browsers too old to show it</li>
+          </ul>
+          <p class="more"><a class="case" href="/case-studies/medhrix/">Read the case study</a> <a href="https://medhrix.in">Check live</a></p>
+        </div>
+      </li>
+      <li class="job j5">
+        <div class="papers"><Screen name="vivahspot-app" alt="Vivah Spot mobile app: the wedding home, finding vendors, and a chat with a quote." sizes="(max-width: 1200px) 300px, 340px" class="back" lazy /><Screen name="vivahspot-landing" alt="Vivah Spot page for vendors: wedding enquiries, with the date already filled in." sizes="(max-width: 1200px) 300px, 340px" class="front" lazy /></div>
+        <div class="flap">
+          <h3>Vivah Spot</h3>
+          <p class="state">In progress</p>
+          <p class="d">In progress for a client: a wedding app for Indian families and the local vendors they hire. The family plans every function together, and each vendor gets a clear request with the date, time slot and guest count, then replies with a quote and an agreement. It starts in one area and will grow across the state.</p>
+          <ul class="fl">
+            <li>Every enquiry arrives with a date, slot and guest count</li>
+            <li>Muhurat dates already marked on the calendar</li>
+            <li>Quote, site visit and agreement, all in one chat</li>
+            <li>Invites with names in Devanagari, and guests RSVP without installing an app</li>
+            <li>Agreements nobody can quietly change later</li>
+          </ul>
+          <p class="more"><a class="case" href="/case-studies/vivahspot/">Read the case study</a></p>
         </div>
       </li>
     </ul>
