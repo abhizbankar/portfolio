@@ -28,7 +28,7 @@ Abhinav Bankar's public portfolio, in the Paper design he picked on 2026-11-04, 
 - Commit only when asked, and tell him before every push. Stage explicit paths, never `git add -A`.
 - No AI credit anywhere: no co-author or session trailers, no "Generated with" lines, no mention of AI tools in commits, PRs, tags, the README or code comments.
 - Verify by running, and look at screenshots yourself, before saying something works.
-- His public GitHub is `abhizbankar`, and the site links there. His LinkedIn is `linkedin.com/in/abhinav-bankar`, not `abhizbankar` (that wrong address was on the site until 2026-11-06). The old public repo on `old-account` is not this repo's remote.
+- His public GitHub is `abhizbankar`, and the site links there. His LinkedIn is `linkedin.com/in/abhinav-bankar`, not `abhizbankar` (that wrong address was on the site until 2026-11-06).
 - Never invent facts or numbers, and don't strengthen a claim. If a line needs a number you don't have, ask him. The confirmed numbers and client facts are in `CLAUDE.local.md` (git-ignored, on this machine only).
 - No client names in the site's copy except those he has approved (see `CLAUDE.local.md`). Names inside the app screenshots are fictional demo data.
 - Read `docs/SITE-RULES.md` before changing the site, and update `docs/STATUS.md` when something on it changes.
