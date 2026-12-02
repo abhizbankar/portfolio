@@ -4,7 +4,7 @@ The site is live, but a push never deploys: `.github/workflows/deploy.yml` runs 
 
 The site's address is `https://abhizbankar.com/`, served by a Cloudflare Worker named `portfolio` with static assets and no Worker code. It moved from Vercel on 2026-11-06, because Vercel's connections sometimes hung on his phone and laptop. `wrangler.jsonc` points the Worker at `dist/` and the domain, and turns off the `workers.dev` address so search engines only see one copy. `public/_headers` sets the security headers and caches images and fonts for 30 days, so replace a file under a new name if it must change at once. Astro's hashed files in `/_astro/` are cached for a year as immutable, which is safe because a changed file gets a new name. `public/_redirects` sends each page address without its trailing slash, and the first site's `case-studies.html`, to the real page with a 301. Only `dist/` is uploaded, so docs, scripts and repo files stay off the public site. Unknown addresses get `404.html` with a 404 status. Canonical links, `og:` tags, the Person data in `src/pages/index.astro`, `robots.txt` and `sitemap.xml` all use that address. Update `lastmod` in `sitemap.xml` after real content changes.
 
-The domain is registered with Cloudflare, and its DNS, email forwarding and the Google and Bing verification records are in the same Cloudflare account. Deploying never touches those.
+The domain's DNS records live in the same Cloudflare account. Deploying never touches them.
 
 ## Checklist
 
@@ -67,4 +67,3 @@ Expect 200, 200, 301 to the slash address, 301 to `/case-studies/?project=take-o
 - **Deploy is skipped:** the repo variable `DEPLOY_ENABLED` isn't `true`.
 - **Images or fonts look stale:** they are cached for 30 days. Give the file a new name and update the HTML.
 - **`wrangler deploy` says the domain already has DNS records:** an old record for `abhizbankar.com` is in the way. Delete that A or CNAME record in Cloudflare DNS, then deploy again.
-- **The office network resets the connection:** it blocks the domain. Check from home or mobile data instead.
