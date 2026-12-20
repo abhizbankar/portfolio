@@ -141,6 +141,8 @@ if (!returning && !calm.matches && "IntersectionObserver" in window) {
     };
     addEventListener("scroll", () => { queued = queued || requestAnimationFrame(check); }, { passive: true });
     check();
+    // The button hides at the top, so a keyboard user's focus would fall to the page. Hand it to the logo, after the jump to #top, which would clear it.
+    up.addEventListener("click", () => setTimeout(() => { const logo = document.querySelector("nav .logo"); if (logo) logo.focus({ preventScroll: true }); }));
   }
 }
 
