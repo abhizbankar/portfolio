@@ -48,7 +48,7 @@ if (!returning && !calm.matches && "IntersectionObserver" in window) {
   root.classList.add("anim");
   // The project rows light up in place rather than rising. scripts/check.mjs reads this list.
   const hand = ".types > li";
-  const reveal = `${hand}, .steps, .nums, .pics figure, .sec > h2, .me, .end, .next`;
+  const reveal = `${hand}, .nums, .pics figure, .sec > h2, .me, .end, .next`;
   const all = [...document.querySelectorAll(reveal)];
   // Numbers count up from zero to the figure in the page, which stays the text without scripts.
   const count = (list) => list.querySelectorAll("b").forEach((b) => {
@@ -75,7 +75,7 @@ if (!returning && !calm.matches && "IntersectionObserver" in window) {
   // Only what starts below the fold waits; what is on screen at load is never hidden.
   all.forEach((el) => {
     if (el.getBoundingClientRect().top < innerHeight * 0.86) return;
-    if (!el.matches(".types > li, .steps")) el.classList.add("rise");
+    if (!el.matches(".types > li")) el.classList.add("rise");
     el.classList.add("wait");
     io.observe(el);
   });

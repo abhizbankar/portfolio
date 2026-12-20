@@ -15,7 +15,7 @@ A static site of eight pages, built with Astro, with no server code. `npm run bu
 | Case studies | A list of the five projects, then one page per project: header screen, the problem, the numbers, more screens, features (past six they fold under Show more) and a Next link. Each page's copy lives in its own file; names, pills, tints, list order and Next links come from the project list | `src/pages/case-studies/`, `src/layouts/CaseStudy.astro`, `src/projects.js` |
 | Old case study links | `case-studies.html?project=` from the first site gets a 301 to the case studies list, which sends it on to the project's page | `public/_redirects`, `src/pages/case-studies/index.astro` |
 | Page shell | Head tags, the speculation rules, nav, back-to-top and the shared scripts, once | `src/layouts/Base.astro` |
-| Shared data and parts | The three projects and the Helpdesk real case, shown on two service pages; the made-up job example (`kind` auto, ai, web or app) used on home's cards and the three service heroes | `src/projects.js`, `src/components/Example.astro` |
+| Shared data | The five projects, read by the case list, home and each case page's Next link | `src/projects.js` |
 | Styling | Fonts, light and night colours, layout, phone rules, print rules | `src/styles.css` |
 | Tech tape | The animated police-tape tech stack on the home page, with a pause button | `src/styles.css`, `src/scripts/tape.js` |
 | Site behaviour | Night mode, smooth scrolling, back-to-top, the phone menu (open and close, focus, Services fold, marking where you are, the tap-for-another sticker), the full-screen screen viewer, swipe progress bar, slider tabs and their one-time nudge, phone folds, opening the next page early, reveal animations | `src/scripts/site.js` |

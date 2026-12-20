@@ -18,14 +18,3 @@ export const projects = [
     status: [["Website live", "live"], ["App coming soon", "soon"]],
     card: "Every enquiry will carry the date, time slot and guest count, so a vendor can quote from the first message. The quote, site visit and agreement will stay in one chat." },
 ];
-
-// Helpdesk's real case, shown on both the Automation and the Websites page.
-export const helpdeskCase = {
-  name: "Emails into tickets",
-  who: "From my work: Custom Helpdesk Portal",
-  situation: "Client support arriving as loose emails in one inbox.",
-  built: "A platform that turns support emails into tracked tickets.",
-  changed: "Clients see only their own tickets, and meetings get booked from inside the ticket.",
-  mine: true,
-  link: { text: "Read the Helpdesk case study", href: "/case-studies/helpdesk/" },
-};
