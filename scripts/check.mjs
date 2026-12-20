@@ -86,6 +86,8 @@ for (const [width, height, touch] of [[280, 640, true], [320, 568, true], [360, 
     });
     const hidden = await page.locator(REVEAL).evaluateAll((els) => els.filter((el) => getComputedStyle(el).opacity !== "1").length);
     if (hidden) problems.push(`${label}: ${hidden} items never revealed`);
+    // A renamed class would leave the reveal list matching nothing, and every reveal check passing vacuously.
+    if (path === "" && !(await page.locator(REVEAL).count())) problems.push(`${label}: the reveal selector from site.js matches nothing`);
     report(label, await page.evaluate(layout));
     await page.close();
   }
@@ -215,23 +217,32 @@ await tv.close();
     const page = await context.newPage();
     watch(page, label);
     const fetched = [];
-    page.on("request", (r) => fetched.push(new URL(r.url()).pathname));
+    page.on("request", (r) => fetched.push([new URL(r.url()).pathname, Date.now()]));
     await page.goto(BASE, { waitUntil: "load" });
+    const loaded = Date.now();
     const scene = await page.locator(".stage").getAttribute("data-scene");
-    return { context, page, downloaded: () => fetched.includes(scene) };
+    const asked = () => fetched.find(([path]) => path === scene);
+    // Milliseconds from load to the bundle's request, or null if it was never asked for.
+    return { context, page, downloaded: () => !!asked(), delay: () => (asked() ? asked()[1] - loaded : null) };
   };
 
+  let mountDelay = 0;
   // A wide screen that can afford it: the canvas takes the picture's place without moving anything, and the labels pick layers.
   {
-    const { context, page, downloaded } = await open("3D stack at 1280", { viewport: { width: 1280, height: 800 } });
+    const { context, page, downloaded, delay } = await open("3D stack at 1280", { viewport: { width: 1280, height: 800 } });
     const drawn = await page.waitForFunction(() => document.documentElement.classList.contains("drawn"), null, { timeout: 30000 }).then(() => true, () => false);
     if (!drawn || !downloaded()) problems.push(`3D stack at 1280: the scene never drew (bundle fetched: ${downloaded()})`);
     else {
+      mountDelay = delay();
       await page.waitForTimeout(800);
       const swap = await page.evaluate(() => {
-        const canvas = document.querySelector(".pic3d canvas").getBoundingClientRect();
-        const img = document.querySelector(".pic3d img.pa").getBoundingClientRect();
-        return { same: ["top", "left", "width", "height"].every((k) => Math.abs(canvas[k] - img[k]) <= 1) || ["top", "height"].every((k) => Math.abs(canvas[k] - document.querySelector(".pic3d").getBoundingClientRect()[k]) <= 1), canvases: document.querySelectorAll(".pic3d canvas").length, picture: [...document.querySelectorAll(".pic3d img")].some((i) => getComputedStyle(i).visibility === "visible" && i.getClientRects().length), cls: window.__cls };
+        const box = (el) => el.getBoundingClientRect();
+        const canvas = box(document.querySelector(".pic3d canvas"));
+        const frame = box(document.querySelector(".pic3d"));
+        const img = box(document.querySelector(".pic3d img.pa"));
+        // The canvas fills .pic3d exactly. From 1001px the picture is only its left 66.04% (the wide view is 10.6 units
+        // across, the picture 7; see styles.css), so it shares the canvas's top, left and height, not its width.
+        return { same: ["top", "left", "width", "height"].every((k) => Math.abs(canvas[k] - frame[k]) <= 1) && ["top", "left", "height"].every((k) => Math.abs(canvas[k] - img[k]) <= 1), canvases: document.querySelectorAll(".pic3d canvas").length, picture: [...document.querySelectorAll(".pic3d img")].some((i) => getComputedStyle(i).visibility === "visible" && i.getClientRects().length), cls: window.__cls };
       });
       if (swap.canvases !== 1 || swap.picture || !swap.same) problems.push(`3D stack at 1280: the canvas should cover the picture's box and hide it (${JSON.stringify(swap)})`);
       if (swap.cls > 0.001) problems.push(`3D stack at 1280: swapping in the scene shifted the layout by ${swap.cls.toFixed(4)}`);
@@ -249,8 +260,9 @@ await tv.close();
       if ((await pressed()) !== "button:false button:false button:false button:false") problems.push(`3D stack: Space on the pressed label gave ${await pressed()}`);
       // Under 601px the scene stops, so the labels must stop claiming to be buttons.
       await page.setViewportSize({ width: 590, height: 800 });
-      await page.waitForTimeout(500);
-      const left = await page.locator('.stage [data-area][role="button"], .stage [data-area][tabindex]').count();
+      const gone = '.stage [data-area][role="button"], .stage [data-area][tabindex]';
+      await page.waitForFunction((gone) => !document.querySelector(gone), gone, { timeout: 3000 }).catch(() => {});
+      const left = await page.locator(gone).count();
       if (left) problems.push(`3D stack: after resizing to 590px, ${left} labels still act as buttons`);
     }
     await context.close();
@@ -270,7 +282,11 @@ await tv.close();
     ["a Chrome 79 TV", { viewport: { width: 1280, height: 720 }, userAgent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/79.0.3945.79 Safari/537.36" }, old],
   ]) {
     const { context, page, downloaded } = await open(`still stack on ${label}`, options, init);
-    await page.waitForTimeout(2500);
+    // Not a fixed wait: let site.js's load-then-idle gate run (an idle callback queued after its own), then wait three times as
+    // long as the capable 1280 case took from load to fetching the bundle (at least 3 s), then for the network to go quiet.
+    await page.evaluate(() => new Promise((done) => (window.requestIdleCallback || setTimeout)(() => requestAnimationFrame(() => setTimeout(done)))));
+    await page.waitForTimeout(Math.max(3000, 3 * (mountDelay || 1000)));
+    await page.waitForLoadState("networkidle");
     const still = await page.evaluate(() => ({ canvas: document.querySelectorAll(".pic3d canvas").length, cls: window.__cls, picture: [...document.querySelectorAll(".pic3d img")].some((i) => i.getClientRects().length && i.complete && i.naturalWidth) }));
     if (downloaded() || still.canvas) problems.push(`still stack on ${label}: the 3D scene was fetched or mounted`);
     if (!still.picture) problems.push(`still stack on ${label}: the picture doesn't show`);
