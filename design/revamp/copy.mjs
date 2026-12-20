@@ -1,0 +1,22 @@
+// Project copy for design D: how it works, what it changed, what it's built with.
+export const C={
+helpdesk:{card:'Polls support mailboxes every 2 minutes and threads each email into a ticket. A team of 40 now tracks its support here instead of in calls and inboxes.',
+ lede:'A ticketing platform that replaced untracked calls and emails for a team of 40.',
+ problem:'Support arrived by phone and email with no record of it. Nobody could see when a request came in or who owned it.',
+ helps:"Mailboxes are polled every 2 minutes, and each email opens a ticket or threads onto the one it belongs to. Permissions keep every client's tickets separate across four roles, and updates appear live. The team tracks 30 to 40 tickets a month here, and the dashboard shows where work is stuck. I built it alone, from the frontend to the release pipeline."},
+'it-service-desk':{card:"One IT queue for 5 companies, with each company's tickets and devices kept separate. It will replace a basic paid tool and equipment records kept in Excel.",
+ lede:"One service desk for a client's 5 companies, covering tickets, equipment and approvals. In progress.",
+ problem:'The current paid tool covers only the basics, and IT keeps its equipment records in Excel and local files.',
+ helps:"The sender's email domain will decide which company a ticket belongs to, and permissions will keep each company's tickets and devices separate. Every device will carry its history: issued, returned, repaired. It starts from the Helpdesk codebase, so email intake, Microsoft sign-in and live updates don't have to be built twice."},
+'support-take-off':{card:"Measures pipe supports from the CAD file's own geometry, about 1.5 seconds per drawing, and writes the Excel report. It cut the engineer's manual work by 70%.",
+ lede:'An offline tool that measures pipe supports straight from the CAD file and writes the Excel report.',
+ problem:'By hand, an engineer measures about 300 pipe-support drawings in a 9-hour shift, and every length has to be right.',
+ helps:"It reads each drawing's geometry in about 1.5 seconds, matches it to a type on the client's PDF sheet and calculates the side lengths. Accuracy is about 90%, depending on drawing quality. Anything it can't prove is held back with the reason, and an engineer confirms the results. Manual work is down 70%."},
+medhrix:{card:"Medhrix is browser-based BIM software: architects draw the plan in 2D and the 3D building follows. I built its launch site, where a 3D house assembles as you scroll and sign-ups go straight to the team.",
+ lede:'The launch site for Medhrix, browser-based BIM software that lets architects draw a plan in 2D and watch the 3D building follow.',
+ problem:'Medhrix sets out to make designing a building easier than it is in traditional desktop BIM software. It had to show that before launch, and sign up the people who want in.',
+ helps:"The page demonstrates the idea instead of describing it: a 3D house goes from its first wall to a shared 3D model in four scroll steps. The first screen paints from one small download, and the 3D engine waits until the visitor moves. Each sign-up is emailed to the team with the visitor as the reply address, so no personal data sits in a database."},
+vivahspot:{card:'Every enquiry will carry the date, time slot and guest count, so a vendor can quote from the first message. The quote, site visit and agreement will stay in one chat.',
+ lede:'A wedding planning app for Indian families, with a web portal for the vendors they hire. The website is live, and the app is coming soon.',
+ problem:"A vendor can't quote without the date, the function and the guest count, so families repeat the same details on every call.",
+ helps:"Each enquiry will carry the date, time slot and guest count for every function, so a vendor can quote from the first message. The quote, site visit and agreement will stay in one chat, and agreements go into a tamper-evident chain, so nobody can quietly change one later."}};
