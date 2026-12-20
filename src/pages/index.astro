@@ -1,9 +1,7 @@
 ---
+import Build from "../components/Build.astro";
 import Contact from "../components/Contact.astro";
-import Example from "../components/Example.astro";
-import Folders from "../components/Folders.astro";
-import Screen from "../components/Screen.astro";
-import Steps from "../components/Steps.astro";
+import Hero from "../components/Hero.astro";
 import Base from "../layouts/Base.astro";
 
 const schema = {
@@ -37,119 +35,18 @@ const schema = {
   ]
 };
 
-const who = [
-  ["🎓", "You're a student or graduate", "With a project or portfolio to show. Budgets can be flexible.", ["College projects", "Your portfolio site", "A final-year project"]],
-  ["💼", "You run a business or sell something", "Big or small, and you need a site or a tool.", ["A small online store", "Bookings without the phone calls", "The site that broke last night"]],
-  ["💡", "You have an idea", "And you don't know where to start.", ["Your 2 a.m. idea", "A first version to show people", "The half-built app someone left you"]],
-  ["⏳", "A manual job eats your time", "Even if it never goes online.", ["That spreadsheet everyone hates", "Monday's report, done by hand", "The same WhatsApp reply, all day"]],
-];
-// The tape's two strips. The plain list under them, which screen readers get, names the front strip first.
-const front = ["Next.js", "React", "TypeScript", "Zustand", "TipTap", "Socket.IO", "Python", "Frappe", "FastAPI", "MariaDB", "Redis"];
-const back = ["Docker", "GitHub Actions", "Vitest", "Playwright", "Sentry", "Entra ID", "OpenID Connect", "Microsoft Graph", "WhatsApp", "PyMuPDF", "openpyxl"];
 ---
 <Base title="Freelance Full Stack Developer in Pune | Abhinav Bankar" description="Freelance full stack developer in Pune, working with clients anywhere: websites, web apps, Android apps, automation and AI agents for students and businesses." schema={schema} home>
-<Fragment slot="head">
-  <link rel="preload" as="image" type="image/avif" imagesrcset="/images/helpdesk-dashboard-800.avif 800w, /images/helpdesk-dashboard.avif 1440w" imagesizes="(min-width: 2400px) 1440px, (max-width: 860px) 300px, 500px" fetchpriority="high">
-</Fragment>
-<header class="hero" id="top">
-  <div class="hero-body">
-    <div class="hero-copy">
-      <h1>Got an idea or something to fix? Let's build it.</h1>
-      <p class="lede">I'm Abhinav, a freelance full stack developer in Pune, working with clients anywhere. It could be a website, a web app, or a tool that takes over manual work, even on your own computer. Tell me what you need, and I'll handle it from start to finish.</p>
-      <p class="actions">
-        <a class="btn" href="#contact">Tell me what you need</a>
-        <a class="see" href="#work">See my work</a>
-      </p>
-    </div>
-    <div class="scene" aria-hidden="true">
-      <span class="disc d1"></span>
-      <span class="disc d2"></span>
-      <Screen name="helpdesk-dashboard" alt="" sizes="(max-width: 860px) 300px, 500px" class="piece p-main" lazy={false} high />
-      <Screen name="take-off-results" alt="" sizes="280px" class="piece p-top" lazy={false} />
-      <Screen name="service-desk-portal" alt="" sizes="280px" class="piece p-low" lazy={false} />
-      <span class="piece chip c1">📩 Email became a ticket</span>
-      <span class="piece chip c2">📊 Client report ready</span>
-      <span class="piece chip c3">📅 Teams meeting booked</span>
-    </div>
-  </div>
-</header>
-
-<main>
-  <section class="sheet s0" id="services">
-    <header class="s0-head">
-      <h2>What I build</h2>
-      <p class="ransom"><span>pretty</span> <span>much</span> <span class="big">everything</span></p>
-    </header>
-    <div class="pager deck-tabs" data-track=".build" role="group" aria-label="Choose a service" hidden>{["Automation", "AI agents", "Websites", "Apps"].map((tab, i) => <button type="button" aria-current={String(i === 0)}>{tab}</button>)}</div>
-    <ul class="build">
-      <li class="card c-auto">
-        <Example kind="auto" />
-        <h3>Automation</h3>
-        <p>Workflow automation for the jobs your team repeats every day: reports, data entry, email and documents.</p>
-        <a class="go" href="/services/automation/">See what I automate</a>
-      </li>
-      <li class="card c-ai">
-        <Example kind="ai" />
-        <h3>AI agents</h3>
-        <p>Assistants that answer from your documents, and agents that sort email and update your tools.</p>
-        <a class="go" href="/services/ai-agents/">When you need an agent</a>
-      </li>
-      <li class="card c-web">
-        <Example kind="web" />
-        <h3>Websites</h3>
-        <p>Responsive business sites, landing pages and portfolios, editable by you on request.</p>
-        <a class="go" href="/services/websites-and-apps/">See the websites I build</a>
-      </li>
-      <li class="card c-app">
-        <Example kind="app" />
-        <h3>Apps</h3>
-        <p>Mobile apps for Android, web apps, customer portals, dashboards and internal tools.</p>
-        <a class="go" href="/services/websites-and-apps/#mobile">See the apps I build</a>
-      </li>
-    </ul>
-    <div class="also">
-      <h3 class="perks-head">This is for you if…</h3>
-      <ul class="perks who">{who.map(([icon, title, text, examples]) => <li><span>{icon}</span><h3>{title}</h3><p>{text}</p><ul class="scraps">{examples.map((example) => <li>{example}</li>)}</ul></li>)}</ul>
-      <div class="pager pip-row" data-track=".who" role="group" aria-label="Choose who it's for" hidden>{who.map(([icon, title], i) => <button type="button" aria-label={title} aria-current={String(i === 0)}>{icon}</button>)}</div>
-      <div class="yes">
-        <p>Don't see yours? Tell me what you need. If I'm not the right person for it, I'll say so.</p>
-      </div>
-    </div>
-  </section>
-
-  <Folders heading="Projects" />
-
-  <Steps heading="How we'd work together" pricing />
-
-  <article class="sheet s4" id="about">
+<main id="main">
+  <Hero />
+  <Build />
+  <section id="about" class="in sec me">
+    <img class="face" src="/images/photo.jpg" alt="Abhinav Bankar, smiling, in a green shirt" width="700" height="790" loading="lazy" decoding="async">
     <div>
-      <h2>About me</h2>
-      <p class="d">I'm Abhinav Bankar, a full stack developer based in Pune, India, working with clients anywhere. I used to fix software. Now I build it, and I know what breaks.</p>
-      <p class="d">My day job is building web platforms, and I take on freelance projects alongside it.</p>
+      <h2>I used to fix software. Now I build it, and I know what breaks.</h2>
+      <p>At Capgemini I kept production servers and apps running. Now I build for businesses, students and anyone with an idea.</p>
     </div>
-    <figure class="photo">
-      <img decoding="async" src="/images/photo.jpg" width="700" height="790" fetchpriority="low" alt="Abhinav Bankar">
-    </figure>
-    <div class="trail">
-      <svg class="trail-line" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M10 60C10 120 18 120 18 180S10 240 10 300 18 360 18 420 10 480 10 540"/>
-      </svg>
-      <ol>
-        <li><span>Jan 2024</span><h3>Joined Capgemini</h3><p>Infrastructure Engineer, handling production server incidents and client infrastructure for Foot Locker.</p></li>
-        <li><span>Jun 2024</span><h3>Completed my Masters in Computers 🎓</h3></li>
-        <li><span>Jun 2026</span><h3>Became a full-time developer</h3><p>Built a support platform on my own, and started freelancing.</p></li>
-        <li><span>Sep 2026</span><h3>Shipped two apps to production</h3><p>A third is in the works.</p></li>
-        <li class="x"><span>Next</span><h3>Your project</h3><p><a href="#contact">Tell me what you're building</a></p></li>
-      </ol>
-    </div>
-  </article>
-
-  <section class="tape-zone" aria-label="Tech stack used across these projects">
-    <div class="tape tape-back" aria-hidden="true" data-items={back.join(",")}></div>
-    <div class="tape tape-front" aria-hidden="true" data-items={front.join(",")}></div>
-    <p class="stack-list">Tech stack: {[...front, ...back].join(", ")}.</p>
   </section>
-
   <Contact />
 </main>
 </Base>

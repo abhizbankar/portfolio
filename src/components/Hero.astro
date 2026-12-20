@@ -1,0 +1,45 @@
+---
+import scene from "../scenes/stack.js?worker&url";
+// Home's first screen. The stack is a still picture rendered from src/scenes/stack.js; on devices that can afford it,
+// site.js loads the scene, which draws over the picture and turns the labels into buttons that pick a layer.
+// The picture is decorative, as the canvas was in the design: the labels say what it shows.
+// Labels read Business first; data-area is the scene's layer, 0 the top (the screen) to 3 the bottom (the business).
+const areas = [
+  [3, "Business", "Why it gets built at all.", 3],
+  [2, "Infrastructure", "The servers it all runs on.", 0],
+  [1, "App support", "What broke, and why.", 1],
+  [0, "Software", "The part people click.", 2],
+];
+const sizes = "(min-width: 112.5em) 1400px, (max-width: 37.5em) 300px, (max-width: 62.5em) 440px, 590px";
+const set = (name) => `/images/stack-${name}-800.avif 800w, /images/stack-${name}.avif 1400w`;
+---
+<header class="in hero">
+  <div class="txt">
+    <h1>You see the app. <em>I build everything under it.</em></h1>
+    <p>I'm Abhinav. I build websites, apps and automation. I also know what keeps them running, and what makes them worth building.</p>
+    <a class="ask" href="#contact">Tell me what you want built</a>
+  </div>
+  <div class="stage" data-scene={scene}>
+    <div class="pic3d">
+      <picture>
+        <source type="image/avif" media="(prefers-color-scheme: dark)" srcset={set("dark")} sizes={sizes}>
+        <source type="image/avif" srcset={set("light")} sizes={sizes}>
+        <source type="image/webp" media="(prefers-color-scheme: dark)" srcset="/images/stack-dark.webp">
+        <img class="pa" src="/images/stack-light.webp" width="1400" height="1920" alt="" fetchpriority="high">
+      </picture>
+      <picture>
+        <source type="image/avif" media="(prefers-color-scheme: dark)" srcset={set("light")} sizes={sizes}>
+        <source type="image/avif" srcset={set("dark")} sizes={sizes}>
+        <source type="image/webp" media="(prefers-color-scheme: dark)" srcset="/images/stack-light.webp">
+        <img class="pb" src="/images/stack-dark.webp" width="1400" height="1920" alt="" loading="lazy" decoding="async">
+      </picture>
+    </div>
+    <ul class="areas" aria-label="What I know">
+      {areas.map(([area, name, text, hue], n) => (
+        <li style={`--s:var(--c${hue});--b:var(--f${hue})`}>
+          <div data-area={area}><b><i class="n">{n + 1}</i>{name}</b><span>{text}</span></div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</header>

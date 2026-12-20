@@ -1,0 +1,5 @@
+---
+// One project under a kind of work on home: its name, card text and status pills, linking to its case study.
+const { p } = Astro.props;
+---
+<a class="made" href={`/case-studies/${p.slug}/`}><b>{p.title}</b><span>{p.card}</span><span class="pills">{p.status.map(([text, kind]) => <small class={`pill ${kind}`}>{text}</small>)}</span></a>

@@ -39,8 +39,9 @@ if (themeButton) themeButton.addEventListener("click", () => {
 
 // Back to top animates only once the visitor moves the page themselves (see .moved in styles.css).
 ["pointerdown", "keydown", "wheel", "touchstart"].forEach((type) => addEventListener(type, () => root.classList.add("moved"), { once: true, passive: true }));
-// Lazy pictures only start downloading as they scroll near, so on a phone they arrived after their frame. Once the page is up, fetch the rest in the background.
-addEventListener("load", () => document.querySelectorAll("img[loading=lazy]").forEach((img) => { img.loading = "eager"; }));
+// Lazy pictures only start downloading as they scroll near, so on a phone they arrived after their frame. Once the page is up, fetch the rest in the background
+// (not the hero's other-theme stack picture, .pb, which only loads if the night switch disagrees with the device).
+addEventListener("load", () => document.querySelectorAll("img[loading=lazy]:not(.pb)").forEach((img) => { img.loading = "eager"; }));
 
 // Scroll motion. Hidden states exist only under .anim, which is added here, so with scripts off everything shows.
 if (!returning && !calm.matches && "IntersectionObserver" in window) {
@@ -143,9 +144,25 @@ if (!returning && !calm.matches && "IntersectionObserver" in window) {
   }
 }
 
-// Home's 3D stack replaces the still picture once the page is idle, on devices that can afford it.
-// Not built yet: this is where it loads.
-function loadStack(stage) {}
+// Home's 3D stack replaces the still picture once the page is idle, on devices that can afford it: 601px and wider, WebGL 2
+// (three.js needs it), motion allowed, no Save-Data, and 4 GB of memory or more where the browser says. Everyone else keeps the picture.
+// The scene is a module (Vite bundles it with three.js, see Hero.astro): if an old browser can't parse it, the import fails quietly.
+function loadStack(stage) {
+  const net = navigator.connection;
+  if (!matchMedia("(min-width: 37.5625em)").matches || calm.matches || (net && net.saveData) || navigator.deviceMemory < 4 || !("IntersectionObserver" in window)) return;
+  let gl = null;
+  try { gl = document.createElement("canvas").getContext("webgl2"); } catch (err) {}
+  if (!gl) return;
+  const lose = gl.getExtension("WEBGL_lose_context");
+  if (lose) lose.loseContext();
+  // Only once the hero is on screen, so a visitor who has already scrolled away never downloads it.
+  const watch = new IntersectionObserver((entries) => {
+    if (!entries[0].isIntersecting) return;
+    watch.disconnect();
+    import(stage.dataset.scene).catch(() => {});
+  });
+  watch.observe(stage);
+}
 {
   const stage = document.querySelector(".stage");
   if (stage) addEventListener("load", () => (window.requestIdleCallback || setTimeout)(() => loadStack(stage)));
