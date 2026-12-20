@@ -11,6 +11,7 @@ A static site of eight pages, built with Astro, with no server code. `npm run bu
 | Home page | The stack hero, What should we build?, About, contact | `src/pages/index.astro`, `src/components/Hero.astro`, `Build.astro`, `Made.astro` |
 | Home's 3D stack | The hero's opened app, drawn with three.js over its still picture on devices that can afford it | `src/scenes/stack.js`, `src/scenes/lib.js`, `scripts/stack-still.mjs` |
 | Service pages | What each service does, real cases with sources, proof, and what makes it cost more | `src/pages/services/`, `src/components/` |
+| How I work | The six steps every project follows, then contact | `src/pages/how-i-work.astro` |
 | Case studies | A list of the five projects, then one page per project: header screen, the problem, the numbers, more screens, features (past six they fold under Show more) and a Next link. Each page's copy lives in its own file; names, pills, tints, list order and Next links come from the project list | `src/pages/case-studies/`, `src/layouts/CaseStudy.astro`, `src/projects.js` |
 | Old case study links | `case-studies.html?project=` from the first site gets a 301 to the case studies list, which sends it on to the project's page | `public/_redirects`, `src/pages/case-studies/index.astro` |
 | Page shell | Head tags, the speculation rules, nav, back-to-top and the shared scripts, once | `src/layouts/Base.astro` |

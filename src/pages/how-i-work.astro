@@ -1,0 +1,22 @@
+---
+import Contact from "../components/Contact.astro";
+import Base from "../layouts/Base.astro";
+
+const schema = {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abhizbankar.com/"}, {"@type": "ListItem", "position": 2, "name": "How I work", "item": "https://abhizbankar.com/how-i-work/"}]}]};
+---
+<Base title="How I Work: Six Steps for Every Project | Abhinav Bankar" description="A website, an app, an automation or an AI agent: the same six steps, from your first message to after launch. By Abhinav Bankar, Pune." schema={schema}>
+<main id="main">
+<header class="in pr"><div><p class="crumb"><a href="/">Home</a><span aria-hidden="true">/</span>How I work</p><h1>How I work. <em>One flow for every project.</em></h1></div><div><p class="lede">A website, an app, an automation or an AI agent: the same six steps, from your first message to after launch.</p><a class="btn" href="#contact">Tell me what you need</a></div></header>
+<section class="in sec">
+  <ol class="strip">
+    <li style="--f:var(--f0)"><div class="art" aria-hidden="true"><div class="a-ch"><p>We need people to book online.</p><p class="reply">Who books, and from where?</p></div></div><h2><span>1</span>Talk</h2><p>You tell me the problem, what already exists and where it got stuck.</p><p class="get"><span>You get</span>A short written brief</p></li>
+    <li style="--f:var(--f1)"><div class="art" aria-hidden="true"><div class="a-do"><i></i><i></i><i class="s"></i><b></b></div></div><h2><span>2</span>Scope and quote</h2><p>What gets built, by when and for how much, written down before any work starts.</p><p class="get"><span>You get</span>A written scope and quote</p></li>
+    <li style="--f:var(--f2)"><div class="art" aria-hidden="true"><div class="a-sk"><i></i><i></i><i class="w"></i><i class="w"></i></div></div><h2><span>3</span>Plan</h2><p>The screens, the steps or the questions it must answer. Nothing gets built until you approve them.</p><p class="get"><span>You get</span>A plan to approve</p></li>
+    <li style="--f:var(--f3)"><div class="art" aria-hidden="true"><div class="a-ph"><small></small><i></i><i></i><i></i></div></div><h2><span>4</span>Build and test</h2><p>You follow along on a preview, and it is tested on your real files and questions.</p><p class="get"><span>You get</span>Something working to try</p></li>
+    <li style="--f:var(--f0)"><div class="art" aria-hidden="true"><div class="a-li"><small>yourname.in</small><i></i><i></i></div></div><h2><span>5</span>Launch</h2><p>It goes live in your name: domain, accounts and every login stay yours.</p><p class="get"><span>You get</span>It live, and every login</p></li>
+    <li style="--f:var(--f1)"><div class="art" aria-hidden="true"><div class="a-ch"><p>Can we change the opening hours?</p><p class="reply">Done.</p></div></div><h2><span>6</span>After launch</h2><p>Fixes and small changes when you message me.</p><p class="get"><span>You get</span>One person to message</p></li>
+  </ol>
+</section>
+<Contact />
+</main>
+</Base>
