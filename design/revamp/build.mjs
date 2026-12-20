@@ -172,11 +172,11 @@ const cC=`
 const contact=`${contactHtml(mail,links3)}`;
 const jsOf=(t,n)=>Function('return '+t.match(new RegExp(`const ${n} = (\\[[\\s\\S]*?\\n\\]);`))[1])();
 order.forEach((p,i)=>{
- const t=fs.readFileSync(SRC+p.id+'.astro','utf8'),at=n=>(t.match(new RegExp(`\\n  ${n}="([^"]*)"`))||[])[1],o=C[p.id];
+ const t=fs.readFileSync(SRC+p.id+'.astro','utf8'),at=n=>{const m=t.match(new RegExp(`\\n  ${n}=\\{("(?:[^"\\\\]|\\\\.)*")\\}`));return m?JSON.parse(m[1]):undefined},o=C[p.id];
  const sc=jsOf(t,'screens'),fe=jsOf(t,'features'),f=hue[p.id],live=at('live')||liveAt[p.id],nx=order[(i+1)%order.length];
- const nums=[...t.matchAll(/<li><strong>(.*?)<\/strong>(.*?)<\/li>/g)].map(m=>[m[1],m[2].replace(/<span.*$/,'').trim()]);
+ const nums=jsOf(t,'nums');
  const fig=(s,first)=>`<figure><span class="floor"><img src="${img(s.name)}" alt="${s.alt}" width="1200" height="${dim(s.name)}"${first?'':' loading="lazy"'}></span><figcaption>${s.caption}</figcaption></figure>`;
- const plain=t=>t.replace(', live over Socket.IO,',' live,').replace(' through Microsoft Graph','').replace(' directly through a REST API',' without leaving it').replace('Docker layer caching in GitHub Actions','Build caching').replace('Cloudflare Turnstile checks','A bot check looks');const li=a=>a.map(x=>`<li><h3>${x[1]}</h3><p>${plain(x[2])}</p></li>`).join('');
+ const plain=t=>t.replace(', live over Socket.IO,',' live,').replace(' through Microsoft Graph','').replace(' directly through a REST API',' without leaving it').replace('Docker layer caching in GitHub Actions','Build caching').replace('Cloudflare Turnstile checks','A bot check looks');const li=a=>a.map(x=>`<li><h3>${x[0]}</h3><p>${plain(x[1])}</p></li>`).join('');
  const b=`<div class="in">${tieHome(nav)}</div><main id="main" style="--f:var(--f${f})"><header class="in"><a class="back" href="case-studies.html">All five projects</a><div class="ch"><div><h1>${p.name}</h1><p class="lede">${o.lede}</p></div><div class="meta">${st(p)}${live?`<a class="btn" href="${live}">Check live</a>`:''}</div></div><div class="shot">${fig(sc[0],1)}</div></header>
 <section class="in sec why"><div><h2>The problem</h2><p>${o.problem}</p></div><div><h2>How it helps</h2><p>${o.helps}</p></div></section>
 <section class="in sec"><h2>The numbers</h2><ul class="nums" style="--k:${nums.length}">${nums.map((n,j)=>`<li style="--f:var(--f${j})"><b>${n[0]}</b>${n[1]}</li>`).join('')}</ul></section>
