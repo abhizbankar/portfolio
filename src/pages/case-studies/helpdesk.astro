@@ -6,54 +6,66 @@ const meta = {
   description: "How support emails became tracked tickets, with each client's work kept separate and Teams meetings booked from the ticket. By Abhinav Bankar, Pune.",
   schema: {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abhizbankar.com/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://abhizbankar.com/case-studies/"}, {"@type": "ListItem", "position": 3, "name": "Custom Helpdesk Portal", "item": "https://abhizbankar.com/case-studies/helpdesk/"}]}]},
 };
+// The first screen is the page's header picture; the rest are under "A look inside".
 const screens = [
   {
-    "label": "Dashboard",
     "name": "helpdesk-dashboard",
     "alt": "Custom Helpdesk Portal dashboard with open tickets and a priority breakdown.",
     "caption": "The dashboard shows where work is stuck."
   },
   {
-    "label": "Meetings",
     "name": "helpdesk-meetings",
     "alt": "Helpdesk meetings screen with a button to schedule a meeting.",
     "caption": "Meetings live alongside the tickets."
   },
   {
-    "label": "Activity",
     "name": "helpdesk-activity",
     "alt": "Helpdesk activity feed listing ticket updates.",
     "caption": "The activity feed tracks every ticket change."
   }
 ];
+// [figure, what it counts]
+const nums = [
+  [
+    "30 to 40",
+    "tickets tracked a month"
+  ],
+  [
+    "40",
+    "people tracking and solving issues in it"
+  ],
+  [
+    "Every 2 minutes",
+    "support mailboxes are checked, and each new email becomes a ticket"
+  ],
+  [
+    "4 roles",
+    "agent, manager, admin and integration, with each client's tickets kept separate"
+  ]
+];
+// [heading, text]. Past six, the rest fold under "Show more".
 const features = [
   [
-    "📩",
     "Email to ticket",
     "Checks support mailboxes every 2 minutes and turns each email into a ticket, with CC replies kept in the thread."
   ],
   [
-    "🔒",
     "Client separation",
     "Keeps every client's tickets separate across agent, manager, admin and integration roles."
   ],
   [
-    "📅",
     "Teams meetings",
-    "Books Microsoft Teams meetings from inside a ticket through Microsoft Graph."
+    "Books Microsoft Teams meetings from inside a ticket."
   ],
   [
-    "⚡",
     "Live chat on tickets",
-    "The person who reported an issue and the agent chat on the ticket, live over Socket.IO, with notifications and an internal knowledge base."
+    "The person who reported an issue and the agent chat on the ticket live, with notifications and an internal knowledge base."
   ],
   [
-    "🐞",
     "In-app reporting",
-    "Lets users of the engineering app report an issue directly through a REST API."
+    "Lets users of the engineering app report an issue without leaving it."
   ],
   [
-    "🔑",
     "Microsoft sign-in",
     "Signs staff in with Microsoft Entra ID."
   ]
@@ -61,20 +73,15 @@ const features = [
 ---
 <CaseStudy
   meta={meta}
-  heading="Custom Helpdesk Portal"
-  lede="Requests used to arrive by call and email, and nobody knew who had them."
-  id="helpdesk"
-  problem="Support came in by call and email with no tracking. Nobody could tell when a request arrived or who was working on it."
-  helps="Requests now become tracked tickets. A team of 40 tracks and solves its issues here, with no spreadsheets to keep up. Clients see only their own, and the dashboard shows where work is stuck. I built this in-house platform alone, from frontend to release pipeline."
-  live="https://helpdesk.inventivebizsol.co.in"
+  slug={"helpdesk"}
+  lede={"A ticketing platform that replaced untracked calls and emails for a team of 40."}
+  problem={"Support arrived by phone and email with no record of it. Nobody could see when a request came in or who owned it."}
+  helps={"Mailboxes are polled every 2 minutes, and each email opens a ticket or threads onto the one it belongs to. Permissions keep every client's tickets separate across four roles, and updates appear live. The team tracks 30 to 40 tickets a month here, and the dashboard shows where work is stuck. I built it alone, from the frontend to the release pipeline."}
+  live={"https://helpdesk.inventivebizsol.co.in"}
+  note={"These screens use placeholder names and test data."}
+  featuresHeading={"What it does"}
+  ships={"Every push runs 2,700+ automated tests, at 89% backend and 72% frontend coverage. Build caching cut release time from 16 minutes to under 2, and every deployment runs health checks and rolls back automatically if one fails."}
   screens={screens}
-  note="These screens use placeholder names and test data."
-  featuresHeading="What it does"
+  nums={nums}
   features={features}
-  ships="Every push runs 2,700+ automated tests, at 89% backend and 72% frontend coverage. Docker layer caching in GitHub Actions cut release time from 16 minutes to under 2, and every deployment runs health checks and rolls back automatically if one fails."
-  service={{ href: "/services/websites-and-apps/", text: "See Websites and apps" }}
->
-<Fragment slot="stats">
-<h2 class="perks-head">The numbers</h2><ul class="stats"><li><strong>30 to 40</strong> tickets tracked a month</li><li><strong>40</strong> people tracking and solving issues in it</li><li><strong>Every 2 minutes</strong> support mailboxes are checked, and each new email becomes a ticket</li><li><strong>4 roles</strong> agent, manager, admin and integration, with each client's tickets kept separate<span class="count" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li></ul>
-</Fragment>
-</CaseStudy>
+/>

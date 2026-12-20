@@ -1,7 +1,11 @@
 ---
 import Contact from "../../components/Contact.astro";
-import Folders from "../../components/Folders.astro";
+import Screen from "../../components/Screen.astro";
 import Base from "../../layouts/Base.astro";
+import { projects } from "../../projects.js";
+
+const [first, ...rest] = projects;
+const href = (p) => `/case-studies/${p.slug}/`;
 
 const schema = {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abhizbankar.com/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://abhizbankar.com/case-studies/"}]}]};
 ---
@@ -11,16 +15,18 @@ const schema = {"@context": "https://schema.org", "@graph": [{"@type": "Breadcru
   {
     const moved = { helpdesk: "/case-studies/helpdesk/", "service-desk": "/case-studies/it-service-desk/", "take-off": "/case-studies/support-take-off/" };
     const project = new URLSearchParams(location.search).get("project");
-    if (project !== null) location.replace(Object.hasOwn(moved, project) ? moved[project] : "/case-studies/");
+    if (project !== null) location.replace(Object.prototype.hasOwnProperty.call(moved, project) ? moved[project] : "/case-studies/");
   }
 </script>
-<link slot="head" rel="preload" as="image" type="image/avif" imagesrcset="/images/helpdesk-meetings-800.avif 800w, /images/helpdesk-meetings.avif 1440w" imagesizes="(min-width: 2400px) 1440px, (max-width: 1200px) 300px, 340px" fetchpriority="high">
-<header class="cs-head" id="top">
-  <h1>Case studies</h1>
-  <p class="lede">The problem behind each project, how it helps, and the numbers.</p>
-</header>
-<main>
-  <Folders heading="Three live, two in progress" first />
+<main id="main">
+  <section id="work" class="in list">
+    <h1>Five projects, and the problem behind each one</h1>
+    <p class="sub">Four are live. One is still on my desk.</p>
+    <ul class="jobs">
+      <li class="first" style={`--f:var(--f${first.hue})`}><a href={href(first)}><div class="say"><h2>{first.title}</h2><p>{first.card}</p><span class="pills">{first.status.map(([text, kind]) => <small class={`pill ${kind}`}>{text}</small>)}</span></div><span class="floor"><Screen name={first.shot} alt={first.alt} sizes="(max-width: 37.5em) calc(100vw - 80px), (max-width: 62.5em) calc(58vw - 24px), 730px" lazy={false} high /></span></a></li>
+      {rest.map((p) => <li style={`--f:var(--f${p.hue})`}><a href={href(p)}><span class="floor"><Screen name={p.shot} alt={p.alt} sizes="(max-width: 37.5em) calc(100vw - 80px), (max-width: 75em) calc(50vw - 80px), 560px" /></span><h2>{p.title}</h2><p>{p.card}</p><span class="pills">{p.status.map(([text, kind]) => <small class={`pill ${kind}`}>{text}</small>)}</span></a></li>)}
+    </ul>
+  </section>
   <Contact />
 </main>
 </Base>

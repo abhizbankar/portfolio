@@ -6,95 +6,99 @@ const meta = {
   description: "An IT service desk portal in progress for a client with 5 companies: self-service, incidents, service requests and IT asset management. By Abhinav Bankar.",
   schema: {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abhizbankar.com/"}, {"@type": "ListItem", "position": 2, "name": "Case studies", "item": "https://abhizbankar.com/case-studies/"}, {"@type": "ListItem", "position": 3, "name": "IT Service Desk", "item": "https://abhizbankar.com/case-studies/it-service-desk/"}]}]},
 };
+// The first screen is the page's header picture; the rest are under "A look inside".
 const screens = [
   {
-    "label": "Employee portal",
     "name": "service-desk-portal",
     "alt": "employee portal asking whether something is broken or needed.",
     "caption": "Employees will start with one question: broken, or needed?"
   },
   {
-    "label": "New ticket",
     "name": "service-desk-new-ticket",
     "alt": "Form for raising a ticket when something is broken.",
     "caption": "Raising a ticket will take a few plain questions."
   },
   {
-    "label": "Assets",
     "name": "service-desk-assets",
     "alt": "IT asset list showing who holds each laptop and monitor.",
     "caption": "IT will track who holds every device."
   },
   {
-    "label": "IT dashboard",
     "name": "service-desk-dashboard",
     "alt": "IT team dashboard with open tickets.",
     "caption": "The IT team will see where work is stuck."
   }
 ];
+// [figure, what it counts]
+const nums = [
+  [
+    "5",
+    "companies, one desk: one place for every employee to ask IT, and one place for IT to see it all"
+  ],
+  [
+    "2 ways to ask",
+    "an incident (something's broken) or a service request (I need something)"
+  ],
+  [
+    "4 device states",
+    "in stock, issued, in repair, lost, so IT knows where each device is"
+  ],
+  [
+    "4 priority levels",
+    "low, medium, high, critical, so IT sees what to take first"
+  ]
+];
+// [heading, text]. Past six, the rest fold under "Show more".
 const features = [
   [
-    "🙋",
     "Self-service portal",
     "Employees will raise an incident or a request in a few plain questions, try a quick-fix article first, and follow each ticket: open, waiting on them, or resolved."
   ],
   [
-    "📩",
     "Email to ticket",
     "Tickets will arrive by email from each company's registered domain."
   ],
   [
-    "💻",
     "IT assets",
     "IT will see who holds every device, and each device will keep its history: issued, returned, repaired."
   ],
   [
-    "📚",
     "Knowledge base",
     "Articles will be reviewed before they're published."
   ],
   [
-    "💬",
     "Updates",
     "Employees will get an email on every ticket change, plus WhatsApp where IT switches it on."
   ],
   [
-    "🔑",
     "Microsoft sign-in",
     "Employees will sign in with Microsoft."
   ],
   [
-    "🧳",
     "Onboard and offboard",
     "A ticket will open when someone joins or leaves, listing the devices to set aside or collect."
   ],
   [
-    "✍️",
     "Device sign-off",
     "Employees will accept each device issued to them."
   ],
   [
-    "🗂️",
     "Catalog and approvals",
     "Employees will pick what they need from a catalog, and requests that need a manager's approval will wait for it."
   ],
   [
-    "🧭",
     "Routing",
     "Tickets will go to the right IT team on their own, and IT can log one for an employee of any company."
   ],
   [
-    "🏢",
     "Company separation",
     "Each company will see only its own tickets and devices."
   ],
   [
-    "📊",
     "Dashboard and history",
     "IT will see where work is stuck and who has what, and every ticket will record who changed what."
   ],
   [
-    "💡",
     "Quick fixes first",
     "Employees will see help articles before they raise a ticket."
   ]
@@ -102,18 +106,13 @@ const features = [
 ---
 <CaseStudy
   meta={meta}
-  heading="IT Service Desk"
-  lede="Being built for a client: one IT desk for 5 companies."
-  id="service-desk"
-  problem="A paid tool gives only basic help, and IT keeps its records in Excel and local files."
-  helps="In progress for a client with 5 companies. Employees will raise and follow their own tickets, and IT will track every device in one place. I'm building it from a clean copy of Helpdesk."
+  slug={"it-service-desk"}
+  lede={"One service desk for a client's 5 companies, covering tickets, equipment and approvals. In progress."}
+  problem={"The current paid tool covers only the basics, and IT keeps its equipment records in Excel and local files."}
+  helps={"The sender's email domain will decide which company a ticket belongs to, and permissions will keep each company's tickets and devices separate. Every device will carry its history: issued, returned, repaired. It starts from the Helpdesk codebase, so email intake, Microsoft sign-in and live updates don't have to be built twice."}
+  note={"These screens use placeholder names and test data."}
+  featuresHeading={"What it will do"}
   screens={screens}
-  note="These screens use placeholder names and test data."
-  featuresHeading="What it will do"
+  nums={nums}
   features={features}
-  service={{ href: "/services/websites-and-apps/", text: "See Websites and apps" }}
->
-<Fragment slot="stats">
-<h2 class="perks-head">The numbers</h2><ul class="stats"><li><strong>5</strong> companies, one desk: one place for every employee to ask IT, and one place for IT to see it all<span class="count" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li><li><strong>2 ways to ask</strong> an incident (something's broken) or a service request (I need something)<span class="count" aria-hidden="true"><i></i><i></i></span></li><li><strong>4 device states</strong> in stock, issued, in repair, lost, so IT knows where each device is<span class="count" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li><li><strong>4 priority levels</strong> low, medium, high, critical, so IT sees what to take first<span class="count" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li></ul>
-</Fragment>
-</CaseStudy>
+/>
