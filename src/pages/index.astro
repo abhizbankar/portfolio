@@ -5,7 +5,6 @@ import Folders from "../components/Folders.astro";
 import Screen from "../components/Screen.astro";
 import Steps from "../components/Steps.astro";
 import Base from "../layouts/Base.astro";
-import tapeJs from "../scripts/tape.js?url";
 
 const schema = {
   "@context": "https://schema.org",
@@ -50,7 +49,6 @@ const back = ["Docker", "GitHub Actions", "Vitest", "Playwright", "Sentry", "Ent
 ---
 <Base title="Freelance Full Stack Developer in Pune | Abhinav Bankar" description="Freelance full stack developer in Pune, working with clients anywhere: websites, web apps, Android apps, automation and AI agents for students and businesses." schema={schema} home>
 <Fragment slot="head">
-  <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/avif" imagesrcset="/images/helpdesk-dashboard-800.avif 800w, /images/helpdesk-dashboard.avif 1440w" imagesizes="(min-width: 2400px) 1440px, (max-width: 860px) 300px, 500px" fetchpriority="high">
 </Fragment>
 <header class="hero" id="top">
@@ -154,7 +152,4 @@ const back = ["Docker", "GitHub Actions", "Vitest", "Playwright", "Sentry", "Ent
 
   <Contact />
 </main>
-<Fragment slot="scripts">
-  <script is:inline src={tapeJs}></script>
-</Fragment>
 </Base>

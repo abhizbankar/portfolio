@@ -16,8 +16,8 @@ const share = new URL("/images/share.jpg", Astro.site).href;
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   {plain && <meta name="robots" content="noindex">}
   {!plain && <>
-    <meta name="theme-color" content="#ebf0fb" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f7f8fb" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#10151b" media="(prefers-color-scheme: dark)">
   </>}
   <title>{title}</title>
   {description && <meta name="description" content={description}>}
@@ -38,18 +38,16 @@ const share = new URL("/images/share.jpg", Astro.site).href;
     <meta name="twitter:card" content="summary_large_image">
   </>}
   {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)}></script>}
-  {/* Chrome and Edge get the next page ready as a link is pressed, so it opens at once. Others ignore this. Screenshot links open in the viewer, not as pages. Static, so scripts/csp.mjs can hash it. */}
-  <script is:inline type="speculationrules" set:html={JSON.stringify({ prerender: [{ where: { and: [{ href_matches: "/*" }, { not: { selector_matches: ".zoom" } }] }, eagerness: "moderate" }] })}></script>
+  {/* Chrome and Edge get the next page ready as a link is pressed, so it opens at once. Others ignore this. Static, so scripts/csp.mjs can hash it. */}
+  <script is:inline type="speculationrules" set:html={JSON.stringify({ prerender: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] })}></script>
   <script is:inline>
     // Runs before paint so night mode never flashes white. The block keeps `saved` out of the page's global names.
     {
     let saved = null;
     try { saved = localStorage.getItem("theme"); } catch {}
     document.documentElement.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    // Also before paint: the nav shows its script-only buttons from the first frame, so it never jumps when they appear.
+    // Also before paint, so anything shown only with scripts on is there from the first frame.
     document.documentElement.classList.add("js");
-    // First visit with motion on: home's decorative hero pieces stay hidden from the first frame until site.js pops them in, so they never show, vanish, then reappear.
-    try { if (!sessionStorage.getItem("opened") && matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("intro"); } catch {}
     // Smart TVs from about 2021 run Chrome 79, which ignores gap in flex rows, and CSS can't test for it: measure it
     // with two empty items 1px apart, and if they touch, styles.css spaces those rows with margins under .no-fgap.
     const probe = document.createElement("div");
@@ -60,17 +58,17 @@ const share = new URL("/images/share.jpg", Astro.site).href;
     probe.remove();
     }
   </script>
-  {!plain && <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>}
-  {!plain && <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>}
+  {/* Both fonts are font-display: optional, so they must arrive before first paint to be used on a first visit. */}
+  <link rel="preload" href="/fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <slot name="head" />
 </head>
-<body class:list={[{ tight: !plain }]}>
-{!plain && <Nav home={home} />}
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+{!plain && <div class="in"><Nav home={home} /></div>}
 <slot />
 {!plain && <>
-  <a class="up" href="#top" aria-label="Back to top">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-</a>
+  <a class="up" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
   <script is:inline>
     // Chrome scrolls to a link's #section only after the page scripts below load, so /#work first drew the top of home. Jump there now; a refresh or Back keeps its own scroll.
     {

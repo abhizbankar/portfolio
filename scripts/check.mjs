@@ -480,7 +480,7 @@ const html = await Promise.all(PAGES.map(async (path) => (await fetch(BASE + pat
 // Chrome 79 (those TVs) rejects a whole script over one ?., ?? or ||=, has no .at(), and ignores ARIA properties such as
 // el.ariaExpanded (use setAttribute), so no script may use them.
 const newSyntax = /\?\.(?!\d)|\?\?|\|\|=|&&=|\.at\(|\.aria[A-Z]/;
-const scripts = ["site.js", "tape.js"].map((file) => [file, readFileSync(new URL(`../src/scripts/${file}`, import.meta.url), "utf8")]);
+const scripts = ["site.js"].map((file) => [file, readFileSync(new URL(`../src/scripts/${file}`, import.meta.url), "utf8")]);
 html.forEach((page, i) => [...page.matchAll(/<script(?![^>]*\b(?:src|type)=)[^>]*>([\s\S]*?)<\/script>/g)].forEach(([, code]) => scripts.push([`an inline script on ${PAGES[i] || "home"}`, code])));
 for (const [name, code] of scripts) if (newSyntax.test(code)) problems.push(`${name}: uses ?., ??, ||=, .at() or an ARIA property, which Chrome 79 can't run`);
 
