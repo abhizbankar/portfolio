@@ -40,7 +40,6 @@ a.mail { min-height:44px; display:inline-flex!important; align-items:center }
   nav span a:hover { text-decoration:underline }
 }
 @media(max-width:35em) {
-  nav span a[href$="#services"] { display:none }
   nav span { gap:13px }
 }
 @media(prefers-reduced-motion:reduce) {
@@ -48,8 +47,6 @@ a.mail { min-height:44px; display:inline-flex!important; align-items:center }
 }
 
 /* ==== Page width and shared grids */
-.time li { display:grid; grid-template-columns:104px minmax(0,1fr); padding:6px 0 }
-.time span { color:var(--soft) }
 h1,h2,h3 { font-weight:inherit }
 .in { width:min(100% - 40px,1200px); margin:auto }
 nav { padding:18px 0 }
@@ -61,29 +58,8 @@ canvas { display:block }
 [data-area] b { display:block }
 [data-area] span { display:block; color:var(--soft) }
 #work { padding:clamp(56px,8vw,110px) 0 0 }
-.work { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:52px 28px; margin-top:36px }
-.work li { grid-column:span 2 }
-.work li:nth-child(-n+2) { grid-column:span 3 }
-.work a { display:block; text-decoration:none }
-.work img { width:100%; border-radius:8px; border:1px solid var(--line) }
-.work h3 { font-weight:600; font-size:1.1875rem; margin-top:16px }
-.work p,.svc p,.work small { color:var(--soft) }
-.work small { font-size:1rem }
-.row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr); gap:22px 56px; padding:clamp(60px,8vw,112px) 0 0 }
-.svc { display:grid; gap:18px }
-.svc h3 { font-weight:600 }
-.svc a { display:inline-flex; align-items:center; min-height:44px; margin:-9px 0 -8px }
-.time { margin-top:20px }
 #contact { padding-bottom:84px }
 .mail { margin:10px 0 6px }
-@media(hover:hover) {
-  .work a:hover h3 { text-decoration:underline }
-}
-@media(max-width:50em) {
-  .work,.row { grid-template-columns:minmax(0,1fr) }
-  .work li:nth-child(n) { grid-column:auto }
-  .work { gap:40px }
-}
 
 /* ==== Type, home hero and its stack, sections, project cards, steps, About, scroll motion */
 body { font:400 1.0625rem/1.55 Geist,sans-serif }
@@ -122,14 +98,10 @@ h1 { font-size:clamp(2.2rem,4.5vw,3.7rem); line-height:1.03 }
 .sec { padding-top:clamp(84px,11vw,160px) }
 .sec>h2,.lead h2 { font-size:clamp(1.9rem,3.6vw,3rem); line-height:1.08; max-width:18em }
 .sub { color:var(--soft); margin-top:12px; max-width:58ch }
-.state { display:flex; align-items:center; gap:9px; font-size:1rem }
-.state::before { content:""; width:9px; height:9px; border-radius:50%; background:currentColor }
-.state.wip::before { background:none; border:2px solid; box-sizing:border-box }
 .jobs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:56px 28px; margin-top:clamp(30px,4vw,52px) }
 .jobs a { display:block; text-decoration:none }
 .jobs h3,.jobs h2 { font-weight:600; font-size:1.3125rem; letter-spacing:-.015em; line-height:inherit; margin:18px 0 2px }
 .jobs p { color:var(--soft); max-width:50ch }
-.jobs .state { margin-top:8px; color:var(--ink) }
 .floor { display:block; border-radius:18px; background:var(--f); padding:clamp(20px,3.4vw,44px) clamp(20px,3.4vw,44px) 0; overflow:hidden }
 .floor img { width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; border-radius:10px 10px 0 0; box-shadow:0 14px 40px #10203026 }
 .jobs .first { grid-column:1/-1 }
@@ -137,41 +109,18 @@ h1 { font-size:clamp(2.2rem,4.5vw,3.7rem); line-height:1.03 }
 .first .say { padding:clamp(22px,3.4vw,44px) }
 .first h3,.first h2 { font-size:clamp(1.6rem,2.6vw,2.2rem); font-weight:500; letter-spacing:-.035em; line-height:1.1; margin:0 0 12px }
 .first p { color:var(--ink) }
-.first .state { margin-top:18px }
 .first .floor { padding:clamp(22px,3.4vw,44px) 0 0; border-radius:0 }
 .first .floor img { object-position:left top; border-radius:10px 0 0 0; aspect-ratio:16/10.4 }
-.make { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px 28px; margin-top:20px }
-.make a { display:block; text-decoration:none }
-.make img { width:100%; max-width:400px; margin:0 auto 4px }
-.make h3 { font-weight:600; font-size:1.3125rem; letter-spacing:-.015em }
-.make p { color:var(--soft); margin:4px 0 10px; max-width:38ch }
-.make .go { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.25em }
-.steps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:32px 28px; margin-top:clamp(28px,4vw,48px) }
-.steps h3 { font-weight:600 }
-.steps p { color:var(--soft); margin-top:6px; font-size:1rem }
-.steps li::before { content:counter(s); counter-increment:s; display:block; font-size:1.7rem; letter-spacing:-.03em; line-height:1; margin-bottom:16px; width:44px; height:44px; border-radius:12px; display:grid; place-items:center; font-size:1.25rem; font-weight:600; color:var(--ink); background:var(--f) }
-.steps { counter-reset:s }
-.climb { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:end; margin-top:clamp(24px,3vw,40px) }
-.climb li { background:var(--f); padding:22px 22px 24px; min-height:calc(190px + var(--n)*64px); border-radius:16px 0 0 0 }
-.climb li:last-child { border-radius:16px 16px 0 0 }
-.climb span { font-size:1rem; color:var(--ink) }
-.climb h3 { font-weight:600; font-size:1.1875rem; line-height:1.3; margin:6px 0 }
-.climb p { font-size:1rem; line-height:1.45 }
 .end { background:#2d48b8; color:#fff; border-radius:22px; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); align-items:center; gap:20px; margin-top:clamp(84px,11vw,160px); margin-bottom:40px; padding:clamp(28px,5vw,72px) }
 .end h2 { font-size:clamp(2rem,4.2vw,3.4rem); line-height:1.05 }
 .end p { margin:16px 0 18px; max-width:40ch; color:#e3e9ff }
 .end .mail { margin:0 0 12px; font-size:clamp(1.3rem,2.6vw,2rem); overflow-wrap:anywhere }
-.end img { width:100%; max-width:430px; margin:auto }
 @media(hover:hover) {
-  .jobs a:hover h3,.jobs a:hover h2,.make a:hover h3 { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em }
+  .jobs a:hover h3,.jobs a:hover h2 { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em }
   .floor img { transition:transform .28s }
   .jobs a:hover .floor img { transform:translateY(-6px) }
 }
 .jobs a:active .floor img { transform:translateY(-3px) }
-@media(max-width:62.5em) {
-  .steps { grid-template-columns:repeat(2,minmax(0,1fr)) }
-  .climb li { padding:18px 14px }
-}
 @media(max-width:50em) {
   .hero .ask { width:max-content }
   .end { grid-template-columns:minmax(0,1fr) minmax(0,.7fr) }
@@ -185,29 +134,15 @@ h1 { font-size:clamp(2.2rem,4.5vw,3.7rem); line-height:1.03 }
   .in { width:calc(100% - 40px) }
   .end { width:calc(100% - 24px) }
   .hero .ask { width:100%; justify-content:center; min-height:52px }
-  .jobs,.make,.end { grid-template-columns:minmax(0,1fr) }
+  .jobs,.end { grid-template-columns:minmax(0,1fr) }
   .jobs { gap:40px }
   .first>a { display:flex; flex-direction:column-reverse; align-items:stretch; background:none; border-radius:0; overflow:visible }
   .first .say { padding:0 }
   .first h3,.first h2 { font-size:1.3125rem; font-weight:600; letter-spacing:-.015em; line-height:1.55; margin:18px 0 2px }
   .first p { color:var(--soft) }
-  .first .state { margin-top:8px }
   .first .floor,.floor { padding:20px 20px 0; border-radius:16px }
   .first .floor img { border-radius:10px 10px 0 0; aspect-ratio:16/10 }
-  .make { gap:12px; margin-top:28px }
-  .make a { display:grid; grid-template-columns:minmax(0,1fr) 116px; column-gap:12px; align-items:center; background:var(--f); border-radius:16px; padding:18px 12px 18px 20px }
-  .make img { grid-column:2; grid-row:1/4; margin:0 }
-  .make h3,.make p,.make .go { grid-column:1 }
-  .make p { color:var(--ink) }
-  .make p { margin:2px 0 8px }
-  .make .go { justify-self:start }
-  .steps { grid-template-columns:minmax(0,1fr); gap:24px }
-  .steps li { display:grid; grid-template-columns:40px minmax(0,1fr) }
-  .steps li::before { grid-row:1/3; margin:0; width:28px; height:28px; border-radius:8px; font-size:1rem }
-  .climb { grid-template-columns:minmax(0,1fr); gap:8px }
-  .climb li,.climb li:last-child { min-height:0; border-radius:16px; padding:16px 20px 18px; order:calc(3 - var(--n)) }
   .end { padding:28px 20px 30px; gap:8px }
-  .end img { order:-1; max-width:230px; margin:0 auto 8px }
   .links { gap:4px 24px }
 }
 /* landing: one app opened into its layers, each label beside its layer */
@@ -285,8 +220,6 @@ h1 { font-size:clamp(2.2rem,4.5vw,3.7rem); line-height:1.03 }
 .made small { display:block; font-size:0.9375rem; color:var(--soft); margin-top:5px }
 .made small+small { margin-top:1px }
 .first .made small { color:var(--ink) }
-.built { color:var(--soft); font-size:1rem; margin-top:14px }
-.built b { font-weight:600; color:var(--ink) }
 .chat { aspect-ratio:1.655; display:flex!important; flex-direction:column; justify-content:center; gap:12px; padding:clamp(18px,3vw,40px)!important }
 .chat p { max-width:80%!important; padding:12px 16px; border-radius:16px; font-size:clamp(1rem,1.35vw,1.15rem); line-height:1.4; color:#151c2b!important; background:#fff }
 .chat .ask1 { align-self:flex-end; background:#2d48b8; color:#fff!important; border-bottom-right-radius:4px }
@@ -356,13 +289,6 @@ h1 { font-size:clamp(2.2rem,4.5vw,3.7rem); line-height:1.03 }
   from { opacity:0 }
   to { opacity:1 }
 }
-.anim .steps.wait li::before { background:transparent; box-shadow:inset 0 0 0 2px var(--f) }
-.steps.play li::before { animation:light .5s calc(.15s + var(--i)*.38s) both }
-@keyframes light {
-  0% { background:transparent; box-shadow:inset 0 0 0 2px var(--f); transform:none }
-  55% { transform:scale(1.16) }
-  100% { background:var(--f); box-shadow:inset 0 0 0 2px var(--f); transform:none }
-}
 .anim .rise { transition:opacity .4s,transform .45s cubic-bezier(.2,.8,.2,1) }
 .anim .rise.wait { opacity:0; transform:translateY(26px) }
 .nums b { font-variant-numeric:tabular-nums }
@@ -395,8 +321,6 @@ h1 { font-size:clamp(2.2rem,4.5vw,3.7rem); line-height:1.03 }
 .socials svg { flex:none }
 @media(hover:hover) {
   .socials a:hover { text-decoration:underline }
-}
-@media(hover:hover) {
 }
 @media(max-width:62.5em) {
   .end { grid-template-columns:minmax(0,1fr); gap:64px }
@@ -702,8 +626,6 @@ body { min-width:280px }
 main>.sec,main>#work { padding-top:var(--sec) }
 main>.end { margin-top:var(--sec) }
 .pr+.sec { padding-top:clamp(40px,5vw,72px) }
-.state { align-items:flex-start }
-.state::before { flex:none; margin-top:.45em }
 @media(max-width:50em) {
   .why { grid-template-columns:minmax(0,1fr) }
 }
@@ -802,4 +724,3 @@ html { overflow-anchor: none }
 .no-fgap .socials svg { margin-right: 9px }
 .no-fgap .pills > * + * { margin-left: 6px }
 .no-fgap .pill::before { margin-right: 7px }
-.no-fgap .state::before { margin-right: 9px }
