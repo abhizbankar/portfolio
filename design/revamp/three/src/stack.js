@@ -1,7 +1,7 @@
 import { Scene, OrthographicCamera, Group, Mesh, MeshStandardMaterial, MeshBasicMaterial, PlaneGeometry, SphereGeometry, CanvasTexture, SRGBColorSpace, Vector3, HemisphereLight, DirectionalLight } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mount, still } from './lib.js';
-// One app, opened up. Top to bottom: the screen, the business, app support, the servers.
+// One app, opened up. Top to bottom: the screen, app support, the servers, the business it rests on. Built from the bottom up.
 const W = 5.6, D = 3.5, GAP = 2.25, stage = document.querySelector('.stage'), items = [...document.querySelectorAll('[data-area]')], wide = matchMedia('(min-width:62.5625em)');
 const sheet = draw => { const c = document.createElement('canvas'); c.width = 1280; c.height = 800; const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; t.anisotropy = 8; const go = () => { draw(c.getContext('2d')); t.needsUpdate = true; t.onready?.() }; go(); document.fonts?.ready.then(go); return t };
 const box = (g, x, y, w, h, r, c) => { g.fillStyle = c; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill() };
@@ -18,10 +18,10 @@ const api = mount(stage.querySelector('canvas'), r => {
   r.shadowMap.enabled = true; tex.push(sheet(screen), sheet(business), sheet(support));
   const scene = new Scene(), camera = new OrthographicCamera(-5, 5, 5, -5, .1, 80), all = new Group(); scene.add(all); camera.position.set(8.5, 12.5, 14); camera.lookAt(0, 0, 0);
   const hemi = new HemisphereLight(0xffffff, 0xb9c2cc, 2.1), sun = new DirectionalLight(0xffffff, 2.2); sun.position.set(4, 14, 7); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 5; sun.shadow.bias = -.0006; Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 8, bottom: -8 }); scene.add(hemi, sun);
-  const leds = [], layers = ['#344fb8', '#d99a1c', '#d8633d', '#2b8c9e'].map((c, i) => { const g = new Group(), m = []; const std = x => { const q = new MeshStandardMaterial({ color: x, roughness: .6, transparent: true }); m.push(q); return q };
+  const leds = [], layers = ['#344fb8', '#d8633d', '#2b8c9e', '#d99a1c'].map((c, i) => { const g = new Group(), m = []; const std = x => { const q = new MeshStandardMaterial({ color: x, roughness: .6, transparent: true }); m.push(q); return q };
     const add = (geo, q, x, y, z) => { const o = new Mesh(geo, q); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; g.add(o); return o };
     add(new RoundedBoxGeometry(W + .16, .2, D + .16, 4, .09), std(c), 0, 0, 0);
-    if (i < 3) { const q = new MeshBasicMaterial({ map: tex[i], transparent: true }); m.push(q); const p = add(new PlaneGeometry(W, D), q, 0, .106, 0); p.rotation.x = -Math.PI / 2; p.castShadow = p.receiveShadow = false }
+    if (i !== 2) { const q = new MeshBasicMaterial({ map: tex[[0, 2, , 1][i]], transparent: true }); m.push(q); const p = add(new PlaneGeometry(W, D), q, 0, .106, 0); p.rotation.x = -Math.PI / 2; p.castShadow = p.receiveShadow = false }
     else { const body = std('#123f4b'), face = std('#e4f6f8'); [-1.75, 0, 1.75].forEach((x, n) => { add(new RoundedBoxGeometry(1.4, .78, 1.9, 3, .06), body, x, .49, .35); for (let s = 0; s < 3; s++) { add(new RoundedBoxGeometry(.72, .09, .03, 1, .01), face, x - .2, .28 + s * .22, 1.31); const l = new MeshBasicMaterial({ color: '#7ff0b2', transparent: true }); m.push(l); leds.push([l, n * 1.7 + s]); const o = add(new SphereGeometry(.055, 12, 8), l, x + .48, .28 + s * .22, 1.31); o.castShadow = false } }) }
     all.add(g); return { g, m, o: 1, y: 0 } });
   const dot = new Mesh(new SphereGeometry(.13, 20, 14), new MeshBasicMaterial({ color: '#2d48b8' })); all.add(dot);
@@ -30,12 +30,12 @@ const api = mount(stage.querySelector('canvas'), r => {
   const s = { rest: 14, scene, camera, select(i) { sel = i },
     resize(w, h) { const v = Math.max(9.6, (wide.matches ? 10.6 : 7) * h / w), a = v * w / h, off = wide.matches ? a * .5 - 3.45 : 0; camera.left = -a / 2 + off; camera.right = a / 2 + off; camera.top = v / 2; camera.bottom = -v / 2; camera.updateProjectionMatrix(); pins(w, h) },
     theme(d) { hemi.intensity = d ? 1.3 : 2.1; sun.intensity = d ? 1.7 : 2.2; dot.material.color.set(d ? '#ffffff' : '#2d48b8') },
-    frame(t, k, p) { const still1 = k === 1, u = still1 ? 1 : Math.min(1, Math.max(0, (t - .7) / 1.5)), open = u < .5 ? 4 * u ** 3 : 1 - (2 - 2 * u) ** 3 / 2;
-      r.shadowMap.autoUpdate = still1 || t < 3 || layers.some((f, i) => Math.abs(f.o - (sel < 0 || sel === i ? 1 : .25)) > .01);
-      layers.forEach((f, i) => { f.y = at(i, open) + (sel === i ? .16 : 0); f.g.position.y += still1 ? f.y - f.g.position.y : (f.y - f.g.position.y) * .25; const o = sel < 0 || sel === i ? 1 : .25; f.o += (o - f.o) * k; f.m.forEach(q => { q.opacity = f.o; q.depthWrite = f.o > .6 }); f.g.children.forEach(c => { if (c.geometry.type !== 'PlaneGeometry') c.castShadow = f.o > .6 }) });
-      layers[3].g.children.slice(1).forEach(c => { c.userData.y ??= c.position.y; const q = Math.min(1, Math.max(0, open * 2 - .5)); c.visible = q > .02; c.scale.y = Math.max(q, .02); c.position.y = .1 + (c.userData.y - .1) * q });
+    frame(t, k, p) { const still1 = k === 1, ease = u => 1 - (1 - u) ** 3, drop = i => still1 ? 1 : ease(Math.min(1, Math.max(0, (t - .5 - (3 - i) * .3) / .9))); // bottom layer lands first
+      r.shadowMap.autoUpdate = still1 || t < 3.6 || layers.some((f, i) => Math.abs(f.o - (sel < 0 || sel === i ? 1 : .25)) > .01);
+      layers.forEach((f, i) => { const e = drop(i); f.y = at(i, 1) + (1 - e) * 3.2 + (sel === i ? .16 : 0); f.g.position.y += still1 ? f.y - f.g.position.y : (f.y - f.g.position.y) * .25; const o = sel < 0 || sel === i ? 1 : .25; f.o += (o - f.o) * k; f.m.forEach(q => { q.opacity = f.o * e; q.depthWrite = f.o * e > .6 }); f.g.children.forEach(c => { if (c.geometry.type !== 'PlaneGeometry') c.castShadow = f.o > .6 }) });
+      layers[2].g.children.slice(1).forEach(c => { c.userData.y ??= c.position.y; const q = Math.min(1, Math.max(0, drop(2) * 2 - 1)); c.visible = q > .02; c.scale.y = Math.max(q, .02); c.position.y = .1 + (c.userData.y - .1) * q });
       leds.forEach(([l, n]) => { l.opacity *= still1 || Math.sin(t * 3 + n * 2.1) > -.6 ? 1 : .2 });
-      const c = (t - 2.6) / 5 % 1, go = !still1 && t > 2.6 && sel < 0, z = c < .5 ? c * 2 : 2 - c * 2; dot.visible = go; dot.position.set(-W / 2 - .32, at(0, 1) + (at(3, 1) - at(0, 1)) * (z * z * (3 - 2 * z)), D / 2 + .1); spin += (p.x * .1 - spin) * k * .6; all.rotation.y = spin } };
+      const c = (t - 3.2) / 5 % 1, go = !still1 && t > 3.2 && sel < 0, z = c < .5 ? c * 2 : 2 - c * 2; dot.visible = go; dot.position.set(-W / 2 - .32, at(0, 1) + (at(3, 1) - at(0, 1)) * (z * z * (3 - 2 * z)), D / 2 + .1); spin += (p.x * .1 - spin) * k * .6; all.rotation.y = spin } };
   // A still scene has to redraw when a picture arrives.
   tex.forEach(x => x.onready = () => still.matches && requestAnimationFrame(() => { s.frame(0, 1, { x: 0 }); r.render(scene, camera) })); return s;
 });
