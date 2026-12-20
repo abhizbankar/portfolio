@@ -25,8 +25,8 @@ ${contact}</main>`;
 export const processCss=`
 .crumb{display:flex;gap:8px;font:500 .8125rem/1.4 GMono,ui-monospace,monospace;color:var(--soft);margin-bottom:16px}.crumb a{color:inherit}
 .pr{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px clamp(32px,6vw,96px);align-items:end;padding:clamp(24px,5vw,72px) 0 0}
-.pr h1{font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.06;text-wrap:balance}.pr h1 em{font-style:normal;color:var(--go)}.lede{color:var(--soft);font-size:clamp(1.05rem,1.4vw,1.2rem)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;margin-top:20px;padding:0 24px;border-radius:12px;background:var(--go);color:var(--gt);font-weight:600;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.btn:active{transform:translateY(1px)}
+.pr h1{font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.06;text-wrap:balance}.pr h1 em{font-style:normal;color:var(--go)}.pr .lede{color:var(--soft);font-size:clamp(1.05rem,1.4vw,1.2rem)}
+.pr .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;margin-top:20px;padding:0 24px;border-radius:12px;background:var(--go);color:var(--gt);font-weight:600;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.pr .btn:active{transform:translateY(1px)}
 .strip{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--gap,16px)}.strip li{margin-bottom:40px}
 .strip li{display:flex;flex-direction:column;gap:10px}@supports(grid-template-rows:subgrid){.strip li{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:10px}}.strip h2{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:clamp(1.15rem,1.6vw,1.35rem);line-height:1.2}.strip h2 span{font:600 .85rem/1 GMono,ui-monospace,monospace;color:var(--soft)}.strip p{margin:0}
 .get{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-weight:600;margin-top:auto!important;padding-top:4px}.get span{font:500 .75rem/1 GMono,ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
