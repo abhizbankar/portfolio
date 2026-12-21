@@ -8,8 +8,8 @@ It is live at `https://abhizbankar.com/` on Cloudflare, in the "Stack" design la
 
 ## Pages
 
-- **Home:** a stack of an opened app that I build every layer of (on wide screens it is a small 3D scene you can pick layers on), what I build, a short About and the contact card
-- **Experience:** the roles I do, work history and skills, for hiring teams
+- **Home:** four boxes for the layers of an app I build, from the business to the software, that turn over to say what each one is; then what I build, a short About and the contact card
+- **Experience:** the roles I do (each a box that turns over to show its skills), work history, how I ship with AI tools, for hiring teams
 - **How I work:** the six steps every project follows
 - **Case studies:** a list, then a page for each of the five projects with its screens, numbers and features.
 - **404:** a plain page for unknown addresses
@@ -23,7 +23,7 @@ It is live at `https://abhizbankar.com/` on Cloudflare, in the "Stack" design la
 - **Night mode:** opens in day mode, has a switch, and remembers the choice
 - **Look:** the "Stack" design: Mona Sans Expanded, Geist and Geist Mono, four layer colours, and light and night looks from the same tokens
 - **Instant pages:** Chrome and Edge get the next page ready as a link is hovered, and a refresh or Back shows the page as it was left
-- **Light on phones:** the 3D scene never loads on phones, in reduced motion or with Save-Data; they keep a still picture of the same stack
+- **Light hero:** the hero's boxes are plain HTML and CSS, the same on every device, with nothing heavy to download; they stay still with reduced motion and have a Pause button
 - **No JavaScript needed:** every section, project and screen still reads with scripts off or `site.js` blocked
 - **Almost no JavaScript shipped:** pages build to plain HTML, with no framework code in the browser
 - **Old and big screens:** works from 280px wide, in browsers as old as Chrome 79 (older smart TVs), and scales the whole page up on 4K screens
@@ -58,7 +58,6 @@ All 19 screens are in [Screenshots/](Screenshots/). Product screens show placeho
 | --- | --- |
 | Pages | Astro 7, built to static HTML |
 | Animation | CSS and the Web Animations API in `src/scripts/site.js`, no library |
-| 3D | three.js, bundled into one lazily loaded file, only on devices that can afford it |
 | Fonts | Mona Sans Expanded, Geist and Geist Mono, self-hosted |
 | Images | AVIF with a WebP fallback |
 | Hosting | Cloudflare Workers static assets |
@@ -84,15 +83,14 @@ src/pages/            one file per page
 src/layouts/          the page shell, and the case study page
 src/components/       nav, hero, what I build, contact, screens
 src/projects.js       the five projects, shared by several pages
+src/person.js         the one Person description for structured data, used by home and Experience
 src/styles.css        shared styling, light and night colours, narrow and big screens
-src/scenes/           the 3D stack (three.js), bundled with a hashed name
 src/scripts/          site.js, shipped with a hashed name
 public/               fonts, images, sitemap, headers and redirects
 scripts/check.mjs     browser check at nine screen widths, 280 to 3840px
 scripts/regressions.mjs  one test per bug found since 2026-11-06, run by check.mjs
 scripts/csp.mjs       adds the inline script hashes to the CSP after each build
 scripts/screenshots.mjs  retakes everything in Screenshots/, and the link preview
-scripts/stack-still.mjs  renders the still stack pictures from the 3D scene
 scripts/share-card.html  the link preview card, share-stack.jpg
 Screenshots/          every screen of the site, for this README
 wrangler.jsonc        Cloudflare settings: what is served, the domain, the 404 page

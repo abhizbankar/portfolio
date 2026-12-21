@@ -4,18 +4,29 @@ Where it stands (2026-12-21)
 
 The whole site is in the "Stack" design (see `docs/decisions/0005-stack-redesign.md`) and is **live** at `https://abhizbankar.com/`, last released from `6855982` on 2026-12-21 as Cloudflare version `da99b769` (`npx wrangler@4.152.0 deployments list` shows any smaller deploys since). Every `docs/DEPLOY.md` live check passed, and the live `site.js` matches the repo. The contact address `hello@abhizbankar.com` forwards to his Gmail through Cloudflare.
 
+## Changed since that release, not live yet
+
+Made on 2026-12-21 after the release above; deploy once the checks pass.
+
+- Home's hero: the 3D stack, its still pictures and layer picking are gone. Four flip boxes take their place, Business 1 to Software 4, that turn on a tap, click, key or drag, and on their own in a wave while on screen, with a Pause motion button (`docs/decisions/0006-hero-boxes.md`). `three` is no longer a dependency. Only `public/images/stack-light.webp` is kept, for the link preview card.
+- Experience: "Which layer are you hiring for?" is four role boxes (Full Stack Developer, Application Support Engineer, TechOps Engineer, Also open to) that turn over, or drop open on phones, to show the role's line and skills, with a "Learning" row. The AI section is four short checks and a seven-stage "How a change ships" list tagged Me, AI or Automated; the separate monitoring section ("If it goes down, the team knows in minutes.") is folded into its Watched check.
+- Structured data: one `Person` in `src/person.js` for home and Experience (jobTitle "Full Stack Developer"), and `Base` builds each page's breadcrumbs from `crumbs`.
+- `design/revamp/`, the mockups the Stack design was built from, is deleted.
+- Smaller fixes: controls can't be text-selected, home's "What should we build?" cards line up across a row from 601px, the WhatsApp contact card is centred on phones, and a reading-width paragraph sits centred under its centred heading on stacked layouts.
+- To do: read the new Experience copy (role lines, "Learning" rows, the AI section) once. Screenshots and Lighthouse were redone on 2026-12-21 after these changes: 100 on all four scores for home and Experience, phone and desktop.
+
 ## What is live
 
 Done and checked locally (`npm run build`, then `npm run check` passes, including the regression tests):
 
-- Home (the stack hero with its 3D scene on capable devices, What should we build?, About, the contact card), How I work, Experience for hiring teams, the case studies list, the five case studies and the 404 page, in light and night.
+- Home (the stack hero, What should we build?, About, the contact card), How I work, Experience for hiring teams, the case studies list, the five case studies and the 404 page, in light and night.
 - A full-screen menu on phones and tablets, a press effect on every link and button, a WhatsApp chat on the contact card, and bright card colours at night.
 - The old service pages are gone, and `/services/*` 301 to `/how-i-work/`. Old `case-studies.html?project=` links still work.
-- Chrome 79 support (flex gap fallbacks, no `?.` in scripts, the scene skipped without `WeakRef`), the strict CSP with hashed inline scripts, no outside requests, 280px up to 3840px with a 24 to 28px root font, and no JavaScript needed to read any page.
+- Chrome 79 support (flex gap fallbacks, no `?.` in scripts), the strict CSP with hashed inline scripts, no outside requests, 280px up to 3840px with a 24 to 28px root font, and no JavaScript needed to read any page.
 - Lighthouse against the local build on 2026-12-21: home and Experience score 100 on desktop, and all nine pages score 98 to 99 on phone (home 98, LCP 2.3 s, on simulated slow 4G, because the stack picture shares the first requests with two preloaded fonts). Accessibility, best practices and SEO are 100 everywhere except the 404 page's SEO, 54 on purpose since it is `noindex`. On a throttled phone profile (150 ms RTT, 1.6 Mbps, 4x CPU) home's LCP was 988 ms with no layout shift, and the first screen weighs 118 KB.
 - Screenshots and the link preview card retaken for the new design.
 
-Not tested: a real phone (an iPhone above all), the real LG TV, a real Chrome 79, and the 3D scene in a browser with a real GPU (headless Chrome draws WebGL in software).
+Not tested: a real phone (an iPhone above all), the real LG TV and a real Chrome 79.
 
 ## Waiting on him
 

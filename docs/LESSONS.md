@@ -2,6 +2,7 @@
 
 Things learned the hard way in this repo. One line each, newest first: `- YYYY-MM-DD: what to do or avoid, and why`.
 Keep it under ~50 lines; merge or remove lines that no longer apply.
+- 2026-12-21: A class renamed to dodge one clash (`.art`) hit another: How I work's `.art` rule gave the new boxes rounded corners and padding. Grep `styles.css` for every new class name, renames included, before using it.
 - 2026-12-21: A first visit with an empty cache kept Arial until a refresh: `font-display: optional` skips a font that misses the first paint, preloaded or not. Use `swap` with resized device fonts, and test with the fonts held back. The same change let pages paint sooner, which showed that `aspect-ratio: auto` had cancelled the space kept for case study pictures.
 - 2026-12-21: The menu's names showed in the body font at 17px: Lightning CSS folds `font-stretch: 125%` into a `font` shorthand in the same rule, which is invalid, so browsers drop the lot. Write the font properties out one by one when a rule sets `font-stretch`.
 - 2026-12-21: Taps on cards felt dead though the next page opened in under 0.25 s: the tap highlight is off site-wide and only buttons had an `:active` style. Everything tappable needs a press style with no transition on it; `regressions.mjs` presses each one on three pages.
