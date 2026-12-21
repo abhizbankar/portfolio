@@ -370,7 +370,7 @@ figcaption { margin-top:12px; color:var(--soft); font-size:1rem }
 .nums li { font-size:1rem; line-height:1.45 }
 .pics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px 28px; margin-top:clamp(26px,3.5vw,44px) }
 .pics .floor { padding:clamp(16px,2.4vw,30px) clamp(16px,2.4vw,30px) 0 }
-.note { color:var(--soft); font-size:1rem; margin-top:24px }
+.note { color:var(--soft); font-size:1rem; margin-top:24px; margin-left:auto; margin-right:auto; text-align:center }
 .feats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px 40px; margin-top:clamp(26px,3.5vw,44px) }
 .feats h3 { font-weight:600 }
 .feats p { color:var(--soft); font-size:1rem; margin-top:4px }
