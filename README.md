@@ -1,26 +1,28 @@
 # Abhinav Bankar, portfolio
 
-The code behind abhizbankar.com, my portfolio as a freelance full stack developer in Pune: what I build, a page for each service, five real projects with case studies, and how to get in touch.
+The code behind abhizbankar.com, my portfolio as a freelance full stack developer in Pune: what I build, how I work, five real projects with case studies, and how to get in touch.
 
 ![The home page](Screenshots/01-home.jpg)
 
 It is live at `https://abhizbankar.com/` on Cloudflare.
 
+## Pages
+
+- **Home:** a stack of an opened app that I build every layer of (on wide screens it is a small 3D scene you can pick layers on), what I build, a short About and the contact card
+- **How I work:** the six steps every project follows
+- **Case studies:** a list, then a page for each of the five projects with its screens, numbers and features.
+- **404:** a plain page for unknown addresses
+
 ## Features
 
-- **What I build:** automation, AI agents, websites, web apps and mobile apps, each with a small real-world example and its own page
-- **Service pages:** what each service does, real results from other companies with their sources, proof, and what makes it cost more
-- **Projects:** five real products, each opening a case study with its screens, numbers and features. Tap a screen to see it full screen and pinch to zoom
-- **About:** a short timeline of my work so far
-- **Contact:** email and WhatsApp, with no form to fill in
-- **Night mode:** follows the device, and remembers the choice
-- **Phones:** their own short layouts, with a hamburger that opens a full-screen menu of coloured strips (Home, Services, Work, About, Contact, and a meme sticker that changes when tapped), card sets that peek at the next card so they read as swipeable, and sections that open with a tap, so nothing is cut
-- **Look:** bright cut-paper sheets in cobalt, navy and lemon, with yellow barrier tape, Fraunces headings and a true black night mode
-- **Smooth everywhere:** questions slide open and shut, night mode fades every colour at once, menus and the screen viewer fade in and out, and reduced motion keeps all of it instant
-- **Smooth page changes:** on laptops the old page fades out and the new one rises in while the bars stay put (phones change page plainly), and a refresh or Back shows the page as it was left
-- **Almost no JavaScript shipped:** pages build to plain HTML, with no framework code in the browser
+- **Contact:** email, WhatsApp, LinkedIn and GitHub, with no form to fill in
+- **Night mode:** follows the device, has a switch, and remembers the choice
+- **Look:** the "Stack" design: Mona Sans Expanded, Geist and Geist Mono, four layer colours, and light and night looks from the same tokens
+- **Instant pages:** Chrome and Edge get the next page ready as a link is hovered, and a refresh or Back shows the page as it was left
+- **Light on phones:** the 3D scene never loads on phones, in reduced motion or with Save-Data; they keep a still picture of the same stack
 - **No JavaScript needed:** every section, project and screen still reads with scripts off or `site.js` blocked
-- **Old and big screens:** works in browsers as old as Chrome 79, as on older smart TVs, and scales the whole page up on screens wider than 2400px
+- **Almost no JavaScript shipped:** pages build to plain HTML, with no framework code in the browser
+- **Old and big screens:** works from 280px wide, in browsers as old as Chrome 79 (older smart TVs), and scales the whole page up on 4K screens
 
 ## Projects
 
@@ -34,11 +36,11 @@ It is live at `https://abhizbankar.com/` on Cloudflare.
 
 ## Screenshots
 
-All 19 screens are in [Screenshots/](Screenshots/). Product screens show placeholder names, test data or redacted client data.
+All 17 screens are in [Screenshots/](Screenshots/). Product screens show placeholder names, test data or redacted client data.
 
-| What I build | Projects |
+| What I build | How I work |
 | --- | --- |
-| ![What I build](Screenshots/02-what-i-build.jpg) | ![Projects](Screenshots/03-projects.jpg) |
+| ![What I build](Screenshots/02-what-i-build.jpg) | ![How I work](Screenshots/04-how-i-work.jpg) |
 | **Case study** | **Night mode** |
 | ![A case study](Screenshots/07-case-study-helpdesk.jpg) | ![Night mode](Screenshots/10-night-home.jpg) |
 
@@ -47,8 +49,9 @@ All 19 screens are in [Screenshots/](Screenshots/). Product screens show placeho
 | Part | Built with |
 | --- | --- |
 | Pages | Astro 7, built to static HTML |
-| Animation | CSS (a scroll timeline for the About trail) and the Web Animations API in `src/scripts/site.js`, no library |
-| Fonts | Fraunces, Figtree and Anton, self-hosted |
+| Animation | CSS and the Web Animations API in `src/scripts/site.js`, no library |
+| 3D | three.js, bundled into one lazily loaded file, only on devices that can afford it |
+| Fonts | Mona Sans Expanded, Geist and Geist Mono, self-hosted |
 | Images | AVIF with a WebP fallback |
 | Hosting | Cloudflare Workers static assets |
 | Checks | Playwright, GitHub Actions |
@@ -71,15 +74,17 @@ Full setup and the checks CI runs: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). H
 ```
 src/pages/            one file per page
 src/layouts/          the page shell, and the case study page
-src/components/       nav, contact, folders, service sections, the job example
-src/projects.js       the five projects and the Helpdesk real case, shared by several pages
-src/styles.css        shared styling, light and night colours, phone rules
-src/scripts/          site.js and tape.js, shipped with hashed names
+src/components/       nav, hero, what I build, contact, screens
+src/projects.js       the five projects, shared by several pages
+src/styles.css        shared styling, light and night colours, narrow and big screens
+src/scenes/           the 3D stack (three.js), bundled with a hashed name
+src/scripts/          site.js, shipped with a hashed name
 public/               fonts, images, sitemap, headers and redirects
-scripts/check.mjs     browser check at eight screen widths, 320 to 3840px
+scripts/check.mjs     browser check at nine screen widths, 280 to 3840px
 scripts/regressions.mjs  one test per bug found since 2026-11-06, run by check.mjs
 scripts/csp.mjs       adds the inline script hashes to the CSP after each build
 scripts/screenshots.mjs  retakes everything in Screenshots/, and the link preview
+scripts/stack-still.mjs  renders the still stack pictures from the 3D scene
 scripts/share-card.html  the link preview card, share.jpg
 Screenshots/          every screen of the site, for this README
 wrangler.jsonc        Cloudflare settings: what is served, the domain, the 404 page

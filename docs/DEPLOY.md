@@ -48,7 +48,7 @@ npx wrangler@4.152.0 deploy
 After a deploy, check from a network that reaches the domain:
 
 ```bash
-for p in / /services/automation/ /services/automation /case-studies.html?project=take-off /nope/; do
+for p in / /how-i-work/ /services/automation /case-studies.html?project=take-off /nope/; do
   curl -s -o /dev/null -w "$p %{http_code} %{redirect_url}\n" "https://abhizbankar.com$p"
 done
 curl -sI https://abhizbankar.com/ | grep -iE "content-security|strict-transport"
@@ -56,7 +56,7 @@ site=$(curl -fsS https://abhizbankar.com/ | grep -o '/_astro/site\.[^"]*\.js')
 test "$(curl -fsS "https://abhizbankar.com$site" | sha256sum)" = "$(sha256sum < src/scripts/site.js)" && echo "site.js matches"
 ```
 
-Expect 200, 200, 301 to the slash address, 301 to `/case-studies/?project=take-off`, 404, both headers, and a match.
+Expect 200, 200, 301 to `/how-i-work/`, 301 to `/case-studies/?project=take-off`, 404, both headers, and a match.
 
 ## Rollback
 
