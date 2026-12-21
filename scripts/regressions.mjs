@@ -244,6 +244,21 @@ export async function regressions(browser, BASE, problems) {
     await page.close();
   }
 
+  // An item that a fast scroll or a jump carries right past still shows when scrolled back to. An IntersectionObserver
+  // never fired for it, so on a short landscape phone half a case study stayed blank above the screen.
+  {
+    const page = await browser.newPage({ viewport: { width: 667, height: 375 } });
+    await page.goto(`${BASE}case-studies/vivahspot/`, { waitUntil: "networkidle" });
+    const left = await page.evaluate(async () => {
+      for (let y = 0; y < document.documentElement.scrollHeight; y += 2500) { scrollTo({ top: y, behavior: "instant" }); await new Promise((done) => setTimeout(done, 16)); }
+      scrollTo({ top: 1e6, behavior: "instant" });
+      await new Promise((done) => setTimeout(done, 1000));
+      return document.querySelectorAll(".wait").length;
+    });
+    if (left) problems.push(`case study at 667x375: ${left} items skipped by a fast scroll stayed hidden`);
+    await page.close();
+  }
+
   await tallScreens(browser, BASE, problems);
 }
 

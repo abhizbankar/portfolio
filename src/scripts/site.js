@@ -44,7 +44,7 @@ if (themeButton) themeButton.addEventListener("click", () => {
 addEventListener("load", () => document.querySelectorAll("img[loading=lazy]:not(.pb)").forEach((img) => { img.loading = "eager"; }));
 
 // Scroll motion. Hidden states exist only under .anim, which is added here, so with scripts off everything shows.
-if (!returning && !calm.matches && "IntersectionObserver" in window) {
+if (!returning && !calm.matches) {
   root.classList.add("anim");
   // The project rows light up in place rather than rising. scripts/check.mjs reads this list.
   const hand = ".types > li";
@@ -69,16 +69,21 @@ if (!returning && !calm.matches && "IntersectionObserver" in window) {
     el.classList.add("play");
     if (el.matches(".nums")) count(el);
   };
-  const io = new IntersectionObserver((entries) => entries.forEach((x) => {
-    if (x.isIntersecting || x.boundingClientRect.top < 0) { go(x.target); io.unobserve(x.target); }
-  }), { rootMargin: "0px 0px -14% 0px" });
   // Only what starts below the fold waits; what is on screen at load is never hidden.
-  all.forEach((el) => {
-    if (el.getBoundingClientRect().top < innerHeight * 0.86) return;
+  const due = (el) => el.getBoundingClientRect().top < innerHeight * 0.86;
+  let waiting = all.filter((el) => !due(el));
+  waiting.forEach((el) => {
     if (!el.matches(".types > li")) el.classList.add("rise");
     el.classList.add("wait");
-    io.observe(el);
   });
+  // Checked on every scrolled frame rather than by an IntersectionObserver, which never fires for an item a fast scroll or a
+  // jump skips right past, so it stayed hidden above the screen.
+  let queued = 0;
+  const sweep = () => {
+    queued = 0;
+    waiting = waiting.filter((el) => (due(el) ? (go(el), false) : true));
+  };
+  ["scroll", "resize"].forEach((type) => addEventListener(type, () => { queued = queued || requestAnimationFrame(sweep); }, { passive: true }));
   addEventListener("beforeprint", () => all.forEach(go));
   onChange(calm, () => { if (calm.matches) { all.forEach(go); root.classList.remove("anim"); } });
   document.addEventListener("focusin", (e) => { const w = e.target.closest(".wait"); if (w) go(w); });
