@@ -2,15 +2,62 @@
 // `home` keeps section links on the page, so they scroll instead of reloading.
 const { home = false } = Astro.props;
 const base = home ? "" : "/";
+const here = (href) => (href === Astro.url.pathname ? "page" : undefined);
+// One list for the bar and the full-screen menu. `far` links leave the bar on small screens that can't show the menu.
+const links = [
+  { text: "Work", href: `${base}#work`, note: "Five projects" },
+  { text: "Experience", href: "/experience/", note: "For hiring teams", far: true },
+  { text: "How I work", href: "/how-i-work/", note: "Step by step", far: true },
+  { text: "About", href: `${base}#about`, note: "Who you'd work with" },
+  { text: "Contact", href: "#contact", note: "WhatsApp or email" },
+];
+// The drawing on each menu layer, in the same order. Work and How I work stand on the layer's bottom edge.
+const art = [
+  // Work: two app windows
+  '<rect x="6" y="34" width="92" height="90" rx="8" fill="#fff" stroke="#151c2b" stroke-width="2.5"/><path d="M18 52h40M18 66h62M18 80h50" stroke="#c3cbdb" stroke-width="6" stroke-linecap="round"/><rect x="58" y="12" width="98" height="112" rx="8" fill="#fff" stroke="#151c2b" stroke-width="2.5"/><path d="M58 32h98" stroke="#151c2b" stroke-width="2.5"/><circle cx="69" cy="22" r="3" fill="#ee8560"/><circle cx="79" cy="22" r="3" fill="#f3b92f"/><circle cx="89" cy="22" r="3" fill="#2b8c9e"/><rect x="70" y="44" width="34" height="28" rx="5" fill="#6783ec"/><rect x="110" y="44" width="34" height="28" rx="5" fill="#f3b92f"/><path d="M73 88h68M73 101h44" stroke="#c3cbdb" stroke-width="6" stroke-linecap="round"/>',
+  // Experience: a service that went down and came back
+  '<rect x="4" y="14" width="152" height="82" rx="12" fill="#151c2b"/><path d="M18 56h20l8-20 12 38 8-18h12" fill="none" stroke="#ee8560" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 56h14" stroke="#7b8798" stroke-width="4" stroke-dasharray="1 7" stroke-linecap="round"/><path d="M100 56h10l8-20 12 38 8-18h6" fill="none" stroke="#7ff0b2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="142" cy="28" r="5" fill="#7ff0b2"/>',
+  // How I work: steps up to done
+  '<path d="M4 122V92h38V70h38V48h38V26h38v96z" fill="#fff" stroke="#151c2b" stroke-width="2.5" stroke-linejoin="round"/><path d="M42 92v30M80 70v52M118 48v74" stroke="#c3cbdb" stroke-width="2.5"/><circle cx="23" cy="76" r="8" fill="#ee8560"/><circle cx="61" cy="54" r="8" fill="#f3b92f"/><circle cx="99" cy="32" r="8" fill="#6783ec"/><circle cx="137" cy="12" r="11" fill="#0d6438"/><path d="M132 12l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  // About: all four layers of the stack
+  '<g stroke="#151c2b" stroke-width="2.5" stroke-linejoin="round"><path d="M80 62l62 21-62 21-62-21z" fill="#fff"/><path d="M80 44l62 21-62 21-62-21z" fill="#2b8c9e"/><path d="M80 26l62 21-62 21-62-21z" fill="#ee8560"/><path d="M80 8l62 21-62 21-62-21z" fill="#6783ec"/></g>',
+  // Contact: a message and its reply
+  '<path d="M16 10h92a12 12 0 0 1 12 12v20a12 12 0 0 1-12 12H26L8 64V22a12 12 0 0 1 8-12z" fill="#fff"/><path d="M26 25h70M26 39h44" stroke="#9fb0ea" stroke-width="6" stroke-linecap="round"/><path d="M62 64h80a12 12 0 0 1 12 12v32l-16-10H62a12 12 0 0 1-12-12V76a12 12 0 0 1 12-12z" fill="#ffdc85"/><circle cx="84" cy="81" r="5" fill="#151c2b"/><circle cx="102" cy="81" r="5" fill="#151c2b"/><circle cx="120" cy="81" r="5" fill="#151c2b"/>',
+];
 ---
 <nav aria-label="Main">
   {home
     ? <a class="logo" href="#top" aria-label="Abhinav Bankar, top of page">Abhinav</a>
     : <a class="logo" href="/" aria-label="Abhinav Bankar, home">Abhinav</a>}
   <span>
-    <a href={`${base}#work`}>Work</a>
-    <a href={`${base}#about`}>About</a>
-    <a href="#contact">Contact</a>
+    {links.map((l) => <a class:list={{ far: l.far }} href={l.href} aria-current={here(l.href)}>{l.text}</a>)}
     <button class="theme" id="theme" type="button" role="switch" aria-checked="false" aria-label="Night mode"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+    <button class="burger" id="burger" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 4l9 4.5-9 4.5-9-4.5zM3 12.5l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/></svg>Menu</button>
   </span>
 </nav>
+<dialog class="menu" id="menu" aria-label="Menu">
+  <div class="mtop"><b class="logo" aria-hidden="true">Abhinav</b><button class="burger" type="button"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Close</button></div>
+  <ul>{links.map((l, i) => <li style={`--i:${i}`}><a href={l.href} aria-current={here(l.href)}><span><b>{l.text}</b><small>{here(l.href) ? "You are here" : l.note}</small></span><svg viewBox="0 0 160 110" aria-hidden="true" set:html={art[i]} /></a></li>)}</ul>
+</dialog>
+<script is:inline>
+  // Inline, so Menu works from the first paint. Browsers without <dialog> never see the button (.dlg, set in Base's head).
+  {
+  const menu = document.getElementById("menu");
+  const wide = matchMedia("(min-width: 62.5625em)");
+  if (menu.showModal) {
+    const close = () => { if (menu.open) menu.close(); };
+    document.getElementById("burger").addEventListener("click", () => menu.showModal());
+    menu.addEventListener("click", (e) => {
+      const link = e.target.closest("a");
+      if (!link) { if (e.target.closest("button")) close(); return; }
+      if (link.pathname !== location.pathname) return;
+      // Same page: scroll to the section, or stay put if this is the page already open. Another page keeps the menu up until it arrives.
+      if (!link.hash) e.preventDefault();
+      close();
+    });
+    // Back can restore this page as it was left, so leave it with the menu shut.
+    addEventListener("pagehide", close);
+    if (wide.addEventListener) wide.addEventListener("change", close);
+  }
+  }
+</script>

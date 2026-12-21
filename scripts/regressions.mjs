@@ -9,7 +9,7 @@ import { projects } from "../src/projects.js";
 
 // check.mjs uses the same phone.
 export const phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
-const PAGES = ["", "how-i-work/", "case-studies/", ...projects.map((p) => `case-studies/${p.slug}/`)];
+const PAGES = ["", "how-i-work/", "experience/", "case-studies/", ...projects.map((p) => `case-studies/${p.slug}/`)];
 
 export async function regressions(browser, BASE, problems) {
 
@@ -64,7 +64,7 @@ export async function regressions(browser, BASE, problems) {
       const links = await page.$$eval("a[href*='linkedin.com']", (as) => as.map((a) => a.href));
       if (!links.length || links.some((href) => href !== want)) problems.push(`/${path}: LinkedIn links are [${links.join(", ")}], wanted only ${want}`);
       if (path === "") {
-        const same = await page.$$eval("script[type='application/ld+json']", (els) => els.flatMap((el) => { try { return [JSON.parse(el.textContent).sameAs].flat().filter(Boolean); } catch { return []; } }));
+        const same = await page.$$eval("script[type='application/ld+json']", (els) => els.flatMap((el) => { try { const data = JSON.parse(el.textContent); return (data["@graph"] || [data]).flatMap((item) => item.sameAs || []); } catch { return []; } }));
         if (!same.includes(want)) problems.push(`home: structured data sameAs is [${same.join(", ")}], wanted it to include ${want}`);
       }
     }
@@ -180,7 +180,8 @@ export async function regressions(browser, BASE, problems) {
     // The same on a page switch: About in the nav of another page opens home at About.
     await page.goto(`${BASE}how-i-work/`, { waitUntil: "load" });
     await page.evaluate(() => sessionStorage.setItem("probe", "1"));
-    await page.locator('nav a[href="/#about"]:visible').tap();
+    await page.locator("#burger").tap();
+    await page.locator('.menu a[href="/#about"]').tap();
     await page.waitForURL(/#about$/);
     await page.waitForTimeout(800);
     const switched = [...new Set(await page.evaluate(() => window.__moving ?? []))];
@@ -236,6 +237,7 @@ export async function regressions(browser, BASE, problems) {
       requestAnimationFrame(frame);
     });
     await page.goto(`${BASE}how-i-work/`, { waitUntil: "load" });
+    if (options === phone) await page.click("#burger");
     await page.locator('a[href="/#work"]:visible').first().click();
     await page.waitForURL(/#work$/);
     await page.waitForTimeout(1400);
@@ -275,6 +277,84 @@ export async function tallScreens(browser, BASE, problems) {
     await page.goto(BASE, { waitUntil: "load" });
     const top = await page.evaluate(() => Math.round(document.querySelector(".hero h1").getBoundingClientRect().top));
     if (top > 300) problems.push(`home on ${label}: the headline starts ${top}px down, below empty space`);
+    await page.close();
+  }
+
+  // Everything tappable must change the moment it is pressed. The tap highlight is off, and cards and text links once showed nothing.
+  {
+    const context = await browser.newContext(phone);
+    for (const path of ["", "experience/", "case-studies/support-take-off/"]) {
+      const page = await context.newPage();
+      await page.goto(`${BASE}${path}`, { waitUntil: "load" });
+      await page.evaluate(() => addEventListener("click", (e) => { e.preventDefault(); e.stopImmediatePropagation(); }, true));
+      const look = (el) => { const s = getComputedStyle(el); return [s.filter, s.transform, s.scale, s.fill].join(); };
+      let pressed = 0;
+      for (const el of await page.locator("a:visible, button:visible, summary:visible").elementHandles()) {
+        // Skip what is covered or off screen, such as the skip link.
+        const at = await el.evaluate((e) => {
+          e.scrollIntoView({ block: "center", behavior: "instant" });
+          const box = e.getClientRects()[0];
+          const [x, y] = box ? [box.left + box.width / 2, box.top + box.height / 2] : [-1, -1];
+          return e.contains(document.elementFromPoint(x, y)) && { x, y, name: `${e.tagName.toLowerCase()} "${(e.getAttribute("aria-label") || e.innerText).trim().slice(0, 30)}"` };
+        });
+        if (!at) continue;
+        const before = await el.evaluate(look);
+        await page.mouse.move(at.x, at.y);
+        await page.mouse.down();
+        if ((await el.evaluate(look)) === before) problems.push(`press: ${path || "home"} ${at.name} shows nothing when pressed`);
+        await page.mouse.up();
+        pressed++;
+      }
+      if (pressed < 8) problems.push(`press: only ${pressed} links and buttons tested on ${path || "home"}`);
+      await page.close();
+    }
+    await context.close();
+  }
+
+  // By night the coloured cards are bright with dark words, and some lose their colour on phones, which once left dark words on the dark page.
+  for (const width of [390, 800, 1280]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
+    await page.addInitScript(() => localStorage.setItem("theme", "dark"));
+    for (const path of ["", "experience/", "how-i-work/", "case-studies/", "case-studies/vivahspot/"]) {
+      await page.goto(`${BASE}${path}`, { waitUntil: "load" });
+      const faint = await page.evaluate(() => {
+        const rgb = (css) => css.match(/[\d.]+/g).map(Number);
+        const light = (c) => [0.2126, 0.7152, 0.0722].reduce((sum, k, i) => { const v = c[i] / 255; return sum + k * (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); }, 0);
+        return [...document.querySelectorAll("main *, nav *")].filter((el) => {
+          if (!el.checkVisibility() || el.closest("svg, .stage, [aria-hidden=true]") || ![...el.childNodes].some((n) => n.nodeType === 3 && n.data.trim())) return false;
+          let ground = el;
+          while (ground && (rgb(getComputedStyle(ground).backgroundColor)[3] ?? 1) < 1) ground = ground.parentElement;
+          if (!ground) return false;
+          const [a, b] = [light(rgb(getComputedStyle(el).color)), light(rgb(getComputedStyle(ground).backgroundColor))];
+          return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) < 4.5;
+        }).map((el) => `"${el.textContent.trim().slice(0, 30)}"`).slice(0, 4);
+      });
+      if (faint.length) problems.push(`night ${width}px ${path || "home"}: too faint to read: ${faint.join(", ")}`);
+    }
+    await page.close();
+  }
+
+  // The full-screen menu: Escape shuts it, a section link shuts it and scrolls, a page link opens the page, and Back finds it shut.
+  {
+    const page = await browser.newPage(phone);
+    const open = () => page.evaluate(() => document.getElementById("menu").open);
+    await page.goto(BASE, { waitUntil: "load" });
+    await page.click("#burger");
+    if (!(await open())) problems.push("menu: didn't open");
+    await page.keyboard.press("Escape");
+    if (await open()) problems.push("menu: Escape didn't close it");
+    await page.click("#burger");
+    await page.click('.menu a[href="#contact"]');
+    await page.waitForFunction(() => { const top = document.getElementById("contact").getBoundingClientRect().top; return top > -200 && top < innerHeight; }, null, { timeout: 4000 }).catch(() => problems.push("menu: Contact didn't scroll to the contact card"));
+    if (await open()) problems.push("menu: stayed open after Contact");
+    await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+    await page.click("#burger");
+    await page.click('.menu a[href="/experience/"]');
+    await page.waitForURL("**/experience/", { timeout: 5000 }).catch(() => problems.push(`menu: Experience went to ${page.url()}`));
+    if ((await page.locator('.menu [aria-current="page"] b').textContent()) !== "Experience") problems.push("menu: Experience isn't marked as the current page");
+    await page.goBack();
+    if (await open()) problems.push("menu: open after Back");
+    if (await page.locator(".going").count()) problems.push("a pressed link stayed pressed after Back");
     await page.close();
   }
 }

@@ -1,0 +1,134 @@
+---
+import Contact from "../components/Contact.astro";
+import Screen from "../components/Screen.astro";
+import Base from "../layouts/Base.astro";
+import { projects } from "../projects.js";
+
+const by = (slug) => projects.find((p) => p.slug === slug);
+// The home stack's layers, top first: number, hue, how far down the picture the layer sits, then the role hired for it.
+const layers = [
+  [4, 2, 21.8, "Full Stack Developer", "Web apps from the screen to the database, built, tested and shipped.", ["React 19", "Next.js 16", "TypeScript", "Python", "FastAPI", "REST APIs", "WebSockets", "React Native", "AI‑assisted development"]],
+  [3, 1, 40.4, "Application Support Engineer", "Tickets and production incidents, solved and explained.", ["ServiceNow", "Opsgenie", "SQL", "Sentry", "Incident management", "Microsoft Entra ID"]],
+  [2, 0, 59.1, "TechOps Engineer", "Servers up, releases safe, alerts early.", ["Red Hat Enterprise Linux", "Bash", "Docker Swarm", "GitHub Actions", "CI/CD", "Outage monitoring", "SonarQube", "MariaDB", "Redis"]],
+  [1, 3, 77.7, "And whichever you pick", "I work in business development too, so I can explain it without jargon.", ["Client communication", "Requirements", "Project timelines"]],
+];
+const schema = {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abhizbankar.com/"}, {"@type": "ListItem", "position": 2, "name": "Experience", "item": "https://abhizbankar.com/experience/"}]}, {"@type": "ProfilePage", "url": "https://abhizbankar.com/experience/", "mainEntity": {"@type": "Person", "@id": "https://abhizbankar.com/#person", "name": "Abhinav Bankar", "url": "https://abhizbankar.com/", "jobTitle": "Full Stack Developer", "address": {"@type": "PostalAddress", "addressLocality": "Pune", "addressRegion": "Maharashtra", "addressCountry": "IN"}, "knowsAbout": layers.flatMap((l) => l[5]), "sameAs": ["https://linkedin.com/in/abhinav-bankar", "https://github.com/abhizbankar"]}}]};
+// [when, the rest of the dates, title, where, [the point in bold, the rest], colour]
+const jobs = [
+  ["2026", "on weekends", "Full Stack Developer", "Freelance, for my own clients", [
+    ["Live:", "the websites for Medhrix, an architecture software startup, and Vivah Spot, a wedding planner."],
+  ], "var(--c2)"],
+  ["Jun 2026", "to now", "Business Development Associate", "A product-based company", [
+    ["Bridge between clients and developers:", "I turn what clients need into clear requirements."],
+    ["Project timelines:", "I manage them, and keep clients and developers on the same page."],
+    ["Support platform:", "I built it alone. A team of 40 uses it, and releases take under 2 minutes, down from 16."],
+    ["Monitoring:", "I built the watcher that checks the platform every minute and emails the team if it goes down."],
+    ["Drawing tool:", "I built it, and it cut an engineer's manual work by 70%."],
+  ], "var(--c3)"],
+  ["Jan 2024", "to Jun 2026", "Cloud Infrastructure Engineer", "Capgemini", [
+    ["Support:", "40+ tickets a day, with 95% solved on first contact."],
+    ["Systems:", "production servers on Red Hat Enterprise Linux, with Opsgenie alerts and ServiceNow incidents."],
+  ], "var(--c0)"],
+  ["Jun 2024", "", "Masters in Computers", "", [], "var(--line)"],
+];
+const gates = [
+  ["Tested", "2,700+ automated tests run on every Helpdesk change."],
+  ["Fast", "This site scores 99 to 100 for performance in Lighthouse, on phone and desktop."],
+  ["Designed for every screen", "This site is checked from small phones to 4K monitors, day and night."],
+  ["Safe to release", "If a Helpdesk release fails its health check, it rolls back on its own."],
+];
+const work = [
+  ["helpdesk", "I built it alone: frontend, backend and release pipeline."],
+  ["support-take-off", "It reads CAD drawings on the engineer's own PC and writes the Excel report."],
+  ["vivahspot", "A wedding planning app for Indian families, with a web portal for the vendors they hire.", 0],
+];
+---
+<Base title="Full Stack, App Support and TechOps | Abhinav Bankar" description="Abhinav Bankar in Pune: full stack developer with a cloud infrastructure and application support background. Roles, experience, skills and projects." schema={schema}>
+<main id="main">
+<header class="in xh">
+  <div>
+    <p class="crumb"><a href="/">Home</a><span aria-hidden="true">/</span>Experience</p>
+    <p class="who"><span><b>Abhinav Bankar</b>Pune, India</span></p>
+    <h1>I build software. <em>I also keep it running.</em></h1>
+    <p class="lede">I came up through cloud infrastructure and app support, so I know what happens after launch. Open to remote work and to relocating.</p>
+    <a class="btn" href="mailto:hello@abhizbankar.com?subject=A%20role%20for%20you">Email me about a role</a>
+  </div>
+  <ul class="titles" aria-label="Roles I'm open to">
+    <li class="act" style="--f:var(--f2)"><h2>Full Stack Developer</h2><div class="pic code" aria-hidden="true"><code style="--n:17"><span>&lt;Ticket <b>solved</b> /&gt;</span></code><svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6" /></svg><p><i></i><span></span><em>Solved</em></p></div></li>
+    <li class="act" style="--f:var(--f1)"><h2>Application Support Engineer</h2><ol class="pic inc" aria-hidden="true"><li>App not loading</li><li>Cause found</li><li class="ok">Running again</li></ol></li>
+    <li class="act" style="--f:var(--f0)"><h2>TechOps Engineer</h2><div class="pic term" aria-hidden="true"><code style="--n:21;--k:2"><span>$ systemctl restart app</span></code><code><b class="dot">●</b> app.service</code><code>  <span class="st"><b class="st1">activating</b><b class="st2">active (running)</b></span></code></div></li>
+  </ul>
+  <script is:inline>
+    // Hover or tap a role to play its picture again, once the last play is over. A refresh or Back shows the finished picture.
+    {
+    const nav = performance.getEntriesByType("navigation")[0];
+    const returning = !!nav && (nav.type === "reload" || nav.type === "back_forward");
+    document.querySelectorAll(".titles>li").forEach(function (card) {
+      let free = returning ? 0 : performance.now() + 4600;
+      if (returning) card.classList.remove("act");
+      function again() {
+        if (performance.now() < free) return;
+        free = performance.now() + 2600;
+        card.classList.remove("act");
+        void card.offsetWidth;
+        card.classList.add("act", "again");
+      }
+      // Below the first screen, wait until it scrolls in.
+      if (!returning && "IntersectionObserver" in window && card.getBoundingClientRect().top > innerHeight * .8) {
+        free = 0;
+        new IntersectionObserver(function (seen, watch) {
+          if (seen[seen.length - 1].isIntersecting) { watch.disconnect(); again(); }
+        }, { threshold: .3 }).observe(card);
+      }
+      card.addEventListener("pointerenter", again);
+      card.addEventListener("click", again);
+    });
+    }
+  </script>
+</header>
+
+<section class="in sec">
+  <h2>From keeping it running to building it</h2>
+  <ol class="time">
+    {jobs.map(([when, rest, title, at, points, hue]) => <li style={`--s:${hue}`}><p class="when">{when} {rest && <span>{rest}</span>}</p><div><h3>{title}</h3>{at && <p class="at">{at}</p>}{points.length > 0 && <ul>{points.map(([lead, more]) => <li><b>{lead}</b> {more}</li>)}</ul>}</div></li>)}
+  </ol>
+</section>
+
+<section class="in sec">
+  <h2>Which layer are you hiring for?</h2>
+  <div class="hire">
+    <div class="rp" aria-hidden="true">
+      <picture><source type="image/avif" srcset="/images/stack-light-800.avif 800w, /images/stack-light.avif 1400w" sizes="(max-width: 62.500em) 300px, 520px"><img class="pa" src="/images/stack-light.webp" width="1400" height="1920" alt="" decoding="async"></picture>
+      <picture><source type="image/avif" srcset="/images/stack-dark-800.avif 800w, /images/stack-dark.avif 1400w" sizes="(max-width: 62.500em) 300px, 520px"><img class="pb" src="/images/stack-dark.webp" width="1400" height="1920" alt="" loading="lazy" decoding="async"></picture>
+    </div>
+    <ul>{layers.map(([n, hue, top, role, text, skills]) => <li style={`--s:var(--c${hue});--f:var(--f${hue});--y:${top}%`}><i class="n" aria-hidden="true">{n}</i><div><h3>{role}</h3><p>{text}</p>{skills.length > 0 && <p class="sk">{skills.join(", ")}</p>}</div></li>)}</ul>
+  </div>
+</section>
+
+<section class="in sec">
+  <div class="watch">
+    <div><h2>If it goes down, the team knows in minutes.</h2><p>I built the monitoring for Helpdesk. It checks the platform every minute, emails the team the cause if it goes down, and tells them when it's back.</p><p class="also">Also: Sentry for app errors, container health checks, and Opsgenie alerts at Capgemini.</p></div>
+    <div class="mon" role="img" aria-label="Example: checks run every minute. After two failed checks an outage email goes out with the cause, and another goes out when the platform is back.">
+      <p class="mh"><b>Helpdesk</b><small>Example</small></p>
+      <div class="beats">{Array.from({ length: 24 }, (_, i) => <i class={i > 11 && i < 18 ? "bad" : ""}></i>)}</div>
+      <p class="ml"><span>One check a minute</span></p>
+      <p class="mail1 bad"><i></i><span><b>Outage: Helpdesk not reachable</b>Cause: the new version could not be downloaded</span></p>
+      <p class="mail1"><i></i><span><b>Helpdesk is back</b>All checks passing again</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="in sec">
+  <div class="gate">
+    <div><h2>Fast with AI tools. Strict about what ships.</h2><p>I use AI to move quickly. The design and the final call are mine.</p></div>
+    <ul>{gates.map(([what, proof]) => <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.500l3.400 3.400L15 7" /></svg><div><h3>{what}</h3><p>{proof}</p></div></li>)}</ul>
+  </div>
+</section>
+
+<section class="in sec">
+  <h2>Three projects to look at first</h2>
+  <ul class="three">{work.map(([slug, part, hue]) => { const p = by(slug); return <li style={`--f:var(--f${hue === undefined ? p.hue : hue})`}><a class="floor" href={`/case-studies/${slug}/`} tabindex="-1" aria-hidden="true"><Screen name={p.shot} alt="" sizes="(max-width: 37.5em) calc(100vw - 84px), (max-width: 62.5em) calc(33vw - 57px), 340px" /></a><h3><a href={`/case-studies/${slug}/`}>{p.title}</a></h3><p>{part}</p>{slug !== "support-take-off" && <span class="pills">{p.status.map(([t, k]) => <small class={`pill ${k}`}>{t}</small>)}</span>}</li>; })}</ul>
+</section>
+<Contact hiring />
+</main>
+</Base>

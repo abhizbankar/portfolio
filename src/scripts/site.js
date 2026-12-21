@@ -37,6 +37,17 @@ if (themeButton) themeButton.addEventListener("click", () => {
   root.classList.remove("theme-swap");
 });
 
+// A tapped link answers at once: it stays pressed, with a line across the top, until the next page arrives (.going in styles.css).
+document.addEventListener("click", (e) => {
+  const link = e.target.closest("a[href]");
+  if (!link || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || link.target || link.origin !== location.origin || link.pathname === location.pathname) return;
+  root.classList.add("going");
+  link.classList.add("going");
+});
+addEventListener("pagehide", () => document.querySelectorAll(".going").forEach((el) => el.classList.remove("going")));
+// iPhones only show :active styles while the page listens for touches.
+addEventListener("touchstart", () => {}, { passive: true });
+
 // Back to top animates only once the visitor moves the page themselves (see .moved in styles.css).
 ["pointerdown", "keydown", "wheel", "touchstart"].forEach((type) => addEventListener(type, () => root.classList.add("moved"), { once: true, passive: true }));
 // Lazy pictures only start downloading as they scroll near, so on a phone they arrived after their frame. Once the page is up, fetch the rest in the background
@@ -102,7 +113,7 @@ if (!returning && !calm.matches) {
     addEventListener("resize", size);
     const type = (text) => {
       clearInterval(timer);
-      if (calm.matches) { line.textContent = text; return; }
+      if (calm.matches) { line.textContent = text; msg.classList.remove("wa-wait"); return; }
       let n = 0;
       const typed = document.createElement("span");
       const caret = document.createElement("i");
@@ -115,7 +126,7 @@ if (!returning && !calm.matches) {
       const step = () => {
         typed.textContent = text.slice(0, n);
         rest.textContent = text.slice(n);
-        if (n++ >= text.length) { clearInterval(timer); timer = setTimeout(() => { line.textContent = text; }, 900); }
+        if (n++ >= text.length) { clearInterval(timer); line.textContent = text; msg.classList.remove("wa-wait"); msg.classList.add("wa-sent"); }
       };
       step();
       timer = setInterval(step, 24);
@@ -124,6 +135,8 @@ if (!returning && !calm.matches) {
       const watch = new IntersectionObserver((entries) => {
         if (entries[0].isIntersecting) { watch.disconnect(); type(line.textContent); }
       }, { threshold: 0.6 });
+      // The ticks and the reply wait until the message has typed itself.
+      if (!calm.matches) msg.classList.add("wa-wait");
       watch.observe(msg);
     }
   }

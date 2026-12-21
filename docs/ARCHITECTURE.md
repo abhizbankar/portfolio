@@ -2,7 +2,7 @@
 
 ## Overview
 
-A static site of nine pages (home, How I work, the case studies list, five case studies and the 404 page), built with Astro, with no server code. `npm run build` writes plain HTML to `dist/`, and no framework code reaches the browser. The main idea is that **the HTML is complete on its own**. JavaScript only improves it. With no JavaScript, or if `site.js` fails to load, every section, project and screen still shows in order.
+A static site of ten pages (home, How I work, Experience, the case studies list, five case studies and the 404 page), built with Astro, with no server code. `npm run build` writes plain HTML to `dist/`, and no framework code reaches the browser. The main idea is that **the HTML is complete on its own**. JavaScript only improves it. With no JavaScript, or if `site.js` fails to load, every section, project and screen still shows in order.
 
 ## Components
 
@@ -11,6 +11,7 @@ A static site of nine pages (home, How I work, the case studies list, five case 
 | Home page | The stack hero, What should we build?, About, contact | `src/pages/index.astro`, `src/components/Hero.astro`, `Build.astro`, `Made.astro` |
 | Home's 3D stack | The hero's opened app, drawn with three.js over its still picture on devices that can afford it | `src/scenes/stack.js`, `src/scenes/lib.js`, `scripts/stack-still.mjs` |
 | How I work | The six steps every project follows, then contact | `src/pages/how-i-work.astro` |
+| Experience | For recruiters: roles, work history, skills by stack layer, monitoring, three projects, then contact. Home's "I'm hiring" button and About link here | `src/pages/experience.astro` |
 | Case studies | A list of the five projects, then one page per project: header screen, the problem, the numbers, more screens, features (past six they fold under Show more) and a Next link. Each page's copy lives in its own file; names, pills, tints, list order and Next links come from the project list | `src/pages/case-studies/`, `src/layouts/CaseStudy.astro`, `src/projects.js` |
 | Old addresses | `/services/*` get a 301 to How I work; `case-studies.html?project=` from the first site gets a 301 to the case studies list, which sends it on to the project's page | `public/_redirects`, `src/pages/case-studies/index.astro` |
 | Page shell | Head tags, the speculation rules, nav, back-to-top and the shared scripts, once | `src/layouts/Base.astro` |

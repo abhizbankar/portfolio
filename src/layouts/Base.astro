@@ -49,6 +49,8 @@ const share = new URL("/images/share-stack.jpg", Astro.site).href;
     document.documentElement.dataset.theme = saved || "light";
     // Also before paint, so anything shown only with scripts on is there from the first frame.
     document.documentElement.classList.add("js");
+    // The full-screen menu needs <dialog>. Without it, small screens keep plain links in the bar.
+    if (window.HTMLDialogElement) document.documentElement.classList.add("dlg");
     // Smart TVs from about 2021 run Chrome 79, which ignores gap in flex rows, and CSS can't test for it: measure it
     // with two empty items 1px apart, and if they touch, styles.css spaces those rows with margins under .no-fgap.
     const probe = document.createElement("div");

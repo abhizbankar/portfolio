@@ -11,7 +11,7 @@ const BASE = process.env.BASE ?? "http://127.0.0.1:8123/";
 // Read from site.js: the items that wait below the fold and rise or light up when scrolled to.
 const siteJs = readFileSync(new URL("../src/scripts/site.js", import.meta.url), "utf8");
 const REVEAL = `${siteJs.match(/const hand = "(.+)";/)[1]}, ${siteJs.match(/const reveal = `\$\{hand\}, (.+)`;/)[1]}`;
-const PAGES = ["", "how-i-work/", "case-studies/", "case-studies/helpdesk/", "case-studies/it-service-desk/", "case-studies/support-take-off/", "case-studies/medhrix/", "case-studies/vivahspot/"];
+const PAGES = ["", "how-i-work/", "experience/", "case-studies/", "case-studies/helpdesk/", "case-studies/it-service-desk/", "case-studies/support-take-off/", "case-studies/medhrix/", "case-studies/vivahspot/"];
 const name = (path) => path || "home";
 const problems = [];
 const browser = await chromium.launch();
@@ -50,7 +50,8 @@ const layout = () => {
     }
   }
   return {
-    sideways: document.documentElement.scrollWidth - innerWidth,
+    // screen.width, because a phone zooms out to fit a page that is too wide, and innerWidth grows with it.
+    sideways: document.documentElement.scrollWidth - Math.min(innerWidth, screen.width),
     offEdge: [...new Set(offEdge)].slice(0, 4),
     // The theme button's hit area hangs past the bar on purpose, so look for items running into each other instead.
     navSpill: navItems.some((box, i) => i && box.left < navItems[i - 1].right - 1 && box.top < navItems[i - 1].bottom && box.bottom > navItems[i - 1].top),
@@ -153,8 +154,8 @@ for (const [label, context, paths] of [
     await page.goto(BASE + path, { waitUntil: "load" });
     const hidden = await page.locator(REVEAL).evaluateAll((els) => els.filter((el) => getComputedStyle(el).opacity !== "1").length);
     if (hidden) problems.push(`${where}: ${hidden} items stayed hidden`);
-    const contact = await page.locator('#contact a[href^="mailto:"]:visible, #contact .socials a[href^="https://"]:visible').count();
-    if (contact !== 5) problems.push(`${where}: ${contact} contact links show, wanted 5 (two emails, WhatsApp, LinkedIn, GitHub)`);
+    const contact = await page.locator('#contact a[href^="mailto:"]:visible, #contact a[href^="https://"]:visible').count();
+    if (contact !== 4) problems.push(`${where}: ${contact} contact links show, wanted 4 (email, WhatsApp, LinkedIn, GitHub)`);
     if (path === "") {
       await page.locator(".stage").scrollIntoViewIfNeeded();
       const stage = await page.evaluate(() => {
@@ -461,6 +462,22 @@ const want = [
 ];
 for (const [from, to] of want) if (rules.get(from) !== `${to} 301`) problems.push(`_redirects: ${from} should 301 to ${to}, not ${rules.get(from) ?? "nothing"}`);
 for (const [from, rule] of rules) if (!PAGES.includes(rule.split(" ")[0].slice(1))) problems.push(`_redirects: ${from} goes to ${rule}, which isn't a page`);
+
+// Home asks who is visiting, and "I'm hiring" opens Experience. The role cards there play once, again on a tap, and not after a refresh.
+{
+  const page = await browser.newPage(phone);
+  const playing = (n) => page.locator(".titles > li").nth(n).evaluate((card) => document.getAnimations().some((a) => card.contains(a.effect.target)));
+  await page.goto(BASE, { waitUntil: "load" });
+  await page.click(".ways .alt");
+  await page.waitForURL("**/experience/", { timeout: 5000 }).catch(() => problems.push(`home: "I'm hiring" went to ${page.url()}`));
+  await page.locator(".titles > li").last().scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelector(".titles > li:last-child.again"), null, { timeout: 3000 }).catch(() => problems.push("experience: the last role card didn't play when it scrolled in"));
+  await page.reload({ waitUntil: "load" });
+  if (await playing(0)) problems.push("experience: the role cards played again after a refresh");
+  await page.locator(".titles > li").first().click();
+  if (!(await playing(0))) problems.push("experience: a tap didn't play the role card again");
+  await page.close();
+}
 
 // Bugs pinned by their own tests (scripts/regressions.mjs).
 await regressions(browser, BASE, problems);

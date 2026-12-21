@@ -16,9 +16,9 @@ const icons = {
 };
 // [hue, heading, icon, text, project, its screen]
 const types = [
-  [3, "Websites", "site", "Landing pages, business sites and portfolios, built to open fast on a slow phone.", "medhrix", "medhrix-hero"],
-  [1, "Mobile apps", "phone", "Android apps, built so an iPhone version can follow from the same code.", "vivahspot", "vivahspot-app"],
-  [0, "Automation", "auto", "Reports, data entry and document work run by a tool, with anything uncertain held for a person to check.", "support-take-off", "take-off-mark-the-sides"],
+  [3, "Websites", "site", "Landing pages, business sites and portfolios that open fast, even on a slow phone.", "medhrix", "medhrix-hero"],
+  [1, "Mobile apps", "phone", "Android apps. An iPhone version can follow from the same code.", "vivahspot", "vivahspot-app"],
+  [0, "Automation", "auto", "Reports, data entry and paperwork done by a tool. You check anything it isn't sure of.", "support-take-off", "take-off-mark-the-sides"],
 ];
 ---
 {/* Projects are told apart by name in .made; the pictures repeat that link, so they're hidden from screen readers and the tab order. */}
@@ -29,7 +29,7 @@ const types = [
       <div class="duo">
         <div class="say">
           <h3><svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons.web} />Web apps</h3>
-          <p>Portals, dashboards and internal tools, with logins, roles and live data.</p>
+          <p>Portals, dashboards and tools for your team.</p>
           {["helpdesk", "it-service-desk"].map((slug) => <Made p={by(slug)} />)}
         </div>
         <a class="floor" href={href("helpdesk")} tabindex="-1" aria-hidden="true"><Screen name="helpdesk-dashboard" alt="" sizes="(max-width: 62.5em) calc(100vw - 80px), 730px" data-screen /></a>
@@ -59,7 +59,7 @@ const types = [
         </div>
       </div>
       <h3><svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons.ai} />AI agents</h3>
-      <p>Assistants that answer from your documents, and agents that sort email and update your tools.</p>
+      <p>Assistants that answer from your documents, sort email and update your tools.</p>
       <div class="made"><b>Not sure you need one?</b><span>Tell me the task. If a simpler fix will do, I'll say&nbsp;so.</span></div>
     </li>
   </ul>
