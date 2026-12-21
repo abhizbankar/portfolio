@@ -96,7 +96,7 @@ h1 { font-size:clamp(2.2rem,4.5vw,3.7rem); line-height:1.03 }
 .areas [data-area] { position:relative; padding-left:34px }
 .areas [data-area]::before { content:""; position:absolute; left:12px; top:17px; width:12px; height:12px; border-radius:3px; background:var(--s) }
 .sec { padding-top:clamp(84px,11vw,160px) }
-.sec>h2,.lead h2 { font-size:clamp(1.9rem,3.6vw,3rem); line-height:1.08; max-width:18em }
+.sec>h2,.lead h2 { font-size:min(clamp(1.9rem,3.6vw,3rem),13vw); line-height:1.08; max-width:18em }
 .sub { color:var(--soft); margin-top:12px; max-width:58ch }
 .jobs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:56px 28px; margin-top:clamp(30px,4vw,52px) }
 .jobs a { display:block; text-decoration:none }
@@ -147,7 +147,7 @@ h1 { font-size:clamp(2.2rem,4.5vw,3.7rem); line-height:1.03 }
 }
 /* landing: one app opened into its layers, each label beside its layer */
 .hero { grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:0 20px }
-.hero h1 { font-size:clamp(2.4rem,4.6vw,4rem) }
+.hero h1 { font-size:min(clamp(2.4rem,4.6vw,4rem),14vw) }
 .hero p { font-size:clamp(1.05rem,1.4vw,1.2rem); max-width:34em }
 .stage { position:relative; min-width:0 }
 .hero .pic3d { height:min(calc(100svh - 90px),800px) }
@@ -210,7 +210,7 @@ h1 { font-size:clamp(2.2rem,4.5vw,3.7rem); line-height:1.03 }
 }
 /* types of work, each shown by a project */
 .duo { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.55fr); align-items:end; background:var(--f); border-radius:18px; overflow:hidden }
-.jobs.types h3 { font-size:clamp(1.5rem,2.3vw,1.9rem); font-weight:500; letter-spacing:-.035em; line-height:1.15; margin:20px 0 6px }
+.jobs.types h3 { font-size:min(clamp(1.5rem,2.3vw,1.9rem),10vw); font-weight:500; letter-spacing:-.035em; line-height:1.15; margin:20px 0 6px }
 .types .first h3 { margin-top:0; font-size:clamp(1.8rem,3vw,2.5rem) }
 .jobs .made { display:block; border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent); padding:12px 0; margin-top:16px }
 .made+.made { margin-top:0!important }
@@ -230,7 +230,7 @@ h1 { font-size:clamp(2.2rem,4.5vw,3.7rem); line-height:1.03 }
 @media(max-width:62.5em) {
   .duo { display:flex; flex-direction:column-reverse; align-items:stretch; background:none; border-radius:0; overflow:visible }
   .types .first .say { padding:0 }
-  .types .first h3 { font-size:1.5rem; margin:20px 0 6px }
+  .types .first h3 { font-size:min(1.5rem,10vw); margin:20px 0 6px }
 }
 @media(max-width:37.5em) {
   .jobs.types { gap:56px }
@@ -361,7 +361,7 @@ h1 { font-size:clamp(2.2rem,4.5vw,3.7rem); line-height:1.03 }
 }
 .back { display:inline-flex; align-items:center; min-height:44px; margin-top:clamp(12px,3vw,36px) }
 .ch { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:18px 56px; align-items:end }
-.ch h1 { font-size:clamp(2.3rem,5.4vw,4.4rem) }
+.ch h1 { font-size:min(clamp(2.3rem,5.4vw,4.4rem),14vw) }
 .ch .lede { font-size:clamp(1.1rem,1.6vw,1.3rem); line-height:1.45; max-width:36em; margin-top:16px }
 .meta { display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; justify-content:flex-end }
 .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 22px; border-radius:10px; background:var(--go); color:var(--gt); font-weight:600; text-decoration:none }
@@ -389,7 +389,7 @@ details .feats { margin-top:14px }
 .ship { max-width:56ch; margin-top:14px }
 .next { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); align-items:end; background:var(--f); border-radius:18px; overflow:hidden; text-decoration:none }
 .next div { padding:clamp(22px,3.4vw,44px) }
-.next h2 { font-size:clamp(1.7rem,3vw,2.5rem); margin-top:6px }
+.next h2 { font-size:min(clamp(1.7rem,3vw,2.5rem),12vw); margin-top:6px }
 .next .floor { padding:clamp(22px,3vw,40px) 0 0; border-radius:0 }
 .next .floor img { aspect-ratio:16/8; border-radius:10px 0 0 0; object-position:left top }
 .next+.end,.sec:not(.me)+.end { margin-top:clamp(40px,5vw,64px) }
@@ -422,7 +422,7 @@ details .feats { margin-top:14px }
 .crumb { display:flex; gap:8px; font:500 .8125rem/1.4 GMono,ui-monospace,monospace; color:var(--soft); margin-bottom:16px }
 .crumb a { color:inherit }
 .pr { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:24px clamp(32px,6vw,96px); align-items:end; padding:clamp(24px,5vw,72px) 0 0 }
-.pr h1 { font-size:clamp(2rem,4.2vw,3.6rem); line-height:1.06; text-wrap:balance }
+.pr h1 { font-size:min(clamp(2rem,4.2vw,3.6rem),14vw); line-height:1.06; text-wrap:balance }
 .pr h1 em { font-style:normal; color:var(--go) }
 .pr .lede { color:var(--soft); font-size:clamp(1.05rem,1.4vw,1.2rem) }
 .pr .btn { display:inline-flex; align-items:center; justify-content:center; min-height:52px; margin-top:20px; padding:0 24px; border-radius:12px; background:var(--go); color:var(--gt); font-weight:600; text-decoration:none; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
@@ -513,8 +513,9 @@ html { scroll-padding-bottom:84px }
 @media(max-width:25em) {
   nav { gap:0 8px }
   nav span { gap:0 clamp(8px,3.2vw,13px) }
-  nav span a { font-size:.9375rem }
-  .logo { font-size:1.125rem }
+  /* Capped by the screen width too, so a large phone font keeps the nav on one line. */
+  nav span a { font-size:min(.9375rem,4.65vw) }
+  .logo { font-size:min(1.125rem,5vw) }
   .theme { width:40px; margin-right:-8px }
 }
 body { zoom:var(--z) }
@@ -630,7 +631,7 @@ main>.end { margin-top:var(--sec) }
   .why { grid-template-columns:minmax(0,1fr) }
 }
 @media(max-width:21.25em) {
-  .hero h1,.pr h1,main h1 { font-size:1.85rem }
+  .hero h1,.pr h1,main h1 { font-size:min(1.85rem,14vw) }
   .me h2,.end h2 { font-size:1.6rem }
   .end .mail { font-size:1.05rem }
   .btn,.pr .btn,.hero .ask,.howbtn { font-size:.9375rem; padding-inline:14px }
