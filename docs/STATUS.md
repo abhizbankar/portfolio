@@ -2,16 +2,17 @@
 
 Where it stands (2026-12-21)
 
-The whole site is in the "Stack" design (see `docs/decisions/0005-stack-redesign.md`) and is **live** at `https://abhizbankar.com/`, deployed from `27c4a48` on `main` on 2026-12-21 as Cloudflare version `d6259027`. Every `docs/DEPLOY.md` live check passed, and the live `site.js` matches the repo. The contact address `hello@abhizbankar.com` forwards to his Gmail through Cloudflare.
+The whole site is in the "Stack" design (see `docs/decisions/0005-stack-redesign.md`) and is **live** at `https://abhizbankar.com/`, last released from `6855982` on 2026-12-21 as Cloudflare version `da99b769` (`npx wrangler@4.152.0 deployments list` shows any smaller deploys since). Every `docs/DEPLOY.md` live check passed, and the live `site.js` matches the repo. The contact address `hello@abhizbankar.com` forwards to his Gmail through Cloudflare.
 
 ## What is live
 
 Done and checked locally (`npm run build`, then `npm run check` passes, including the regression tests):
 
-- Home (the stack hero with its 3D scene on capable devices, What should we build?, About, the contact card), How I work, the case studies list, the five case studies and the 404 page, in light and night.
+- Home (the stack hero with its 3D scene on capable devices, What should we build?, About, the contact card), How I work, Experience for hiring teams, the case studies list, the five case studies and the 404 page, in light and night.
+- A full-screen menu on phones and tablets, a press effect on every link and button, a WhatsApp chat on the contact card, and bright card colours at night.
 - The old service pages are gone, and `/services/*` 301 to `/how-i-work/`. Old `case-studies.html?project=` links still work.
 - Chrome 79 support (flex gap fallbacks, no `?.` in scripts, the scene skipped without `WeakRef`), the strict CSP with hashed inline scripts, no outside requests, 280px up to 3840px with a 24 to 28px root font, and no JavaScript needed to read any page.
-- Lighthouse 13.6 against the local build: every page scores 100 on desktop, and 99 to 100 on phone (home 99, LCP 2.2 s, on simulated slow 4G, because the stack picture shares the first requests with two preloaded fonts). Accessibility, best practices and SEO are 100 everywhere except the 404 page's SEO, 54 on purpose since it is `noindex`. On a throttled phone profile (150 ms RTT, 1.6 Mbps, 4x CPU) home's LCP was 988 ms with no layout shift, and the first screen weighs 118 KB.
+- Lighthouse against the local build on 2026-12-21: home and Experience score 100 on desktop, and all nine pages score 98 to 99 on phone (home 98, LCP 2.3 s, on simulated slow 4G, because the stack picture shares the first requests with two preloaded fonts). Accessibility, best practices and SEO are 100 everywhere except the 404 page's SEO, 54 on purpose since it is `noindex`. On a throttled phone profile (150 ms RTT, 1.6 Mbps, 4x CPU) home's LCP was 988 ms with no layout shift, and the first screen weighs 118 KB.
 - Screenshots and the link preview card retaken for the new design.
 
 Not tested: a real phone (an iPhone above all), the real LG TV, a real Chrome 79, and the 3D scene in a browser with a real GPU (headless Chrome draws WebGL in software).
@@ -56,5 +57,6 @@ Planned later, his call on when:
 - 2026-11-07: true black night mode, a hamburger menu, and copy rechecked against sources.
 - 2026-11-09: Chrome 79 support after photos of the site on his LG TV (CSS lowered at build, fallbacks, scripts without `?.`), and the whole page zooming up on big screens. On 2026-11-10 he reported the TV looked right.
 - 2026-11-14: the hero fits its content on screens taller than wide.
+- 2026-12-21: the Stack design, then the Experience page, the full-screen menu and the WhatsApp contact card.
 - 2026-11-30: WhatsApp moved to his new number; Helpdesk became "Custom Helpdesk Portal"; Medhrix and Vivah Spot joined with case studies; Android mobile apps joined the offer.
 - Hosting: Cloudflare Workers static assets, free plan, his choice on 2026-11-06. Each live deploy was checked with the `docs/DEPLOY.md` addresses, and `site.js` was compared with the repo's copy.
