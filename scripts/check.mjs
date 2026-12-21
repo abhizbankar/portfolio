@@ -30,7 +30,7 @@ function watch(page, label) {
 const layout = () => {
   const shown = (el) => el.getClientRects().length && el.checkVisibility({ visibilityProperty: true, opacityProperty: false });
   const clipped = (el) => { for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) if (getComputedStyle(p).overflowX !== "visible") return true; return false; };
-  const tag = (el) => el.tagName.toLowerCase() + (el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).join(".") : "");
+  const tag = (el) => el.tagName.toLowerCase() + (el.className && typeof el.className === "string" ? `.${el.className.trim().split(/\s+/).join(".")}` : "");
   const offEdge = [...document.querySelectorAll("h1, h2, h3, p, li, a, button, img")]
     .filter((el) => shown(el) && !el.matches(".skip") && !clipped(el))
     .filter((el) => { const box = el.getBoundingClientRect(); return box.width && (box.right > innerWidth + 1 || box.left < -1); })
@@ -186,11 +186,11 @@ for (const width of [1280, 1920]) {
       const items = (row) => [...row.children].filter((item) => item.getBoundingClientRect().width && getComputedStyle(item).position !== "absolute");
       const before = flexRows.map((row) => items(row).map((item) => item.getBoundingClientRect()));
       document.documentElement.classList.add("no-fgap");
-      flexRows.forEach((row) => row.style.setProperty("gap", "0", "important"));
+      flexRows.forEach((row) => { row.style.setProperty("gap", "0", "important"); });
       return flexRows.flatMap((row, i) => {
         const now = items(row).map((item) => item.getBoundingClientRect());
         const space = (boxes, j) => Math.max(boxes[j].left - boxes[j - 1].right, boxes[j].top - boxes[j - 1].bottom);
-        const j = now.findIndex((box, j) => j > 0 && j < before[i].length && space(before[i], j) >= 4 && space(now, j) < space(before[i], j) / 2);
+        const j = now.findIndex((_, j) => j > 0 && j < before[i].length && space(before[i], j) >= 4 && space(now, j) < space(before[i], j) / 2);
         return j > 0 ? [`.${[...row.classList].join(".") || row.tagName.toLowerCase()}`] : [];
       });
     });
@@ -332,7 +332,7 @@ const html = await Promise.all(PAGES.map(async (path) => (await fetch(BASE + pat
 // el.ariaExpanded (use setAttribute), so no script may use them.
 const newSyntax = /\?\.(?!\d)|\?\?|\|\|=|&&=|\.at\(|\.aria[A-Z]/;
 const scripts = [["site.js", siteJs]];
-html.forEach((page, i) => [...page.matchAll(/<script(?![^>]*\b(?:src|type)=)[^>]*>([\s\S]*?)<\/script>/g)].forEach(([, code]) => scripts.push([`an inline script on ${name(PAGES[i])}`, code])));
+html.forEach((page, i) => { for (const [, code] of page.matchAll(/<script(?![^>]*\b(?:src|type)=)[^>]*>([\s\S]*?)<\/script>/g)) scripts.push([`an inline script on ${name(PAGES[i])}`, code]); });
 for (const [file, code] of scripts) if (newSyntax.test(code)) problems.push(`${file}: uses ?., ??, ||=, .at() or an ARIA property, which Chrome 79 can't run`);
 
 // Every page in the sitemap must have a title of its own and point at itself.
@@ -363,7 +363,7 @@ html.forEach((page, i) => {
 });
 // Cloudflare sends an address without its trailing slash on with a 307 unless _redirects gives it a 301, which search engines
 // treat as permanent. Old addresses (the service pages, the first site's case-studies.html) must 301 to a live page.
-const redirects = await (await fetch(BASE + "_redirects")).text();
+const redirects = await (await fetch(`${BASE}_redirects`)).text();
 const rules = new Map(redirects.split("\n").filter((line) => line.trim() && !line.startsWith("#")).map((line) => line.trim().split(/\s+/)).map(([from, to, code]) => [from, `${to} ${code}`]));
 const want = [
   ...PAGES.filter(Boolean).map((path) => [`/${path.slice(0, -1)}`, `/${path}`]),

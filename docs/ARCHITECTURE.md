@@ -25,6 +25,7 @@ A static site of ten pages (home, How I work, Experience, the case studies list,
 | Not found page | Served by Cloudflare for any unknown address, with a 404 status | `src/pages/404.astro` |
 | Search files | Search engine rules and the page list | `public/robots.txt`, `public/sitemap.xml` |
 | Browser check | Catches what can quietly break the site, on every page at eight screen widths from 320 to 3840px, plus large fonts, a no-flex-gap pass for old TV browsers, and home's hero boxes turning and pausing | `scripts/check.mjs` |
+| Lint | Biome on the scripts, `.astro` frontmatter and the CSS; rules that clash with Chrome 79 support are off | `biome.json` |
 | Regression tests | One test per bug found in an audit or bug report since 2026-11-06, each failing before its fix. `check.mjs` runs them | `scripts/regressions.mjs` |
 
 ## How a page loads

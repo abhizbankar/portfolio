@@ -24,6 +24,7 @@ To see exactly what goes live, stop that, then run `npm run build` and `npm run 
 
 The same commands as CI. Run `npm run build` and `npm run serve`, then in a second terminal:
 
+- Lint: `npm run lint` (Biome, `biome.json`). It ends with no errors or warnings. Rules that clash with the old-TV support (`?.`, duplicate CSS fallbacks) are off there, each for that reason.
 - Browser check: `npm run check`. It ends with `All checks passed.`
 - Regression tests alone: `node scripts/regressions.mjs`. One test per bug found in an audit or a bug report since 2026-11-06 that can still happen in the current design (Back landing high on phone home, the hero heading flashing on a first visit, a page switch landing on home's top first, back to top losing keyboard focus, and others); the file's header lists the tests dropped with the 2026-12 redesign and why. `npm run check` runs them too, so CI does.
 

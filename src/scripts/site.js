@@ -23,7 +23,7 @@ showTheme();
 // A page restored from the back/forward cache keeps the theme it had, so take up one chosen on another page since.
 addEventListener("pageshow", (e) => {
   if (!e.persisted) return;
-  try { root.dataset.theme = localStorage.getItem("theme") || root.dataset.theme; } catch (err) {}
+  try { root.dataset.theme = localStorage.getItem("theme") || root.dataset.theme; } catch {}
   showTheme();
 });
 // The whole page switches in one frame. `.theme-swap` turns off transitions while the new colours are worked out,
@@ -32,7 +32,7 @@ if (themeButton) themeButton.addEventListener("click", () => {
   root.classList.add("theme-swap");
   root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
   showTheme();
-  try { localStorage.setItem("theme", root.dataset.theme); } catch (err) {}
+  try { localStorage.setItem("theme", root.dataset.theme); } catch {}
   void document.body.offsetHeight;
   root.classList.remove("theme-swap");
 });
@@ -44,12 +44,12 @@ document.addEventListener("click", (e) => {
   root.classList.add("going");
   link.classList.add("going");
 });
-addEventListener("pagehide", () => document.querySelectorAll(".going").forEach((el) => el.classList.remove("going")));
+addEventListener("pagehide", () => document.querySelectorAll(".going").forEach((el) => { el.classList.remove("going"); }));
 // iPhones only show :active styles while the page listens for touches.
 addEventListener("touchstart", () => {}, { passive: true });
 
 // Back to top animates only once the visitor moves the page themselves (see .moved in styles.css).
-["pointerdown", "keydown", "wheel", "touchstart"].forEach((type) => addEventListener(type, () => root.classList.add("moved"), { once: true, passive: true }));
+["pointerdown", "keydown", "wheel", "touchstart"].forEach((type) => { addEventListener(type, () => root.classList.add("moved"), { once: true, passive: true }); });
 // Lazy pictures only start downloading as they scroll near, so on a phone they arrived after their frame. Once the page is up, fetch the rest in the background.
 addEventListener("load", () => document.querySelectorAll("img[loading=lazy]").forEach((img) => { img.loading = "eager"; }));
 
@@ -67,7 +67,7 @@ if (!returning && !calm.matches) {
     if (!/[1-9]/.test(end)) return;
     const step = (now) => {
       const p = Math.min(1, (now - t0) / 1100);
-      const e = 1 - Math.pow(1 - p, 3);
+      const e = 1 - (1 - p) ** 3;
       b.textContent = p === 1 ? end : end.replace(/[0-9]+([.][0-9]+)?/g, (x) => (x * e).toFixed(x.indexOf(".") > -1 ? 1 : 0));
       if (p < 1) requestAnimationFrame(step);
     };
@@ -91,9 +91,9 @@ if (!returning && !calm.matches) {
   let queued = 0;
   const sweep = () => {
     queued = 0;
-    waiting = waiting.filter((el) => (due(el) ? (go(el), false) : true));
+    waiting = waiting.filter((el) => { if (!due(el)) return true; go(el); return false; });
   };
-  ["scroll", "resize"].forEach((type) => addEventListener(type, () => { queued = queued || requestAnimationFrame(sweep); }, { passive: true }));
+  ["scroll", "resize"].forEach((type) => { addEventListener(type, () => { queued = queued || requestAnimationFrame(sweep); }, { passive: true }); });
   addEventListener("beforeprint", () => all.forEach(go));
   onChange(calm, () => { if (calm.matches) { all.forEach(go); root.classList.remove("anim"); } });
   document.addEventListener("focusin", (e) => { const w = e.target.closest(".wait"); if (w) go(w); });

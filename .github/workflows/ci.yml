@@ -26,6 +26,7 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
+      - run: npm run lint
       - run: npx playwright-core install --with-deps --only-shell chromium
       - run: npm run build
       - name: Serve the site

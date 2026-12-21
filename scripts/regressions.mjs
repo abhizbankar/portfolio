@@ -361,7 +361,7 @@ export async function tallScreens(browser, BASE, problems) {
           e.scrollIntoView({ block: "center", behavior: "instant" });
           const box = e.getClientRects()[0];
           const [x, y] = box ? [box.left + box.width / 2, box.top + box.height / 2] : [-1, -1];
-          return e.contains(document.elementFromPoint(x, y)) && { x, y, name: `${e.tagName.toLowerCase()} "${(e.getAttribute("aria-label") || e.innerText).trim().slice(0, 30)}"` };
+          return e.contains(document.elementFromPoint(x, y)) && { x, y, name: `${e.tagName.toLowerCase()} "${(e.getAttribute("aria-label") || e.textContent).trim().slice(0, 30)}"` };
         });
         if (!at) continue;
         const before = await el.evaluate(look);
