@@ -23,7 +23,7 @@ Design, copy and behaviour decisions that are easy to break. Read this before ch
 ## Experience
 
 - `/experience/` is for recruiters: name, three roles (Full Stack Developer, Application Support Engineer, TechOps Engineer), work history, skills by stack layer, monitoring, how AI tools are used, three projects and a contact card about roles. Work history stays straight after the first screen. It shows only the dates, title and company; an arrow on each role opens what he did there, in short lines. No status pills or "live" labels on this page (his call, 2026-12-21).
-- List only skills used in real work. Dates, titles and company wording stay as he gave them. No photo on this page.
+- List only skills used in real work. Dates, titles and company wording stay as he gave them. No photo on this page except the small one in the contact card's chat (his call, 2026-12-21).
 - The role cards act out each job once, and again on hover or tap. They don't play after a refresh or Back, or with reduced motion.
 
 ## How I work and case studies
@@ -62,7 +62,7 @@ Design, copy and behaviour decisions that are easy to break. Read this before ch
 - Product screens start from the lossless PNGs in each app repo's `Screenshots/` folder, which come from production builds. Keep the IT Service Desk's WhatsApp screen out: it shows a verify token. Names in those screens are fictional demo data, which he confirmed on 2026-11-05.
 - `public/images/share-stack.jpg` is the link preview card, drawn by `scripts/share-card.html`: change it there when his name, role, services or colours change.
 - The pages load nothing from other sites, and `npm run check` fails on any outside request.
-- Every page has its own title under 60 characters, a description of 70 to 155, a canonical link and structured data (`Person` on home, breadcrumbs on case pages). Leave out FAQ markup and prices. The check enforces this. His portrait is `public/images/photo.jpg`.
+- Every page has its own title under 60 characters, a description of 70 to 155, a canonical link and structured data (`Person` on home, breadcrumbs on case pages). Leave out FAQ markup and prices. The check enforces this. His portrait is `public/images/photo.jpg`. The contact card's chat uses a small square crop of it, `photo-chat.webp`, on every page.
 - He is in Pune, and page titles target "freelance full stack developer in Pune". Keep Pune in home's title, description and `Person` schema.
 
 ## Copy and claims
