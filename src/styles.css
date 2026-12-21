@@ -656,8 +656,8 @@ body { zoom:var(--z) }
 /* ==== Headings in Mona, one section rhythm, narrow screens, case headers, card rows, stacked layouts, status pills */
 h1,h2,h3,.logo { font-family:Mona,MonaF,Geist,GeistF,sans-serif; font-stretch:125%; font-weight:700; letter-spacing:-.03em }
 h1 { letter-spacing:-.035em }
-/* Below 280px the page keeps its 280px layout and scrolls sideways instead of squeezing. */
-body { min-width:280px }
+/* Below 320px the page keeps its 320px layout and scrolls sideways instead of squeezing. */
+body { min-width:320px }
 /* One rhythm on every page: --sec between sections. */
 :root { --sec:clamp(64px,7vw,112px) }
 main>.sec,main>#work { padding-top:var(--sec) }

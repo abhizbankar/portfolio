@@ -23,7 +23,7 @@ A static site of ten pages (home, How I work, Experience, the case studies list,
 | Deploy | Runs by hand, after the checks | `.github/workflows/deploy.yml` |
 | Not found page | Served by Cloudflare for any unknown address, with a 404 status | `src/pages/404.astro` |
 | Search files | Search engine rules and the page list | `public/robots.txt`, `public/sitemap.xml` |
-| Browser check | Catches what can quietly break the site, on every page at nine screen widths from 280 to 3840px, plus large fonts, a no-flex-gap pass for old TV browsers, and home's hero boxes turning and pausing | `scripts/check.mjs` |
+| Browser check | Catches what can quietly break the site, on every page at eight screen widths from 320 to 3840px, plus large fonts, a no-flex-gap pass for old TV browsers, and home's hero boxes turning and pausing | `scripts/check.mjs` |
 | Regression tests | One test per bug found in an audit or bug report since 2026-11-06, each failing before its fix. `check.mjs` runs them | `scripts/regressions.mjs` |
 
 ## How a page loads
@@ -44,10 +44,10 @@ Experience's "Which layer are you hiring for?" uses the same idea (`ol.hb`, with
 
 ## Screens and browsers
 
-The site must look right from a 280px phone to an 8K cinema screen, and in older browsers such as smart TVs from about 2021, which run Chrome 79.
+The site must look right from a 320px phone to an 8K cinema screen, and in older browsers such as smart TVs from about 2021, which run Chrome 79.
 
 - Old browsers: `astro.config.mjs` sets `build.cssTarget: "chrome79"`, so Lightning CSS rewrites what it can (`inset`, logical shorthands, `:is()`) as it minifies. What it can't rewrite has a fallback in `styles.css`: a plain colour before each `color-mix()` a desktop visitor sees, padding spacers where `aspect-ratio` is missing, and margins under `.no-fgap` for flex rows, whose `gap` Chrome 79 ignores. The scripts avoid `?.`, `??`, `||=` and `.at()`, because Chrome 79 rejects a whole script over one of them, and set ARIA states with `setAttribute`, because properties such as `el.ariaExpanded` arrived in Chrome 81; the check fails if any come back.
-- Narrow and big screens: `body` has `min-width: 280px`, and headings cap their size by `vw` so the longest word fits under a large phone font. From 1800px wide (and 850px tall) the whole page is zoomed in steps (`--z`, 1.18 up to 4.8, in the block that starts `:root { --z:1 }` in `styles.css`), so a 4K, ultrawide or cinema screen shows the same design larger instead of a small island. `zoom` also multiplies `vw`, `vh` and `svh`, so the few rules that use them bare divide by `--z` (the 404 page), and `Screen.astro` asks for full-size images on big screens, because `srcset` ignores zoom.
+- Narrow and big screens: `body` has `min-width: 320px`, and headings cap their size by `vw` so the longest word fits under a large phone font. From 1800px wide (and 850px tall) the whole page is zoomed in steps (`--z`, 1.18 up to 4.8, in the block that starts `:root { --z:1 }` in `styles.css`), so a 4K, ultrawide or cinema screen shows the same design larger instead of a small island. `zoom` also multiplies `vw`, `vh` and `svh`, so the few rules that use them bare divide by `--z` (the 404 page), and `Screen.astro` asks for full-size images on big screens, because `srcset` ignores zoom.
 
 ## Data
 

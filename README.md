@@ -26,7 +26,7 @@ It is live at `https://abhizbankar.com/` on Cloudflare, in the "Stack" design la
 - **Light hero:** the hero's boxes are plain HTML and CSS, the same on every device, with nothing heavy to download; they stay still with reduced motion and have a Pause button
 - **No JavaScript needed:** every section, project and screen still reads with scripts off or `site.js` blocked
 - **Almost no JavaScript shipped:** pages build to plain HTML, with no framework code in the browser
-- **Old and big screens:** works from 280px wide, in browsers as old as Chrome 79 (older smart TVs), and scales the whole page up on 4K screens
+- **Old and big screens:** works from 320px wide, in browsers as old as Chrome 79 (older smart TVs), and scales the whole page up on 4K screens
 
 ## Projects
 
@@ -87,7 +87,7 @@ src/person.js         the one Person description for structured data, used by ho
 src/styles.css        shared styling, light and night colours, narrow and big screens
 src/scripts/          site.js, shipped with a hashed name
 public/               fonts, images, sitemap, headers and redirects
-scripts/check.mjs     browser check at nine screen widths, 280 to 3840px
+scripts/check.mjs     browser check at eight screen widths, 320 to 3840px
 scripts/regressions.mjs  one test per bug found since 2026-11-06, run by check.mjs
 scripts/csp.mjs       adds the inline script hashes to the CSP after each build
 scripts/screenshots.mjs  retakes everything in Screenshots/, and the link preview

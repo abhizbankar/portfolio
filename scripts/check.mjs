@@ -70,7 +70,7 @@ function report(label, result) {
   if (result.broken) problems.push(`${label}: ${result.broken} broken images`);
 }
 
-for (const [width, height, touch] of [[280, 640, true], [320, 568, true], [360, 640, true], [390, 844, true], [800, 900, false], [1440, 900, false], [1920, 1080, false], [2560, 1440, false], [3840, 2160, false]]) {
+for (const [width, height, touch] of [[320, 568, true], [360, 640, true], [390, 844, true], [800, 900, false], [1440, 900, false], [1920, 1080, false], [2560, 1440, false], [3840, 2160, false]]) {
   const context = await browser.newContext({ viewport: { width, height }, isMobile: touch, hasTouch: touch });
   for (const path of [...PAGES, "404.html"]) {
     const page = await context.newPage();
@@ -111,7 +111,7 @@ for (const [width, height, touch] of [[280, 640, true], [320, 568, true], [360, 
 // A phone with its font turned up: the page grows with it, stays inside the screen, the nav keeps one line and no word breaks.
 // Two ways, because browsers differ: the browser's own font size setting (Page.setFontSizes), which also scales em media
 // queries, and a root font size forced on the page, which leaves the media queries at their usual widths.
-for (const [width, size, how] of [390, 280].flatMap((w) => [24, 28].flatMap((f) => [[w, f, "setting"], [w, f, "root"]]))) {
+for (const [width, size, how] of [390, 320].flatMap((w) => [24, 28].flatMap((f) => [[w, f, "setting"], [w, f, "root"]]))) {
   const context = await browser.newContext({ ...phone, viewport: { width, height: 844 } });
   for (const path of PAGES) {
     const page = await context.newPage();
