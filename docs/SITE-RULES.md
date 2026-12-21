@@ -22,7 +22,7 @@ Design, copy and behaviour decisions that are easy to break. Read this before ch
 
 ## Experience
 
-- `/experience/` is for recruiters: name, three roles (Full Stack Developer, Application Support Engineer, TechOps Engineer), work history, skills by stack layer, monitoring, how AI tools are used, three projects and a contact card about roles. Work history stays straight after the first screen.
+- `/experience/` is for recruiters: name, three roles (Full Stack Developer, Application Support Engineer, TechOps Engineer), work history, skills by stack layer, monitoring, how AI tools are used, three projects and a contact card about roles. Work history stays straight after the first screen. It shows only the dates, title and company; an arrow on each role opens what he did there, in short lines. No status pills or "live" labels on this page (his call, 2026-12-21).
 - List only skills used in real work. Dates, titles and company wording stay as he gave them. No photo on this page.
 - The role cards act out each job once, and again on hover or tap. They don't play after a refresh or Back, or with reduced motion.
 

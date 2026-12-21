@@ -16,18 +16,20 @@ const schema = {"@context": "https://schema.org", "@graph": [{"@type": "Breadcru
 // [when, the rest of the dates, title, where, [the point in bold, the rest], colour]
 const jobs = [
   ["2026", "on weekends", "Full Stack Developer", "Freelance, for my own clients", [
-    ["Live:", "the websites for Medhrix, an architecture software startup, and Vivah Spot, a wedding planner."],
+    ["Medhrix:", "the website for an architecture software startup."],
+    ["Vivah Spot:", "the website for a wedding planner."],
   ], "var(--c2)"],
   ["Jun 2026", "to now", "Business Development Associate", "A product-based company, where I also build the internal tools", [
-    ["Bridge between clients and developers:", "I turn what clients need into clear requirements."],
-    ["Project timelines:", "I manage them, and keep clients and developers on the same page."],
-    ["Support platform:", "I built it alone. A team of 40 uses it, and releases take under 2 minutes, down from 16."],
-    ["Monitoring:", "I built the watcher that checks the platform every minute and emails the team if it goes down."],
-    ["Drawing tool:", "I built it, and it cut an engineer's manual work by 70%."],
+    ["Clients and developers:", "I turn what clients need into clear requirements."],
+    ["Timelines:", "I manage them and keep everyone on the same page."],
+    ["Support platform:", "I built it alone, and a team of 40 uses it."],
+    ["Monitoring:", "I built it. It emails the team if the platform goes down."],
+    ["Drawing tool:", "I built it. It cut an engineer's manual work by 70%."],
   ], "var(--c3)"],
   ["Jan 2024", "to Jun 2026", "Cloud Infrastructure Engineer", "Capgemini", [
     ["Support:", "40+ tickets a day, with 95% solved on first contact."],
-    ["Systems:", "production servers on Red Hat Enterprise Linux, with Opsgenie alerts and ServiceNow incidents."],
+    ["Systems:", "production servers on Red Hat Enterprise Linux."],
+    ["Tools:", "Opsgenie for alerts and ServiceNow for incidents."],
   ], "var(--c0)"],
   ["Jun 2024", "", "Completed my Masters in Computers", "", [], "var(--line)"],
 ];
@@ -90,7 +92,7 @@ const work = [
 <section class="in sec">
   <h2>From keeping it running to building it</h2>
   <ol class="time">
-    {jobs.map(([when, rest, title, at, points, hue]) => <li style={`--s:${hue}`}><p class="when">{when} {rest && <span>{rest}</span>}</p><div><h3>{title}</h3>{at && <p class="at">{at}</p>}{points.length > 0 && <ul>{points.map(([lead, more]) => <li><b>{lead}</b> {more}</li>)}</ul>}</div></li>)}
+    {jobs.map(([when, rest, title, at, points, hue]) => <li style={`--s:${hue}`}><p class="when">{when} {rest && <span>{rest}</span>}</p>{points.length > 0 ? <details><summary><span><h3>{title}</h3><span class="at">{at}</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6" /></svg></summary><ul>{points.map(([lead, more]) => <li><b>{lead}</b> {more}</li>)}</ul></details> : <div><h3>{title}</h3></div>}</li>)}
   </ol>
 </section>
 
@@ -127,7 +129,7 @@ const work = [
 
 <section class="in sec">
   <h2>Three projects to look at first</h2>
-  <ul class="three">{work.map(([slug, part, hue]) => { const p = by(slug); return <li style={`--f:var(--f${hue === undefined ? p.hue : hue})`}><a class="floor" href={`/case-studies/${slug}/`} tabindex="-1" aria-hidden="true"><Screen name={p.shot} alt="" sizes="(max-width: 37.5em) calc(100vw - 84px), (max-width: 62.5em) calc(33vw - 57px), 340px" /></a><h3><a href={`/case-studies/${slug}/`}>{p.title}</a></h3><p>{part}</p>{slug !== "support-take-off" && <span class="pills">{p.status.map(([t, k]) => <small class={`pill ${k}`}>{t}</small>)}</span>}</li>; })}</ul>
+  <ul class="three">{work.map(([slug, part, hue]) => { const p = by(slug); return <li style={`--f:var(--f${hue === undefined ? p.hue : hue})`}><a class="floor" href={`/case-studies/${slug}/`} tabindex="-1" aria-hidden="true"><Screen name={p.shot} alt="" sizes="(max-width: 37.5em) calc(100vw - 84px), (max-width: 62.5em) calc(33vw - 57px), 340px" /></a><h3><a href={`/case-studies/${slug}/`}>{p.title}</a></h3><p>{part}</p></li>; })}</ul>
 </section>
 <Contact hiring />
 </main>
