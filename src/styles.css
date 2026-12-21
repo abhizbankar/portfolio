@@ -31,6 +31,8 @@ a { color:inherit; text-underline-offset:.2em; text-decoration-thickness:1px }
 h1,h2,h3 { text-wrap:balance; overflow-wrap:break-word }
 p { text-wrap:pretty }
 ::selection { background:var(--ink); color:var(--bg) }
+/* Controls, the hero and pictures aren't for copying, so a tap or drag never highlights them. Reading text and the email stay selectable. */
+nav,button,[role=button],.skip,.logo,.ask,.btn,.howbtn,.send,.theme,.up,.back,.next,.made,.floor,.pills,.n,.chat,.socials,.hero,img,svg { -webkit-user-select:none; user-select:none }
 :focus-visible { outline:2px solid currentColor; outline-offset:4px; border-radius:3px }
 .skip { position:absolute; left:-999px; top:16px; z-index:9; background:var(--bg); padding:12px }
 .skip:focus { left:16px }
@@ -399,9 +401,18 @@ h1 { font-size:clamp(2.2rem,4.5vw,3.7rem); line-height:1.03 }
   .end .socials { order:4; display:flex; flex-wrap:wrap; justify-content:center; gap:0 clamp(12px,5vw,40px) }
   .socials a { justify-content:center }
 }
+/* Phones: the layers stack straight up behind the card instead of fanning right, so the card sits centred with even blue on both sides. */
 @media(max-width:37.5em) {
-  .end .note-wrap { margin:50px 0 0; padding-right:0 }
-  .end .msg,.note-wrap .ly { margin-right:10px }
+  .end .note-wrap { margin:50px 0 0; padding:0 }
+  .end .msg,.note-wrap .ly { margin-right:0 }
+  .l1 { transform:translateY(-9px) scale(.96) }
+  .l2 { transform:translateY(-17px) scale(.92) }
+  .l3 { transform:translateY(-25px) scale(.88) }
+  .ly { transform-origin:50% 0 }
+  .wa-top { padding:10px 14px }
+  .wa-top>img { width:40px; height:40px }
+  .wa-chat { padding:14px 12px; font-size:.9375rem }
+  .send { margin:12px 12px 14px }
 }
 @media(max-width:26.25em) {
   .socials a { flex-direction:column; gap:5px; padding:8px 4px; font-size:0.9375rem }
@@ -730,6 +741,8 @@ main .nums li { flex:0 1 calc((100% - (var(--k) - 1)*12px)/var(--k)); min-width:
 /* Stacked layouts (SITE-RULES 40): headings, buttons and short standalone items centred; lists and body text stay left. */
 @media(max-width:62.5em) {
   main .sec>h2,main .list>h2,main .list>h1 { margin-left:auto; margin-right:auto; text-align:center; text-wrap:balance }
+  /* A paragraph kept to reading width sits centred under its centred heading; its lines still start at the left. */
+  main .sec>h2+p { margin-left:auto; margin-right:auto }
   main .list>.sub { text-align:center; margin-left:auto; margin-right:auto }
   .pr { text-align:center }
   .pr .crumb { justify-content:center }
@@ -737,6 +750,7 @@ main .nums li { flex:0 1 calc((100% - (var(--k) - 1)*12px)/var(--k)); min-width:
 }
 @media(max-width:50em) {
   .why h2 { text-align:center }
+  .why p { margin-left:auto; margin-right:auto }
   header .back { display:flex; justify-content:center }
   .ch { text-align:center }
   .ch .lede { margin-inline:auto }
