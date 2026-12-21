@@ -38,10 +38,10 @@ const layout = () => {
   const navItems = [...document.querySelectorAll("nav a, nav button")].filter(shown).map((el) => el.getBoundingClientRect());
   // A word split across two lines: its letters sit on more than one line. Hyphens and slashes may break a word on purpose.
   const split = [];
-  for (const el of document.querySelectorAll("h1, h2, h3, nav a, button, .ask, .btn, .send, .hs-info b, .hs-steps span")) {
+  for (const el of document.querySelectorAll("h1, h2, h3, nav a, button, .ask, .btn, .reach b, .hs-info b, .hs-steps span")) {
     if (!shown(el)) continue;
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-    for (let node; (node = walker.nextNode());) for (const m of node.data.matchAll(/[^\s\-\u2013\u2014/]+/g)) {
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) for (const m of node.data.matchAll(/[^\s\-\u2013\u2014/]+/g)) {
       const range = document.createRange();
       range.setStart(node, m.index);
       range.setEnd(node, m.index + m[0].length);

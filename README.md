@@ -8,7 +8,7 @@ It is live at `https://abhizbankar.com/` on Cloudflare, in the "Stack" design la
 
 ## Pages
 
-- **Home:** four boxes for the layers of an app I build, from the business to the software, that turn over to say what each one is; then what I build, a short About and the contact card
+- **Home:** four boxes for the layers of an app I build, from the business to the software, that turn over to say what each one is; then what I build, a short About and the contact list
 - **Experience:** the roles I do (each a box that turns over to show its skills), work history, how I ship with AI tools, for hiring teams
 - **How I work:** the six steps every project follows
 - **Case studies:** a list, then a page for each of the five projects with its screens, numbers and features.
@@ -50,7 +50,7 @@ All 19 screens are in [Screenshots/](Screenshots/). Product screens show placeho
 | **Experience** | **The phone menu** |
 | ![Experience](Screenshots/18-experience.jpg) | ![The full-screen menu on a phone](Screenshots/19-phone-menu.jpg) |
 | **On a phone** | **Contact** |
-| ![Home on a phone](Screenshots/13-phone-home.jpg) | ![The contact card](Screenshots/06-contact.jpg) |
+| ![Home on a phone](Screenshots/13-phone-home.jpg) | ![The contact list](Screenshots/06-contact.jpg) |
 
 ## Tech stack
 

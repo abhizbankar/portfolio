@@ -99,48 +99,6 @@ if (!returning && !calm.matches) {
   document.addEventListener("focusin", (e) => { const w = e.target.closest(".wait"); if (w) go(w); });
 }
 
-// Contact: the paper layers behind the message match its height, and the line types itself once on screen.
-{
-  const card = document.getElementById("contact");
-  const msg = card && card.querySelector(".msg");
-  if (msg) {
-    const line = card.querySelector(".line");
-    const wrap = card.querySelector(".note-wrap");
-    let timer;
-    const size = () => wrap.style.setProperty("--h", msg.offsetHeight + "px");
-    size();
-    addEventListener("resize", size);
-    const type = (text) => {
-      clearInterval(timer);
-      if (calm.matches) { line.textContent = text; msg.classList.remove("wa-wait"); return; }
-      let n = 0;
-      const typed = document.createElement("span");
-      const caret = document.createElement("i");
-      const rest = document.createElement("span");
-      caret.className = "caret";
-      // The untyped rest stays in place, hidden, so the card never changes height.
-      rest.className = "rest";
-      line.textContent = "";
-      line.append(typed, caret, rest);
-      const step = () => {
-        typed.textContent = text.slice(0, n);
-        rest.textContent = text.slice(n);
-        if (n++ >= text.length) { clearInterval(timer); line.textContent = text; msg.classList.remove("wa-wait"); msg.classList.add("wa-sent"); }
-      };
-      step();
-      timer = setInterval(step, 24);
-    };
-    if (!returning && "IntersectionObserver" in window) {
-      const watch = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting) { watch.disconnect(); type(line.textContent); }
-      }, { threshold: 0.6 });
-      // The ticks and the reply wait until the message has typed itself.
-      if (!calm.matches) msg.classList.add("wa-wait");
-      watch.observe(msg);
-    }
-  }
-}
-
 // Back to top: shown past one and a half screens. On touch screens only while scrolling up, or at the end, so it never covers a tap target mid-read.
 {
   const up = document.querySelector(".up");
