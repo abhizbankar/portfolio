@@ -4,7 +4,7 @@ The code behind abhizbankar.com, my portfolio as a freelance full stack develope
 
 ![The home page](Screenshots/01-home.jpg)
 
-It is live at `https://abhizbankar.com/` on Cloudflare.
+It is live at `https://abhizbankar.com/` on Cloudflare, in the "Stack" design launched on 2026-12-21 ([why](docs/decisions/0005-stack-redesign.md)).
 
 ## Pages
 
@@ -16,6 +16,7 @@ It is live at `https://abhizbankar.com/` on Cloudflare.
 ## Features
 
 - **Contact:** email, WhatsApp, LinkedIn and GitHub, with no form to fill in
+- **Share preview:** links shared on WhatsApp, LinkedIn and others show a card with the headline and the stack
 - **Night mode:** follows the device, has a switch, and remembers the choice
 - **Look:** the "Stack" design: Mona Sans Expanded, Geist and Geist Mono, four layer colours, and light and night looks from the same tokens
 - **Instant pages:** Chrome and Edge get the next page ready as a link is hovered, and a refresh or Back shows the page as it was left
@@ -43,6 +44,8 @@ All 17 screens are in [Screenshots/](Screenshots/). Product screens show placeho
 | ![What I build](Screenshots/02-what-i-build.jpg) | ![How I work](Screenshots/04-how-i-work.jpg) |
 | **Case study** | **Night mode** |
 | ![A case study](Screenshots/07-case-study-helpdesk.jpg) | ![Night mode](Screenshots/10-night-home.jpg) |
+| **On a phone** | **Contact** |
+| ![Home on a phone](Screenshots/13-phone-home.jpg) | ![The contact card](Screenshots/06-contact.jpg) |
 
 ## Tech stack
 
