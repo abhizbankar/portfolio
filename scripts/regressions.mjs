@@ -280,6 +280,19 @@ export async function tallScreens(browser, BASE, problems) {
     await page.close();
   }
 
+  // A picture keeps its space before it arrives. Case study pictures once had none, and pushed the page down as they loaded.
+  {
+    const context = await browser.newContext(phone);
+    await context.route("**/images/*", (route) => route.abort());
+    const page = await context.newPage();
+    for (const path of PAGES) {
+      await page.goto(BASE + path, { waitUntil: "load" });
+      const flat = await page.evaluate(() => [...document.querySelectorAll("main img")].filter((i) => i.checkVisibility() && i.offsetHeight < i.offsetWidth * 0.4).map((i) => i.getAttribute("src")));
+      if (flat.length) problems.push(`picture space: ${path || "home"} holds none for ${flat.join(", ")}`);
+    }
+    await context.close();
+  }
+
   // Everything tappable must change the moment it is pressed. The tap highlight is off, and cards and text links once showed nothing.
   {
     const context = await browser.newContext(phone);
