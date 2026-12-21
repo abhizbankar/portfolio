@@ -666,7 +666,8 @@ main .nums li { flex:0 1 calc((100% - (var(--k) - 1)*12px)/var(--k)); min-width:
 }
 /* Stacked layouts (SITE-RULES 40): headings, buttons and short standalone items centred; lists and body text stay left. */
 @media(max-width:62.5em) {
-  main .sec>h2,main .list>h2 { text-align:center; text-wrap:balance }
+  main .sec>h2,main .list>h2,main .list>h1 { text-align:center; text-wrap:balance }
+  main .list>.sub { text-align:center; margin-left:auto; margin-right:auto }
   .pr { text-align:center }
   .pr .crumb { justify-content:center }
   .pr .lede { margin-inline:auto }
@@ -685,6 +686,9 @@ main .nums li { flex:0 1 calc((100% - (var(--k) - 1)*12px)/var(--k)); min-width:
   .ch .meta { align-items:stretch }
 }
 /* 561-1200: two cards a row; an odd last card sits centred. */
+@media(min-width:37.5625em) {
+  .pics>figure:last-child:nth-child(odd) { grid-column:1/-1; justify-self:center; width:calc(50% - 14px) }
+}
 main .feats { display:flex; flex-wrap:wrap; justify-content:center; gap:32px 40px }
 main .feats>li { flex:0 1 calc((100% - 80px)/3); min-width:0 }
 @media(max-width:75em) {
