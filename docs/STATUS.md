@@ -2,10 +2,12 @@
 
 Where it stands (2026-12-22)
 
-The whole site is in the "Stack" design (see `docs/decisions/0005-stack-redesign.md`) and is **live** at `https://abhizbankar.com/`, last released from `e83227a` on 2026-12-22 as Cloudflare version `0e03831b` (`npx wrangler@4.152.0 deployments list` shows any smaller deploys since). Every `docs/DEPLOY.md` live check passed, and the live `site.js` matches the repo. The contact address `hello@abhizbankar.com` forwards to his Gmail through Cloudflare.
+The whole site is in the "Stack" design (see `docs/decisions/0005-stack-redesign.md`) and is **live** at `https://abhizbankar.com/`, last released from `1b15846` on 2026-12-22 as Cloudflare version `523987b7` (`npx wrangler@4.152.0 deployments list` shows any smaller deploys since). Every `docs/DEPLOY.md` live check passed, and the live `site.js` matches the repo. The contact address `hello@abhizbankar.com` forwards to his Gmail through Cloudflare.
 
 ## Later on 2026-12-22
 
+- The contact section is a list: the ask beside WhatsApp, Email, LinkedIn and GitHub rows with each brand's logo, short on 320px phones. Every page but the 404 ends with a "Designed and built with ♥ by Abhinav" band. The chat card is gone.
+- `npm run lint` (Biome) runs locally and in CI.
 - Each example under a kind of work on home is a panel with Example, the status and an arrow on top; Experience's three case study links use the same panel. Vivah Spot reads "Website live" until the app is on the Play Store.
 - Hero boxes show their number on the back only; Experience's role boxes count 1 to 4 down the page. Pressing either kind of box shows an outline and no longer shrinks it (the shake).
 - The page keeps a 320px layout below 320px, and the check's narrowest runs are 320px.
