@@ -1,6 +1,6 @@
 # Abhinav Bankar, portfolio
 
-The code behind abhizbankar.com, my portfolio as a freelance full stack developer in Pune: what I build, how I work, five real projects with case studies, and how to get in touch.
+The code behind abhizbankar.com, my portfolio as a full stack developer in Pune: what I build, how I work, my experience, five real projects with case studies, and how to get in touch.
 
 ![The home page](Screenshots/01-home.jpg)
 
@@ -9,13 +9,16 @@ It is live at `https://abhizbankar.com/` on Cloudflare, in the "Stack" design la
 ## Pages
 
 - **Home:** a stack of an opened app that I build every layer of (on wide screens it is a small 3D scene you can pick layers on), what I build, a short About and the contact card
+- **Experience:** the roles I do, work history and skills, for hiring teams
 - **How I work:** the six steps every project follows
 - **Case studies:** a list, then a page for each of the five projects with its screens, numbers and features.
 - **404:** a plain page for unknown addresses
 
 ## Features
 
-- **Contact:** email, WhatsApp, LinkedIn and GitHub, with no form to fill in
+- **Contact:** WhatsApp, email, LinkedIn and GitHub, with no form to fill in
+- **Menu:** on phones and tablets the links open full screen, one layer of the stack each
+- **Touch:** every link and button reacts the moment it is pressed
 - **Share preview:** links shared on WhatsApp, LinkedIn and others show a card with the headline and the stack
 - **Night mode:** opens in day mode, has a switch, and remembers the choice
 - **Look:** the "Stack" design: Mona Sans Expanded, Geist and Geist Mono, four layer colours, and light and night looks from the same tokens
@@ -37,13 +40,15 @@ It is live at `https://abhizbankar.com/` on Cloudflare, in the "Stack" design la
 
 ## Screenshots
 
-All 17 screens are in [Screenshots/](Screenshots/). Product screens show placeholder names, test data or redacted client data.
+All 19 screens are in [Screenshots/](Screenshots/). Product screens show placeholder names, test data or redacted client data.
 
 | What I build | How I work |
 | --- | --- |
 | ![What I build](Screenshots/02-what-i-build.jpg) | ![How I work](Screenshots/04-how-i-work.jpg) |
 | **Case study** | **Night mode** |
 | ![A case study](Screenshots/07-case-study-helpdesk.jpg) | ![Night mode](Screenshots/10-night-home.jpg) |
+| **Experience** | **The phone menu** |
+| ![Experience](Screenshots/18-experience.jpg) | ![The full-screen menu on a phone](Screenshots/19-phone-menu.jpg) |
 | **On a phone** | **Contact** |
 | ![Home on a phone](Screenshots/13-phone-home.jpg) | ![The contact card](Screenshots/06-contact.jpg) |
 

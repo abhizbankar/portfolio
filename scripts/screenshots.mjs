@@ -11,6 +11,8 @@ const browser = await chromium.launch();
 
 async function open(colorScheme, width, height, options = {}) {
   const context = await browser.newContext({ viewport: { width, height }, colorScheme, ...options });
+  // The site opens in day mode whatever the device setting, so night needs the visitor's saved choice.
+  if (colorScheme === "dark") await context.addInitScript(() => localStorage.setItem("theme", "dark"));
   return [context, await context.newPage()];
 }
 
@@ -23,6 +25,8 @@ async function settle(page) {
     }
     scrollTo({ top: 0, behavior: "instant" });
     await new Promise((done) => setTimeout(done, 1600));
+    // The chat and the role cards play for longer: jump to their last frame. An endless animation can't finish, and throws.
+    for (const animation of document.getAnimations()) try { animation.finish(); } catch {}
   });
 }
 
@@ -33,6 +37,7 @@ const pages = {
   light: [
     ["case-studies/", "03-projects.jpg"],
     ["how-i-work/", "04-how-i-work.jpg"],
+    ["experience/", "18-experience.jpg"],
     ["case-studies/helpdesk/", "07-case-study-helpdesk.jpg"],
     ["case-studies/it-service-desk/", "08-case-study-service-desk.jpg"],
     ["case-studies/support-take-off/", "09-case-study-take-off.jpg"],
@@ -65,6 +70,10 @@ const [context, page] = await open("light", 390, 844, { isMobile: true, hasTouch
 await page.goto(BASE, { waitUntil: "networkidle" });
 await page.waitForTimeout(1200);
 await page.screenshot({ ...JPEG, path: `${OUT}13-phone-home.jpg` });
+await page.click("#burger");
+await page.waitForTimeout(800);
+await page.screenshot({ ...JPEG, path: `${OUT}19-phone-menu.jpg` });
+await page.keyboard.press("Escape");
 await page.evaluate(() => document.querySelector("#work").scrollIntoView({ behavior: "instant" }));
 await page.waitForTimeout(1600);
 await page.screenshot({ ...JPEG, path: `${OUT}14-phone-what-i-build.jpg` });
