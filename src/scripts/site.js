@@ -151,7 +151,7 @@ if (!returning && !calm.matches) {
   }
 }
 
-// Home's 3D stack replaces the still picture once the page is idle, on devices that can afford it: 601px and wider, WebGL 2
+// Home's 3D stack replaces the still picture once the visitor first moves, scrolls or types, on devices that can afford it: 601px and wider, WebGL 2
 // (three.js needs it), WeakRef, motion allowed, no Save-Data, and 4 GB of memory or more where the browser says. Everyone else keeps the picture.
 // The scene is a module (Vite bundles it with three.js, see Hero.astro): if an old browser can't parse it, the import fails quietly.
 function loadStack(stage) {
@@ -174,5 +174,11 @@ function loadStack(stage) {
 }
 {
   const stage = document.querySelector(".stage");
-  if (stage) addEventListener("load", () => (window.requestIdleCallback || setTimeout)(() => loadStack(stage)));
+  // On the first sign of a visitor, not on idle: the scene's three.js parse and shader compile are long main-thread tasks,
+  // and on a slow CPU with software WebGL (PageSpeed) they pushed desktop Total Blocking Time to 1.3 s.
+  if (stage) {
+    const first = ["pointermove", "pointerdown", "keydown", "scroll", "touchstart"];
+    const go = () => { first.forEach((n) => removeEventListener(n, go)); loadStack(stage); };
+    first.forEach((n) => addEventListener(n, go, { passive: true }));
+  }
 }

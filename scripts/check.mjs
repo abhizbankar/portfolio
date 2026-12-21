@@ -242,6 +242,7 @@ const withCsp = async (context) => {
   // A wide screen that can afford it: the canvas takes the picture's place without moving anything, and the labels pick layers.
   {
     const { context, page, downloaded, delay } = await open("3D stack at 1280", { viewport: { width: 1280, height: 800 } });
+    await page.mouse.move(640, 400); // the scene waits for a first interaction
     const drawn = await page.waitForFunction(() => document.documentElement.classList.contains("drawn"), null, { timeout: 30000 }).then(() => true, () => false);
     if (!drawn || !downloaded()) problems.push(`3D stack at 1280: the scene never drew (bundle fetched: ${downloaded()})`);
     else {
@@ -295,6 +296,7 @@ const withCsp = async (context) => {
     ["a Chrome 79 TV", { viewport: { width: 1280, height: 720 }, userAgent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/79.0.3945.79 Safari/537.36" }, old],
   ]) {
     const { context, page, downloaded } = await open(`still stack on ${label}`, options, init);
+    await page.mouse.move(640, 400); // interact, so only the capability gates can keep the scene out
     // Not a fixed wait: let site.js's load-then-idle gate run (an idle callback queued after its own), then wait three times as
     // long as the capable 1280 case took from load to fetching the bundle (at least 3 s), then for the network to go quiet.
     await page.evaluate(() => new Promise((done) => (window.requestIdleCallback || setTimeout)(() => requestAnimationFrame(() => setTimeout(done)))));
@@ -314,6 +316,7 @@ const withCsp = async (context) => {
     const page = await context.newPage();
     watch(page, "3D stack under the CSP");
     await page.goto(BASE, { waitUntil: "load" });
+    await page.mouse.move(640, 400); // the scene waits for a first interaction
     const drawn = await page.waitForFunction(() => document.documentElement.classList.contains("drawn"), null, { timeout: 30000 }).then(() => true, () => false);
     if (!drawn) problems.push("3D stack under the CSP: the scene never drew");
     await context.close();
