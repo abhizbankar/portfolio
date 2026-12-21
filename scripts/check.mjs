@@ -246,7 +246,8 @@ const withCsp = async (context) => {
     if (!drawn || !downloaded()) problems.push(`3D stack at 1280: the scene never drew (bundle fetched: ${downloaded()})`);
     else {
       mountDelay = delay();
-      await page.waitForTimeout(800);
+      // The picture hides 0.5 s after the canvas draws (a CSS delay); a busy software-GPU runner can stretch that, so wait for it.
+      await page.waitForFunction(() => [...document.querySelectorAll(".pic3d img")].every((i) => getComputedStyle(i).visibility !== "visible" || !i.getClientRects().length), null, { timeout: 5000 }).catch(() => {});
       const swap = await page.evaluate(() => {
         const box = (el) => el.getBoundingClientRect();
         const canvas = box(document.querySelector(".pic3d canvas"));
