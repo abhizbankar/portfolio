@@ -351,12 +351,12 @@ const withCsp = async (context) => {
   if (await theme() !== "dark,true") problems.push(`night mode: a page restored by Back kept the old theme (${await theme()})`);
   await context.close();
 }
-// With nothing chosen, the page follows the device's setting, and the switch says so.
+// With nothing chosen, the page opens in day mode whatever the device's setting, and the switch says so.
 for (const scheme of ["dark", "light"]) {
   const page = await browser.newPage({ ...phone, colorScheme: scheme });
   await page.goto(BASE, { waitUntil: "load" });
   const got = await page.evaluate(() => [document.documentElement.dataset.theme, document.getElementById("theme").getAttribute("aria-checked")].join());
-  if (got !== `${scheme},${scheme === "dark"}`) problems.push(`night mode: a device set to ${scheme} gave ${got}`);
+  if (got !== "light,false") problems.push(`night mode: a device set to ${scheme} gave ${got}, not day`);
   await page.close();
 }
 
