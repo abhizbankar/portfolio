@@ -45,7 +45,11 @@ const api = mount(canvas, r => {
 });
 // The labels are plain boxes until the scene can answer them; now they act as buttons that pick a layer. Swapping in real
 // button elements would count as a layout shift, so the boxes take the button role and keys instead.
-const items = api ? [...stage.querySelectorAll('[data-area]')] : [];
-items.forEach(e => { e.setAttribute('role', 'button'); e.tabIndex = 0; e.setAttribute('aria-pressed', 'false'); e.onkeydown = v => { if (v.key === 'Enter' || v.key === ' ') { v.preventDefault(); e.click() } } });
-const set = i => { items.forEach(e => e.setAttribute('aria-pressed', +e.dataset.area === i)); api.select(i) }; let held = -1;
-items.forEach(e => { const i = +e.dataset.area; e.onclick = () => { held = held === i ? -1 : i; set(held) }; e.onpointerenter = v => v.pointerType === 'mouse' && set(i); e.onpointerleave = v => v.pointerType === 'mouse' && set(held) });
+// Under 601px the canvas hides and the scene stops answering, so the labels go back to plain boxes, and come back as buttons when wide again.
+const items = api ? [...stage.querySelectorAll('[data-area]')] : [], roomy = matchMedia('(min-width:37.5625em)');
+const set = i => { items.forEach(e => roomy.matches && e.setAttribute('aria-pressed', +e.dataset.area === i)); api.select(i) }; let held = -1;
+const buttons = () => { held = -1; items.forEach(e => { if (roomy.matches) { e.setAttribute('role', 'button'); e.tabIndex = 0 } else ['role', 'tabindex', 'aria-pressed'].forEach(a => e.removeAttribute(a)) }); if (api) set(-1) };
+buttons(); roomy.addEventListener('change', buttons);
+items.forEach(e => { const i = +e.dataset.area, live = f => v => roomy.matches && f(v);
+  e.onkeydown = live(v => { if (v.key === 'Enter' || v.key === ' ') { v.preventDefault(); e.click() } });
+  e.onclick = live(() => { held = held === i ? -1 : i; set(held) }); e.onpointerenter = live(v => v.pointerType === 'mouse' && set(i)); e.onpointerleave = live(v => v.pointerType === 'mouse' && set(held)) });
