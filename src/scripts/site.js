@@ -147,11 +147,12 @@ if (!returning && !calm.matches && "IntersectionObserver" in window) {
 }
 
 // Home's 3D stack replaces the still picture once the page is idle, on devices that can afford it: 601px and wider, WebGL 2
-// (three.js needs it), motion allowed, no Save-Data, and 4 GB of memory or more where the browser says. Everyone else keeps the picture.
+// (three.js needs it), WeakRef, motion allowed, no Save-Data, and 4 GB of memory or more where the browser says. Everyone else keeps the picture.
 // The scene is a module (Vite bundles it with three.js, see Hero.astro): if an old browser can't parse it, the import fails quietly.
 function loadStack(stage) {
   const net = navigator.connection;
-  if (!matchMedia("(min-width: 37.5625em)").matches || calm.matches || (net && net.saveData) || navigator.deviceMemory < 4 || !("IntersectionObserver" in window)) return;
+  // WeakRef: the bundle needs it (Chrome 84+), so older browsers such as Chrome 79 TVs never download what they can't run.
+  if (typeof WeakRef !== "function" || !matchMedia("(min-width: 37.5625em)").matches || calm.matches || (net && net.saveData) || navigator.deviceMemory < 4 || !("IntersectionObserver" in window)) return;
   let gl = null;
   try { gl = document.createElement("canvas").getContext("webgl2"); } catch (err) {}
   if (!gl) return;
