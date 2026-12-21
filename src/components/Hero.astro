@@ -1,26 +1,13 @@
 ---
-import scene from "../scenes/stack.js?worker&url";
-// Home's first screen. The stack is a still picture rendered from src/scenes/stack.js; on devices that can afford it,
-// site.js loads the scene, which draws over the picture. An SVG laid over both makes each whole layer a button that picks it.
-// The picture is decorative, as the canvas was in the design: the labels say what it shows.
-// Labels read Business first; data-area is the scene's layer, 0 the top (the screen) to 3 the bottom (the business).
-const areas = [
-  [3, "Business", "Why it gets built at all.", 3],
-  [2, "Infrastructure", "The servers it all runs on.", 0],
-  [1, "App support", "What broke, and why.", 1],
-  [0, "Software", "The part people click.", 2],
+import Screen from "./Screen.astro";
+// Home's first screen. Beside the text, four boxes read top to bottom Business (1) to Software (4): the front shows the layer
+// at work, the back says what it is. Plain HTML, so with scripts off the fronts show and every back's text is still there.
+const boxes = [
+  ["Business", "Why it gets built at all.", 3],
+  ["Infrastructure", "The servers it all runs on.", 0],
+  ["App support", "What broke, and why.", 1],
+  ["Software", "The part people click.", 2],
 ];
-// Each layer's outline in the picture's 1400 by 1920 pixels: the scene's boxes through its narrow camera. Move a layer in
-// stack.js and these move too. Top layer first, as data-area and data-layer count.
-const shapes = [
-  "M18 416L398 36L1382 399L1382 431L1002 810L18 448Z",
-  "M18 774L398 394L1382 757L1382 789L1002 1168L18 805Z",
-  "M18 1131L398 752L1382 1115L1382 1146L1002 1526L18 1163Z M146 980L343 782L583 871L583 995L386 1192L146 1104Z M445 1090L643 893L882 981L882 1105L685 1302L445 1214Z M745 1200L942 1003L1181 1091L1181 1215L984 1412L745 1324Z",
-  "M18 1489L398 1110L1382 1472L1382 1504L1002 1884L18 1521Z",
-];
-const corners = [418, 776, 1134, 1491];
-const sizes = "(min-width: 112.5em) 1400px, (max-width: 37.5em) 300px, (max-width: 62.5em) 440px, 590px";
-const set = (name) => `/images/stack-${name}-800.avif 800w, /images/stack-${name}.avif 1400w`;
 ---
 <header class="in hero">
   <div class="txt">
@@ -32,70 +19,89 @@ const set = (name) => `/images/stack-${name}-800.avif 800w, /images/stack-${name
       <a class="ask alt" href="/experience/">I'm hiring</a>
     </div>
   </div>
-  <div class="stage" data-scene={scene}>
-    <div class="pic3d">
-      <picture>
-        <source type="image/avif" media="(prefers-color-scheme: dark)" srcset={set("dark")} sizes={sizes}>
-        <source type="image/avif" srcset={set("light")} sizes={sizes}>
-        <source type="image/webp" media="(prefers-color-scheme: dark)" srcset="/images/stack-dark-800.webp 800w, /images/stack-dark.webp 1400w" sizes={sizes}>
-        <img class="pa" src="/images/stack-light.webp" srcset="/images/stack-light-800.webp 800w, /images/stack-light.webp 1400w" sizes={sizes} width="1400" height="1920" alt="" fetchpriority="high">
-      </picture>
-      <picture>
-        <source type="image/avif" media="(prefers-color-scheme: dark)" srcset={set("light")} sizes={sizes}>
-        <source type="image/avif" srcset={set("dark")} sizes={sizes}>
-        <source type="image/webp" media="(prefers-color-scheme: dark)" srcset="/images/stack-light-800.webp 800w, /images/stack-light.webp 1400w" sizes={sizes}>
-        <img class="pb" src="/images/stack-dark.webp" srcset="/images/stack-dark-800.webp 800w, /images/stack-dark.webp 1400w" sizes={sizes} width="1400" height="1920" alt="" loading="lazy" decoding="async">
-      </picture>
-      <script is:inline>
-        // A saved theme that differs from the device setting shows .pb, so it loads first and never waits as lazy.
-        {
-        const pics = document.currentScript.parentNode.querySelectorAll("img");
-        if (document.documentElement.dataset.theme !== (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) {
-          pics[0].fetchPriority = "low";
-          pics[1].fetchPriority = "high";
-          pics[1].loading = "eager";
-        }
-        }
-      </script>
-      <svg class="picks" viewBox="0 0 1400 1920" width="1400" height="1920" aria-hidden="true">
-        {/* A picked layer fades the rest: each shape in the page colour, minus the layers in front of it. */}
-        {shapes.map((d, i) => (
-          <mask id={`front${i}`} maskUnits="userSpaceOnUse" x="0" y="0" width="1400" height="1920"><path fill="#fff" d="M0 0H1400V1920H0Z" />{shapes.slice(0, i).map((front) => <path d={front} />)}</mask>
-          <path class="dim" data-layer={i} d={d} mask={`url(#front${i})`} />
-        ))}
-        {areas.map(([area, name, text]) => <path class="hit" data-layer={area} d={shapes[area]} aria-label={`${name}: ${text}`} />)}
-        {areas.map(([area, , , hue], n) => <g class="num" data-layer={area} style={`--s:var(--c${hue})`}><circle cx="1360" cy={corners[area]} r="66" /><text x="1360" y={corners[area]} dy=".35em">{n + 1}</text></g>)}
-      </svg>
-    </div>
-    <ul class="areas" aria-label="What I know">
-      {areas.map(([area, name, text, hue], n) => (
-        <li style={`--s:var(--c${hue});--b:var(--f${hue})`}>
-          <div data-area={area}><i class="n">{n + 1}</i><b>{name}</b><span>{text}</span></div>
-        </li>
+  <div class="hs">
+    <ol class="hs-boxes" aria-label="What I know">
+      {boxes.map(([name, text, hue], i) => (
+        <li><div class="hs-bx" style={`--c:var(--c${hue});--f:var(--f${hue})`} data-name={name}><div class="hs-spin">
+          <div class="hs-fc hs-act">
+            <i class="hs-n">{i + 1}</i>
+            {i === 0 && <div class="hs-lp hs-steps" aria-hidden="true"><span>Enquiry</span><span>Quote</span><span>Paid</span></div>}
+            {i === 1 && <div class="hs-lp hs-racks" aria-hidden="true"><i></i><i></i><i></i></div>}
+            {i === 2 && <div class="hs-lp hs-trace" aria-hidden="true"><svg viewBox="0 0 400 120"><polyline class="bad" points="16,60 60,60 74,14 94,108 110,40 124,76 140,60" /><line class="dash" x1="156" y1="60" x2="252" y2="60" /><line class="ok" x1="268" y1="60" x2="384" y2="60" /></svg></div>}
+            {i === 3 && <div class="hs-lp hs-app" aria-hidden="true"><Screen name="helpdesk-dashboard" alt="" lazy={false} high sizes="(max-width: 37.5em) calc(100vw - 40px), (max-width: 62.5em) 34rem, 544px" draggable="false" /><i class="hs-cur"></i></div>}
+          </div>
+          <div class="hs-fc hs-info"><b><i class="hs-n" aria-hidden="true">{i + 1}</i>{name}</b><span>{text}</span></div>
+        </div></div></li>
       ))}
-      <li class="hint" aria-hidden="true">Pick a layer to see what it does.</li>
-    </ul>
+    </ol>
+    <button class="motion" type="button" hidden>Pause motion</button>
+    <p class="hs-sr" aria-live="polite"></p>
     <script is:inline>
-      // Picks a layer by click, tap or key; picking it again lets go. Inline, so the labels are in their final place before the
-      // first paint. Chrome 79 must parse it. The 3D scene follows data-pick (see stack.js).
+      // Tap, click, Enter, Space or a sideways drag turns a box over; let go mid-drag and it settles on a side. On their own the
+      // boxes turn in a wave, one every 2 s, while on screen and not paused, never under the pointer or keyboard, in a hidden tab
+      // or with reduced motion. Inline, so the boxes are buttons before the first paint. Chrome 79 must parse it.
       {
-      const stage = document.currentScript.parentNode, parts = stage.querySelectorAll("[data-area], [data-layer]"), hits = stage.querySelectorAll(".hit");
-      const layer = (el) => +(el.dataset.layer || el.dataset.area);
-      let picked = -1;
-      const pick = (event) => {
-        const el = event.target.closest("[data-area], [data-layer]");
-        if (!el) return;
-        event.preventDefault();
-        picked = picked === layer(el) ? -1 : layer(el);
-        if (picked < 0) delete stage.dataset.pick; else stage.dataset.pick = picked;
-        parts.forEach((part) => part.classList.toggle("on", layer(part) === picked));
-        hits.forEach((hit) => hit.setAttribute("aria-pressed", layer(hit) === picked));
-      };
-      stage.addEventListener("click", pick);
-      stage.addEventListener("keydown", (event) => { if (event.key === "Enter" || event.key === " ") pick(event); });
-      hits.forEach((el) => { el.setAttribute("role", "button"); el.setAttribute("tabindex", "0"); el.setAttribute("aria-pressed", "false"); });
-      stage.querySelector(".picks").removeAttribute("aria-hidden");
-      stage.classList.add("pickable");
+      const lay = document.currentScript.parentNode, live = lay.querySelector(".hs-sr"), pause = lay.querySelector(".motion");
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let seen = false, paused = false;
+      const run = () => lay.classList.toggle("run", seen && !paused);
+      if ("IntersectionObserver" in window) new IntersectionObserver((e) => { seen = e[0].isIntersecting; run(); }).observe(lay);
+      // Chrome 79 has no :focus-visible and throws on it.
+      let busy = ":hover,:focus-visible";
+      try { lay.matches(busy); } catch (err) { busy = ":hover,:focus"; }
+      const boxes = [...lay.querySelectorAll(".hs-bx")];
+      boxes.forEach((bx) => {
+        const spin = bx.firstElementChild, name = bx.dataset.name, text = spin.lastElementChild.querySelector("span").textContent;
+        let side = 0, held = false, moved = false, x0 = 0;
+        bx.tabIndex = 0;
+        bx.setAttribute("role", "button");
+        // Named by its own text, "1 Business Why it gets built at all.", so it starts with the number on screen for voice control (WCAG 2.5.3); aria-pressed says which side shows.
+        const show = (say) => {
+          const s = ((side % 2) + 2) % 2;
+          bx.style.setProperty("--r", side * 180 + "deg");
+          bx.setAttribute("aria-pressed", s === 1);
+          if (say) live.textContent = s ? name + ". " + text : name + ", at work";
+        };
+        const turn = (say) => { side++; show(say !== false); };
+        show(false);
+        bx.turn = () => { if (!held && !bx.matches(busy)) turn(false); };
+        // A screen reader's click comes with no pointer events (detail 0); pointer clicks turn on pointerup below.
+        bx.addEventListener("click", (e) => { if (!e.detail) turn(); });
+        bx.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); turn(); } });
+        bx.addEventListener("pointerdown", (e) => { held = true; moved = false; x0 = e.clientX; bx.classList.add("held"); });
+        bx.addEventListener("pointermove", (e) => {
+          if (!held) return;
+          const dx = e.clientX - x0;
+          if (Math.abs(dx) > 6) moved = true;
+          if (moved) bx.style.setProperty("--r", side * 180 + (dx / spin.clientWidth) * 180 + "deg");
+        });
+        addEventListener("pointerup", (e) => {
+          if (!held) return;
+          held = false;
+          bx.classList.remove("held");
+          const dx = e.clientX - x0;
+          if (!moved) return turn();
+          side += Math.abs(dx) > spin.clientWidth / 4 ? Math.sign(dx) : 0;
+          show(true);
+        });
+        addEventListener("pointercancel", () => { if (!held) return; held = false; bx.classList.remove("held"); show(false); });
+      });
+      // Turning runs past 5 s, so it can be paused (WCAG 2.2.2); with reduced motion nothing moves, so there's nothing to pause.
+      if (!calm) {
+        pause.hidden = false;
+        pause.addEventListener("click", () => {
+          paused = !paused;
+          pause.textContent = paused ? "Play motion" : "Pause motion";
+          pause.classList.toggle("paused", paused);
+          run();
+        });
+        let next = 0;
+        setInterval(() => {
+          if (!lay.classList.contains("run") || document.hidden) return;
+          boxes[next].turn();
+          next = (next + 1) % boxes.length;
+        }, 2000);
+      }
       }
     </script>
   </div>

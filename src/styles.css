@@ -1,4 +1,4 @@
-/* The Stack design, as built by design/revamp/build.mjs: one stylesheet for every page, in the mockups' rule order.
+/* The Stack design: one stylesheet for every page.
    Rule order matters: later sections override earlier ones, so add a page's overrides after its base rules.
    Fonts use font-display: swap, so a first visit always ends up in the right ones, however late they arrive.
    GeistF, MonaF and GMonoF are the device's own fonts resized to the same width and height, so the swap moves next to nothing.
@@ -52,22 +52,18 @@ a.mail { min-height:44px; display:inline-flex!important; align-items:center }
   nav span { gap:13px }
 }
 @media(prefers-reduced-motion:reduce) {
-  * { transition:none!important; animation:none!important; scroll-behavior:auto!important }
+  *,*::before,*::after { transition:none!important; animation:none!important; scroll-behavior:auto!important }
 }
 
 /* ==== Page width and shared grids */
 h1,h2,h3 { font-weight:inherit }
 .in { width:min(100% - 40px,1200px); margin:auto }
 nav { padding:18px 0 }
-canvas { display:block }
-[data-area] { all:unset; box-sizing:border-box; display:block; width:100%; -webkit-tap-highlight-color:transparent }
-[data-area] b { display:block }
-[data-area] span { display:block; color:var(--soft) }
 #work { padding:clamp(56px,8vw,110px) 0 0 }
 #contact { padding-bottom:84px }
 .mail { margin:10px 0 6px }
 
-/* ==== Type, home hero and its stack, sections, project cards, steps, About, scroll motion */
+/* ==== Type, home hero, sections, project cards, steps, About, scroll motion */
 body { font:400 1.0625rem/1.55 Geist,GeistF,sans-serif }
 .logo { font-weight:600; font-size:1.3125rem; letter-spacing:-.03em }
 h1,h2 { font-weight:500; letter-spacing:-.04em }
@@ -75,20 +71,11 @@ h2 { font-size:clamp(1.6rem,2.8vw,2.3rem); line-height:1.12 }
 h1 { font-size:clamp(2.2rem,4.5vw,3.7rem); line-height:1.03 }
 .hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:0 24px; align-items:center; min-height:min(calc(100vh - 80px),900px); min-height:min(calc(100svh - 80px),900px) }
 .hero p { max-width:46ch; margin:16px 0 4px; color:var(--soft) }
-.pic3d { width:100%; height:min(calc(100vh - 90px),820px); height:min(calc(100svh - 90px),820px); touch-action:pan-y }
-.areas { margin:22px 0 24px -14px; display:grid; gap:2px }
-.areas [data-area] { padding:9px 14px; border-radius:10px; transition:background .2s }
-.areas b { font-weight:600 }
-.areas span { font-size:1rem; line-height:1.45 }
-.areas .on { background:var(--card) }
 .mail { font-size:clamp(1.4rem,3vw,2.1rem); font-weight:500; letter-spacing:-.03em }
 @media(max-width:50em) {
   .hero { grid-template-columns:minmax(0,1fr); min-height:0 }
-  .pic3d { height:min(112vw,62vh); height:min(112vw,62svh); order:1 }
   .hero .txt { display:contents }
   .hero h1 { margin-top:24px }
-  .areas { order:2; margin-left:0 }
-  .areas [data-area] { padding-inline:0 }
 }
 /* sections */
 :root { --f0:#a5d6dd; --f1:#ffc2a8; --f2:#b9c8ff; --f3:#ffdc85; --c0:#2b8c9e; --c1:#ee8560; --c2:#6783ec; --c3:#f3b92f; --go:#2d48b8; --gt:#fff }
@@ -97,8 +84,6 @@ h1 { font-size:clamp(2.2rem,4.5vw,3.7rem); line-height:1.03 }
   :root:not([data-theme=light]) { --f0:#8fd0da; --f1:#ffae8f; --f2:#adbdff; --f3:#ffd773; --go:#a9baff; --gt:#10151b }
 }
 .hero .ask { background:var(--go); color:var(--gt); text-decoration:none; padding:0 22px; min-height:48px; border-radius:10px; margin-top:14px; justify-self:start }
-.areas [data-area] { position:relative; padding-left:34px }
-.areas [data-area]::before { content:""; position:absolute; left:12px; top:17px; width:12px; height:12px; border-radius:3px; background:var(--s) }
 .sec { padding-top:clamp(84px,11vw,160px) }
 .sec>h2 { font-size:min(clamp(1.9rem,3.6vw,3rem),13vw); line-height:1.08; max-width:18em }
 .sub { color:var(--soft); margin-top:12px; max-width:58ch }
@@ -129,9 +114,6 @@ h1 { font-size:clamp(2.2rem,4.5vw,3.7rem); line-height:1.03 }
   .hero .ask { width:max-content }
   .end { grid-template-columns:minmax(0,1fr) minmax(0,.7fr) }
   .first>a { grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) }
-  .areas { margin-top:8px }
-  .areas [data-area] { padding:10px 0 10px 40px }
-  .areas [data-area]::before { left:0; top:12px; width:24px; height:24px; border-radius:7px }
 }
 /* phones: one left edge for text, one gutter for markers, every card the same shape */
 @media(max-width:37.5em) {
@@ -149,29 +131,14 @@ h1 { font-size:clamp(2.2rem,4.5vw,3.7rem); line-height:1.03 }
   .end { padding:28px 20px 30px; gap:8px }
   .links { gap:4px 24px }
 }
-/* landing: one app opened into its layers, each label beside its layer */
+/* landing: the text, and the four boxes beside it (or under it on tablets and phones) */
 .hero { grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:0 20px }
 .hero h1 { font-size:min(clamp(2.4rem,4.6vw,4rem),14vw) }
 .hero p { font-size:clamp(1.05rem,1.4vw,1.2rem); max-width:34em }
-.stage { position:relative; min-width:0 }
-.hero .pic3d { height:min(calc(100vh - 90px),800px); height:min(calc(100svh - 90px),800px) }
-.stage .areas { margin:0 }
-@media(min-width:62.5625em) {
-  .stage .areas { position:absolute; top:0; right:0; bottom:0; left:auto; width:30%; display:block }
-  .stage .areas li { position:absolute; left:0; right:0; transform:translateY(-50%) }
-}
 @media(max-width:62.5em) {
   .hero { grid-template-columns:minmax(0,1fr); min-height:0 }
   .hero .txt { display:block }
   .hero h1 { margin-top:24px }
-  .hero .pic3d { height:min(104vw,66vh,620px); height:min(104vw,66svh,620px); margin-top:12px }
-  .stage .areas { grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 28px }
-}
-@media(max-width:62.5em) and (orientation:landscape) {
-  .hero .pic3d { height:max(300px,78vh); height:max(300px,78svh) }
-}
-@media(max-width:37.5em) {
-  .stage .areas { grid-template-columns:minmax(0,1fr); gap:0 }
 }
 .me { display:grid; grid-template-columns:minmax(0,.62fr) minmax(0,1fr); gap:clamp(28px,6vw,88px); align-items:center }
 .face { width:100%; aspect-ratio:700/790; object-fit:cover; border-radius:18px }
@@ -181,61 +148,6 @@ h1 { font-size:clamp(2.2rem,4.5vw,3.7rem); line-height:1.03 }
   .me { grid-template-columns:minmax(0,1fr); gap:26px }
   .face { aspect-ratio:1; object-position:50% 45%; border-radius:16px }
   .me p { margin-top:14px }
-}
-.stage canvas { opacity:0; transition:opacity .5s }
-.drawn .stage canvas { opacity:1 }
-/* The still picture of the stack is the hero's first paint. The 3D canvas, laid exactly over it, fades in, then the picture hides
-   so a picked layer can fade the others. The picture is rendered from the scene's narrow view (7 by 9.6 units, centred); the wide
-   view is 10.6 units across with the stack at its left, so there the picture takes 7/10.6 of the width. */
-.pic3d { position:relative }
-.pic3d img { display:block; width:100%; height:100%; object-fit:contain }
-.pic3d canvas { position:absolute; top:0; left:0; width:100%; height:100% }
-.drawn .pic3d img { visibility:hidden; transition:visibility 0s .5s }
-/* Two pictures, lit for day and night: .pa follows the device setting, .pb (lazy) only shows when the site's switch disagrees with it. */
-.pic3d .pb { display:none }
-@media(prefers-color-scheme:light) {
-  :root[data-theme=dark] .pic3d .pa { display:none }
-  :root[data-theme=dark] .pic3d .pb { display:block }
-}
-@media(prefers-color-scheme:dark) {
-  :root[data-theme=light] .pic3d .pa { display:none }
-  :root[data-theme=light] .pic3d .pb { display:block }
-}
-@media(min-width:62.5625em) {
-  .pic3d img { width:66.04%; object-position:0 50% }
-}
-@media(max-width:37.5em) {
-  .pic3d canvas { display:none }
-  .drawn .pic3d img { visibility:visible }
-}
-@media(min-width:62.5625em) {
-  .stage .areas [data-area] { padding-inline:0 }
-  .stage .areas [data-area]::before { left:auto; right:calc(100% + 10px); top:calc(50% - 1px); width:34px; height:2px; border-radius:2px }
-}
-/* The layers as buttons: an SVG over the picture, fitted the same way, so every shape sits on its layer at any size. */
-.picks { position:absolute; z-index:1; top:0; left:0; width:100%; height:100%; overflow:visible }
-.hit { fill:transparent }
-.dim { fill:var(--bg); opacity:0; pointer-events:none; transition:opacity .2s }
-.num,.hint { display:none }
-.pickable .hit,.pickable .num { cursor:pointer }
-.pickable[data-pick] .dim:not(.on) { opacity:.75 }
-.hit:focus { outline:none; stroke:var(--go); stroke-width:14; stroke-linejoin:round }
-.hit:focus:not(:focus-visible) { stroke:none }
-@media(min-width:37.5625em) {
-  .drawn .dim { display:none }
-  .pickable .areas [data-area] { cursor:pointer }
-  .stage .areas .on { box-shadow:0 0 0 8px var(--card) }
-}
-@media(max-width:37.5em) {
-  .pickable .num,.pickable .hint { display:block }
-  .hint { color:var(--soft) }
-  .num circle { fill:var(--s); stroke:var(--bg); stroke-width:14 }
-  .num text { fill:#0b1220; font:700 68px GMono,GMonoF,ui-monospace,monospace; text-anchor:middle }
-  .num.on circle { fill:var(--ink) }
-  .num.on text { fill:var(--bg) }
-}
-@media(min-width:62.5625em) {
-  .picks { width:auto; max-width:66.04% }
 }
 /* types of work, each shown by a project */
 .duo { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.55fr); align-items:end; background:var(--f); border-radius:18px; overflow:hidden }
@@ -582,20 +494,7 @@ html { scroll-padding-bottom:84px }
 }
 body { zoom:var(--z) }
 @media(min-width:62.5625em) {
-  .stage .areas li { top:calc(49.75% + var(--k)*min(18.64%,.1013*(min(100vw - 40px,1200px) - 20px))) }
-  /* Each label beside its layer before the 3D stack loads: Business, the first label, is the bottom layer. */
-  .stage .areas li:nth-child(1) { --k:1.5 }
-  .stage .areas li:nth-child(2) { --k:0.5 }
-  .stage .areas li:nth-child(3) { --k:-0.5 }
-  .stage .areas li:nth-child(4) { --k:-1.5 }
-}
-@media(min-width:62.5625em) {
-  .stage .areas b { font-size:min(1.0625rem,20PX); line-height:1.3 }
-  .stage .areas span { font-size:min(.9375rem,17PX); line-height:1.3; letter-spacing:-.01em }
-}
-@media(min-width:62.5625em) {
   .hero { min-height:min(calc(100vh/var(--z) - 80px),900px); min-height:min(calc(100svh/var(--z) - 80px),900px) }
-  .hero .pic3d { height:min(calc(100vh/var(--z) - 90px),800px); height:min(calc(100svh/var(--z) - 90px),800px) }
 }
 @media(max-width:62.5em) and (max-height:430px) {
   nav { padding:4px 0 }
@@ -605,28 +504,11 @@ body { zoom:var(--z) }
 }
 
 /* ==== Home hero on tablets and phones, the chat example, the How I work button */
-/* From 601px all four labels show. On phones only the picked layer's does, under the stack; all four hold their place whether
-   shown or not, so picking moves nothing. */
-@media(max-width:62.5em) {
-  .stage .areas [data-area] { padding:0 }
-}
-@media(max-width:37.5em) {
-  .stage .areas { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; width:100%; margin:20px 0 0 }
-  .stage .areas [data-area]::before { display:none }
-  .stage .areas b { font-size:1.3rem; line-height:1.3 }
-  .stage .areas span { color:var(--soft); font-size:1.05rem }
-  .pickable .areas { justify-items:center; align-items:center; gap:0 }
-  .pickable .areas li { grid-area:1/1 }
-  .pickable .areas [data-area] { width:auto }
-  .pickable .areas [data-area],.pickable[data-pick] .hint { visibility:hidden; pointer-events:none }
-  .pickable .areas .on { visibility:visible; background:none }
-}
 @media(max-width:62.5em) {
   .hero { text-align:center }
   .hero h1 { text-wrap:balance; margin-inline:auto; max-width:16em }
   .hero p { margin:18px auto 0; max-width:36em; text-wrap:pretty }
   .hero .ask { justify-self:center; margin:28px auto 0 }
-  .hero .stage { text-align:left; margin-top:36px }
 }
 .types .floor.chat { display:block!important; aspect-ratio:auto; padding:clamp(16px,2.4vw,30px) clamp(16px,2.4vw,30px) 0!important }
 .chat .win { aspect-ratio:16/10; background:#fff; border-radius:10px 10px 0 0; box-shadow:0 14px 40px #10203026; display:flex; flex-direction:column; overflow:hidden; color:#151c2b; font-size:clamp(.72rem,1.05vw,.9rem) }
@@ -651,40 +533,106 @@ body { zoom:var(--z) }
 @media(min-width:37.5625em) {
   .jobs.types { row-gap:32px }
 }
-@media(min-width:37.5625em) and (max-width:62.5em) {
-  .stage { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); align-items:center; gap:0 24px }
-  .hero .stage .pic3d,.stage .areas { height:min(66vw,560px); margin-top:12px }
-  .stage .areas { position:relative; display:block }
-  /* Each label level with its layer's right corner in the picture: 1134 and 776 of 1920 for the middle two. */
-  .stage .areas li { position:absolute; left:0; right:0; top:calc(49.7% + var(--k)*18.64%); transform:translateY(-50%) }
-  .stage .areas li:nth-child(1) { --k:1.5 }
-  .stage .areas li:nth-child(2) { --k:.5 }
-  .stage .areas li:nth-child(3) { --k:-.5 }
-  .stage .areas li:nth-child(4) { --k:-1.5 }
-  .stage .areas b { font-size:1.1rem; line-height:1.3 }
-  .stage .areas span { font-size:.95rem; line-height:1.3 }
-  /* The line from the layer's corner: the column gap plus the space beside the picture, which is centred in 1.5 label widths. */
-  .stage .areas [data-area]::before { left:auto; right:calc(100% + 8px); top:calc(50% - 1px); width:calc(22px + 75% - .3646*min(66vw,560px)); height:2px; border-radius:2px }
-}
 .howbtn { display:flex; width:max-content; max-width:100%; align-items:center; gap:8px; min-height:52px; margin:clamp(40px,5vw,64px) auto 0; padding:0 24px; border-radius:12px; background:var(--go); color:var(--gt); font-weight:600; text-decoration:none; touch-action:manipulation }
 @media(max-width:37.5em) {
   .howbtn { width:100%; justify-content:center }
 }
-/* The number has its own column; the name and what it does line up beside it. */
-.stage .areas [data-area] { display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:14px; align-items:center }
-@media(min-width:37.5625em) {
-  .stage .areas [data-area] { column-gap:9px }
-  .stage .areas .n { width:26px; height:26px; font-size:.85rem }
-}
-.areas .n { grid-row:1/3; display:grid; place-items:center; width:2.2em; height:2.2em; border-radius:.6em; background:var(--s); color:#0b1220!important; opacity:1!important; font:700 1em/1 GMono,GMonoF,ui-monospace,monospace; font-style:normal }
 .hero h1 em { font-style:normal; color:var(--go) }
-.stage { isolation:isolate }
-.stage:before { content:""; position:absolute; top:4%; bottom:4%; left:6%; right:0; z-index:-1; background:radial-gradient(var(--line) 1.3px,transparent 1.7px) 0 0/22px 22px; -webkit-mask:radial-gradient(closest-side,#000 40%,transparent); mask:radial-gradient(closest-side,#000 40%,transparent) }
-@media(min-width:50.0625em) {
+/* Hero boxes: four low cards, read top to bottom Business (1) to Software (4). The front shows the layer at work, the back says
+   what it is. Plain HTML, so the text stays real; Hero.astro's inline script makes each a button that turns. */
+.hs { position:relative; min-width:0 }
+.hs-boxes { list-style:none; margin:24px auto 0; padding:0; width:100%; max-width:34rem; display:grid; grid-template-columns:minmax(0,1fr); gap:12px; text-align:left }
+.hs-bx { container-type:inline-size; perspective:1400px; cursor:pointer; touch-action:pan-y; -webkit-tap-highlight-color:transparent; border-radius:16px }
+.hs-bx:focus-visible { outline:3px solid var(--go); outline-offset:3px }
+/* One shape: 4:1, and 5:2 on phones. A large phone font makes it taller (min-height) and the words cap by the box's width. */
+.hs-spin { position:relative; aspect-ratio:4/1; min-height:5.5rem; max-width:100%; transform-style:preserve-3d; transform:rotateY(var(--r,0deg)); transition:transform .9s cubic-bezier(.3,.7,.2,1) }
+.hs-bx.held .hs-spin { transition:none }
+.hs-fc { position:absolute; inset:0; border-radius:16px; border:1.5px solid var(--f); background:var(--card); -webkit-backface-visibility:hidden; backface-visibility:hidden; overflow:hidden }
+/* The back is a bright tint at night too, so its words stay dark (SITE-RULES). */
+.hs-info { --ink:#151c2b; transform:rotateY(180deg); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:0 1rem; background:var(--f) }
+.hs-info b { display:flex; align-items:center; font:700 1.2rem/1.2 Mona,MonaF,Geist,GeistF,sans-serif; font-size:min(clamp(1.05rem,4.4cqi,1.7rem),7cqi); color:var(--ink) }
+.hs-info span { margin-top:.3em; color:var(--ink); opacity:.8; font-size:1rem; font-size:min(clamp(.9rem,2.9cqi,1.2rem),6cqi) }
+.hs-n { display:inline-grid; place-items:center; width:1.6em; height:1.6em; border-radius:.45em; background:var(--c); color:#0b1220; font:700 .78em/1 GMono,GMonoF,ui-monospace,monospace; font-style:normal; margin-right:.5em; flex:none }
+.hs-act>.hs-n { position:absolute; z-index:1; left:10px; top:10px; font-size:.85rem; font-size:clamp(.75rem,2.2cqi,1rem); box-shadow:0 0 0 2px var(--card) }
+@media(hover:hover) { .hs-bx:hover .hs-fc { border-color:var(--c) } }
+.hs-bx:active .hs-spin { scale:.985 }
+.hs-lp { position:absolute; inset:0; background:var(--f) }
+/* Software: the real screen, a cursor clicking about */
+.hs-app img { position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:left top }
+.hs-cur { position:absolute; left:0; top:0; width:15px; height:18px; background:#151c2b; clip-path:polygon(0 0,0 100%,30% 72%,52% 100%,68% 92%,48% 64%,85% 62%); animation:hs-cur 6s ease-in-out infinite }
+@keyframes hs-cur { 0%,100% { transform:translate(900%,120%) } 30% { transform:translate(1900%,400%) } 36% { transform:translate(1900%,400%) scale(.85) } 40% { transform:translate(1900%,400%) } 70% { transform:translate(1300%,700%) } 76% { transform:translate(1300%,700%) scale(.85) } 80% { transform:translate(1300%,700%) } }
+/* App support: the trace draws itself, then runs green */
+.hs-trace { background:#2b120a }
+.hs-trace svg { position:absolute; inset:8% 6%; width:88%; height:84% }
+.hs-trace polyline,.hs-trace line { fill:none; stroke-width:7; stroke-linecap:round; stroke-linejoin:round }
+.hs-trace .bad { stroke:#ff9c79; stroke-dasharray:320; animation:hs-draw 5s linear infinite }
+.hs-trace .dash { stroke:#ffc2a8; stroke-dasharray:1 14; animation:hs-march 1s linear infinite }
+.hs-trace .ok { stroke:#3ddc84; stroke-dasharray:120; animation:hs-ok 5s linear infinite }
+@keyframes hs-draw { 0% { stroke-dashoffset:320 } 35%,100% { stroke-dashoffset:0 } }
+@keyframes hs-march { to { stroke-dashoffset:-15 } }
+@keyframes hs-ok { 0%,60% { stroke-dashoffset:120 } 90%,100% { stroke-dashoffset:0 } }
+/* Infrastructure: servers, each light to its own beat */
+.hs-racks { display:flex; justify-content:center; gap:5%; padding:5% 0 }
+.hs-racks i { flex:0 0 11%; border-radius:7px; background:#12444e; background-image:repeating-linear-gradient(to bottom,transparent 0 14%,#e4f6f8 14% 22%,transparent 22% 30%); background-size:55% 100%; background-repeat:no-repeat; background-position:18% 3%; position:relative }
+.hs-racks i::after { content:""; position:absolute; right:12%; top:3%; bottom:7%; width:10px; background:radial-gradient(circle,#3ddc84 3.5px,transparent 4.5px) center top/10px 33.4% repeat-y; animation:hs-blink 1.6s steps(2) infinite }
+.hs-racks i:nth-child(2)::after { animation-duration:2.1s }
+.hs-racks i:nth-child(3)::after { animation-duration:1.3s }
+@keyframes hs-blink { 50% { opacity:.35 } }
+/* Business: the job moves along; a light on each step, grey waiting, amber in hand, green done */
+.hs-steps { display:flex; align-items:center; justify-content:center; gap:4%; padding:0 18% }
+.hs-steps span { position:relative; flex:1; display:grid; place-items:center; height:56%; border-radius:10px; border:1.5px solid var(--c); background:var(--card); color:var(--ink); font:600 .9rem/1 Geist,GeistF,sans-serif; font-size:min(clamp(.72rem,2.5cqi,1.05rem),4.8cqi); animation:hs-step 6s infinite }
+.hs-steps span:nth-child(2) { animation-delay:2s }
+.hs-steps span:nth-child(3) { animation-delay:4s }
+@keyframes hs-step { 0%,30% { background:var(--ink); color:var(--card); border-color:var(--ink); transform:translateY(-3px); box-shadow:0 8px 16px -8px rgba(21,28,43,.5) } 34%,100% { background:var(--card); color:var(--ink); transform:none; box-shadow:none } }
+.hs-steps span::before { content:""; position:absolute; top:6px; right:6px; width:8px; height:8px; border-radius:50%; background:#c9ced6 }
+.hs-steps span:nth-child(1)::before { animation:hs-s1 6s infinite }
+.hs-steps span:nth-child(2)::before { animation:hs-s2 6s infinite }
+.hs-steps span:nth-child(3)::before { animation:hs-s3 6s infinite }
+@keyframes hs-s1 { 0%,32% { background:#ffb020 } 33%,96% { background:#3ddc84 } 97%,100% { background:#c9ced6 } }
+@keyframes hs-s2 { 0%,32% { background:#c9ced6 } 33%,65% { background:#ffb020 } 66%,96% { background:#3ddc84 } 97%,100% { background:#c9ced6 } }
+@keyframes hs-s3 { 0%,65% { background:#c9ced6 } 66%,80% { background:#ffb020 } 81%,96% { background:#3ddc84 } 97%,100% { background:#c9ced6 } }
+.no-fgap .hs-racks i+i { margin-left:5% }
+.no-fgap .hs-steps span+span { margin-left:4% }
+/* Only animate what's on screen and not paused (.run, from Hero.astro), and nothing with reduced motion. */
+.hs:not(.run) *,.hs:not(.run) *::before,.hs:not(.run) *::after { animation-play-state:paused }
+@media(prefers-reduced-motion:reduce) {
+  .hs-spin { transition:none }
+  .hs-cur { display:none }
+}
+/* Pause and play for looping motion (WCAG 2.2.2), on home's boxes and Experience's: shown by the page's script only when something moves. */
+.motion { display:flex; align-items:center; gap:8px; width:max-content; min-height:32px; margin:12px auto 0; padding:0 12px; border:1.5px solid var(--line); border-radius:8px; background:none; color:var(--soft); font:600 .8125rem/1 GMono,GMonoF,ui-monospace,monospace; cursor:pointer }
+.motion[hidden] { display:none }
+.motion::before { content:""; width:8px; height:10px; border-left:3px solid currentColor; border-right:3px solid currentColor; box-sizing:border-box }
+.motion.paused::before { border:0; background:currentColor; clip-path:polygon(0 0,100% 50%,0 100%) }
+.no-fgap .motion::before { margin-right:8px }
+@media(hover:hover) { .motion:hover { color:var(--ink); border-color:var(--ink) } }
+@media(max-width:37.5em) {
+  .hs-spin { aspect-ratio:5/2 }
+  .hs-steps { padding:0 8% }
+  .hs-racks i { flex-basis:14% }
+}
+/* Laptops: the boxes fill the hero column at 4:1, narrowed only when the screen is too short for all four. */
+@media(min-width:62.5625em) {
+  .hs-boxes { margin:0 0 0 auto; max-width:min(34rem,calc(100vh/var(--z) - 190px)); max-width:min(34rem,calc(100svh/var(--z) - 190px)) }
+  .hs .motion { margin-right:0 }
+}
+/* Chrome 79 (the TV) has no aspect-ratio: fixed heights instead. */
+@supports not (aspect-ratio:1) {
+  .hs-spin { height:9.5rem }
+  @media(max-width:37.5em) { .hs-spin { height:8.5rem } }
+}
+.hs-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+/* A drag to turn a box mustn't highlight the headline or call up the callout, and the screen can't be dragged off (that cancelled the turn). */
+.hero { -webkit-touch-callout:none }
+.hs img { pointer-events:none; -webkit-user-drag:none }
+/* Two cards a row from 601px: picture, heading, text, project name, its line and its pills each start level with the card beside it. */
+@media(min-width:37.5625em) {
   .types>li:not(.first)>p { min-height:3.1em }
   @supports(grid-template-rows:subgrid) {
-    .types>li:not(.first) { display:grid; grid-row:span 5; grid-template-rows:subgrid; row-gap:0; align-content:start }
+    .types>li:not(.first) { display:grid; grid-row:span 6; grid-template-rows:subgrid; row-gap:0; align-content:start }
     .types>li:not(.first)>p { min-height:0 }
+    .types>li:not(.first)>.made { grid-row:span 3; display:grid; grid-template-rows:subgrid; align-content:start }
+    .types>li:not(.first)>.made .pills { align-self:start }
   }
 }
 
@@ -783,11 +731,9 @@ small.pill.live { background:#dcf5e7; color:#0d6438 }
 small.pill.soon { background:#fff0c7; color:#7a4a00 }
 .pill,.made small { font-family:GMono,GMonoF,ui-monospace,monospace }
 
-/* Upright tablets and portrait monitors: the hero fits its content instead of filling the screen, and the stack is only as
-   tall as its width needs (the wide view is 10.6 units across, 9.6 tall), so the headline sits under the nav (LESSONS 2026-11-14). */
+/* Upright tablets and portrait monitors: the hero fits its content instead of filling the screen, so the headline sits under the nav (LESSONS 2026-11-14). */
 @media(min-width:62.5625em) and (orientation:portrait) {
   .hero { min-height:0 }
-  .hero .pic3d { height:min(calc(100vh/var(--z) - 90px),800px,calc((min(100vw - 40px,1200px) - 20px)*.544)); height:min(calc(100svh/var(--z) - 90px),800px,calc((min(100vw - 40px,1200px) - 20px)*.544)) }
 }
 
 /* ==== Site rules: theme switch, Back and refresh, old browsers */
@@ -797,7 +743,6 @@ small.pill.soon { background:#fff0c7; color:#7a4a00 }
 /* Every other link and button dims under the finger. `filter` and `scale` have no transition anywhere, so it shows in the same frame. */
 a,button,summary { touch-action:manipulation }
 a:active,button:active,summary:active,a.going { filter:brightness(.84); opacity:.8 }
-.hit:active { fill:#fff; fill-opacity:.3 }
 /* A 44px tap area on a small breadcrumb link, without moving the text around it. */
 .crumb a { position:relative }
 .crumb a::after { content:""; position:absolute; top:-13px; bottom:-13px; left:-10px; right:-10px }
@@ -807,11 +752,10 @@ a:active,button:active,summary:active,a.going { filter:brightness(.84); opacity:
 @keyframes onway { 0% { transform:scaleX(.08) } 90% { transform:scaleX(.94); opacity:1 } 100% { transform:scaleX(.94); opacity:0 } }
 
 /* The four tints are bright by night too (he finds dark browns and olives ugly), so everything on one keeps the day's text and panel colours. */
-.next,.nums li,.titles>li,.gate,.watch,.types .ic,.menu li a { --ink:#151c2b; --soft:#4a5568; --line:#d3dae1; --card:#fff; --go:#2d48b8; --gt:#fff; color:var(--ink) }
+.next,.nums li,.titles>li,.gate,.types .ic,.menu li a { --ink:#151c2b; --soft:#4a5568; --line:#d3dae1; --card:#fff; --go:#2d48b8; --gt:#fff; color:var(--ink) }
 /* These two lose their tint on small screens, where the words sit on the page. */
 @media(min-width:62.5625em) { .duo { --ink:#151c2b; --soft:#4a5568; --line:#d3dae1; color:var(--ink) } }
 @media(min-width:37.5625em) { .first>a { --ink:#151c2b; color:var(--ink) } }
-@media(max-width:75em) { .hire li { --ink:#151c2b; color:var(--ink) } }
 
 /* Tablets and phones: the paper layers stay as wide as the chat, and everything is centred, clear of the back-to-top button. */
 @media(max-width:62.5em) { main .crumb,.xh .who { max-width:none } .note-wrap .ly { right:26px } #contact { padding-bottom:52px } }
@@ -820,7 +764,6 @@ a:active,button:active,summary:active,a.going { filter:brightness(.84); opacity:
   .end { padding-left:16px; padding-right:16px }
   .note-wrap .ly { right:0 }
   /* Even while hidden, a long label at a large phone font widened the page. */
-  .stage .areas b { font-size:min(1.1rem,6vw) }
   .wa-top { padding:16px 18px }
   .wa-chat { padding:26px 16px 30px; font-size:1.0625rem }
   .end .msg .wa-out,.end .msg .wa-in { padding:11px 15px }
@@ -951,29 +894,108 @@ html { overflow-anchor: none }
 .inc .ok::before { background:var(--okc); border-color:var(--okc) }
 .pic.term { background:#10151b; color:#dfe6ee; gap:5px }
 .term b { font-weight:500; color:#6ee7a8 }
-.hire { position:relative; margin-top:clamp(8px,1vw,16px) }
-.rp img { width:100%; height:auto }
-.rp .pb,:root[data-theme=dark] .rp .pa { display:none }
-:root[data-theme=dark] .rp .pb { display:block }
-.hire .n { display:grid; place-items:center; width:32px; height:32px; border-radius:9px; background:var(--s); color:#0b1220; font:700 .95rem/1 GMono,GMonoF,ui-monospace,monospace }
-/* Headings here are capped by the screen width, so a large phone font never breaks a long word. */
-.hire h3 { font-size:min(clamp(1.15rem,1.7vw,1.45rem),6.2vw); line-height:1.2 }
-.hire li p { margin-top:4px; color:var(--soft) }
-.hire li .sk { color:var(--ink); font-weight:500 }
-.hire li { display:grid; grid-template-columns:auto minmax(0,1fr); gap:0 16px }
-@media(min-width:75.0625em) {
-  .rp { width:46%; max-width:540px }
-  .hire ul { position:absolute; top:0; bottom:0; right:0; left:min(46%,540px) }
-  .hire li { position:absolute; left:64px; right:0; top:var(--y); transform:translateY(-50%) }
-  .hire li::before { content:""; position:absolute; right:calc(100% + 10px); width:48px; height:2px; top:50%; background:var(--s) }
-  .hire .n { align-self:center }
+/* Which layer: four boxes, the same layers as home. The front shows the layer at work, the back the skills.
+   On phones, and on every screen with scripts off, the back sits under the front in one card; phones drop it open with scripts on.
+   From 601px with scripts on a box turns over, both faces sharing one grid cell so a box is as tall as its longer side. */
+.hb { display:grid; gap:14px; max-width:40rem; margin:clamp(22px,3vw,40px) auto 0 }
+.hb>li { position:relative; display:grid; perspective:1600px; container-type:inline-size }
+.hb .spin { display:grid; grid-template-columns:minmax(0,1fr); border-radius:16px; overflow:hidden; background:var(--card); box-shadow:0 0 0 1.5px var(--f) }
+.hb .fr { display:flex; flex-direction:column; -webkit-user-select:none; user-select:none }
+.hb .look { position:relative; flex:1; aspect-ratio:3/1; container-type:inline-size }
+@supports not (aspect-ratio:1) { .hb .look { min-height:8.5rem } }
+.hb .cap,.hb .hd { display:flex; align-items:center; gap:12px }
+.hb .cap { padding:14px 16px }
+.hb .n { flex:none; display:grid; place-items:center; width:30px; height:30px; border-radius:9px; background:var(--f); color:#0b1220; font:600 .95rem/1 GMono,GMonoF,ui-monospace,monospace; font-style:normal }
+.hb h3,.hb .hd b { font-size:min(clamp(1.1rem,1.6vw,1.3rem),5.8vw); line-height:1.2 }
+.hb .hd b { font-family:Mona,MonaF,Geist,GeistF,sans-serif; font-stretch:125%; font-weight:700; letter-spacing:-.03em }
+.hb .tip { margin-left:auto; align-items:center; gap:6px; font:500 .72rem/1 GMono,GMonoF,ui-monospace,monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--soft); white-space:nowrap }
+.hb .tip svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+.hb .hd,.hb .tip,.hb .chev,.hb .sh,.hb .go { display:none }
+.js .hb .tip { display:flex }
+.hb .bk { display:flex; flex-direction:column; gap:10px; padding:18px 18px 20px }
+.hb .drop,.hb .dropin { display:contents }
+.hb dl { flex:1; align-content:space-between; display:grid; grid-template-columns:minmax(0,1fr); margin:0; font-size:.95rem; line-height:1.45; padding-top:12px; border-top:1px solid var(--line) }
+.hb dt { font:500 .7rem/1.45 GMono,GMonoF,ui-monospace,monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--soft); margin-bottom:2px }
+.hb dd { margin:0 0 10px }
+.hb dd:last-child { margin-bottom:0 }
+.hb dd span { white-space:nowrap }
+@container (min-width:28rem) { .hb dl { grid-template-columns:6.6rem minmax(0,1fr); align-items:baseline; column-gap:14px } .hb dt { margin:0 } }
+@container (min-width:26rem) and (max-width:32rem) { .hb dl { grid-template-columns:5.4rem minmax(0,1fr); column-gap:10px; font-size:.9rem } }
+/* The button lies over the whole box, so the role's heading stays a heading and not part of a button. */
+.js .hb .go { display:block; position:absolute; top:0; left:0; width:100%; height:100%; z-index:1; padding:0; border:0; border-radius:16px; background:none; cursor:pointer }
+.hb .go:focus-visible { outline:0; box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--go) }
+.js .hb>li:active .spin { scale:.985 }
+@media(min-width:37.5625em) {
+  .js .hb .spin { grid-template-rows:1fr; overflow:visible; background:none; box-shadow:none; transform-style:preserve-3d; transition:transform .8s cubic-bezier(.3,.7,.2,1) }
+  .js .hb .open .spin { transform:rotateY(180deg) }
+  .js .hb .fc { grid-area:1/1; border-radius:16px; overflow:hidden; -webkit-backface-visibility:hidden; backface-visibility:hidden; background:var(--card); box-shadow:0 0 0 1.5px var(--f) }
+  .js .hb .bk { transform:rotateY(180deg) }
+  .js .hb .hd { display:flex }
 }
-@media(max-width:75em) {
-  .rp { width:min(300px,76%); margin:0 auto 18px }
-  .hire ul { display:grid; gap:10px }
-  .hire li { background:var(--f); border-radius:16px; padding:18px }
-  .hire li p { color:var(--ink) }
+@media(hover:hover) and (min-width:37.5625em) { .js .hb>li:hover .fc { box-shadow:0 0 0 1.5px var(--c) } }
+@media(hover:hover) and (max-width:37.5em) { .js .hb>li:hover .spin { box-shadow:0 0 0 1.5px var(--c) } }
+@media(min-width:62.5em) { .hb { max-width:none; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:1fr; gap:18px } .hb .look { min-height:10rem } }
+/* Phones: a title bar over the picture, then the line and the skills. A tap drops them open; another closes them. */
+@media(max-width:37.5em) {
+  .hb .cap { order:-1; background:var(--f); color:#0b1220; box-shadow:inset 0 -1px 0 rgba(11,18,32,.14) }
+  .hb .cap .n { background:#fff }
+  .hb .tip { color:#0b1220; opacity:.8 }
+  .hb .tip svg { display:none }
+  .hb .chev { display:block; flex:none; width:8px; height:8px; margin:-3px 2px 0 4px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg); transition:transform .35s cubic-bezier(.3,.7,.2,1) }
+  .hb .open .chev { transform:translateY(3px) rotate(225deg) }
+  .hb .look { aspect-ratio:5/2; flex:none }
+  .hb .bk { display:block; padding:0 }
+  .hb .drop { display:grid; grid-template-rows:1fr; transition:grid-template-rows .45s cubic-bezier(.3,.7,.2,1) }
+  .js .hb .drop { grid-template-rows:0fr }
+  .js .hb .open .drop { grid-template-rows:1fr }
+  .hb .dropin { display:block; min-height:0; overflow:hidden; padding:0 16px }
+  .hb .dropin>p { margin:16px 0 0 }
+  .hb .dropin>dl { margin:14px 0 18px; padding-top:14px }
+  .js .hb .dropin>* { opacity:0; transform:translateY(-8px); transition:opacity .25s,transform .35s cubic-bezier(.3,.7,.2,1) }
+  .js .hb .open .dropin>* { opacity:1; transform:none }
+  .hb .open .dropin>p { transition-delay:.08s }
+  .hb .open .dropin>dl { transition-delay:.16s }
 }
+@media(max-width:25em) { .hb .lg { display:none } .hb .sh { display:inline } }
+@media(max-width:24em) { .hb dd span { white-space:normal } }
+/* The pictures: full stack is the real screen with a cursor clicking about, */
+.hb .lp { position:absolute; top:0; right:0; bottom:0; left:0; background:var(--f) }
+.hb .app img { position:absolute; top:0; left:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:left top }
+.hb .cur { position:absolute; left:0; top:0; width:15px; height:18px; background:#151c2b; clip-path:polygon(0 0,0 100%,30% 72%,52% 100%,68% 92%,48% 64%,85% 62%); animation:hb-cur 6s ease-in-out infinite }
+@keyframes hb-cur { 0%,100% { transform:translate(900%,120%) } 30% { transform:translate(1900%,400%) } 36% { transform:translate(1900%,400%) scale(.85) } 40% { transform:translate(1900%,400%) } 70% { transform:translate(1300%,700%) } 76% { transform:translate(1300%,700%) scale(.85) } 80% { transform:translate(1300%,700%) } }
+/* app support is a trace that draws itself, then runs green, */
+.hb .trace { background:#2b120a }
+.hb .trace svg { position:absolute; top:8%; left:6%; width:88%; height:84% }
+.hb .trace polyline,.hb .trace line { fill:none; stroke-width:7; stroke-linecap:round; stroke-linejoin:round }
+.hb .trace .bad { stroke:#ff9c79; stroke-dasharray:320; animation:hb-draw 5s linear infinite }
+.hb .trace .dash { stroke:#ffc2a8; stroke-dasharray:1 14; animation:hb-march 1s linear infinite }
+.hb .trace .ok { stroke:#3ddc84; stroke-dasharray:120; animation:hb-ok 5s linear infinite }
+@keyframes hb-draw { 0% { stroke-dashoffset:320 } 35%,100% { stroke-dashoffset:0 } }
+@keyframes hb-march { to { stroke-dashoffset:-15 } }
+@keyframes hb-ok { 0%,60% { stroke-dashoffset:120 } 90%,100% { stroke-dashoffset:0 } }
+/* TechOps is servers, each light to its own beat, */
+.hb .racks { display:flex; justify-content:center; align-items:center; gap:5%; padding:5% 0 }
+.hb .racks i { flex:0 0 11%; height:100%; max-height:9rem; border-radius:7px; background:#12444e; background-image:repeating-linear-gradient(to bottom,transparent 0 14%,#e4f6f8 14% 22%,transparent 22% 30%); background-size:55% 100%; background-repeat:no-repeat; background-position:18% 3%; position:relative }
+.hb .racks i::after { content:""; position:absolute; right:12%; top:3%; bottom:7%; width:10px; background:radial-gradient(circle,#3ddc84 3.5px,transparent 4.5px) center top/10px 33.4% repeat-y; animation:hb-blink 1.6s steps(2) infinite }
+.hb .racks i:nth-child(2)::after { animation-duration:2.1s }
+.hb .racks i:nth-child(3)::after { animation-duration:1.3s }
+@keyframes hb-blink { 50% { opacity:.35 } }
+/* and the roles he's also open to each take a turn in front. */
+.hb .roles { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-content:center; gap:10px; padding:0 6% }
+.hb .roles span { display:grid; place-items:center; height:4.2rem; overflow-wrap:anywhere; padding:0 6px; text-align:center; border-radius:10px; border:1.5px solid var(--c); background:var(--card); color:var(--ink); font:600 .9rem/1.15 Geist,GeistF,sans-serif; animation:hb-role 8s infinite }
+@supports (width:1cqi) { .hb .roles span { font-size:clamp(.72rem,3.4cqi,.95rem) } }
+.hb .roles span:nth-child(2) { animation-delay:2s }
+.hb .roles span:nth-child(3) { animation-delay:4s }
+.hb .roles span:nth-child(4) { animation-delay:6s }
+@keyframes hb-role { 0%,22% { background:var(--ink); color:var(--card); border-color:var(--ink); transform:translateY(-3px); box-shadow:0 8px 16px -8px rgba(21,28,43,.5) } 26%,100% { background:var(--card); color:var(--ink); transform:none; box-shadow:none } }
+@media(max-width:37.5em) { .hb .roles { gap:6px; padding:0 5% } .hb .roles span { height:3.2rem; padding:0 3px } .hb .racks i { flex-basis:14% } }
+/* They loop, so they only play on screen (the page script sets .run), and not at all with reduced motion. */
+.js .hb:not(.run) *,.js .hb:not(.run) *::before,.js .hb:not(.run) *::after { animation-play-state:paused }
+@media(prefers-reduced-motion:reduce) { .hb .cur { display:none } }
+.no-fgap .hb .n+* { margin-left:12px }
+.no-fgap .hb .tip svg { margin-left:6px }
+.no-fgap .hb .racks i+i { margin-left:5% }
+@media(min-width:37.5625em) { .no-fgap .hb .dropin>* { margin-top:10px } }
 .time { margin-top:clamp(26px,3.5vw,44px) }
 .time>li { display:grid; grid-template-columns:minmax(0,2.6fr) minmax(0,9fr); gap:10px 40px; padding-bottom:clamp(36px,4vw,56px); position:relative }
 .time>li:last-child { padding-bottom:0 }
@@ -1003,12 +1025,31 @@ html { overflow-anchor: none }
 .gate { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:32px clamp(32px,6vw,88px); background:var(--f2); border-radius:22px; padding:clamp(24px,4.4vw,60px) }
 .gate h2 { font-size:min(clamp(1.8rem,3.2vw,2.7rem),9vw); line-height:1.08 }
 .gate h2+p { margin-top:18px; max-width:32em; font-size:1.05rem }
-.gate ul { display:grid; gap:22px }
+.gate ul { display:grid; gap:22px; align-self:center }
 .gate li { display:grid; grid-template-columns:auto minmax(0,1fr); gap:16px }
 .gate svg { width:32px; height:32px; padding:5px; border-radius:9px; background:var(--card); fill:none; stroke:#18794e; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round }
 .gate h3 { font-size:min(1.2rem,6.6vw); line-height:1.25; padding-top:3px }
 .gate li p { margin-top:3px }
-@media(max-width:62.5em) { .gate { grid-template-columns:minmax(0,1fr) } }
+/* How a change ships: each step lights up in turn, and Live stays green. The gate keeps day colours at night, so the tokens work in both. */
+.flow-steps { margin-top:clamp(24px,3vw,32px); display:grid; max-width:24rem }
+.flow-steps li { position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; align-items:start; padding:0 0 14px 30px; font:500 .875rem/1.3 GMono,GMonoF,ui-monospace,monospace }
+.flow-steps li:last-child { padding-bottom:0 }
+/* Who does the stage: his own in white, AI in ink, the automated checks outlined. */
+.flow-steps small { padding:2px 7px; justify-self:end; border-radius:6px; background:var(--card); font-size:.6875rem; letter-spacing:.06em; text-transform:uppercase; vertical-align:1px }
+.flow-steps [data-who=AI] { background:var(--ink); color:var(--card) }
+.flow-steps [data-who=Automated] { background:none; box-shadow:inset 0 0 0 1.5px var(--ink); opacity:.75 }
+.flow-steps li::before { content:""; position:absolute; left:0; top:0; width:16px; height:16px; border-radius:50%; background:var(--card); box-shadow:inset 0 0 0 2px var(--ink); animation:flow-dot 8.4s calc(var(--d) * 1.2s) infinite }
+.flow-steps li:not(:last-child)::after { content:""; position:absolute; left:7px; top:17px; bottom:1px; width:2px; background:var(--ink); opacity:.25 }
+.flow-steps li:last-child::before { animation:none; background:#2fa36b; box-shadow:inset 0 0 0 2px #2fa36b }
+/* Side by side, the steps stretch so the left column runs as tall as the list. */
+.js .flow-steps:not(.run) li::before { animation-play-state:paused }
+@keyframes flow-dot { 0%,13% { background:var(--ink); box-shadow:inset 0 0 0 2px var(--ink),0 0 0 4px rgba(21,28,43,.15) } 16%,100% { background:var(--card); box-shadow:inset 0 0 0 2px var(--ink) } }
+@media(max-width:62.5em) {
+  .gate { grid-template-columns:minmax(0,1fr) }
+  .gate h2 { text-align:center }
+  .gate h2+p { margin-left:auto; margin-right:auto }
+  .flow-steps { width:max-content; max-width:100%; margin-left:auto; margin-right:auto }
+}
 
 /* The role cards act out each job once, one after the other, and again on hover or tap. Without motion they show the end. */
 .code code,.term code:first-child { position:relative; display:inline-block }
@@ -1050,22 +1091,6 @@ html { overflow-anchor: none }
 @keyframes act-amber { from,95% { color:#f3b92f } }
 @keyframes act-ring { from { box-shadow:0 0 0 0 var(--r) } to { box-shadow:0 0 0 12px transparent } }
 
-.watch { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:32px clamp(32px,5vw,72px); align-items:center; background:var(--f0); border-radius:22px; padding:clamp(24px,4.4vw,60px) }
-.watch h2 { font-size:min(clamp(1.8rem,3.2vw,2.7rem),9vw); line-height:1.08 }
-.watch h2+p { margin-top:18px; font-size:1.05rem }
-.watch .also { margin-top:14px; font-weight:500 }
-.mon { background:var(--card); border-radius:16px; padding:22px; --up:#2f9e6b; --down:#d9482b }
-.mh { display:flex; justify-content:space-between; align-items:baseline }
-.mh small,.ml { color:var(--soft); font-size:.9rem }
-.beats { display:flex; margin:14px -2px 8px }
-.beats i { flex:1; height:38px; margin:0 2px; border-radius:4px; background:var(--up) }
-.beats .bad { background:var(--down) }
-.mail1 { display:grid; grid-template-columns:auto minmax(0,1fr); gap:12px; margin-top:14px; padding-top:14px; border-top:1px solid var(--line); font-size:.95rem; line-height:1.45 }
-.mail1 i { width:12px; height:12px; margin-top:.3em; border-radius:50%; background:var(--up) }
-.mail1.bad i { background:var(--down) }
-.mail1 b { display:block; font-weight:600 }
-@media(max-width:62.5em) { .watch { grid-template-columns:minmax(0,1fr) } }
-@media(max-width:37.5em) { .mon { padding:18px 16px } .beats i { margin:0 1px; border-radius:3px } .beats { margin-left:-1px; margin-right:-1px } }
 
 /* Home asks who is visiting: clients go to contact, recruiters to /experience/. */
 .hero .ways { display:flex; flex-wrap:wrap; gap:12px; width:100%; max-width:30rem; margin-top:28px; justify-self:start }

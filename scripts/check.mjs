@@ -31,14 +31,14 @@ const layout = () => {
   const shown = (el) => el.getClientRects().length && el.checkVisibility({ visibilityProperty: true, opacityProperty: false });
   const clipped = (el) => { for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) if (getComputedStyle(p).overflowX !== "visible") return true; return false; };
   const tag = (el) => el.tagName.toLowerCase() + (el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).join(".") : "");
-  const offEdge = [...document.querySelectorAll("h1, h2, h3, p, li, a, button, img, [data-area]")]
+  const offEdge = [...document.querySelectorAll("h1, h2, h3, p, li, a, button, img")]
     .filter((el) => shown(el) && !el.matches(".skip") && !clipped(el))
     .filter((el) => { const box = el.getBoundingClientRect(); return box.width && (box.right > innerWidth + 1 || box.left < -1); })
     .map(tag);
   const navItems = [...document.querySelectorAll("nav a, nav button")].filter(shown).map((el) => el.getBoundingClientRect());
   // A word split across two lines: its letters sit on more than one line. Hyphens and slashes may break a word on purpose.
   const split = [];
-  for (const el of document.querySelectorAll("h1, h2, h3, nav a, button, .ask, .btn, .send, [data-area] b")) {
+  for (const el of document.querySelectorAll("h1, h2, h3, nav a, button, .ask, .btn, .send, .hs-info b, .hs-steps span")) {
     if (!shown(el)) continue;
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     for (let node; (node = walker.nextNode());) for (const m of node.data.matchAll(/[^\s\-\u2013\u2014/]+/g)) {
@@ -136,8 +136,8 @@ for (const [width, size, how] of [390, 280].flatMap((w) => [24, 28].flatMap((f) 
   await page.close();
 }
 
-// The page must read fine with scripts off or site.js missing: nothing stays hidden, home keeps its still stack picture, with
-// scripts off all four labels show as plain text, and every contact link is there to press.
+// The page must read fine with scripts off or site.js missing: nothing stays hidden, home's hero boxes show their fronts with
+// every back's text in the page, and every contact link is there to press.
 const blocked = await browser.newContext(phone);
 await blocked.route(/\/site(\.[\w-]+)?\.js$/, (route) => route.abort().catch(() => {}));
 const blockedWide = await browser.newContext({ viewport: { width: 1280, height: 800 } });
@@ -157,22 +157,17 @@ for (const [label, context, paths] of [
     const contact = await page.locator('#contact a[href^="mailto:"]:visible, #contact a[href^="https://"]:visible').count();
     if (contact !== 4) problems.push(`${where}: ${contact} contact links show, wanted 4 (email, WhatsApp, LinkedIn, GitHub)`);
     if (path === "") {
-      await page.locator(".stage").scrollIntoViewIfNeeded();
-      const stage = await page.evaluate(() => {
-        const img = [...document.querySelectorAll(".pic3d img")].find((i) => i.getClientRects().length);
-        const box = img && img.getBoundingClientRect();
-        const labels = [...document.querySelectorAll(".stage [data-area]")];
-        return {
-          picture: !!img && img.complete && img.naturalWidth > 0 && box.width > 100 && box.height > 100 && getComputedStyle(img).visibility === "visible",
-          labels: labels.filter((el) => el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && el.textContent.trim()).length,
-          buttons: labels.filter((el) => el.hasAttribute("role") || el.hasAttribute("tabindex")).length,
-          canvas: document.querySelectorAll(".pic3d canvas").length,
-        };
-      });
-      if (!stage.picture) problems.push(`${where}: the still stack picture doesn't show`);
-      const wanted = label === "site.js blocked" ? 0 : 4; // a phone hides each label until its layer is picked, which works without site.js
-      if (stage.labels !== wanted) problems.push(`${where}: ${stage.labels} stack labels show, wanted ${wanted}`);
-      if (stage.buttons || stage.canvas) problems.push(`${where}: the labels act as buttons or a canvas exists with no scene to run them`);
+      // The hero boxes show their fronts, and each back's text is in the page for search and screen readers. Hero.astro's
+      // inline script, not site.js, makes them buttons, so only with scripts off are they plain.
+      const boxes = await page.evaluate(() => ({
+        fronts: [...document.querySelectorAll(".hs-act")].filter((el) => { const b = el.getBoundingClientRect(); return b.width > 100 && b.height > 40; }).length,
+        backs: [...document.querySelectorAll(".hs-info")].filter((el) => el.textContent.trim().length > 10).length,
+        screen: [...document.querySelectorAll(".hs img")].every((i) => i.complete && i.naturalWidth > 0),
+        buttons: document.querySelectorAll('.hs-bx[role="button"]').length,
+      }));
+      const buttons = label.startsWith("scripts off") ? 0 : 4;
+      if (boxes.fronts !== 4 || boxes.backs !== 4 || !boxes.screen) problems.push(`${where}: hero boxes ${JSON.stringify(boxes)}, wanted 4 fronts, 4 backs and the screen`);
+      if (boxes.buttons !== buttons) problems.push(`${where}: ${boxes.buttons} hero boxes act as buttons, wanted ${buttons}`);
     }
     await page.close();
   }
@@ -216,155 +211,70 @@ const withCsp = async (context) => {
     } catch {} // the page closed while this request was in flight
   });
 };
-// A point on the nth layer (Business first) that no other layer covers, from its own box: near its left corner.
-const spot = async (page, n) => { const box = await page.locator(".stage .hit").nth(n).boundingBox(); return { x: box.width * 0.08, y: box.height * (n === 1 ? 0.52 : 0.5) }; };
-// Each whole layer picks it, by pointer and by key, on the still picture alone. Nothing on the page may move, only a pick
-// may fade the stack, and up to 600px one label shows at a time.
-for (const [width, height] of [[320, 700], [390, 844], [601, 900], [800, 1100], [1000, 800], [1080, 1920], [1280, 800], [1920, 1080]]) {
-  const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce" });
+// Home's hero boxes: each keeps its shape (4:1, 5:2 up to 600px) and turns on a click or tap, Enter and Space, without moving
+// anything else on the page. Reduced motion, so turns are instant and the boxes don't turn on their own.
+for (const [width, height, touch] of [[320, 700, true], [390, 844, true], [667, 375, true], [800, 1100, false], [1280, 800, false], [1920, 1080, false]]) {
+  const context = await browser.newContext({ viewport: { width, height }, isMobile: touch, hasTouch: touch, reducedMotion: "reduce" });
   const page = await context.newPage();
-  const where = `picking a layer at ${width}`;
+  const where = `hero boxes at ${width}`;
   await page.goto(BASE, { waitUntil: "load" });
+  await page.locator(".hs").evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
   const state = () => page.evaluate(() => ({
-    layout: [document.documentElement.scrollHeight, scrollY, ...[...document.querySelectorAll(".hero h1, .pic3d, .areas, .areas li, main section")].flatMap((el) => { const b = el.getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; })].map(Math.round).join(),
-    pressed: [...document.querySelectorAll(".stage .hit")].map((el) => (el.getAttribute("role") === "button" && el.getAttribute("aria-pressed") === "true" ? 1 : 0)).join(""),
-    labels: [...document.querySelectorAll(".stage [data-area]")].map((el) => (getComputedStyle(el).visibility === "visible" ? 1 : 0)).join(""),
-    faded: [...document.querySelectorAll(".stage .dim")].filter((el) => getComputedStyle(el).opacity !== "0").length,
-    hint: getComputedStyle(document.querySelector(".stage .hint")).visibility === "visible" && document.querySelector(".stage .hint").getClientRects().length > 0,
+    layout: [document.documentElement.scrollHeight, scrollY, ...[...document.querySelectorAll(".hero h1, .hs-boxes, .hs-bx, main section")].flatMap((el) => { const b = el.getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; })].map(Math.round).join(),
+    sides: [...document.querySelectorAll(".hs-bx")].map((el) => (el.getAttribute("aria-pressed") === "true" ? 1 : 0)).join(""),
+    shape: [...document.querySelectorAll(".hs-spin")].map((el) => el.offsetWidth / el.offsetHeight),
   }));
-  const hits = page.locator(".stage .hit");
-  await hits.nth(3).scrollIntoViewIfNeeded();
-  await page.locator(".stage").evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
-  // The shapes must sit on the layers: compare the SVG's drawn box with the picture's, fitted into its element.
-  const off = await page.evaluate(() => {
-    const m = document.querySelector(".picks").getScreenCTM();
-    const img = [...document.querySelectorAll(".pic3d img")].find((i) => i.getClientRects().length), b = img.getBoundingClientRect();
-    const scale = Math.min(b.width / 1400, b.height / 1920), left = getComputedStyle(img).objectPosition.startsWith("0") ? 0 : (b.width - 1400 * scale) / 2;
-    return Math.max(Math.abs(m.e - (b.left + left)), Math.abs(m.f - (b.top + (b.height - 1920 * scale) / 2)), Math.abs(m.a - scale) * 1400);
-  });
-  if (off > 2) problems.push(`${where}: the click areas sit ${off.toFixed(1)}px off the picture's layers`);
-  const narrow = width <= 600;
   const rest = await state();
-  const expect = (now, n, how) => {
-    const one = [0, 1, 2, 3].map((i) => (i === n ? 1 : 0)).join("");
-    if (now.pressed !== one) problems.push(`${where}: ${how} pressed ${now.pressed}, wanted ${one}`);
-    if (now.labels !== (narrow ? one : "1111")) problems.push(`${where}: ${how} showed labels ${now.labels}`);
-    if (now.faded !== (n < 0 ? 0 : 3)) problems.push(`${where}: ${how} faded ${now.faded} layers`);
-    if (now.hint !== (narrow && n < 0)) problems.push(`${where}: ${how} left the hint ${now.hint ? "showing" : "hidden"}`);
+  const ratio = width <= 600 ? 2.5 : 4;
+  if (rest.shape.some((r) => Math.abs(r - ratio) > 0.05)) problems.push(`${where}: boxes are ${rest.shape.map((r) => r.toFixed(2))}, wanted ${ratio}:1`);
+  const expect = async (sides, how) => {
+    const now = await state();
+    if (now.sides !== sides) problems.push(`${where}: ${how} left the backs showing ${now.sides}, wanted ${sides}`);
     if (now.layout !== rest.layout) problems.push(`${where}: ${how} moved the page`);
   };
-  expect(rest, -1, "nothing yet");
-  await hits.nth(3).hover({ position: await spot(page, 3) });
-  expect(await state(), -1, "resting the mouse on a layer");
-  for (const n of [0, 1, 2, 3]) {
-    await hits.nth(n).click({ position: await spot(page, n) });
-    expect(await state(), n, `clicking layer ${n + 1}`);
-  }
-  await hits.nth(3).click({ position: await spot(page, 3) });
-  await page.mouse.move(1, 1);
-  expect(await state(), -1, "clicking it again");
-  await hits.nth(2).focus();
+  await expect("0000", "nothing yet");
+  const box = page.locator(".hs-bx").nth(1);
+  if (touch) await box.tap(); else await box.click();
+  await expect("0100", "pressing box 2");
+  // Focus without scrolling: on a short screen focus() scrolls the box into view, which isn't the key moving the page.
+  await page.locator(".hs-bx").nth(2).evaluate((el) => el.focus({ preventScroll: true }));
   await page.keyboard.press("Enter");
-  expect(await state(), 2, "Enter on layer 3");
+  await expect("0110", "Enter on box 3");
   await page.keyboard.press(" ");
-  expect(await state(), -1, "Space on it");
+  await expect("0100", "Space on it");
   await context.close();
 }
-
-// Home's 3D stack, in a browser that can draw WebGL in software. Layout shifts are summed from the first frame.
+// The boxes turn on their own while on screen, which runs past 5 s, so Pause must stop them (WCAG 2.2.2) and Play start them again.
 {
-  const gl = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
-  const shifts = () => {
-    window.__cls = 0;
-    new PerformanceObserver((list) => list.getEntries().forEach((e) => { if (!e.hadRecentInput) window.__cls += e.value; })).observe({ type: "layout-shift", buffered: true });
-  };
-  // Opens home, waits for the page to go idle (when site.js decides), and says whether the scene's bundle was fetched.
-  const open = async (label, options, init) => {
-    const context = await gl.newContext(options);
-    await context.addInitScript(shifts);
-    if (init) await context.addInitScript(init);
-    const page = await context.newPage();
-    watch(page, label);
-    const fetched = [];
-    page.on("request", (r) => fetched.push([new URL(r.url()).pathname, Date.now()]));
-    await page.goto(BASE, { waitUntil: "load" });
-    const loaded = Date.now();
-    const scene = await page.locator(".stage").getAttribute("data-scene");
-    const asked = () => fetched.find(([path]) => path === scene);
-    // Milliseconds from load to the bundle's request, or null if it was never asked for.
-    return { context, page, downloaded: () => !!asked(), delay: () => (asked() ? asked()[1] - loaded : null) };
-  };
-
-  let mountDelay = 0;
-  // A wide screen that can afford it: the canvas takes the picture's place without moving anything.
-  {
-    const { context, page, downloaded, delay } = await open("3D stack at 1280", { viewport: { width: 1280, height: 800 } });
-    await page.mouse.move(640, 400); // the scene waits for a first interaction
-    const drawn = await page.waitForFunction(() => document.documentElement.classList.contains("drawn"), null, { timeout: 30000 }).then(() => true, () => false);
-    if (!drawn || !downloaded()) problems.push(`3D stack at 1280: the scene never drew (bundle fetched: ${downloaded()})`);
-    else {
-      mountDelay = delay();
-      // The picture hides 0.5 s after the canvas draws (a CSS delay); a busy software-GPU runner can stretch that, so wait for it.
-      await page.waitForFunction(() => [...document.querySelectorAll(".pic3d img")].every((i) => getComputedStyle(i).visibility !== "visible" || !i.getClientRects().length), null, { timeout: 5000 }).catch(() => {});
-      const swap = await page.evaluate(() => {
-        const box = (el) => el.getBoundingClientRect();
-        const canvas = box(document.querySelector(".pic3d canvas"));
-        const frame = box(document.querySelector(".pic3d"));
-        const img = box(document.querySelector(".pic3d img.pa"));
-        // The canvas fills .pic3d exactly. From 1001px the picture is only its left 66.04% (the wide view is 10.6 units
-        // across, the picture 7; see styles.css), so it shares the canvas's top, left and height, not its width.
-        return { same: ["top", "left", "width", "height"].every((k) => Math.abs(canvas[k] - frame[k]) <= 1) && ["top", "left", "height"].every((k) => Math.abs(canvas[k] - img[k]) <= 1), canvases: document.querySelectorAll(".pic3d canvas").length, picture: [...document.querySelectorAll(".pic3d img")].some((i) => getComputedStyle(i).visibility === "visible" && i.getClientRects().length), cls: window.__cls };
-      });
-      if (swap.canvases !== 1 || swap.picture || !swap.same) problems.push(`3D stack at 1280: the canvas should cover the picture's box and hide it (${JSON.stringify(swap)})`);
-      if (swap.cls > 0.001) problems.push(`3D stack at 1280: swapping in the scene shifted the layout by ${swap.cls.toFixed(4)}`);
-      // The scene fades the layers itself, so the picture's own fade must be off.
-      await page.locator(".stage .hit").nth(0).click({ position: await spot(page, 0) });
-      if (await page.locator(".stage .dim:visible").count()) problems.push("3D stack at 1280: the still picture's fade shows over the scene");
-      if ((await page.locator('.stage .hit[aria-pressed="true"]').count()) !== 1) problems.push("3D stack at 1280: clicking a layer over the scene didn't pick it");
-    }
-    await context.close();
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  watch(page, "hero boxes pause");
+  await page.goto(BASE, { waitUntil: "load" });
+  await page.mouse.move(1, 1);
+  const turned = async () => { const sides = () => page.$$eval(".hs-bx", (els) => els.map((el) => el.style.getPropertyValue("--r")).join()); const before = await sides(); await page.waitForTimeout(4500); return before !== (await sides()); };
+  if (!(await turned())) problems.push("hero boxes: none turned on its own in 4.5 s");
+  const pause = page.locator(".hs .motion");
+  await pause.click();
+  if ((await pause.textContent()) !== "Play motion" || (await turned())) problems.push("hero boxes: Pause didn't stop them turning");
+  await pause.click();
+  await page.mouse.move(1, 1);
+  if (!(await turned())) problems.push("hero boxes: Play didn't start them again");
+  await page.close();
+}
+// Experience's role pictures and step dots loop too: on screen they play, and its Pause stops them.
+{
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  watch(page, "experience pause");
+  await page.goto(`${BASE}experience/`, { waitUntil: "load" });
+  await page.locator(".hb").scrollIntoViewIfNeeded();
+  const playing = () => page.$$eval(".hb, .flow-steps", (els) => els.map((el) => el.classList.contains("run")).join());
+  await page.waitForFunction(() => document.querySelector(".hb").classList.contains("run"), null, { timeout: 2000 }).catch(() => {});
+  const pause = page.locator(".hb + .motion");
+  if (!(await pause.isVisible())) problems.push("experience: no Pause motion button under the boxes");
+  else {
+    await pause.click();
+    if ((await pause.textContent()) !== "Play motion" || (await playing()).includes("true")) problems.push(`experience: Pause left the loops playing (${await playing()})`);
   }
-
-  // Devices that shouldn't run it keep the still picture, never fetch the bundle, and don't shift. The Chrome 79 TV gets that
-  // browser's name and loses features it lacks, so a gate by name or by feature both count.
-  const old = () => {
-    for (const [owner, key] of [[Array.prototype, "at"], [Object, "hasOwn"], [window, "structuredClone"], [String.prototype, "replaceAll"], [Promise, "any"], [window, "WeakRef"], [window, "AggregateError"]]) delete owner[key];
-  };
-  for (const [label, options, init] of [
-    ["a 390px phone", phone],
-    ["a 600px window", { viewport: { width: 600, height: 900 } }],
-    ["reduced motion", { viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" }],
-    ["Save-Data", { viewport: { width: 1280, height: 800 } }, () => Object.defineProperty(navigator, "connection", { get: () => ({ saveData: true }) })],
-    ["no WebGL", { viewport: { width: 1280, height: 800 } }, () => { const get = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (type, ...rest) { return /webgl/.test(type) ? null : get.call(this, type, ...rest); }; }],
-    ["a Chrome 79 TV", { viewport: { width: 1280, height: 720 }, userAgent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/79.0.3945.79 Safari/537.36" }, old],
-  ]) {
-    const { context, page, downloaded } = await open(`still stack on ${label}`, options, init);
-    await page.mouse.move(640, 400); // interact, so only the capability gates can keep the scene out
-    // Not a fixed wait: let site.js's load-then-idle gate run (an idle callback queued after its own), then wait three times as
-    // long as the capable 1280 case took from load to fetching the bundle (at least 3 s), then for the network to go quiet.
-    await page.evaluate(() => new Promise((done) => (window.requestIdleCallback || setTimeout)(() => requestAnimationFrame(() => setTimeout(done)))));
-    await page.waitForTimeout(Math.max(3000, 3 * (mountDelay || 1000)));
-    await page.waitForLoadState("networkidle");
-    const still = await page.evaluate(() => ({ canvas: document.querySelectorAll(".pic3d canvas").length, cls: window.__cls, picture: [...document.querySelectorAll(".pic3d img")].some((i) => i.getClientRects().length && i.complete && i.naturalWidth) }));
-    if (downloaded() || still.canvas) problems.push(`still stack on ${label}: the 3D scene was fetched or mounted`);
-    if (!still.picture) problems.push(`still stack on ${label}: the picture doesn't show`);
-    if (still.cls > 0.01) problems.push(`still stack on ${label}: the layout shifted by ${still.cls.toFixed(4)}`);
-    await context.close();
-  }
-
-  // The scene under the built CSP: a blocked script or worker shows as a console error, and the scene never draws.
-  {
-    const context = await gl.newContext({ viewport: { width: 1280, height: 800 } });
-    await withCsp(context);
-    const page = await context.newPage();
-    watch(page, "3D stack under the CSP");
-    await page.goto(BASE, { waitUntil: "load" });
-    await page.mouse.move(640, 400); // the scene waits for a first interaction
-    const drawn = await page.waitForFunction(() => document.documentElement.classList.contains("drawn"), null, { timeout: 30000 }).then(() => true, () => false);
-    if (!drawn) problems.push("3D stack under the CSP: the scene never drew");
-    await context.close();
-  }
-  await gl.close();
+  await page.close();
 }
 
 {
@@ -419,7 +329,7 @@ for (const scheme of ["dark", "light"]) {
 const html = await Promise.all(PAGES.map(async (path) => (await fetch(BASE + path)).text()));
 
 // Chrome 79 (those TVs) rejects a whole script over one ?., ?? or ||=, has no .at(), and ignores ARIA properties such as
-// el.ariaExpanded (use setAttribute), so no script may use them. src/scenes is left out: site.js only loads it on newer browsers.
+// el.ariaExpanded (use setAttribute), so no script may use them.
 const newSyntax = /\?\.(?!\d)|\?\?|\|\|=|&&=|\.at\(|\.aria[A-Z]/;
 const scripts = [["site.js", siteJs]];
 html.forEach((page, i) => [...page.matchAll(/<script(?![^>]*\b(?:src|type)=)[^>]*>([\s\S]*?)<\/script>/g)].forEach(([, code]) => scripts.push([`an inline script on ${name(PAGES[i])}`, code])));

@@ -71,11 +71,11 @@ export async function regressions(browser, BASE, problems) {
     await page.close();
   }
 
-  // With reduced motion on, nothing animates: hovering, pressing a stack label and switching night mode run no CSS
+  // With reduced motion on, nothing animates: hovering a hero box and switching night mode run no CSS
   // transition, and no CSS animation runs with a length, on phone and desktop.
   for (const [size, label] of [[phone, "390"], [{ viewport: { width: 1440, height: 900 } }, "1440"]]) {
     const context = await browser.newContext({ ...size, reducedMotion: "reduce" });
-    for (const path of ["", "how-i-work/", "case-studies/", "case-studies/helpdesk/"]) {
+    for (const path of ["", "how-i-work/", "experience/", "case-studies/", "case-studies/helpdesk/"]) {
       const page = await context.newPage();
       await page.goto(`${BASE}${path}`, { waitUntil: "load" });
       await page.waitForTimeout(500);
@@ -83,7 +83,7 @@ export async function regressions(browser, BASE, problems) {
         .filter((a) => a instanceof CSSTransition || (a instanceof CSSAnimation && a.playState === "running" && a.effect.getTiming().duration > 0))
         .map((a) => `${step}: ${a.effect.target?.tagName}.${a.effect.target?.className} ${a.transitionProperty ?? a.animationName} ${a.effect.getTiming().duration}ms`), step);
       const found = [...await moving("at rest")];
-      for (const [selector, step] of [["nav span a", "nav link hover"], [".jobs a", "project card hover"], [".stage .hit", "stack layer hover"]]) {
+      for (const [selector, step] of [["nav span a", "nav link hover"], [".jobs a", "project card hover"], [".hs-bx", "hero box hover"]]) {
         const el = page.locator(`${selector}:visible`).first();
         if (await el.count()) { await el.hover(); found.push(...await moving(step)); }
       }
@@ -314,13 +314,14 @@ export async function tallScreens(browser, BASE, problems) {
   }
 
   // A picture keeps its space before it arrives. Case study pictures once had none, and pushed the page down as they loaded.
+  // The hero box's screen is left out: it fills a low box that holds the space.
   {
     const context = await browser.newContext(phone);
     await context.route("**/images/*", (route) => route.abort());
     const page = await context.newPage();
     for (const path of PAGES) {
       await page.goto(BASE + path, { waitUntil: "load" });
-      const flat = await page.evaluate(() => [...document.querySelectorAll("main img")].filter((i) => i.checkVisibility() && i.offsetHeight < i.offsetWidth * 0.4).map((i) => i.getAttribute("src")));
+      const flat = await page.evaluate(() => [...document.querySelectorAll("main img:not(.hs img)")].filter((i) => i.checkVisibility() && i.offsetHeight < i.offsetWidth * 0.4).map((i) => i.getAttribute("src")));
       if (flat.length) problems.push(`picture space: ${path || "home"} holds none for ${flat.join(", ")}`);
     }
     await context.close();
@@ -367,7 +368,7 @@ export async function tallScreens(browser, BASE, problems) {
         const rgb = (css) => css.match(/[\d.]+/g).map(Number);
         const light = (c) => [0.2126, 0.7152, 0.0722].reduce((sum, k, i) => { const v = c[i] / 255; return sum + k * (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); }, 0);
         return [...document.querySelectorAll("main *, nav *")].filter((el) => {
-          if (!el.checkVisibility() || el.closest("svg, .stage, [aria-hidden=true]") || ![...el.childNodes].some((n) => n.nodeType === 3 && n.data.trim())) return false;
+          if (!el.checkVisibility() || el.closest("svg, [aria-hidden=true]") || ![...el.childNodes].some((n) => n.nodeType === 3 && n.data.trim())) return false;
           let ground = el;
           while (ground && (rgb(getComputedStyle(ground).backgroundColor)[3] ?? 1) < 1) ground = ground.parentElement;
           if (!ground) return false;

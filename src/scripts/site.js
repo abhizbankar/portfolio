@@ -1,4 +1,4 @@
-// Every page: night mode, scroll motion, the contact line, back to top, and home's 3D stack.
+// Every page: night mode, scroll motion, the contact line and back to top.
 // Chrome 79 (2021 smart TVs) must parse this file: no optional chaining, nullish or logical assignment operators, Array at() or ARIA reflection properties.
 const root = document.documentElement;
 // A refresh or Back shows the page as it was left, so first-visit motion stays still.
@@ -50,9 +50,8 @@ addEventListener("touchstart", () => {}, { passive: true });
 
 // Back to top animates only once the visitor moves the page themselves (see .moved in styles.css).
 ["pointerdown", "keydown", "wheel", "touchstart"].forEach((type) => addEventListener(type, () => root.classList.add("moved"), { once: true, passive: true }));
-// Lazy pictures only start downloading as they scroll near, so on a phone they arrived after their frame. Once the page is up, fetch the rest in the background
-// (not the hero's other-theme stack picture, .pb, which only loads if the night switch disagrees with the device).
-addEventListener("load", () => document.querySelectorAll("img[loading=lazy]:not(.pb)").forEach((img) => { img.loading = "eager"; }));
+// Lazy pictures only start downloading as they scroll near, so on a phone they arrived after their frame. Once the page is up, fetch the rest in the background.
+addEventListener("load", () => document.querySelectorAll("img[loading=lazy]").forEach((img) => { img.loading = "eager"; }));
 
 // Scroll motion. Hidden states exist only under .anim, which is added here, so with scripts off everything shows.
 if (!returning && !calm.matches) {
@@ -161,37 +160,5 @@ if (!returning && !calm.matches) {
     check();
     // The button hides at the top, so a keyboard user's focus would fall to the page. Hand it to the logo, after the jump to #top, which would clear it.
     up.addEventListener("click", () => setTimeout(() => { const logo = document.querySelector("nav .logo"); if (logo) logo.focus({ preventScroll: true }); }));
-  }
-}
-
-// Home's 3D stack replaces the still picture once the visitor first moves, scrolls or types, on devices that can afford it: 601px and wider, WebGL 2
-// (three.js needs it), WeakRef, motion allowed, no Save-Data, and 4 GB of memory or more where the browser says. Everyone else keeps the picture.
-// The scene is a module (Vite bundles it with three.js, see Hero.astro): if an old browser can't parse it, the import fails quietly.
-function loadStack(stage) {
-  const net = navigator.connection;
-  // The bundle needs WeakRef (Chrome 84) and syntax from Chrome 85, which replaceAll (also 85) stands in for, so older
-  // browsers such as Chrome 79 TVs never download what they can't run.
-  if (typeof WeakRef !== "function" || typeof "".replaceAll !== "function" || !matchMedia("(min-width: 37.5625em)").matches || calm.matches || (net && net.saveData) || navigator.deviceMemory < 4 || !("IntersectionObserver" in window)) return;
-  let gl = null;
-  try { gl = document.createElement("canvas").getContext("webgl2"); } catch (err) {}
-  if (!gl) return;
-  const lose = gl.getExtension("WEBGL_lose_context");
-  if (lose) lose.loseContext();
-  // Only once the hero is on screen, so a visitor who has already scrolled away never downloads it.
-  const watch = new IntersectionObserver((entries) => {
-    if (!entries[0].isIntersecting) return;
-    watch.disconnect();
-    import(stage.dataset.scene).catch(() => {});
-  });
-  watch.observe(stage);
-}
-{
-  const stage = document.querySelector(".stage");
-  // On the first sign of a visitor, not on idle: the scene's three.js parse and shader compile are long main-thread tasks,
-  // and on a slow CPU with software WebGL (PageSpeed) they pushed desktop Total Blocking Time to 1.3 s.
-  if (stage) {
-    const first = ["pointermove", "pointerdown", "keydown", "scroll", "touchstart"];
-    const go = () => { first.forEach((n) => removeEventListener(n, go)); loadStack(stage); };
-    first.forEach((n) => addEventListener(n, go, { passive: true }));
   }
 }
