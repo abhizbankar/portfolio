@@ -2,7 +2,14 @@
 
 Where it stands (2026-12-22)
 
-The whole site is in the "Stack" design (see `docs/decisions/0005-stack-redesign.md`) and is **live** at `https://abhizbankar.com/`, last released from `b9906ef` on 2026-12-22 as Cloudflare version `54aeeded` (`npx wrangler@4.152.0 deployments list` shows any smaller deploys since). Every `docs/DEPLOY.md` live check passed, and the live `site.js` matches the repo. The contact address `hello@abhizbankar.com` forwards to his Gmail through Cloudflare.
+The whole site is in the "Stack" design (see `docs/decisions/0005-stack-redesign.md`) and is **live** at `https://abhizbankar.com/`, last released from `e83227a` on 2026-12-22 as Cloudflare version `0e03831b` (`npx wrangler@4.152.0 deployments list` shows any smaller deploys since). Every `docs/DEPLOY.md` live check passed, and the live `site.js` matches the repo. The contact address `hello@abhizbankar.com` forwards to his Gmail through Cloudflare.
+
+## Later on 2026-12-22
+
+- Each example under a kind of work on home is a panel with Example, the status and an arrow on top; Experience's three case study links use the same panel. Vivah Spot reads "Website live" until the app is on the Play Store.
+- Hero boxes show their number on the back only; Experience's role boxes count 1 to 4 down the page. Pressing either kind of box shows an outline and no longer shrinks it (the shake).
+- The page keeps a 320px layout below 320px, and the check's narrowest runs are 320px.
+- Smaller fixes: a held key or a right-click no longer turns a hero box, the Web apps panels are readable at night from 1001px, and the case study screens note is centred.
 
 ## In the 2026-12-22 release
 
