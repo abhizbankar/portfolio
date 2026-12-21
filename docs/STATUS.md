@@ -1,12 +1,10 @@
 # Status
 
-Where it stands (2026-12-21)
+Where it stands (2026-12-22)
 
-The whole site is in the "Stack" design (see `docs/decisions/0005-stack-redesign.md`) and is **live** at `https://abhizbankar.com/`, last released from `6855982` on 2026-12-21 as Cloudflare version `da99b769` (`npx wrangler@4.152.0 deployments list` shows any smaller deploys since). Every `docs/DEPLOY.md` live check passed, and the live `site.js` matches the repo. The contact address `hello@abhizbankar.com` forwards to his Gmail through Cloudflare.
+The whole site is in the "Stack" design (see `docs/decisions/0005-stack-redesign.md`) and is **live** at `https://abhizbankar.com/`, last released from `b9906ef` on 2026-12-22 as Cloudflare version `54aeeded` (`npx wrangler@4.152.0 deployments list` shows any smaller deploys since). Every `docs/DEPLOY.md` live check passed, and the live `site.js` matches the repo. The contact address `hello@abhizbankar.com` forwards to his Gmail through Cloudflare.
 
-## Changed since that release, not live yet
-
-Made on 2026-12-21 after the release above; deploy once the checks pass.
+## In the 2026-12-22 release
 
 - Home's hero: the 3D stack, its still pictures and layer picking are gone. Four flip boxes take their place, Business 1 to Software 4, that turn on a tap, click, key or drag, and on their own in a wave while on screen, with a Pause motion button (`docs/decisions/0006-hero-boxes.md`). `three` is no longer a dependency. Only `public/images/stack-light.webp` is kept, for the link preview card.
 - Experience: "Which layer are you hiring for?" is four role boxes (Full Stack Developer, Application Support Engineer, TechOps Engineer, Also open to) that turn over, or drop open on phones, to show the role's line and skills, with a "Learning" row. The AI section is four short checks and a seven-stage "How a change ships" list tagged Me, AI or Automated; the separate monitoring section ("If it goes down, the team knows in minutes.") is folded into its Watched check.
@@ -19,7 +17,7 @@ Made on 2026-12-21 after the release above; deploy once the checks pass.
 
 Done and checked locally (`npm run build`, then `npm run check` passes, including the regression tests):
 
-- Home (the stack hero, What should we build?, About, the contact card), How I work, Experience for hiring teams, the case studies list, the five case studies and the 404 page, in light and night.
+- Home (the flip-box hero, What should we build?, About, the contact card), How I work, Experience for hiring teams, the case studies list, the five case studies and the 404 page, in light and night.
 - A full-screen menu on phones and tablets, a press effect on every link and button, a WhatsApp chat on the contact card, and bright card colours at night.
 - The old service pages are gone, and `/services/*` 301 to `/how-i-work/`. Old `case-studies.html?project=` links still work.
 - Chrome 79 support (flex gap fallbacks, no `?.` in scripts), the strict CSP with hashed inline scripts, no outside requests, 280px up to 3840px with a 24 to 28px root font, and no JavaScript needed to read any page.
