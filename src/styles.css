@@ -851,7 +851,7 @@ nav [aria-current] { text-decoration:underline; text-decoration-thickness:2px }
 .menu li svg { position:absolute; right:18px; top:12%; width:min(32vw,30%); height:76% }
 /* Windows and steps stand on the layer's bottom edge. */
 .menu li:nth-child(1) svg,.menu li:nth-child(3) svg { top:auto; bottom:0; height:86% }
-.menu :focus-visible { outline-offset:-6px }
+.menu li :focus-visible { outline-offset:-6px }
 @media(prefers-reduced-motion:no-preference) {
   .menu li { animation:land .34s calc((4 - var(--i))*45ms) cubic-bezier(.2,.9,.3,1) backwards }
   .menu li svg { animation:land .4s calc((4 - var(--i))*45ms + .16s) cubic-bezier(.2,.9,.3,1) backwards }
