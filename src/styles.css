@@ -732,3 +732,28 @@ html { overflow-anchor: none }
 .no-fgap .socials svg { margin-right: 9px }
 .no-fgap .pills > * + * { margin-left: 6px }
 .no-fgap .pill::before { margin-right: 7px }
+.no-fgap .chat .bar > * + :not(small) { margin-left: 8px }
+.no-fgap .chat .msgs > * + * { margin-top: .7em }
+.no-fgap .dots > * + * { margin-left: 6px }
+.no-fgap .crumb > span { margin: 0 8px }
+.no-fgap .a-ch > * + * { margin-top: 10px }
+.no-fgap .a-do > i + i { margin-top: 10% }
+/* Margins count from the width, gaps from the height: this tall phone needs about twice the figure. */
+.no-fgap .a-ph > * + * { margin-top: 18% }
+.no-fgap .ch .meta > * + * { margin-top: 16px }
+/* Wrapping card rows: each card carries half the gap on both sides, and the row reaches past the edges by as much. */
+.no-fgap main .nums { margin-left: -6px; margin-right: -6px; margin-bottom: -12px }
+.no-fgap main .nums li { margin: 0 6px 12px; flex-basis: calc(100% / var(--k) - 12px) }
+.no-fgap main .feats { margin-left: -20px; margin-right: -20px; margin-bottom: -32px }
+.no-fgap main .feats > li { margin: 0 20px 32px; flex-basis: calc(100% / 3 - 40px) }
+@media (max-width: 75em) {
+  .no-fgap main .nums li { flex-basis: calc(50% - 12px) }
+  .no-fgap main .feats > li { flex-basis: calc(50% - 40px) }
+}
+@media (max-width: 37.5em) {
+  .no-fgap main .feats { margin-left: 0; margin-right: 0; margin-bottom: -22px }
+  .no-fgap main .feats > li { margin: 0 0 22px; flex-basis: 100% }
+}
+@media (max-width: 21.25em) {
+  .no-fgap main .nums li { flex-basis: calc(100% - 12px) }
+}
