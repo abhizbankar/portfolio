@@ -1,7 +1,7 @@
 ---
 import scene from "../scenes/stack.js?worker&url";
 // Home's first screen. The stack is a still picture rendered from src/scenes/stack.js; on devices that can afford it,
-// site.js loads the scene, which draws over the picture and turns the labels into buttons that pick a layer.
+// site.js loads the scene, which draws over the picture. An SVG laid over both makes each whole layer a button that picks it.
 // The picture is decorative, as the canvas was in the design: the labels say what it shows.
 // Labels read Business first; data-area is the scene's layer, 0 the top (the screen) to 3 the bottom (the business).
 const areas = [
@@ -10,6 +10,15 @@ const areas = [
   [1, "App support", "What broke, and why.", 1],
   [0, "Software", "The part people click.", 2],
 ];
+// Each layer's outline in the picture's 1400 by 1920 pixels: the scene's boxes through its narrow camera. Move a layer in
+// stack.js and these move too. Top layer first, as data-area and data-layer count.
+const shapes = [
+  "M18 416L398 36L1382 399L1382 431L1002 810L18 448Z",
+  "M18 774L398 394L1382 757L1382 789L1002 1168L18 805Z",
+  "M18 1131L398 752L1382 1115L1382 1146L1002 1526L18 1163Z M146 980L343 782L583 871L583 995L386 1192L146 1104Z M445 1090L643 893L882 981L882 1105L685 1302L445 1214Z M745 1200L942 1003L1181 1091L1181 1215L984 1412L745 1324Z",
+  "M18 1489L398 1110L1382 1472L1382 1504L1002 1884L18 1521Z",
+];
+const corners = [418, 776, 1134, 1491];
 const sizes = "(min-width: 112.5em) 1400px, (max-width: 37.5em) 300px, (max-width: 62.5em) 440px, 590px";
 const set = (name) => `/images/stack-${name}-800.avif 800w, /images/stack-${name}.avif 1400w`;
 ---
@@ -44,13 +53,46 @@ const set = (name) => `/images/stack-${name}-800.avif 800w, /images/stack-${name
         }
         }
       </script>
+      <svg class="picks" viewBox="0 0 1400 1920" width="1400" height="1920" aria-hidden="true">
+        {/* A picked layer fades the rest: each shape in the page colour, minus the layers in front of it. */}
+        {shapes.map((d, i) => (
+          <mask id={`front${i}`} maskUnits="userSpaceOnUse" x="0" y="0" width="1400" height="1920"><path fill="#fff" d="M0 0H1400V1920H0Z" />{shapes.slice(0, i).map((front) => <path d={front} />)}</mask>
+          <path class="dim" data-layer={i} d={d} mask={`url(#front${i})`} />
+        ))}
+        {areas.map(([area, name, text]) => <path class="hit" data-layer={area} d={shapes[area]} aria-label={`${name}: ${text}`} />)}
+        {areas.map(([area, , , hue], n) => <g class="num" data-layer={area} style={`--s:var(--c${hue})`}><circle cx="1360" cy={corners[area]} r="66" /><text x="1360" y={corners[area]} dy=".35em">{n + 1}</text></g>)}
+      </svg>
     </div>
     <ul class="areas" aria-label="What I know">
       {areas.map(([area, name, text, hue], n) => (
         <li style={`--s:var(--c${hue});--b:var(--f${hue})`}>
-          <div data-area={area}><b><i class="n">{n + 1}</i>{name}</b><span>{text}</span></div>
+          <div data-area={area}><i class="n">{n + 1}</i><b>{name}</b><span>{text}</span></div>
         </li>
       ))}
+      <li class="hint" aria-hidden="true">Pick a layer to see what it does.</li>
     </ul>
+    <script is:inline>
+      // Picks a layer by click, tap or key; picking it again lets go. Inline, so the labels are in their final place before the
+      // first paint. Chrome 79 must parse it. The 3D scene follows data-pick (see stack.js).
+      {
+      const stage = document.currentScript.parentNode, parts = stage.querySelectorAll("[data-area], [data-layer]"), hits = stage.querySelectorAll(".hit");
+      const layer = (el) => +(el.dataset.layer || el.dataset.area);
+      let picked = -1;
+      const pick = (event) => {
+        const el = event.target.closest("[data-area], [data-layer]");
+        if (!el) return;
+        event.preventDefault();
+        picked = picked === layer(el) ? -1 : layer(el);
+        if (picked < 0) delete stage.dataset.pick; else stage.dataset.pick = picked;
+        parts.forEach((part) => part.classList.toggle("on", layer(part) === picked));
+        hits.forEach((hit) => hit.setAttribute("aria-pressed", layer(hit) === picked));
+      };
+      stage.addEventListener("click", pick);
+      stage.addEventListener("keydown", (event) => { if (event.key === "Enter" || event.key === " ") pick(event); });
+      hits.forEach((el) => { el.setAttribute("role", "button"); el.setAttribute("tabindex", "0"); el.setAttribute("aria-pressed", "false"); });
+      stage.querySelector(".picks").removeAttribute("aria-hidden");
+      stage.classList.add("pickable");
+      }
+    </script>
   </div>
 </header>

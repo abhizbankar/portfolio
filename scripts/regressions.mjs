@@ -83,7 +83,7 @@ export async function regressions(browser, BASE, problems) {
         .filter((a) => a instanceof CSSTransition || (a instanceof CSSAnimation && a.playState === "running" && a.effect.getTiming().duration > 0))
         .map((a) => `${step}: ${a.effect.target?.tagName}.${a.effect.target?.className} ${a.transitionProperty ?? a.animationName} ${a.effect.getTiming().duration}ms`), step);
       const found = [...await moving("at rest")];
-      for (const [selector, step] of [["nav span a", "nav link hover"], [".jobs a", "project card hover"], [".stage [data-area]", "stack label hover"]]) {
+      for (const [selector, step] of [["nav span a", "nav link hover"], [".jobs a", "project card hover"], [".stage .hit", "stack layer hover"]]) {
         const el = page.locator(`${selector}:visible`).first();
         if (await el.count()) { await el.hover(); found.push(...await moving(step)); }
       }

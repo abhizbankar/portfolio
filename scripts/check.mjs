@@ -135,8 +135,8 @@ for (const [width, size, how] of [390, 280].flatMap((w) => [24, 28].flatMap((f) 
   await page.close();
 }
 
-// The page must read fine with scripts off or site.js missing: nothing stays hidden, home keeps its still stack picture and
-// its four labels (plain text, not buttons), and every contact link is there to press.
+// The page must read fine with scripts off or site.js missing: nothing stays hidden, home keeps its still stack picture, with
+// scripts off all four labels show as plain text, and every contact link is there to press.
 const blocked = await browser.newContext(phone);
 await blocked.route(/\/site(\.[\w-]+)?\.js$/, (route) => route.abort().catch(() => {}));
 const blockedWide = await browser.newContext({ viewport: { width: 1280, height: 800 } });
@@ -169,7 +169,8 @@ for (const [label, context, paths] of [
         };
       });
       if (!stage.picture) problems.push(`${where}: the still stack picture doesn't show`);
-      if (stage.labels !== 4) problems.push(`${where}: ${stage.labels} of the four stack labels show`);
+      const wanted = label === "site.js blocked" ? 0 : 4; // a phone hides each label until its layer is picked, which works without site.js
+      if (stage.labels !== wanted) problems.push(`${where}: ${stage.labels} stack labels show, wanted ${wanted}`);
       if (stage.buttons || stage.canvas) problems.push(`${where}: the labels act as buttons or a canvas exists with no scene to run them`);
     }
     await page.close();
@@ -214,6 +215,61 @@ const withCsp = async (context) => {
     } catch {} // the page closed while this request was in flight
   });
 };
+// A point on the nth layer (Business first) that no other layer covers, from its own box: near its left corner.
+const spot = async (page, n) => { const box = await page.locator(".stage .hit").nth(n).boundingBox(); return { x: box.width * 0.08, y: box.height * (n === 1 ? 0.52 : 0.5) }; };
+// Each whole layer picks it, by pointer and by key, on the still picture alone. Nothing on the page may move, only a pick
+// may fade the stack, and up to 600px one label shows at a time.
+for (const [width, height] of [[320, 700], [390, 844], [601, 900], [800, 1100], [1000, 800], [1080, 1920], [1280, 800], [1920, 1080]]) {
+  const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce" });
+  const page = await context.newPage();
+  const where = `picking a layer at ${width}`;
+  await page.goto(BASE, { waitUntil: "load" });
+  const state = () => page.evaluate(() => ({
+    layout: [document.documentElement.scrollHeight, scrollY, ...[...document.querySelectorAll(".hero h1, .pic3d, .areas, .areas li, main section")].flatMap((el) => { const b = el.getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; })].map(Math.round).join(),
+    pressed: [...document.querySelectorAll(".stage .hit")].map((el) => (el.getAttribute("role") === "button" && el.getAttribute("aria-pressed") === "true" ? 1 : 0)).join(""),
+    labels: [...document.querySelectorAll(".stage [data-area]")].map((el) => (getComputedStyle(el).visibility === "visible" ? 1 : 0)).join(""),
+    faded: [...document.querySelectorAll(".stage .dim")].filter((el) => getComputedStyle(el).opacity !== "0").length,
+    hint: getComputedStyle(document.querySelector(".stage .hint")).visibility === "visible" && document.querySelector(".stage .hint").getClientRects().length > 0,
+  }));
+  const hits = page.locator(".stage .hit");
+  await hits.nth(3).scrollIntoViewIfNeeded();
+  await page.locator(".stage").evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  // The shapes must sit on the layers: compare the SVG's drawn box with the picture's, fitted into its element.
+  const off = await page.evaluate(() => {
+    const m = document.querySelector(".picks").getScreenCTM();
+    const img = [...document.querySelectorAll(".pic3d img")].find((i) => i.getClientRects().length), b = img.getBoundingClientRect();
+    const scale = Math.min(b.width / 1400, b.height / 1920), left = getComputedStyle(img).objectPosition.startsWith("0") ? 0 : (b.width - 1400 * scale) / 2;
+    return Math.max(Math.abs(m.e - (b.left + left)), Math.abs(m.f - (b.top + (b.height - 1920 * scale) / 2)), Math.abs(m.a - scale) * 1400);
+  });
+  if (off > 2) problems.push(`${where}: the click areas sit ${off.toFixed(1)}px off the picture's layers`);
+  const narrow = width <= 600;
+  const rest = await state();
+  const expect = (now, n, how) => {
+    const one = [0, 1, 2, 3].map((i) => (i === n ? 1 : 0)).join("");
+    if (now.pressed !== one) problems.push(`${where}: ${how} pressed ${now.pressed}, wanted ${one}`);
+    if (now.labels !== (narrow ? one : "1111")) problems.push(`${where}: ${how} showed labels ${now.labels}`);
+    if (now.faded !== (n < 0 ? 0 : 3)) problems.push(`${where}: ${how} faded ${now.faded} layers`);
+    if (now.hint !== (narrow && n < 0)) problems.push(`${where}: ${how} left the hint ${now.hint ? "showing" : "hidden"}`);
+    if (now.layout !== rest.layout) problems.push(`${where}: ${how} moved the page`);
+  };
+  expect(rest, -1, "nothing yet");
+  await hits.nth(3).hover({ position: await spot(page, 3) });
+  expect(await state(), -1, "resting the mouse on a layer");
+  for (const n of [0, 1, 2, 3]) {
+    await hits.nth(n).click({ position: await spot(page, n) });
+    expect(await state(), n, `clicking layer ${n + 1}`);
+  }
+  await hits.nth(3).click({ position: await spot(page, 3) });
+  await page.mouse.move(1, 1);
+  expect(await state(), -1, "clicking it again");
+  await hits.nth(2).focus();
+  await page.keyboard.press("Enter");
+  expect(await state(), 2, "Enter on layer 3");
+  await page.keyboard.press(" ");
+  expect(await state(), -1, "Space on it");
+  await context.close();
+}
+
 // Home's 3D stack, in a browser that can draw WebGL in software. Layout shifts are summed from the first frame.
 {
   const gl = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
@@ -239,7 +295,7 @@ const withCsp = async (context) => {
   };
 
   let mountDelay = 0;
-  // A wide screen that can afford it: the canvas takes the picture's place without moving anything, and the labels pick layers.
+  // A wide screen that can afford it: the canvas takes the picture's place without moving anything.
   {
     const { context, page, downloaded, delay } = await open("3D stack at 1280", { viewport: { width: 1280, height: 800 } });
     await page.mouse.move(640, 400); // the scene waits for a first interaction
@@ -260,24 +316,10 @@ const withCsp = async (context) => {
       });
       if (swap.canvases !== 1 || swap.picture || !swap.same) problems.push(`3D stack at 1280: the canvas should cover the picture's box and hide it (${JSON.stringify(swap)})`);
       if (swap.cls > 0.001) problems.push(`3D stack at 1280: swapping in the scene shifted the layout by ${swap.cls.toFixed(4)}`);
-      const pressed = () => page.$$eval(".stage [data-area]", (els) => els.map((el) => `${el.getAttribute("role")}:${el.getAttribute("aria-pressed")}`).join(" "));
-      if ((await pressed()) !== "button:false button:false button:false button:false") problems.push(`3D stack: the labels should be unpressed buttons, not ${await pressed()}`);
-      const labels = page.locator(".stage [data-area]");
-      await labels.nth(0).click();
-      if ((await pressed()) !== "button:true button:false button:false button:false") problems.push(`3D stack: clicking the first label gave ${await pressed()}`);
-      await labels.nth(0).click();
-      if ((await pressed()) !== "button:false button:false button:false button:false") problems.push(`3D stack: clicking it again gave ${await pressed()}`);
-      await labels.nth(2).focus();
-      await page.keyboard.press("Enter");
-      if ((await pressed()) !== "button:false button:false button:true button:false") problems.push(`3D stack: Enter on the third label gave ${await pressed()}`);
-      await page.keyboard.press(" ");
-      if ((await pressed()) !== "button:false button:false button:false button:false") problems.push(`3D stack: Space on the pressed label gave ${await pressed()}`);
-      // Under 601px the scene stops, so the labels must stop claiming to be buttons.
-      await page.setViewportSize({ width: 590, height: 800 });
-      const gone = '.stage [data-area][role="button"], .stage [data-area][tabindex]';
-      await page.waitForFunction((gone) => !document.querySelector(gone), gone, { timeout: 3000 }).catch(() => {});
-      const left = await page.locator(gone).count();
-      if (left) problems.push(`3D stack: after resizing to 590px, ${left} labels still act as buttons`);
+      // The scene fades the layers itself, so the picture's own fade must be off.
+      await page.locator(".stage .hit").nth(0).click({ position: await spot(page, 0) });
+      if (await page.locator(".stage .dim:visible").count()) problems.push("3D stack at 1280: the still picture's fade shows over the scene");
+      if ((await page.locator('.stage .hit[aria-pressed="true"]').count()) !== 1) problems.push("3D stack at 1280: clicking a layer over the scene didn't pick it");
     }
     await context.close();
   }

@@ -54,9 +54,6 @@ h1,h2,h3 { font-weight:inherit }
 nav { padding:18px 0 }
 canvas { display:block }
 [data-area] { all:unset; box-sizing:border-box; display:block; width:100%; -webkit-tap-highlight-color:transparent }
-/* The labels are plain boxes until the 3D stack loads and gives them the button role. */
-[data-area][role=button] { cursor:pointer }
-[data-area]:focus-visible { outline:2px solid; outline-offset:4px; border-radius:6px }
 [data-area] b { display:block }
 [data-area] span { display:block; color:var(--soft) }
 #work { padding:clamp(56px,8vw,110px) 0 0 }
@@ -76,7 +73,7 @@ h1 { font-size:clamp(2.2rem,4.5vw,3.7rem); line-height:1.03 }
 .areas [data-area] { padding:9px 14px; border-radius:10px; transition:background .2s }
 .areas b { font-weight:600 }
 .areas span { font-size:1rem; line-height:1.45 }
-.areas [aria-pressed=true] { background:var(--card) }
+.areas .on { background:var(--card) }
 .mail { font-size:clamp(1.4rem,3vw,2.1rem); font-weight:500; letter-spacing:-.03em }
 @media(max-width:50em) {
   .hero { grid-template-columns:minmax(0,1fr); min-height:0 }
@@ -85,8 +82,6 @@ h1 { font-size:clamp(2.2rem,4.5vw,3.7rem); line-height:1.03 }
   .hero h1 { margin-top:24px }
   .areas { order:2; margin-left:0 }
   .areas [data-area] { padding-inline:0 }
-  .areas [aria-pressed=true] { background:none }
-  .areas [aria-pressed=true] b { text-decoration:underline; text-underline-offset:.25em }
 }
 /* sections */
 :root { --f0:#a5d6dd; --f1:#ffc2a8; --f2:#b9c8ff; --f3:#ffdc85; --c0:#2b8c9e; --c1:#ee8560; --c2:#6783ec; --c3:#f3b92f; --go:#2d48b8; --gt:#fff }
@@ -207,8 +202,33 @@ h1 { font-size:clamp(2.2rem,4.5vw,3.7rem); line-height:1.03 }
   .drawn .pic3d img { visibility:visible }
 }
 @media(min-width:62.5625em) {
-  .stage .areas [data-area] { padding-left:0 }
-  .stage .areas [data-area]::before { left:auto; right:calc(100% + 10px); top:21px; width:34px; height:2px; border-radius:2px }
+  .stage .areas [data-area] { padding-inline:0 }
+  .stage .areas [data-area]::before { left:auto; right:calc(100% + 10px); top:calc(50% - 1px); width:34px; height:2px; border-radius:2px }
+}
+/* The layers as buttons: an SVG over the picture, fitted the same way, so every shape sits on its layer at any size. */
+.picks { position:absolute; z-index:1; top:0; left:0; width:100%; height:100%; overflow:visible }
+.hit { fill:transparent }
+.dim { fill:var(--bg); opacity:0; pointer-events:none; transition:opacity .2s }
+.num,.hint { display:none }
+.pickable .hit,.pickable .num { cursor:pointer }
+.pickable[data-pick] .dim:not(.on) { opacity:.75 }
+.hit:focus { outline:none; stroke:var(--go); stroke-width:14; stroke-linejoin:round }
+.hit:focus:not(:focus-visible) { stroke:none }
+@media(min-width:37.5625em) {
+  .drawn .dim { display:none }
+  .pickable .areas [data-area] { cursor:pointer }
+  .stage .areas .on { box-shadow:0 0 0 8px var(--card) }
+}
+@media(max-width:37.5em) {
+  .pickable .num,.pickable .hint { display:block }
+  .hint { color:var(--soft) }
+  .num circle { fill:var(--s); stroke:var(--bg); stroke-width:14 }
+  .num text { fill:#0b1220; font:700 68px GMono,ui-monospace,monospace; text-anchor:middle }
+  .num.on circle { fill:var(--ink) }
+  .num.on text { fill:var(--bg) }
+}
+@media(min-width:62.5625em) {
+  .picks { width:auto; max-width:66.04% }
 }
 /* types of work, each shown by a project */
 .duo { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.55fr); align-items:end; background:var(--f); border-radius:18px; overflow:hidden }
@@ -529,7 +549,7 @@ body { zoom:var(--z) }
 }
 @media(min-width:62.5625em) {
   .stage .areas b { font-size:min(1.0625rem,20PX); line-height:1.3 }
-  .stage .areas span { font-size:min(1rem,18PX); line-height:1.3 }
+  .stage .areas span { font-size:min(.9375rem,17PX); line-height:1.3; letter-spacing:-.01em }
 }
 @media(min-width:62.5625em) {
   .hero { min-height:min(calc(100vh/var(--z) - 80px),900px); min-height:min(calc(100svh/var(--z) - 80px),900px) }
@@ -543,27 +563,21 @@ body { zoom:var(--z) }
 }
 
 /* ==== Home hero on tablets and phones, the chat example, the How I work button */
+/* From 601px all four labels show. On phones only the picked layer's does, under the stack; all four hold their place whether
+   shown or not, so picking moves nothing. */
 @media(max-width:62.5em) {
-  .stage .areas [data-area] { background:var(--b); border-radius:14px; padding:14px 16px; height:100%; transition:box-shadow .2s }
-  .stage .areas [data-area]::before { display:none }
-  @media(hover:hover) {
-    .stage .areas [data-area][role=button]:hover { box-shadow:0 0 0 2px var(--s) }
-  }
-  .stage .areas [data-area][aria-pressed=true] { box-shadow:0 0 0 2px var(--s) }
-  .stage .areas [aria-pressed=true] b { text-decoration:none }
-  .stage .areas [data-area][role=button]:active { transform:scale(.97) }
-  .stage .areas b { font-size:1.05rem }
-  .stage .areas span { color:var(--ink); opacity:.8; font-size:.95rem }
+  .stage .areas [data-area] { padding:0 }
 }
 @media(max-width:37.5em) {
-  .stage .areas { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; width:100%; margin:8px 0 0 }
-  .stage .areas [data-area] { padding:14px 18px }
-}
-@media(max-width:62.5em) {
-  :root[data-theme=dark] .stage .areas [data-area] { background:var(--card); box-shadow:inset 0 0 0 1.5px var(--s) }
-}
-@media(max-width:62.5em) and (prefers-color-scheme:dark) {
-  :root:not([data-theme=light]) .stage .areas [data-area] { background:var(--card); box-shadow:inset 0 0 0 1.5px var(--s) }
+  .stage .areas { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; width:100%; margin:20px 0 0 }
+  .stage .areas [data-area]::before { display:none }
+  .stage .areas b { font-size:1.3rem; line-height:1.3 }
+  .stage .areas span { color:var(--soft); font-size:1.05rem }
+  .pickable .areas { justify-items:center; align-items:center; gap:0 }
+  .pickable .areas li { grid-area:1/1 }
+  .pickable .areas [data-area] { width:auto }
+  .pickable .areas [data-area],.pickable[data-pick] .hint { visibility:hidden; pointer-events:none }
+  .pickable .areas .on { visibility:visible; background:none }
 }
 @media(max-width:62.5em) {
   .hero { text-align:center }
@@ -597,14 +611,30 @@ body { zoom:var(--z) }
 }
 @media(min-width:37.5625em) and (max-width:62.5em) {
   .stage { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); align-items:center; gap:0 24px }
-  .stage .areas { display:flex; flex-direction:column-reverse; gap:10px }
-  .hero .stage .pic3d { height:min(66vw,560px); margin-top:12px }
+  .hero .stage .pic3d,.stage .areas { height:min(66vw,560px); margin-top:12px }
+  .stage .areas { position:relative; display:block }
+  /* Each label level with its layer's right corner in the picture: 1134 and 776 of 1920 for the middle two. */
+  .stage .areas li { position:absolute; left:0; right:0; top:calc(49.7% + var(--k)*18.64%); transform:translateY(-50%) }
+  .stage .areas li:nth-child(1) { --k:1.5 }
+  .stage .areas li:nth-child(2) { --k:.5 }
+  .stage .areas li:nth-child(3) { --k:-.5 }
+  .stage .areas li:nth-child(4) { --k:-1.5 }
+  .stage .areas b { font-size:1.1rem; line-height:1.3 }
+  .stage .areas span { font-size:.95rem; line-height:1.3 }
+  /* The line from the layer's corner: the column gap plus the space beside the picture, which is centred in 1.5 label widths. */
+  .stage .areas [data-area]::before { left:auto; right:calc(100% + 8px); top:calc(50% - 1px); width:calc(22px + 75% - .3646*min(66vw,560px)); height:2px; border-radius:2px }
 }
 .howbtn { display:flex; width:max-content; max-width:100%; align-items:center; gap:8px; min-height:52px; margin:clamp(40px,5vw,64px) auto 0; padding:0 24px; border-radius:12px; background:var(--go); color:var(--gt); font-weight:600; text-decoration:none; touch-action:manipulation }
 @media(max-width:37.5em) {
   .howbtn { width:100%; justify-content:center }
 }
-.areas .n { display:inline-grid; place-items:center; width:1.75em; height:1.75em; border-radius:.5em; background:var(--s); color:#0b1220!important; opacity:1!important; font:700 .8em/1 GMono,ui-monospace,monospace; font-style:normal; margin-right:.6em; vertical-align:.08em }
+/* The number has its own column; the name and what it does line up beside it. */
+.stage .areas [data-area] { display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:14px; align-items:center }
+@media(min-width:37.5625em) {
+  .stage .areas [data-area] { column-gap:9px }
+  .stage .areas .n { width:26px; height:26px; font-size:.85rem }
+}
+.areas .n { grid-row:1/3; display:grid; place-items:center; width:2.2em; height:2.2em; border-radius:.6em; background:var(--s); color:#0b1220!important; opacity:1!important; font:700 1em/1 GMono,ui-monospace,monospace; font-style:normal }
 .hero h1 em { font-style:normal; color:var(--go) }
 .stage { isolation:isolate }
 .stage:before { content:""; position:absolute; top:4%; bottom:4%; left:6%; right:0; z-index:-1; background:radial-gradient(var(--line) 1.3px,transparent 1.7px) 0 0/22px 22px; -webkit-mask:radial-gradient(closest-side,#000 40%,transparent); mask:radial-gradient(closest-side,#000 40%,transparent) }

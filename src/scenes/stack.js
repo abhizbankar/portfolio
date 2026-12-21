@@ -30,7 +30,7 @@ const api = mount(canvas, r => {
     all.add(g); return { g, m, o: 1, y: 0 } });
   const dot = new Mesh(new SphereGeometry(.13, 20, 14), new MeshBasicMaterial({ color: '#2d48b8' })); all.add(dot);
   let sel = -1, spin = 0; const at = (i, open) => (1.5 - i) * (.24 + (GAP - .24) * open);
-  const pins = (w, h) => stage.querySelectorAll('[data-area]').forEach(e => { const i = +e.dataset.area; if (!wide.matches) { e.parentNode.style.top = ''; return } const p = new Vector3(W / 2, at(i, 1), -D / 2).project(camera); e.parentNode.style.top = (1 - p.y) / 2 * h + 'px' });
+  const pins = (w, h) => stage.querySelectorAll('.areas [data-area]').forEach(e => { const i = +e.dataset.area; if (!wide.matches) { e.parentNode.style.top = ''; return } const p = new Vector3(W / 2, at(i, 1), -D / 2).project(camera); e.parentNode.style.top = (1 - p.y) / 2 * h + 'px' });
   const s = { rest: 14, start: 3.2, ready: Promise.all([shot, document.fonts?.ready]), scene, camera, select(i) { sel = i },
     resize(w, h) { const v = Math.max(9.6, (wide.matches ? 10.6 : 7) * h / w), a = v * w / h, off = wide.matches ? a * .5 - 3.5 : 0; camera.left = -a / 2 + off; camera.right = a / 2 + off; camera.top = v / 2; camera.bottom = -v / 2; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); pins(w, h) },
     theme(d) { hemi.intensity = d ? 1.3 : 2.1; sun.intensity = d ? 1.7 : 2.2; dot.material.color.set(d ? '#ffffff' : '#2d48b8') },
@@ -39,17 +39,10 @@ const api = mount(canvas, r => {
       layers.forEach((f, i) => { const e = drop(i); f.y = at(i, 1) + (1 - e) * 3.2 + (sel === i ? .16 : 0); f.g.position.y += still1 ? f.y - f.g.position.y : (f.y - f.g.position.y) * .25; const o = sel < 0 || sel === i ? 1 : .25; f.o += (o - f.o) * k; f.m.forEach(q => { q.opacity = f.o * e; q.depthWrite = f.o * e > .6 }); f.g.children.forEach(c => { if (c.geometry.type !== 'PlaneGeometry') c.castShadow = f.o > .6 }) });
       layers[2].g.children.slice(1).forEach(c => { c.userData.y ??= c.position.y; const q = Math.min(1, Math.max(0, drop(2) * 2 - 1)); c.visible = q > .02; c.scale.y = Math.max(q, .02); c.position.y = .1 + (c.userData.y - .1) * q });
       leds.forEach(([l, n]) => { l.opacity *= still1 || Math.sin(t * 3 + n * 2.1) > -.6 ? 1 : .2 });
-      const c = (t - 3.2) / 5 % 1, go = !still1 && t > 3.2 && sel < 0, z = c < .5 ? c * 2 : 2 - c * 2; dot.visible = go; dot.position.set(-W / 2 - .32, at(0, 1) + (at(3, 1) - at(0, 1)) * (z * z * (3 - 2 * z)), D / 2 + .1); spin += (p.x * .1 - spin) * k * .6; all.rotation.y = spin } };
+      const c = (t - 3.2) / 5 % 1, go = !still1 && t > 3.2 && sel < 0, z = c < .5 ? c * 2 : 2 - c * 2; dot.visible = go; dot.position.set(-W / 2 - .32, at(0, 1) + (at(3, 1) - at(0, 1)) * (z * z * (3 - 2 * z)), D / 2 + .1); spin += ((wide.matches ? p.x * .1 : 0) - spin) * k * .6; all.rotation.y = spin } };
   // A still scene has to redraw when a picture arrives.
   tex.forEach(x => x.onready = () => still.matches && requestAnimationFrame(() => { s.frame(0, 1, { x: 0 }); r.render(scene, camera) })); return s;
 });
-// The labels are plain boxes until the scene can answer them; now they act as buttons that pick a layer. Swapping in real
-// button elements would count as a layout shift, so the boxes take the button role and keys instead.
-// Under 601px the canvas hides and the scene stops answering, so the labels go back to plain boxes, and come back as buttons when wide again.
-const items = api ? [...stage.querySelectorAll('[data-area]')] : [], roomy = matchMedia('(min-width:37.5625em)');
-const set = i => { items.forEach(e => roomy.matches && e.setAttribute('aria-pressed', +e.dataset.area === i)); api.select(i) }; let held = -1;
-const buttons = () => { held = -1; items.forEach(e => { if (roomy.matches) { e.setAttribute('role', 'button'); e.tabIndex = 0 } else ['role', 'tabindex', 'aria-pressed'].forEach(a => e.removeAttribute(a)) }); if (api) set(-1) };
-buttons(); roomy.addEventListener('change', buttons);
-items.forEach(e => { const i = +e.dataset.area, live = f => v => roomy.matches && f(v);
-  e.onkeydown = live(v => { if (v.key === 'Enter' || v.key === ' ') { v.preventDefault(); e.click() } });
-  e.onclick = live(() => { held = held === i ? -1 : i; set(held) }); e.onpointerenter = live(v => v.pointerType === 'mouse' && set(i)); e.onpointerleave = live(v => v.pointerType === 'mouse' && set(held)) });
+// Hero.astro's inline script picks the layer and writes it on the stage; the scene follows, from whatever is picked already.
+const follow = () => api.select(+(stage.dataset.pick ?? -1));
+if (api) { new MutationObserver(follow).observe(stage, { attributes: true, attributeFilter: ['data-pick'] }); follow() }
