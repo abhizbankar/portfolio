@@ -21,9 +21,9 @@ Not tested: a real phone (an iPhone above all), the real LG TV, a real Chrome 79
 Copy to approve (it came from the mockups, so he has not seen all of it on the real pages):
 
 - The six How I work steps' copy.
-- "Not sure you need one? Ask me. Sometimes plain rules are cheaper and easier to test." on the AI agents card, and the HR assistant chat example around it.
-- "Send me a line about it. I reply myself." on the contact card.
-- "Four are live. One is still on my desk." on the case studies list.
+- "Not sure you need one? Tell me the task. If a simpler fix will do, I'll say so." on the AI agents card, and the HR assistant chat example around it.
+- "Tell me what you want built. I'll reply with my questions, then a quote." on the contact card.
+- "Four are live, and one is in progress." on the case studies list.
 - The case pages now use the mockups' wording, including the Medhrix and Support Take-off text restored from the live pages. Read each case page once.
 
 Visual calls made during review, to confirm or undo:

@@ -1,5 +1,5 @@
 const start='Hi Abhinav, I need help with…';const to=t=>'mailto:hello@abhizbankar.com?subject='+encodeURIComponent('Hello Abhinav')+'&amp;body='+encodeURIComponent(t);
-export const contactHtml=(mail,links)=>`<section id="contact" class="in end"><div class="reach"><h2>What are you working on?</h2><p>Send me a line about it. I reply myself.</p>${mail}${links}</div>
+export const contactHtml=(mail,links)=>`<section id="contact" class="in end"><div class="reach"><h2>What are you working on?</h2><p>Tell me what you want built. I'll reply with my questions, then a quote.</p>${mail}${links}</div>
 <div class="note-wrap"><i class="ly l3"></i><i class="ly l2"></i><i class="ly l1"></i><div class="msg"><p class="to"><span>To</span> Abhinav</p><p class="line">${start}</p><a class="send" href="${to('Hi Abhinav, I need help with ')}">Open in email</a></div></div></section>`;
 export const contactCss=`
 /* contact: one line, ready to send, on the same four layers as the top of the page */

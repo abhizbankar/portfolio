@@ -21,7 +21,7 @@ const schema = {"@context": "https://schema.org", "@graph": [{"@type": "Breadcru
 <main id="main">
   <section id="work" class="in list">
     <h1>Five projects, and the problem behind each one</h1>
-    <p class="sub">Four are live. One is still on my desk.</p>
+    <p class="sub">Four are live, and one is in progress.</p>
     <ul class="jobs">
       <li class="first" style={`--f:var(--f${first.hue})`}><a href={href(first)}><div class="say"><h2>{first.title}</h2><p>{first.card}</p><span class="pills">{first.status.map(([text, kind]) => <small class={`pill ${kind}`}>{text}</small>)}</span></div><span class="floor"><Screen name={first.shot} alt={first.alt} sizes="(max-width: 37.5em) calc(100vw - 80px), (max-width: 62.5em) calc(58vw - 24px), 730px" lazy={false} high /></span></a></li>
       {rest.map((p) => <li style={`--f:var(--f${p.hue})`}><a href={href(p)}><span class="floor"><Screen name={p.shot} alt={p.alt} sizes="(max-width: 37.5em) calc(100vw - 80px), (max-width: 75em) calc(50vw - 80px), 560px" /></span><h2>{p.title}</h2><p>{p.card}</p><span class="pills">{p.status.map(([text, kind]) => <small class={`pill ${kind}`}>{text}</small>)}</span></a></li>)}
