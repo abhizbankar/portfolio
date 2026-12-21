@@ -17,7 +17,7 @@ It is live at `https://abhizbankar.com/` on Cloudflare, in the "Stack" design la
 
 - **Contact:** email, WhatsApp, LinkedIn and GitHub, with no form to fill in
 - **Share preview:** links shared on WhatsApp, LinkedIn and others show a card with the headline and the stack
-- **Night mode:** follows the device, has a switch, and remembers the choice
+- **Night mode:** opens in day mode, has a switch, and remembers the choice
 - **Look:** the "Stack" design: Mona Sans Expanded, Geist and Geist Mono, four layer colours, and light and night looks from the same tokens
 - **Instant pages:** Chrome and Edge get the next page ready as a link is hovered, and a refresh or Back shows the page as it was left
 - **Light on phones:** the 3D scene never loads on phones, in reduced motion or with Save-Data; they keep a still picture of the same stack
