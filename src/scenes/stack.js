@@ -8,7 +8,7 @@ const sheet = draw => { const c = document.createElement('canvas'); c.width = 12
 const box = (g, x, y, w, h, r, c) => { g.fillStyle = c; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill() };
 const say = (g, s, x, y, px, c, a = 'left') => { g.font = `600 ${px}px Geist,sans-serif`; g.fillStyle = c; g.textAlign = a; g.fillText(s, x, y) };
 // The top layer shows the Helpdesk screen from the page. One picture, so a redraw when fonts arrive never blanks it.
-const pic = new Image(); pic.src = document.querySelector('[data-screen]').src; const shot = pic.decode().catch(() => {});
+const pic = new Image(); const page = document.querySelector('[data-screen]'); pic.src = page.currentSrc || page.src; const shot = pic.decode().catch(() => {});
 const screen = g => { box(g, 0, 0, 1280, 800, 0, '#eef0ff'); shot.then(() => { if (pic.naturalWidth) g.drawImage(pic, 0, 0, pic.width, pic.width * .625, 0, 0, 1280, 800); tex[0].needsUpdate = true; tex[0].onready?.() }) };
 const business = g => { box(g, 0, 0, 1280, 800, 0, '#ffd56b'); g.strokeStyle = '#8a5b00'; g.lineWidth = 10; g.beginPath(); g.moveTo(200, 560); g.lineTo(1080, 560); g.stroke();
   [['Enquiry', 60], ['Quote', 460], ['Paid', 860]].forEach(([s, x], i) => { box(g, x, 400, 360, 320, 34, i === 2 ? '#8a5b00' : '#fffaf0'); const c = i === 2 ? '#fffaf0' : '#5c3d00'; say(g, s, x + 180, 665, 66, c, 'center'); g.strokeStyle = c; g.lineWidth = 16; g.lineCap = g.lineJoin = 'round'; g.beginPath();

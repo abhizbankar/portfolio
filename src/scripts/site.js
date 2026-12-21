@@ -156,8 +156,9 @@ if (!returning && !calm.matches) {
 // The scene is a module (Vite bundles it with three.js, see Hero.astro): if an old browser can't parse it, the import fails quietly.
 function loadStack(stage) {
   const net = navigator.connection;
-  // WeakRef: the bundle needs it (Chrome 84+), so older browsers such as Chrome 79 TVs never download what they can't run.
-  if (typeof WeakRef !== "function" || !matchMedia("(min-width: 37.5625em)").matches || calm.matches || (net && net.saveData) || navigator.deviceMemory < 4 || !("IntersectionObserver" in window)) return;
+  // The bundle needs WeakRef (Chrome 84) and syntax from Chrome 85, which replaceAll (also 85) stands in for, so older
+  // browsers such as Chrome 79 TVs never download what they can't run.
+  if (typeof WeakRef !== "function" || typeof "".replaceAll !== "function" || !matchMedia("(min-width: 37.5625em)").matches || calm.matches || (net && net.saveData) || navigator.deviceMemory < 4 || !("IntersectionObserver" in window)) return;
   let gl = null;
   try { gl = document.createElement("canvas").getContext("webgl2"); } catch (err) {}
   if (!gl) return;
