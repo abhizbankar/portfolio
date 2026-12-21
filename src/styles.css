@@ -711,6 +711,13 @@ small.pill.soon { background:#fff0c7; color:#7a4a00 }
 }
 .pill,.made small { font-family:GMono,ui-monospace,monospace }
 
+/* Upright tablets and portrait monitors: the hero fits its content instead of filling the screen, and the stack is only as
+   tall as its width needs (the wide view is 10.6 units across, 9.6 tall), so the headline sits under the nav (LESSONS 2026-11-14). */
+@media(min-width:62.5625em) and (orientation:portrait) {
+  .hero { min-height:0 }
+  .hero .pic3d { height:min(calc(100svh/var(--z) - 90px),800px,calc((min(100vw - 40px,1200px) - 20px)*.544)) }
+}
+
 /* ==== Site rules: theme switch, Back and refresh, old browsers */
 /* Chrome restores a phone page from an anchor element, which put Back far off; restore by scroll position only. */
 html { overflow-anchor: none }
