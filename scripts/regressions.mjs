@@ -327,6 +327,25 @@ export async function tallScreens(browser, BASE, problems) {
     await context.close();
   }
 
+  // Pressing a box that turns or drops open (home's hero boxes, Experience's role boxes) must not resize it: a press shrink
+  // snapped in and out just before the box moved, so every tap looked like a shake. The press shows as an outline instead.
+  for (const [path, item, part] of [["", ".hs-boxes>li", ".hs-spin"], ["experience/", ".hb>li", ".spin"]]) for (const size of [{ viewport: { width: 1280, height: 800 } }, phone]) {
+    const context = await browser.newContext(size);
+    const page = await context.newPage();
+    await page.goto(`${BASE}${path}`, { waitUntil: "load" });
+    const box = page.locator(item).nth(1);
+    await box.scrollIntoViewIfNeeded();
+    const width = () => box.locator(part).evaluate((e) => e.getBoundingClientRect().width);
+    const before = await width();
+    const at = await box.boundingBox();
+    await page.mouse.move(at.x + at.width / 2, at.y + at.height / 2);
+    await page.mouse.down();
+    const during = await width();
+    await page.mouse.up();
+    if (Math.abs(during - before) > 0.5) problems.push(`${path || "home"} box at ${size.viewport.width}: pressing resized it, ${before.toFixed(1)} to ${during.toFixed(1)}px`);
+    await context.close();
+  }
+
   // Everything tappable must change the moment it is pressed. The tap highlight is off, and cards and text links once showed nothing.
   {
     const context = await browser.newContext(phone);

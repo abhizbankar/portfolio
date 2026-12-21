@@ -572,7 +572,8 @@ body { zoom:var(--z) }
 .hs-info b { display:flex; align-items:center; font:700 1.2rem/1.2 Mona,MonaF,Geist,GeistF,sans-serif; font-size:min(clamp(1.05rem,4.4cqi,1.7rem),7cqi); color:var(--ink) }
 .hs-info span { margin-top:.3em; color:var(--ink); opacity:.8; font-size:1rem; font-size:min(clamp(.9rem,2.9cqi,1.2rem),6cqi) }
 @media(hover:hover) { .hs-bx:hover .hs-fc { border-color:var(--c) } }
-.hs-bx:active .hs-spin { scale:.985 }
+/* A press thickens the outline and never shrinks the box: a shrink snapped back just before the turn and looked like a shake. */
+.hs-bx:active .hs-fc { border-color:var(--c); box-shadow:inset 0 0 0 1px var(--c) }
 .hs-lp { position:absolute; inset:0; background:var(--f) }
 /* Software: the real screen, a cursor clicking about */
 .hs-app img { position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:left top }
@@ -941,7 +942,8 @@ html { overflow-anchor: none }
 /* The button lies over the whole box, so the role's heading stays a heading and not part of a button. */
 .js .hb .go { display:block; position:absolute; top:0; left:0; width:100%; height:100%; z-index:1; padding:0; border:0; border-radius:16px; background:none; cursor:pointer }
 .hb .go:focus-visible { outline:0; box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--go) }
-.js .hb>li:active .spin { scale:.985 }
+/* A press shows as a thicker outline, never a shrink: a shrink snapped in and out just before the box turned or dropped open, which looked like a shake. */
+.js .hb>li:active .spin { box-shadow:0 0 0 2.5px var(--c) }
 @media(min-width:37.5625em) {
   .js .hb .spin { grid-template-rows:1fr; overflow:visible; background:none; box-shadow:none; transform-style:preserve-3d; transition:transform .8s cubic-bezier(.3,.7,.2,1) }
   .js .hb .open .spin { transform:rotateY(180deg) }
@@ -950,6 +952,7 @@ html { overflow-anchor: none }
   .js .hb .hd { display:flex }
 }
 @media(hover:hover) and (min-width:37.5625em) { .js .hb>li:hover .fc { box-shadow:0 0 0 1.5px var(--c) } }
+@media(min-width:37.5625em) { .js .hb>li:active .spin { box-shadow:none } .js .hb>li:active .fc { box-shadow:0 0 0 2.5px var(--c) } }
 @media(hover:hover) and (max-width:37.5em) { .js .hb>li:hover .spin { box-shadow:0 0 0 1.5px var(--c) } }
 @media(min-width:62.5em) { .hb { max-width:none; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:1fr; gap:18px } .hb .look { min-height:10rem } }
 /* Phones: a title bar over the picture, then the line and the skills. A tap drops them open; another closes them. */

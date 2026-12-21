@@ -2,6 +2,7 @@
 
 Things learned the hard way in this repo. One line each, newest first: `- YYYY-MM-DD: what to do or avoid, and why`.
 Keep it under ~50 lines; merge or remove lines that no longer apply.
+- 2026-12-22: Experience's role boxes shook on every tap: the press style shrank them (`scale:.985`, no transition), and they snapped back on release just before turning or dropping open. Home's hero boxes had the same press. On anything that animates when tapped, show the press without changing size (an outline); `regressions.mjs` presses both kinds of box and checks their width.
 - 2026-12-21: A class renamed to dodge one clash (`.art`) hit another: How I work's `.art` rule gave the new boxes rounded corners and padding. Grep `styles.css` for every new class name, renames included, before using it.
 - 2026-12-21: A first visit with an empty cache kept Arial until a refresh: `font-display: optional` skips a font that misses the first paint, preloaded or not. Use `swap` with resized device fonts, and test with the fonts held back. The same change let pages paint sooner, which showed that `aspect-ratio: auto` had cancelled the space kept for case study pictures.
 - 2026-12-21: The menu's names showed in the body font at 17px: Lightning CSS folds `font-stretch: 125%` into a `font` shorthand in the same rule, which is invalid, so browsers drop the lot. Write the font properties out one by one when a rule sets `font-stretch`.
