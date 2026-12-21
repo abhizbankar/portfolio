@@ -555,10 +555,12 @@ body { zoom:var(--z) }
   .howbtn { width:100%; justify-content:center }
 }
 .hero h1 em { font-style:normal; color:var(--go) }
-/* Hero boxes: four low cards, read top to bottom Business (1) to Software (4). The front shows the layer at work, the back says
+/* Hero boxes: four low cards, read top to bottom Business (1) to Software (4); the number shows on the back only, so nothing covers the pictures. The front shows the layer at work, the back says
    what it is. Plain HTML, so the text stays real; Hero.astro's inline script makes each a button that turns. */
 .hs { position:relative; min-width:0 }
 .hs-boxes { list-style:none; margin:24px auto 0; padding:0; width:100%; max-width:34rem; display:grid; grid-template-columns:minmax(0,1fr); gap:12px; text-align:left }
+/* The number shows on the back only, in its top-left corner, so the name stays centred and the front is left to the picture. */
+.hs-n { position:absolute; left:12px; top:12px; display:grid; place-items:center; width:1.6em; height:1.6em; border-radius:.45em; background:var(--c); color:#0b1220; font:700 .85rem/1 GMono,GMonoF,ui-monospace,monospace; font-style:normal }
 .hs-bx { container-type:inline-size; perspective:1400px; cursor:pointer; touch-action:pan-y; -webkit-tap-highlight-color:transparent; border-radius:16px }
 .hs-bx:focus-visible { outline:3px solid var(--go); outline-offset:3px }
 /* One shape: 4:1, and 5:2 on phones. A large phone font makes it taller (min-height) and the words cap by the box's width. */
@@ -569,8 +571,6 @@ body { zoom:var(--z) }
 .hs-info { --ink:#151c2b; transform:rotateY(180deg); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:0 1rem; background:var(--f) }
 .hs-info b { display:flex; align-items:center; font:700 1.2rem/1.2 Mona,MonaF,Geist,GeistF,sans-serif; font-size:min(clamp(1.05rem,4.4cqi,1.7rem),7cqi); color:var(--ink) }
 .hs-info span { margin-top:.3em; color:var(--ink); opacity:.8; font-size:1rem; font-size:min(clamp(.9rem,2.9cqi,1.2rem),6cqi) }
-.hs-n { display:inline-grid; place-items:center; width:1.6em; height:1.6em; border-radius:.45em; background:var(--c); color:#0b1220; font:700 .78em/1 GMono,GMonoF,ui-monospace,monospace; font-style:normal; margin-right:.5em; flex:none }
-.hs-act>.hs-n { position:absolute; z-index:1; left:10px; top:10px; font-size:.85rem; font-size:clamp(.75rem,2.2cqi,1rem); box-shadow:0 0 0 2px var(--card) }
 @media(hover:hover) { .hs-bx:hover .hs-fc { border-color:var(--c) } }
 .hs-bx:active .hs-spin { scale:.985 }
 .hs-lp { position:absolute; inset:0; background:var(--f) }

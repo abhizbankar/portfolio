@@ -1,6 +1,6 @@
 ---
 import Screen from "./Screen.astro";
-// Home's first screen. Beside the text, four boxes read top to bottom Business (1) to Software (4): the front shows the layer
+// Home's first screen. Beside the text, four boxes read top to bottom Business to Software: the front shows the layer
 // at work, the back says what it is. Plain HTML, so with scripts off the fronts show and every back's text is still there.
 const boxes = [
   ["Business", "Why it gets built at all.", 3],
@@ -24,7 +24,6 @@ const boxes = [
       {boxes.map(([name, text, hue], i) => (
         <li><div class="hs-bx" style={`--c:var(--c${hue});--f:var(--f${hue})`} data-name={name}><div class="hs-spin">
           <div class="hs-fc hs-act">
-            <i class="hs-n">{i + 1}</i>
             {i === 0 && <div class="hs-lp hs-steps" aria-hidden="true"><span>Enquiry</span><span>Quote</span><span>Paid</span></div>}
             {i === 1 && <div class="hs-lp hs-racks" aria-hidden="true"><i></i><i></i><i></i></div>}
             {i === 2 && <div class="hs-lp hs-trace" aria-hidden="true"><svg viewBox="0 0 400 120"><polyline class="bad" points="16,60 60,60 74,14 94,108 110,40 124,76 140,60" /><line class="dash" x1="156" y1="60" x2="252" y2="60" /><line class="ok" x1="268" y1="60" x2="384" y2="60" /></svg></div>}
@@ -55,7 +54,7 @@ const boxes = [
         let side = 0, held = false, moved = false, x0 = 0;
         bx.tabIndex = 0;
         bx.setAttribute("role", "button");
-        // Named by its own text, "1 Business Why it gets built at all.", so it starts with the number on screen for voice control (WCAG 2.5.3); aria-pressed says which side shows.
+        // Named by its own text, "Business Why it gets built at all.", so the words on screen work for voice control (WCAG 2.5.3); aria-pressed says which side shows.
         const show = (say) => {
           const s = ((side % 2) + 2) % 2;
           bx.style.setProperty("--r", side * 180 + "deg");

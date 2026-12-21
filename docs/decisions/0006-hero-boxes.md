@@ -8,7 +8,7 @@ Home's hero was a still picture of four stacked layers, swapped for a three.js s
 
 ## Decision
 
-- The hero is four boxes in plain HTML and CSS, top to bottom Business 1, Infrastructure 2, App support 3 and Software 4. The front shows the layer at work as a small CSS animation (the real Helpdesk screen for Software); the back says what the layer is.
+- The hero is four boxes in plain HTML and CSS, top to bottom Business, Infrastructure, App support and Software. On 2026-12-22 the number badges came off the fronts, where they covered the pictures; the backs keep their number beside the name. The front shows the layer at work as a small CSS animation (the real Helpdesk screen for Software); the back says what the layer is.
 - A tap, click, Enter, Space or a sideways drag turns a box. While on screen they turn on their own in a wave every 2 s, with a Pause motion button (WCAG 2.2.2). Nothing turns on its own with reduced motion.
 - One `is:inline` script in `Hero.astro` runs it, written to parse in Chrome 79. With scripts off the fronts show, and every back's text is still in the HTML.
 - Experience's "Which layer are you hiring for?" uses the same idea: four role boxes whose back holds the role's line and skills. From 601px they turn; on phones a tap drops the back open under the front.

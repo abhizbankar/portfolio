@@ -9,7 +9,7 @@ A static site of ten pages (home, How I work, Experience, the case studies list,
 | Component | Responsibility | Lives in |
 | --- | --- | --- |
 | Home page | The stack hero, What should we build?, About, contact | `src/pages/index.astro`, `src/components/Hero.astro`, `Build.astro`, `Made.astro` |
-| Home's hero boxes | Four boxes, Business 1 to Software 4, that turn over to say what each layer is; plain HTML and CSS with one inline script | `src/components/Hero.astro`, `.hs-*` in `src/styles.css` |
+| Home's hero boxes | Four boxes, Business 1 to Software 4, numbered on the back only, that turn over to say what each layer is; plain HTML and CSS with one inline script | `src/components/Hero.astro`, `.hs-*` in `src/styles.css` |
 | How I work | The six steps every project follows, then contact | `src/pages/how-i-work.astro` |
 | Experience | For recruiters: roles, work history, four role boxes with their skills, how AI-built work is checked, three projects, then contact. Home's "I'm hiring" button and About link here | `src/pages/experience.astro` |
 | Case studies | A list of the five projects, then one page per project: header screen, the problem, the numbers, more screens, features (past six they fold under Show more) and a Next link. Each page's copy lives in its own file; names, pills, tints, list order and Next links come from the project list | `src/pages/case-studies/`, `src/layouts/CaseStudy.astro`, `src/projects.js` |
@@ -36,7 +36,7 @@ Pages change plainly: there is no view transition. In Chrome and Edge, the specu
 
 ### Home's hero boxes
 
-Beside the hero text, `Hero.astro` lists four boxes (`ol.hs-boxes`), Business 1, Infrastructure 2, App support 3 and Software 4. Each front (`.hs-act`) shows the layer at work as a small CSS animation, or for Software the real Helpdesk screen, which is eager and `fetchpriority="high"`. Each back (`.hs-info`) says what the layer is. Both faces are in the HTML, so the text is real and indexable, and with scripts off the fronts show with nothing to press.
+Beside the hero text, `Hero.astro` lists four boxes (`ol.hs-boxes`), Business, Infrastructure, App support and Software, numbered 1 to 4 on the back only (`.hs-n` in the back's top-left corner), so nothing covers the pictures. Each front (`.hs-act`) shows the layer at work as a small CSS animation, or for Software the real Helpdesk screen, which is eager and `fetchpriority="high"`. Each back (`.hs-info`) says what the layer is. Both faces are in the HTML, so the text is real and indexable, and with scripts off the fronts show with nothing to press.
 
 One `is:inline` script in `Hero.astro` (not `site.js`, so the boxes are buttons before first paint) makes each box a button: a click, tap, Enter, Space or a sideways drag turns it, and the hidden face gets `aria-hidden`. While the boxes are on screen they turn on their own in a wave, one every 2 s, never under the pointer or focus or in a hidden tab. The turning runs past 5 s, so a Pause motion button stops it (WCAG 2.2.2). With reduced motion nothing turns on its own and the button stays hidden. The script must parse in Chrome 79.
 
