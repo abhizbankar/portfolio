@@ -1,5 +1,6 @@
 ---
-// One project under a kind of work on home: its name, card text and status pills, linking to its case study.
+// One project under a kind of work on home, as a panel linking to its case study: a top row (Example, status pills, arrow),
+// then its name and card text. Three children, so the two-column cards' subgrid still lines them up across a row.
 const { p } = Astro.props;
 ---
-<a class="made" href={`/case-studies/${p.slug}/`}><b>{p.title}</b><span>{p.card}</span><span class="pills">{p.status.map(([text, kind]) => <small class={`pill ${kind}`}>{text}</small>)}</span></a>
+<a class="made" href={`/case-studies/${p.slug}/`}><span class="made-top"><small class="lab">Example</small><span class="pills">{p.status.map(([text, kind]) => <small class={`pill ${kind}`}>{text}</small>)}</span><span class="arr" aria-hidden="true">→</span></span><b>{p.title}</b><span>{p.card}</span></a>

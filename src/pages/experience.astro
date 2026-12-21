@@ -203,7 +203,7 @@ const work = [
 
 <section class="in sec">
   <h2>Three projects to look at first</h2>
-  <ul class="three">{work.map(([slug, part, hue]) => { const p = by(slug); return <li style={`--f:var(--f${hue === undefined ? p.hue : hue})`}><a class="floor" href={`/case-studies/${slug}/`} tabindex="-1" aria-hidden="true"><Screen name={p.shot} alt="" sizes="(max-width: 37.5em) calc(100vw - 84px), (max-width: 62.5em) calc(33vw - 57px), 340px" /></a><h3><a href={`/case-studies/${slug}/`}>{p.title}</a></h3><p>{part}</p></li>; })}</ul>
+  <ul class="three">{work.map(([slug, part, hue]) => { const p = by(slug); return <li style={`--f:var(--f${hue === undefined ? p.hue : hue})`}><a class="floor" href={`/case-studies/${slug}/`} tabindex="-1" aria-hidden="true"><Screen name={p.shot} alt="" sizes="(max-width: 37.5em) calc(100vw - 84px), (max-width: 62.5em) calc(33vw - 57px), 340px" /></a><a class="made" href={`/case-studies/${slug}/`}><span class="made-top"><small class="lab">Case study</small><span class="arr" aria-hidden="true">→</span></span><h3>{p.title}</h3><p>{part}</p></a></li>; })}</ul>
 </section>
 <Contact hiring />
 </main>

@@ -15,6 +15,6 @@ export const projects = [
     status: [["In progress", "soon"]],
     card: "One place for IT requests from 5 companies. It will replace a paid tool and Excel records." },
   { slug: "vivahspot", title: "Vivah Spot", hue: 2, shot: "vivahspot-app", alt: "Three Vivah Spot phone screens",
-    status: [["Website live", "live"], ["App coming soon", "soon"]],
+    status: [["Website live", "live"]],
     card: "A wedding planner for families. Vendors will get the date and guest count in the first message." },
 ];

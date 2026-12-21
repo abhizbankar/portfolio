@@ -365,7 +365,8 @@ export async function tallScreens(browser, BASE, problems) {
     for (const path of ["", "experience/", "how-i-work/", "case-studies/", "case-studies/vivahspot/"]) {
       await page.goto(`${BASE}${path}`, { waitUntil: "load" });
       const faint = await page.evaluate(() => {
-        const rgb = (css) => css.match(/[\d.]+/g).map(Number);
+        // color-mix() computes to "color(srgb r g b)" with 0-1 channels, rgb() to 0-255.
+        const rgb = (css) => { const n = css.match(/[\d.]+/g).map(Number); return css.startsWith("color(") ? n.map((v, i) => (i < 3 ? v * 255 : v)) : n; };
         const light = (c) => [0.2126, 0.7152, 0.0722].reduce((sum, k, i) => { const v = c[i] / 255; return sum + k * (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); }, 0);
         return [...document.querySelectorAll("main *, nav *")].filter((el) => {
           if (!el.checkVisibility() || el.closest("svg, [aria-hidden=true]") || ![...el.childNodes].some((n) => n.nodeType === 3 && n.data.trim())) return false;
