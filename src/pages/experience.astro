@@ -6,31 +6,31 @@ import { person } from "../person.js";
 import { projects } from "../projects.js";
 
 const by = (slug) => projects.find((p) => p.slug === slug);
-// The four boxes, the home stack's layers top first: number, hue, role, a shorter title for small phones, the line, the picture, then skills by group.
+// The four boxes, numbered 1 to 4 down the page: number, hue, role, a shorter title for small phones, the line, the picture, then skills by group.
 // "Learning" rows are things he hasn't used in real work yet, so they stay out of the schema.
 const roles = [
-  [4, 2, "Full Stack Developer", "", "Web apps from the screen to the database, built, tested and shipped.", "app", [
+  [1, 2, "Full Stack Developer", "", "Web apps from the screen to the database, built, tested and shipped.", "app", [
     ["Front end", ["React 19", "Next.js 16", "TypeScript", "React Native"]],
     ["Back end", ["Python", "FastAPI", "REST APIs", "WebSockets"]],
     ["Delivery", ["MariaDB", "Redis", "GitHub Actions", "Automated testing"]],
     ["Way of work", ["AI‑assisted development"]],
     ["Learning", ["PostgreSQL", "Tailwind CSS", "GraphQL"]],
   ]],
-  [3, 1, "Application Support Engineer", "App Support Engineer", "Tickets and production incidents, solved and explained.", "trace", [
+  [2, 1, "Application Support Engineer", "App Support Engineer", "Tickets and production incidents, solved and explained.", "trace", [
     ["Process", ["ITIL", "Incident management", "Change management"]],
     ["Tools", ["ServiceNow", "Opsgenie", "Sentry"]],
     ["Access", ["Microsoft Entra ID"]],
     ["Digging in", ["SQL", "Linux log analysis", "Monitoring dashboards"]],
     ["Learning", ["Splunk", "Datadog", "Grafana", "Jira"]],
   ]],
-  [2, 0, "TechOps Engineer", "", "Servers up, releases safe, alerts early.", "racks", [
+  [3, 0, "TechOps Engineer", "", "Servers up, releases safe, alerts early.", "racks", [
     ["Systems", ["Red Hat Enterprise Linux", "Bash", "Docker Swarm"]],
     ["Releases", ["GitHub Actions", "CI/CD", "SonarQube"]],
     ["Data", ["MariaDB", "Redis"]],
     ["Alerts", ["Outage monitoring"]],
     ["Learning", ["Ansible", "Jenkins", "Kubernetes"]],
   ]],
-  [1, 3, "Also open to", "", "SysAdmin, DevOps, SRE, Cloud Administrator and similar roles, building on my TechOps and support work.", "roles", [
+  [4, 3, "Also open to", "", "SysAdmin, DevOps, SRE, Cloud Administrator and similar roles, building on my TechOps and support work.", "roles", [
     ["Servers", ["Red Hat Enterprise Linux", "Bash", "Docker Swarm"]],
     ["Releases", ["GitHub Actions", "CI/CD"]],
     ["Data", ["MariaDB", "Redis"]],
