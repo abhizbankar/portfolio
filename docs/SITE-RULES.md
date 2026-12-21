@@ -53,9 +53,9 @@ Design, copy and behaviour decisions that are easy to break. Read this before ch
 
 - Screens are AVIF at quality 70 with 4:4:4 colour, because lower settings or WebP blur small text: `name.avif` (full size) and `name-800.avif`, with a 1200px `name.webp` fallback in a `<picture>`. Add all three for a new screen, from a lossless original. The stack pictures are art, not screens, and use lower settings (see DEVELOPMENT).
 - Product screens start from the lossless PNGs in each app repo's `Screenshots/` folder, which come from production builds. Keep the IT Service Desk's WhatsApp screen out: it shows a verify token. Names in those screens are fictional demo data, which he confirmed on 2026-11-05.
-- `public/images/share.jpg` is the link preview card, drawn by `scripts/share-card.html`: change it there when his name, role, services or colours change.
+- `public/images/share-stack.jpg` is the link preview card, drawn by `scripts/share-card.html`: change it there when his name, role, services or colours change.
 - The pages load nothing from other sites, and `npm run check` fails on any outside request.
-- Every page has its own title under 60 characters, a description of 70 to 160, a canonical link and structured data (`Person` on home, breadcrumbs on case pages). Leave out FAQ markup and prices. The check enforces this. His portrait is `public/images/photo.jpg`.
+- Every page has its own title under 60 characters, a description of 70 to 155, a canonical link and structured data (`Person` on home, breadcrumbs on case pages). Leave out FAQ markup and prices. The check enforces this. His portrait is `public/images/photo.jpg`.
 - He is in Pune, and page titles target "freelance full stack developer in Pune". Keep Pune in home's title, description and `Person` schema.
 
 ## Copy and claims

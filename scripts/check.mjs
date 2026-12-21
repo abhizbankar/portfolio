@@ -397,7 +397,7 @@ html.forEach((page, i) => {
   const label = name(PAGES[i]);
   if (page.match(/<title>(.*?)<\/title>/)[1].length > 60) problems.push(`${label}: title is too long for search results`);
   const description = page.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
-  if (description.length < 70 || description.length > 160) problems.push(`${label}: description is ${description.length} characters`);
+  if (description.length < 70 || description.length > 155) problems.push(`${label}: description is ${description.length} characters`);
   const data = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   if (!data.length) problems.push(`${label}: no structured data`);
   for (const [, json] of data) {
