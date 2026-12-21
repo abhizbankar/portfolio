@@ -17,7 +17,7 @@ A static site of nine pages (home, How I work, the case studies list, five case 
 | Shared data | The five projects, read by the case list, home and each case page's Next link | `src/projects.js` |
 | Styling | Fonts, light and night colours, layout, narrow-screen and big-screen rules | `src/styles.css` |
 | Site behaviour | Night mode, back-to-top, the contact line typing in, reveal on scroll, opening the next page early, and loading home's 3D stack when the device can afford it | `src/scripts/site.js` |
-| Assets | Self-hosted fonts (Mona Sans Expanded, Geist, Geist Mono), product screens, the stack pictures and `share.jpg`, the link preview card drawn by `scripts/share-card.html` | `public/fonts/`, `public/images/` |
+| Assets | Self-hosted fonts (Mona Sans Expanded, Geist, Geist Mono), product screens, the stack pictures and `share-stack.jpg`, the link preview card drawn by `scripts/share-card.html` | `public/fonts/`, `public/images/` |
 | Hosting rules | What is served and on which domain, security headers, 30-day cache on `/images` and `/fonts`, a one-year immutable cache on `/_astro/*`, and 301s for addresses without a trailing slash | `wrangler.jsonc`, `public/_headers`, `public/_redirects`, and `scripts/csp.mjs`, which adds the inline script hashes to the CSP after each build |
 | Deploy | Runs by hand, after the checks | `.github/workflows/deploy.yml` |
 | Not found page | Served by Cloudflare for any unknown address, with a 404 status | `src/pages/404.astro` |

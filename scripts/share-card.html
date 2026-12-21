@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- The link preview card (public/images/share.jpg), 1200x630. scripts/screenshots.mjs renders it from this file, with the site's own fonts and the three projects' real screens. Centred and symmetric on purpose (his call, 2026-11-06). Not part of the site. -->
+<!-- The link preview card (public/images/share-stack.jpg), 1200x630. scripts/screenshots.mjs renders it from this file with the site's own fonts: home's headline beside the still stack picture, as on the first screen of the site. Not part of the site. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -8,44 +8,26 @@
   @font-face { font-family: "Geist"; src: url("../public/fonts/geist.woff2") format("woff2"); font-weight: 400 600; }
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 1200px; height: 630px; overflow: hidden; }
-  body { position: relative; color: #151c2b; background: #f7f8fb; font-family: "Geist", sans-serif; text-align: center; }
-  /* A cobalt band the three projects stand in, like the sheets on the site. */
-  .band { position: absolute; left: -20px; right: -20px; bottom: -40px; height: 250px; background: #2d48b8; }
-  .copy { position: absolute; top: 48px; left: 0; right: 0; }
-  h1 { font: 700 72px/1 "Mona", sans-serif; font-stretch: 125%; letter-spacing: -0.04em; }
-  .role { margin-top: 14px; font-size: 27px; font-weight: 600; }
-  /* What he builds, on torn paper scraps like the site's What I build sheet. Tilts mirror about the middle. */
-  .scraps { display: flex; justify-content: center; gap: 10px; margin-top: 28px; }
-  .scraps span { padding: 7px 15px 9px; font: 600 24px/1.1 "Geist", sans-serif; clip-path: polygon(2% 8%, 34% 0, 67% 7%, 100% 2%, 97% 93%, 62% 100%, 28% 92%, 0 98%); }
-  .scraps span:nth-child(1) { background: #b9c8ff; rotate: -3deg; }
-  .scraps span:nth-child(2) { background: #a5d6dd; rotate: 2deg; }
-  .scraps span:nth-child(3) { background: #ffdc85; rotate: -1deg; }
-  .scraps span:nth-child(4) { background: #ffc2a8; rotate: 1deg; }
-  .scraps span:nth-child(5) { background: #b9c8ff; rotate: -2deg; }
-  .scraps span:nth-child(6) { background: #a5d6dd; rotate: 3deg; }
-  .url { margin-top: 26px; color: #2d48b8; font-size: 26px; font-weight: 600; letter-spacing: 0.01em; }
-  /* Three project screens, fanned evenly about the centre line. */
-  .screens { position: absolute; left: 50%; bottom: -30px; width: 0; }
-  .screens img { position: absolute; bottom: 0; width: 380px; border: 7px solid #fff; border-radius: 10px; box-shadow: 0 14px 28px rgb(10 15 40 / 0.35); }
-  .left { left: -560px; transform: rotate(-5deg); }
-  .right { left: 180px; transform: rotate(5deg); }
-  .mid { left: -205px; width: 410px !important; bottom: 18px !important; z-index: 1; }
-  .tape { position: absolute; bottom: 268px; left: -55px; z-index: 2; width: 110px; height: 28px; background: rgb(243 185 47 / 0.92); box-shadow: 0 2px 4px rgb(0 0 0 / 0.2); transform: rotate(-3deg); }
+  body { position: relative; color: #151c2b; background: #f7f8fb; font-family: "Geist", sans-serif; }
+  /* The dot grid behind the stack on home. */
+  .dots { position: absolute; top: 0; bottom: 0; right: 0; width: 640px; background: radial-gradient(#dfe3ee 1.6px, transparent 2px) 0 0 / 24px 24px; -webkit-mask: radial-gradient(closest-side, #000 45%, transparent); }
+  .copy { position: absolute; left: 72px; top: 0; bottom: 0; width: 620px; display: flex; flex-direction: column; justify-content: center; }
+  .logo { font: 700 30px/1 "Mona", sans-serif; font-stretch: 125%; letter-spacing: -0.03em; }
+  h1 { margin-top: 40px; font: 700 70px/1.02 "Mona", sans-serif; font-stretch: 125%; letter-spacing: -0.045em; }
+  h1 em { font-style: normal; color: #2d48b8; }
+  .role { margin-top: 28px; font-size: 27px; color: #4f5b6d; }
+  .url { margin-top: 30px; color: #2d48b8; font-size: 27px; font-weight: 600; }
+  .stack { position: absolute; right: 64px; top: 22px; height: 586px; }
 </style>
 </head>
 <body>
-  <div class="band"></div>
+  <div class="dots"></div>
   <div class="copy">
-    <h1>Got an idea? Let's build it.</h1>
-    <p class="role">Abhinav Bankar, freelance full stack developer in Pune</p>
-    <p class="scraps"><span>Websites</span><span>Web apps</span><span>Mobile apps</span><span>Automation</span><span>AI agents</span><span>College projects</span></p>
+    <p class="logo">Abhinav</p>
+    <h1>You see the app.<br><em>I build everything under it.</em></h1>
+    <p class="role">Freelance full stack developer in Pune</p>
     <p class="url">abhizbankar.com</p>
   </div>
-  <div class="screens">
-    <img class="left" src="../public/images/service-desk-portal.webp" alt="">
-    <img class="right" src="../public/images/take-off-results.webp" alt="">
-    <img class="mid" src="../public/images/helpdesk-dashboard.webp" alt="">
-    <div class="tape"></div>
-  </div>
+  <img class="stack" src="../public/images/stack-light.webp" alt="">
 </body>
 </html>

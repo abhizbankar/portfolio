@@ -77,7 +77,7 @@ await context.close();
 const [preview, card] = await open("light", 1200, 630);
 await card.goto(pathToFileURL(resolve("scripts/share-card.html")).href, { waitUntil: "networkidle" });
 await card.evaluate(() => document.fonts.ready);
-await card.screenshot({ path: "public/images/share.jpg", type: "jpeg", quality: 88 });
+await card.screenshot({ path: "public/images/share-stack.jpg", type: "jpeg", quality: 88 });
 await preview.close();
 
 // Raster copies of public/favicon.svg. Google Search shows a globe without one of at least 48px, and iOS wants a 180px square.

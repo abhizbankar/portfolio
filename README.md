@@ -85,7 +85,7 @@ scripts/regressions.mjs  one test per bug found since 2026-11-06, run by check.m
 scripts/csp.mjs       adds the inline script hashes to the CSP after each build
 scripts/screenshots.mjs  retakes everything in Screenshots/, and the link preview
 scripts/stack-still.mjs  renders the still stack pictures from the 3D scene
-scripts/share-card.html  the link preview card, share.jpg
+scripts/share-card.html  the link preview card, share-stack.jpg
 Screenshots/          every screen of the site, for this README
 wrangler.jsonc        Cloudflare settings: what is served, the domain, the 404 page
 docs/                 architecture, development notes, deploy steps and decisions
