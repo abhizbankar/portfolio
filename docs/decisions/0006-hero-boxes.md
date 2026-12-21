@@ -12,7 +12,7 @@ Home's hero was a still picture of four stacked layers, swapped for a three.js s
 - A tap, click, Enter, Space or a sideways drag turns a box. While on screen they turn on their own in a wave every 2 s, with a Pause motion button (WCAG 2.2.2). Nothing turns on its own with reduced motion.
 - One `is:inline` script in `Hero.astro` runs it, written to parse in Chrome 79. With scripts off the fronts show, and every back's text is still in the HTML.
 - Experience's "Which layer are you hiring for?" uses the same idea: four role boxes whose back holds the role's line and skills. From 601px they turn; on phones a tap drops the back open under the front.
-- The scene, `src/scenes/`, `scripts/stack-still.mjs`, the `three` dependency, Vite's worker setting and the stack pictures are deleted. `public/images/stack-light.webp` stays, because `scripts/share-card.html` draws the link preview card with it.
+- The scene, `src/scenes/`, `scripts/stack-still.mjs`, the `three` dependency, Vite's worker setting and the stack pictures are deleted. The link preview card is plain text with the four layer colours, `share-card.jpg` (2026-12-22).
 
 ## Consequences
 

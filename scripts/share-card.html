@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- The link preview card (public/images/share-stack.jpg), 1200x630. scripts/screenshots.mjs renders it from this file with the site's own fonts: home's headline beside the still stack picture, as on the first screen of the site. Not part of the site. -->
+<!-- The link preview card (public/images/share-card.jpg), 1200x630. scripts/screenshots.mjs renders it from this file with the site's own fonts: home's headline, centred, with the four hero boxes' colours in order (1 Business to 4 Software). Not part of the site. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -8,26 +8,20 @@
   @font-face { font-family: "Geist"; src: url("../public/fonts/geist.woff2") format("woff2"); font-weight: 400 600; }
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 1200px; height: 630px; overflow: hidden; }
-  body { position: relative; color: #151c2b; background: #f7f8fb; font-family: "Geist", sans-serif; }
-  /* The dot grid behind the stack on home. */
-  .dots { position: absolute; top: 0; bottom: 0; right: 0; width: 640px; background: radial-gradient(#dfe3ee 1.6px, transparent 2px) 0 0 / 24px 24px; -webkit-mask: radial-gradient(closest-side, #000 45%, transparent); }
-  .copy { position: absolute; left: 72px; top: 0; bottom: 0; width: 620px; display: flex; flex-direction: column; justify-content: center; }
-  .logo { font: 700 30px/1 "Mona", sans-serif; font-stretch: 125%; letter-spacing: -0.03em; }
-  h1 { margin-top: 40px; font: 700 70px/1.02 "Mona", sans-serif; font-stretch: 125%; letter-spacing: -0.045em; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #151c2b; background: #f7f8fb; font-family: "Geist", sans-serif; }
+  .layers { display: flex; gap: 12px; }
+  .layers i { width: 44px; height: 14px; border-radius: 7px; }
+  h1 { margin-top: 44px; font: 700 76px/1.02 "Mona", sans-serif; font-stretch: 125%; letter-spacing: -0.045em; }
   h1 em { font-style: normal; color: #2d48b8; }
-  .role { margin-top: 28px; font-size: 27px; color: #4f5b6d; }
-  .url { margin-top: 30px; color: #2d48b8; font-size: 27px; font-weight: 600; }
-  .stack { position: absolute; right: 64px; top: 22px; height: 586px; }
+  .who { margin-top: 36px; font-size: 28px; color: #4f5b6d; }
+  .who b { color: #151c2b; font-weight: 600; }
+  .url { margin-top: 14px; color: #2d48b8; font-size: 28px; font-weight: 600; }
 </style>
 </head>
 <body>
-  <div class="dots"></div>
-  <div class="copy">
-    <p class="logo">Abhinav</p>
-    <h1>You see the app.<br><em>I build everything under it.</em></h1>
-    <p class="role">Freelance full stack developer in Pune</p>
-    <p class="url">abhizbankar.com</p>
-  </div>
-  <img class="stack" src="../public/images/stack-light.webp" alt="">
+  <div class="layers"><i style="background:#f3b92f"></i><i style="background:#2b8c9e"></i><i style="background:#ee8560"></i><i style="background:#6783ec"></i></div>
+  <h1>You see the app.<br><em>I build everything under it.</em></h1>
+  <p class="who"><b>Abhinav Bankar</b> · Freelance full stack developer in Pune</p>
+  <p class="url">abhizbankar.com</p>
 </body>
 </html>

@@ -11,7 +11,7 @@ const trail = crumbs && [["Home", "/"], ...crumbs.map((name, i) => [name, `/${fo
 const nodes = trail ? [{ "@type": "BreadcrumbList", "itemListElement": trail.map(([name, path], i) => ({ "@type": "ListItem", "position": i + 1, "name": name, "item": new URL(path, Astro.site).href })) }, ...graph] : graph;
 const data = nodes.length > 0 && { "@context": "https://schema.org", "@graph": nodes };
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const share = new URL("/images/share-stack.jpg", Astro.site).href;
+const share = new URL("/images/share-card.jpg", Astro.site).href;
 ---
 <!doctype html>
 <html lang="en">

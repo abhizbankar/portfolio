@@ -91,7 +91,7 @@ scripts/check.mjs     browser check at nine screen widths, 280 to 3840px
 scripts/regressions.mjs  one test per bug found since 2026-11-06, run by check.mjs
 scripts/csp.mjs       adds the inline script hashes to the CSP after each build
 scripts/screenshots.mjs  retakes everything in Screenshots/, and the link preview
-scripts/share-card.html  the link preview card, share-stack.jpg
+scripts/share-card.html  the link preview card, share-card.jpg
 Screenshots/          every screen of the site, for this README
 wrangler.jsonc        Cloudflare settings: what is served, the domain, the 404 page
 docs/                 architecture, development notes, deploy steps and decisions

@@ -83,10 +83,11 @@ await page.screenshot({ ...JPEG, path: `${OUT}15-phone-case-study.jpg` });
 await context.close();
 
 // The link preview: its own card, drawn by scripts/share-card.html. A crop of the hero left a strip of the next sheet and small text.
+// A new look needs a new file name: images are cached for 30 days, and link previews by address.
 const [preview, card] = await open("light", 1200, 630);
 await card.goto(pathToFileURL(resolve("scripts/share-card.html")).href, { waitUntil: "networkidle" });
 await card.evaluate(() => document.fonts.ready);
-await card.screenshot({ path: "public/images/share-stack.jpg", type: "jpeg", quality: 88 });
+await card.screenshot({ path: "public/images/share-card.jpg", type: "jpeg", quality: 88 });
 await preview.close();
 
 // Raster copies of public/favicon.svg. Google Search shows a globe without one of at least 48px, and iOS wants a 180px square.
