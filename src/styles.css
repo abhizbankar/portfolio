@@ -602,7 +602,7 @@ body { zoom:var(--z) }
 @media(max-width:37.5em) {
   .howbtn { width:100%; justify-content:center }
 }
-.areas .n { display:inline-grid; place-items:center; width:1.75em; height:1.75em; border-radius:.5em; background:var(--s); color:#151c2b!important; opacity:1!important; font:700 .8em/1 GMono,ui-monospace,monospace; font-style:normal; margin-right:.6em; vertical-align:.08em }
+.areas .n { display:inline-grid; place-items:center; width:1.75em; height:1.75em; border-radius:.5em; background:var(--s); color:#0b1220!important; opacity:1!important; font:700 .8em/1 GMono,ui-monospace,monospace; font-style:normal; margin-right:.6em; vertical-align:.08em }
 .hero h1 em { font-style:normal; color:var(--go) }
 .stage { isolation:isolate }
 .stage:before { content:""; position:absolute; top:4%; bottom:4%; left:6%; right:0; z-index:-1; background:radial-gradient(var(--line) 1.3px,transparent 1.7px) 0 0/22px 22px; -webkit-mask:radial-gradient(closest-side,#000 40%,transparent); mask:radial-gradient(closest-side,#000 40%,transparent) }
