@@ -2,9 +2,9 @@
 
 Where it stands (2026-12-21)
 
-The whole site is rebuilt in the "Stack" design on the `revamp` branch (see `docs/decisions/0005-stack-redesign.md`). It is **not live yet**: it waits on his review and on a deploy he asks for. The live site at `https://abhizbankar.com/` is still the old cut-paper design, last deployed from `fba31c2` on 2026-11-30 as Cloudflare version `e69b7c01`. The contact address `hello@abhizbankar.com` forwards to his Gmail through Cloudflare.
+The whole site is in the "Stack" design (see `docs/decisions/0005-stack-redesign.md`) and is **live** at `https://abhizbankar.com/`, deployed from `27c4a48` on `main` on 2026-12-21 as Cloudflare version `d6259027`. Every `docs/DEPLOY.md` live check passed, and the live `site.js` matches the repo. The contact address `hello@abhizbankar.com` forwards to his Gmail through Cloudflare.
 
-## On `revamp`
+## What is live
 
 Done and checked locally (`npm run build`, then `npm run check` passes, including the regression tests):
 
@@ -38,7 +38,7 @@ Visual calls made during review, to confirm or undo:
 
 Other:
 
-- Deploy `revamp` when he is happy: merge, let CI pass, then follow `docs/DEPLOY.md` (its live checks now expect `/services/*` to 301 to `/how-i-work/`). After going live, request indexing again for the changed pages, and watch Search Console for the old `/services/*` pages.
+- After the 2026-12-21 launch: request indexing again in Search Console for the changed pages, and watch it for the old `/services/*` pages (they 301 to `/how-i-work/`).
 - Optional: add the Cloudflare token and account ID from `docs/DEPLOY.md` to GitHub, so the Deploy button in Actions works. Until then deploys run by hand with Wrangler.
 - His resume on the site. Check the PDF for his phone number first, which the site shows only inside the WhatsApp link.
 - Open the site on his phone and the LG TV (note its webOS version: Settings, General, About This TV). Automated phone profiles are not the same as a real phone.
