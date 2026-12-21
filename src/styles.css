@@ -425,8 +425,8 @@ details .feats { margin-top:14px }
 .pr h1 em { font-style:normal; color:var(--go) }
 .pr .lede { color:var(--soft); font-size:clamp(1.05rem,1.4vw,1.2rem) }
 .pr .btn { display:inline-flex; align-items:center; justify-content:center; min-height:52px; margin-top:20px; padding:0 24px; border-radius:12px; background:var(--go); color:var(--gt); font-weight:600; text-decoration:none; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
-/* The 404 page has no nav, so its .pr block sits in the middle of the screen */
-.lost { min-height:100vh; min-height:100svh; align-content:center; padding:40px 0 }
+/* The 404 page has no nav, so its .pr block sits in the middle of the screen. Divided by the big-screen zoom, which multiplies it. */
+.lost { min-height:calc(100vh/var(--z)); min-height:calc(100svh/var(--z)); align-content:center; padding:40px 0 }
 .strip { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 var(--gap,16px) }
 .strip li { margin-bottom:40px }
 .strip li { display:flex; flex-direction:column; gap:10px }
