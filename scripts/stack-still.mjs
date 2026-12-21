@@ -1,6 +1,6 @@
 // Renders home's still stack pictures from the 3D scene, one lit for day and one for night, on a transparent background.
 // Run after `npm run build`, with `npm run serve` running: node scripts/stack-still.mjs <out-folder>
-// Then encode each PNG with the image recipe in docs/DEVELOPMENT.md (stack-light, stack-dark).
+// Then encode each PNG with the image recipe in docs/DEVELOPMENT.md (stack-light, stack-dark), adding an 800px WebP.
 // The picture is the scene's narrow view, 7 by 9.6 units, which styles.css fits into the canvas's box.
 import { createRequire } from "node:module";
 import { resolve } from "node:path";

@@ -24,15 +24,26 @@ const set = (name) => `/images/stack-${name}-800.avif 800w, /images/stack-${name
       <picture>
         <source type="image/avif" media="(prefers-color-scheme: dark)" srcset={set("dark")} sizes={sizes}>
         <source type="image/avif" srcset={set("light")} sizes={sizes}>
-        <source type="image/webp" media="(prefers-color-scheme: dark)" srcset="/images/stack-dark.webp">
-        <img class="pa" src="/images/stack-light.webp" width="1400" height="1920" alt="" fetchpriority="high">
+        <source type="image/webp" media="(prefers-color-scheme: dark)" srcset="/images/stack-dark-800.webp 800w, /images/stack-dark.webp 1400w" sizes={sizes}>
+        <img class="pa" src="/images/stack-light.webp" srcset="/images/stack-light-800.webp 800w, /images/stack-light.webp 1400w" sizes={sizes} width="1400" height="1920" alt="" fetchpriority="high">
       </picture>
       <picture>
         <source type="image/avif" media="(prefers-color-scheme: dark)" srcset={set("light")} sizes={sizes}>
         <source type="image/avif" srcset={set("dark")} sizes={sizes}>
-        <source type="image/webp" media="(prefers-color-scheme: dark)" srcset="/images/stack-light.webp">
-        <img class="pb" src="/images/stack-dark.webp" width="1400" height="1920" alt="" loading="lazy" decoding="async">
+        <source type="image/webp" media="(prefers-color-scheme: dark)" srcset="/images/stack-light-800.webp 800w, /images/stack-light.webp 1400w" sizes={sizes}>
+        <img class="pb" src="/images/stack-dark.webp" srcset="/images/stack-dark-800.webp 800w, /images/stack-dark.webp 1400w" sizes={sizes} width="1400" height="1920" alt="" loading="lazy" decoding="async">
       </picture>
+      <script is:inline>
+        // A saved theme that differs from the device setting shows .pb, so it loads first and never waits as lazy.
+        {
+        const pics = document.currentScript.parentNode.querySelectorAll("img");
+        if (document.documentElement.dataset.theme !== (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) {
+          pics[0].fetchPriority = "low";
+          pics[1].fetchPriority = "high";
+          pics[1].loading = "eager";
+        }
+        }
+      </script>
     </div>
     <ul class="areas" aria-label="What I know">
       {areas.map(([area, name, text, hue], n) => (
