@@ -280,6 +280,39 @@ export async function tallScreens(browser, BASE, problems) {
     await page.close();
   }
 
+  // A first visit whose fonts arrive late still ends in the site's own fonts, and the swap barely moves the
+  // page (0.1 is Google's limit for a good score). With font-display: optional such a visit kept the fallback until a refresh.
+  for (const [label, size] of [["phone", phone], ["desktop", { viewport: { width: 1280, height: 800 } }]]) {
+    for (const path of PAGES.slice(0, 5)) {
+      const context = await browser.newContext(size);
+      let send;
+      const held = new Promise((done) => { send = done; });
+      await context.route("**/fonts/*", (route) => held.then(() => route.continue()));
+      const page = await context.newPage();
+      await page.goto(BASE + path, { waitUntil: "domcontentloaded" });
+      await page.waitForTimeout(600);
+      await page.evaluate(() => {
+        window.__cls = 0;
+        new PerformanceObserver((list) => list.getEntries().forEach((e) => { window.__cls += e.value; })).observe({ type: "layout-shift" });
+      });
+      send();
+      await page.waitForFunction(() => [...document.fonts].filter((f) => /^"?(Mona|Geist|GMono)"?$/.test(f.family)).every((f) => f.status === "loaded"), null, { timeout: 5000 }).catch(() => {});
+      await page.waitForTimeout(300);
+      const cdp = await context.newCDPSession(page);
+      await cdp.send("DOM.enable");
+      await cdp.send("CSS.enable");
+      const { root } = await cdp.send("DOM.getDocument");
+      for (const selector of ["main h1", "main p"]) {
+        const { nodeId } = await cdp.send("DOM.querySelector", { nodeId: root.nodeId, selector });
+        const { fonts } = await cdp.send("CSS.getPlatformFontsForNode", { nodeId });
+        if (!fonts.some((f) => f.isCustomFont)) problems.push(`late fonts: ${path || "home"} on ${label} kept ${fonts.map((f) => f.familyName)} for ${selector}`);
+      }
+      const cls = await page.evaluate(() => window.__cls);
+      if (cls > 0.1) problems.push(`late fonts: ${path || "home"} on ${label} shifted by ${cls.toFixed(3)} when they arrived`);
+      await context.close();
+    }
+  }
+
   // A picture keeps its space before it arrives. Case study pictures once had none, and pushed the page down as they loaded.
   {
     const context = await browser.newContext(phone);

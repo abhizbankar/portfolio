@@ -1,10 +1,15 @@
 /* The Stack design, as built by design/revamp/build.mjs: one stylesheet for every page, in the mockups' rule order.
    Rule order matters: later sections override earlier ones, so add a page's overrides after its base rules.
-   Fonts use font-display: optional with Mona and Geist preloaded in Base, so text never reflows when a font arrives:
-   Mona at 125% width is far wider than any fallback, and swap would move every heading. */
-@font-face { font-family:"Geist"; src:url("/fonts/geist.woff2") format("woff2"); font-weight:400 600; font-display:optional }
-@font-face { font-family:"Mona"; src:url("/fonts/mona.woff2") format("woff2"); font-weight:200 900; font-stretch:125%; font-display:optional }
-@font-face { font-family:"GMono"; src:url("/fonts/geist-mono.woff2") format("woff2"); font-weight:100 900; font-display:optional }
+   Fonts use font-display: swap, so a first visit always ends up in the right ones, however late they arrive.
+   GeistF, MonaF and GMonoF are the device's own fonts resized to the same width and height, so the swap moves next to nothing.
+   Measured on the site's own text against Arial; Consolas covers Windows, other monospace defaults already match. */
+@font-face { font-family:"Geist"; src:url("/fonts/geist.woff2") format("woff2"); font-weight:400 600; font-display:swap }
+@font-face { font-family:"Mona"; src:url("/fonts/mona.woff2") format("woff2"); font-weight:200 900; font-stretch:125%; font-display:swap }
+@font-face { font-family:"GMono"; src:url("/fonts/geist-mono.woff2") format("woff2"); font-weight:100 900; font-display:swap }
+@font-face { font-family:"GeistF"; src:local("Arial"),local("Liberation Sans"),local("Roboto"); font-weight:400 500; size-adjust:102.2%; ascent-override:98.3%; descent-override:28.9%; line-gap-override:0% }
+@font-face { font-family:"GeistF"; src:local("Arial Bold"),local("Liberation Sans Bold"),local("Roboto Bold"); font-weight:600 900; size-adjust:99.5%; ascent-override:101%; descent-override:29.6%; line-gap-override:0% }
+@font-face { font-family:"MonaF"; src:local("Arial Bold"),local("Liberation Sans Bold"),local("Roboto Bold"); font-weight:200 900; size-adjust:111.8%; ascent-override:97.5%; descent-override:28.6%; line-gap-override:0% }
+@font-face { font-family:"GMonoF"; src:local("Consolas"); font-weight:100 900; size-adjust:109.1%; ascent-override:92.1%; descent-override:27%; line-gap-override:0% }
 
 /* ==== Colours: day by default, night from the device setting or the switch (data-theme on html) */
 :root { color-scheme:light; --bg:#f7f8fb; --ink:#151c2b; --soft:#4f5b6d; --line:#d3dae1; --card:#fff }
@@ -61,7 +66,7 @@ canvas { display:block }
 .mail { margin:10px 0 6px }
 
 /* ==== Type, home hero and its stack, sections, project cards, steps, About, scroll motion */
-body { font:400 1.0625rem/1.55 Geist,sans-serif }
+body { font:400 1.0625rem/1.55 Geist,GeistF,sans-serif }
 .logo { font-weight:600; font-size:1.3125rem; letter-spacing:-.03em }
 h1,h2 { font-weight:500; letter-spacing:-.04em }
 h2 { font-size:clamp(1.6rem,2.8vw,2.3rem); line-height:1.12 }
@@ -223,7 +228,7 @@ h1 { font-size:clamp(2.2rem,4.5vw,3.7rem); line-height:1.03 }
   .pickable .num,.pickable .hint { display:block }
   .hint { color:var(--soft) }
   .num circle { fill:var(--s); stroke:var(--bg); stroke-width:14 }
-  .num text { fill:#0b1220; font:700 68px GMono,ui-monospace,monospace; text-anchor:middle }
+  .num text { fill:#0b1220; font:700 68px GMono,GMonoF,ui-monospace,monospace; text-anchor:middle }
   .num.on circle { fill:var(--ink) }
   .num.on text { fill:var(--bg) }
 }
@@ -327,7 +332,7 @@ h1 { font-size:clamp(2.2rem,4.5vw,3.7rem); line-height:1.03 }
 .end .msg p { margin:0; color:inherit; max-width:none }
 /* A small WhatsApp chat. The page holds its last frame; .wa-wait hides what comes later, .wa-sent plays it. */
 .wa-top { display:grid; grid-template-columns:auto minmax(0,1fr); grid-column-gap:12px; align-items:center; padding:12px 18px; background:#00725f; color:#fff; line-height:1.25 }
-.wa-top>i { grid-row:1/3; display:grid; place-items:center; width:42px; height:42px; border-radius:50%; background:#d9fdd3; color:#00594a; font:700 1.15rem/1 Geist,sans-serif }
+.wa-top>i { grid-row:1/3; display:grid; place-items:center; width:42px; height:42px; border-radius:50%; background:#d9fdd3; color:#00594a; font:700 1.15rem/1 Geist,GeistF,sans-serif }
 .wa-top b { align-self:end; font-weight:600 }
 .wa-st { position:relative; align-self:start; font-size:.875rem }
 .wa-st small { font-size:inherit }
@@ -466,7 +471,7 @@ details .feats { margin-top:14px }
 }
 
 /* ==== How I work */
-.crumb { display:flex; gap:8px; font:500 .8125rem/1.4 GMono,ui-monospace,monospace; color:var(--soft); margin-bottom:16px }
+.crumb { display:flex; gap:8px; font:500 .8125rem/1.4 GMono,GMonoF,ui-monospace,monospace; color:var(--soft); margin-bottom:16px }
 .crumb a { color:inherit }
 .pr { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:24px clamp(32px,6vw,96px); align-items:end; padding:clamp(24px,5vw,72px) 0 0 }
 .pr h1 { font-size:min(clamp(2rem,4.2vw,3.6rem),14vw); line-height:1.06; text-wrap:balance }
@@ -482,10 +487,10 @@ details .feats { margin-top:14px }
   .strip li { display:grid; grid-row:span 4; grid-template-rows:subgrid; row-gap:10px }
 }
 .strip h2 { display:flex; align-items:center; gap:10px; margin-top:8px; font-size:clamp(1.15rem,1.6vw,1.35rem); line-height:1.2 }
-.strip h2 span { font:600 .85rem/1 GMono,ui-monospace,monospace; color:var(--soft) }
+.strip h2 span { font:600 .85rem/1 GMono,GMonoF,ui-monospace,monospace; color:var(--soft) }
 .strip p { margin:0 }
 .get { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; font-weight:600; margin-top:auto!important; padding-top:4px }
-.get span { font:500 .75rem/1 GMono,ui-monospace,monospace; letter-spacing:.04em; text-transform:uppercase; color:var(--soft) }
+.get span { font:500 .75rem/1 GMono,GMonoF,ui-monospace,monospace; letter-spacing:.04em; text-transform:uppercase; color:var(--soft) }
 .art { aspect-ratio:16/10; border-radius:16px; background:var(--f); display:grid; place-items:center; padding:9% 18%; overflow:hidden }
 .art>div { width:100%; height:100% }
 .a-sk { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 2fr 1fr; gap:8% }
@@ -499,7 +504,7 @@ details .feats { margin-top:14px }
 .a-ph small { height:10px; background:#2d48b8; border-radius:4px }
 .a-ph i { flex:1; background:#e3e8f7; border-radius:4px }
 .a-li { background:#fff; border-radius:8px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 8px 18px #0c153a26 }
-.a-li small { font:600 .7rem/1 GMono,monospace; background:#e8edf2; color:#151c2b; padding:8px 10px }
+.a-li small { font:600 .7rem/1 GMono,GMonoF,monospace; background:#e8edf2; color:#151c2b; padding:8px 10px }
 .a-li small:before { content:""; display:inline-block; width:7px; height:7px; border-radius:50%; background:#1c9b5f; margin-right:6px }
 .a-li i { margin:7% 9% 0; flex:1; background:#b9c8ff; border-radius:4px }
 .a-li i+i { flex:.6; background:#e3e8f7; margin-bottom:8% }
@@ -616,7 +621,7 @@ body { zoom:var(--z) }
 .chat .win { aspect-ratio:16/10; background:#fff; border-radius:10px 10px 0 0; box-shadow:0 14px 40px #10203026; display:flex; flex-direction:column; overflow:hidden; color:#151c2b; font-size:clamp(.72rem,1.05vw,.9rem) }
 .chat .bar { display:flex; align-items:center; gap:8px; padding:.75em 1em; border-bottom:1px solid #e4e8f0 }
 .chat .bar b { font-weight:600 }
-.chat .bar small { margin-left:auto; font:500 .8em/1 GMono,ui-monospace,monospace; color:#5b6577; font-size:.75em!important }
+.chat .bar small { margin-left:auto; font:500 .8em/1 GMono,GMonoF,ui-monospace,monospace; color:#5b6577; font-size:.75em!important }
 .chat .av { width:1.6em; height:1.6em; border-radius:50%; background:radial-gradient(circle at 35% 35%,#8fa3ff,#2d48b8) }
 .chat .msgs { flex:1; display:flex; flex-direction:column; justify-content:center; gap:.7em; padding:.9em 1em; background:#f6f8fc; min-height:0; overflow:hidden }
 @media(max-width:37.5em) {
@@ -624,7 +629,7 @@ body { zoom:var(--z) }
   .chat .msgs { flex:none; overflow:visible }
 }
 .chat .msgs p { max-width:82%!important; margin:0; padding:.6em .85em; border-radius:12px; font-size:1em; line-height:1.4; box-shadow:0 1px 2px #10203014 }
-.chat .src { display:flex; align-items:center; gap:5px; width:max-content; max-width:100%; margin-top:.5em; padding:.25em .6em; border-radius:6px; background:#eef2ff; color:#2d48b8; font:600 .8em/1.3 GMono,ui-monospace,monospace }
+.chat .src { display:flex; align-items:center; gap:5px; width:max-content; max-width:100%; margin-top:.5em; padding:.25em .6em; border-radius:6px; background:#eef2ff; color:#2d48b8; font:600 .8em/1.3 GMono,GMonoF,ui-monospace,monospace }
 .chat .src svg { flex:none }
 .chat .inp { display:flex; align-items:center; justify-content:space-between; margin:.6em 1em; padding:.5em .8em; border:1px solid #dfe3ee; border-radius:999px; color:#5b6577 }
 .chat .inp i { width:1.5em; height:1.5em; border-radius:50%; background:#2d48b8 }
@@ -660,7 +665,7 @@ body { zoom:var(--z) }
   .stage .areas [data-area] { column-gap:9px }
   .stage .areas .n { width:26px; height:26px; font-size:.85rem }
 }
-.areas .n { grid-row:1/3; display:grid; place-items:center; width:2.2em; height:2.2em; border-radius:.6em; background:var(--s); color:#0b1220!important; opacity:1!important; font:700 1em/1 GMono,ui-monospace,monospace; font-style:normal }
+.areas .n { grid-row:1/3; display:grid; place-items:center; width:2.2em; height:2.2em; border-radius:.6em; background:var(--s); color:#0b1220!important; opacity:1!important; font:700 1em/1 GMono,GMonoF,ui-monospace,monospace; font-style:normal }
 .hero h1 em { font-style:normal; color:var(--go) }
 .stage { isolation:isolate }
 .stage:before { content:""; position:absolute; top:4%; bottom:4%; left:6%; right:0; z-index:-1; background:radial-gradient(var(--line) 1.3px,transparent 1.7px) 0 0/22px 22px; -webkit-mask:radial-gradient(closest-side,#000 40%,transparent); mask:radial-gradient(closest-side,#000 40%,transparent) }
@@ -673,7 +678,7 @@ body { zoom:var(--z) }
 }
 
 /* ==== Headings in Mona, one section rhythm, narrow screens, case headers, card rows, stacked layouts, status pills */
-h1,h2,h3,.logo { font-family:Mona,Geist,sans-serif; font-stretch:125%; font-weight:700; letter-spacing:-.03em }
+h1,h2,h3,.logo { font-family:Mona,MonaF,Geist,GeistF,sans-serif; font-stretch:125%; font-weight:700; letter-spacing:-.03em }
 h1 { letter-spacing:-.035em }
 /* Below 280px the page keeps its 280px layout and scrolls sideways instead of squeezing. */
 body { min-width:280px }
@@ -762,7 +767,7 @@ small.pill { display:inline-flex; align-items:center; gap:7px; margin:0; padding
 .pill:before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor }
 small.pill.live { background:#dcf5e7; color:#0d6438 }
 small.pill.soon { background:#fff0c7; color:#7a4a00 }
-.pill,.made small { font-family:GMono,ui-monospace,monospace }
+.pill,.made small { font-family:GMono,GMonoF,ui-monospace,monospace }
 
 /* Upright tablets and portrait monitors: the hero fits its content instead of filling the screen, and the stack is only as
    tall as its width needs (the wide view is 10.6 units across, 9.6 tall), so the headline sits under the nav (LESSONS 2026-11-14). */
@@ -839,7 +844,7 @@ nav [aria-current] { text-decoration:underline; text-decoration-thickness:2px }
 .menu li a:active,.menu li a.going { transform:translateY(6px); box-shadow:0 2px 0 var(--e); filter:none; opacity:1 }
 .menu li:last-child a { color:#fff }
 /* No `font` shorthand: the minifier folds font-stretch into it, which browsers reject. */
-.menu li b { font-family:Mona,Geist,sans-serif; font-stretch:125%; font-weight:700; font-size:min(clamp(1.35rem,4vh,3rem),7.6vw); line-height:1.1; letter-spacing:-.03em }
+.menu li b { font-family:Mona,MonaF,Geist,GeistF,sans-serif; font-stretch:125%; font-weight:700; font-size:min(clamp(1.35rem,4vh,3rem),7.6vw); line-height:1.1; letter-spacing:-.03em }
 .menu li b,.menu li small { display:block }
 .menu li small { margin-top:4px; font-size:.9375rem }
 .menu li span { padding-right:min(37vw,38%) }
@@ -908,14 +913,14 @@ html { overflow-anchor: none }
 .xh h1 em { display:block; font-style:normal; color:var(--go) }
 .who { margin-bottom:20px }
 .who span { color:var(--soft); line-height:1.35 }
-.who b { display:block; color:var(--ink); font-family:Mona,Geist,sans-serif; font-stretch:125%; font-weight:700; letter-spacing:-.03em; font-size:1.3rem }
+.who b { display:block; color:var(--ink); font-family:Mona,MonaF,Geist,GeistF,sans-serif; font-stretch:125%; font-weight:700; letter-spacing:-.03em; font-size:1.3rem }
 .xh .lede { color:var(--soft); font-size:clamp(1.05rem,1.4vw,1.2rem); margin-top:18px; max-width:34em }
 .xh .btn { display:inline-flex; align-items:center; justify-content:center; min-height:52px; margin-top:24px; padding:0 24px; border-radius:12px; background:var(--go); color:var(--gt); font-weight:600; text-decoration:none }
 .titles { display:grid; gap:12px }
 .titles>li { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:20px; align-items:center; background:var(--f); border-radius:20px; padding:18px 18px 18px 26px }
 .titles h2 { font-size:clamp(1.2rem,1.75vw,1.5rem); line-height:1.15 }
 .pic { height:124px; border-radius:12px; background:var(--card); padding:0 16px; display:grid; align-content:center; justify-items:start; font-size:.875rem; line-height:1.4; overflow:hidden }
-.pic code { font-family:GMono,ui-monospace,monospace; font-size:.8125rem; white-space:pre }
+.pic code { font-family:GMono,GMonoF,ui-monospace,monospace; font-size:.8125rem; white-space:pre }
 .code { gap:7px }
 .code code b { font-weight:500; color:var(--go) }
 .code svg { width:18px; height:18px; margin-left:18px; fill:none; stroke:var(--soft); stroke-width:2; stroke-linecap:round; stroke-linejoin:round }
@@ -936,7 +941,7 @@ html { overflow-anchor: none }
 .rp img { width:100%; height:auto }
 .rp .pb,:root[data-theme=dark] .rp .pa { display:none }
 :root[data-theme=dark] .rp .pb { display:block }
-.hire .n { display:grid; place-items:center; width:32px; height:32px; border-radius:9px; background:var(--s); color:#0b1220; font:700 .95rem/1 GMono,ui-monospace,monospace }
+.hire .n { display:grid; place-items:center; width:32px; height:32px; border-radius:9px; background:var(--s); color:#0b1220; font:700 .95rem/1 GMono,GMonoF,ui-monospace,monospace }
 /* Headings here are capped by the screen width, so a large phone font never breaks a long word. */
 .hire h3 { font-size:min(clamp(1.15rem,1.7vw,1.45rem),6.2vw); line-height:1.2 }
 .hire li p { margin-top:4px; color:var(--soft) }
@@ -958,8 +963,8 @@ html { overflow-anchor: none }
 .time { margin-top:clamp(26px,3.5vw,44px) }
 .time>li { display:grid; grid-template-columns:minmax(0,2.6fr) minmax(0,9fr); gap:10px 40px; padding-bottom:clamp(36px,4vw,56px); position:relative }
 .time>li:last-child { padding-bottom:0 }
-.time .when { font-family:Mona,Geist,sans-serif; font-stretch:125%; font-weight:700; letter-spacing:-.03em; font-size:1.2rem; line-height:1.2; padding-left:34px; position:relative }
-.time .when span { display:block; color:var(--soft); font:400 1rem/1.4 Geist,sans-serif; letter-spacing:0; margin-top:4px }
+.time .when { font-family:Mona,MonaF,Geist,GeistF,sans-serif; font-stretch:125%; font-weight:700; letter-spacing:-.03em; font-size:1.2rem; line-height:1.2; padding-left:34px; position:relative }
+.time .when span { display:block; color:var(--soft); font:400 1rem/1.4 Geist,GeistF,sans-serif; letter-spacing:0; margin-top:4px }
 .time .when::before { content:""; position:absolute; left:0; top:.05em; width:20px; height:20px; border-radius:6px; background:var(--s) }
 .time>li:not(:last-child)::before { content:""; position:absolute; left:9px; top:28px; bottom:4px; width:2px; background:var(--line) }
 .time h3 { font-size:min(clamp(1.2rem,1.8vw,1.5rem),6.6vw); line-height:1.2 }

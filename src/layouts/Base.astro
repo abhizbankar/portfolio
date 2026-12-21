@@ -61,7 +61,7 @@ const share = new URL("/images/share-stack.jpg", Astro.site).href;
     probe.remove();
     }
   </script>
-  {/* Both fonts are font-display: optional, so they must arrive before first paint to be used on a first visit. */}
+  {/* Preloaded so they usually arrive before first paint. If they don't, they swap in (see the top of styles.css). */}
   <link rel="preload" href="/fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <slot name="head" />
