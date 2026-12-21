@@ -310,7 +310,6 @@ h1 { font-size:clamp(2.2rem,4.5vw,3.7rem); line-height:1.03 }
 .line .caret { display:inline-block; width:2px; height:1.05em; margin:0 -2px 0 0; vertical-align:-.15em; background:#2d48b8 }
 .send { justify-self:start; display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 22px; border-radius:10px; background:#2d48b8; color:#fff; font-weight:600; text-decoration:none }
 .send:focus-visible { outline-color:#151c2b }
-.send:active { transform:scale(.98) }
 .ly { position:absolute; z-index:-1; left:0; right:0; top:0; height:var(--h,78%); border-radius:16px; transition:transform .45s cubic-bezier(.2,.9,.25,1) }
 .l1 { background:#f6c244; transform:translate(10px,-12px) rotate(1.6deg) }
 .l2 { background:#f08c68; transform:translate(20px,-23px) rotate(3.4deg); transition-delay:.07s }
@@ -426,7 +425,6 @@ details .feats { margin-top:14px }
 .pr h1 em { font-style:normal; color:var(--go) }
 .pr .lede { color:var(--soft); font-size:clamp(1.05rem,1.4vw,1.2rem) }
 .pr .btn { display:inline-flex; align-items:center; justify-content:center; min-height:52px; margin-top:20px; padding:0 24px; border-radius:12px; background:var(--go); color:var(--gt); font-weight:600; text-decoration:none; touch-action:manipulation; -webkit-tap-highlight-color:transparent }
-.pr .btn:active { transform:translateY(1px) }
 /* The 404 page has no nav, so its .pr block sits in the middle of the screen */
 .lost { min-height:100vh; min-height:100svh; align-content:center; padding:40px 0 }
 .strip { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 var(--gap,16px) }
@@ -499,7 +497,7 @@ h1,h2,h3,.made,.mail,p { overflow-wrap:anywhere }
 }
 .up { position:fixed; z-index:5; right:max(16px,env(safe-area-inset-right)); bottom:calc(16px + env(safe-area-inset-bottom)); width:48px; height:48px; display:grid; place-items:center; border-radius:14px; background:var(--ink); color:var(--bg); border:2px solid var(--bg); visibility:hidden; opacity:0; transform:translateY(10px); transition:opacity .2s,transform .2s,visibility .2s; -webkit-tap-highlight-color:transparent; touch-action:manipulation }
 .up.on { visibility:visible; opacity:1; transform:none }
-.up.on:active { transform:scale(.94) }
+.up.on:active { transform:scale(.97) }
 @media(hover:hover) {
   .up:hover { background:var(--go); color:var(--gt) }
 }
@@ -601,7 +599,6 @@ body { zoom:var(--z) }
   .hero .stage .pic3d { height:min(66vw,560px); margin-top:12px }
 }
 .howbtn { display:flex; width:max-content; max-width:100%; align-items:center; gap:8px; min-height:52px; margin:clamp(40px,5vw,64px) auto 0; padding:0 24px; border-radius:12px; background:var(--go); color:var(--gt); font-weight:600; text-decoration:none; touch-action:manipulation }
-.howbtn:active { transform:translateY(1px) }
 @media(max-width:37.5em) {
   .howbtn { width:100%; justify-content:center }
 }
@@ -719,6 +716,9 @@ small.pill.soon { background:#fff0c7; color:#7a4a00 }
 }
 
 /* ==== Site rules: theme switch, Back and refresh, old browsers */
+/* Controls press in while held (SITE-RULES), so a tap shows without a tap highlight. */
+.theme,.btn,.howbtn,.ask,.send { touch-action:manipulation }
+.theme:active,.btn:active,.howbtn:active,.hero .ask:active,.send:active { transform:scale(.97) }
 /* Chrome restores a phone page from an anchor element, which put Back far off; restore by scroll position only. */
 html { overflow-anchor: none }
 /* The theme switches in one frame: site.js adds .theme-swap, applies the new colours, then takes it off. */
