@@ -202,6 +202,18 @@ for (const width of [1280, 1920]) {
 }
 await tv.close();
 
+// Inline scripts run only by their hash in the CSP (scripts/csp.mjs). The local server sends no headers, so add the built ones.
+const served = (await fetch(BASE)).headers.get("content-security-policy");
+const csp = served ?? readFileSync(new URL("../dist/_headers", import.meta.url), "utf8").match(/Content-Security-Policy: (.*)/)[1];
+if (/script-src[^;]*'unsafe-inline'/.test(csp)) problems.push("CSP script-src still allows 'unsafe-inline': build with npm run build");
+const withCsp = async (context) => {
+  if (!served) await context.route((url) => url.href.startsWith(BASE), async (route) => {
+    try {
+      const response = await route.fetch();
+      await route.fulfill({ response, headers: { ...response.headers(), "content-security-policy": csp } });
+    } catch {} // the page closed while this request was in flight
+  });
+};
 // Home's 3D stack, in a browser that can draw WebGL in software. Layout shifts are summed from the first frame.
 {
   const gl = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
@@ -293,21 +305,24 @@ await tv.close();
     if (still.cls > 0.01) problems.push(`still stack on ${label}: the layout shifted by ${still.cls.toFixed(4)}`);
     await context.close();
   }
+
+  // The scene under the built CSP: a blocked script or worker shows as a console error, and the scene never draws.
+  {
+    const context = await gl.newContext({ viewport: { width: 1280, height: 800 } });
+    await withCsp(context);
+    const page = await context.newPage();
+    watch(page, "3D stack under the CSP");
+    await page.goto(BASE, { waitUntil: "load" });
+    const drawn = await page.waitForFunction(() => document.documentElement.classList.contains("drawn"), null, { timeout: 30000 }).then(() => true, () => false);
+    if (!drawn) problems.push("3D stack under the CSP: the scene never drew");
+    await context.close();
+  }
   await gl.close();
 }
 
-// Inline scripts run only by their hash in the CSP (scripts/csp.mjs). The local server sends no headers, so add the built ones.
-const served = (await fetch(BASE)).headers.get("content-security-policy");
-const csp = served ?? readFileSync(new URL("../dist/_headers", import.meta.url), "utf8").match(/Content-Security-Policy: (.*)/)[1];
-if (/script-src[^;]*'unsafe-inline'/.test(csp)) problems.push("CSP script-src still allows 'unsafe-inline': build with npm run build");
 {
   const context = await browser.newContext({ ...phone, colorScheme: "light" });
-  if (!served) await context.route((url) => url.href.startsWith(BASE), async (route) => {
-    try {
-      const response = await route.fetch();
-      await route.fulfill({ response, headers: { ...response.headers(), "content-security-policy": csp } });
-    } catch {} // the page closed while this request was in flight
-  });
+  await withCsp(context);
   for (const path of [...PAGES, "404.html"]) {
     const page = await context.newPage();
     page.on("console", (message) => /Content Security Policy/.test(message.text()) && problems.push(`CSP on ${name(path)}: ${message.text().slice(0, 140)}`));
