@@ -10,10 +10,12 @@ const at = projects.findIndex((p) => p.slug === slug);
 const p = projects[at];
 const next = projects[(at + 1) % projects.length];
 const [first, ...inside] = screens;
-const shown = features.slice(0, 6);
-const more = features.slice(6);
+// Past six features the rest fold under Show more, unless only one would hide: a button for one item isn't worth the tap.
+const fold = features.length > 7 ? 6 : features.length;
+const shown = features.slice(0, fold);
+const more = features.slice(fold);
 ---
-<Base title={meta.title} description={meta.description} schema={meta.schema}>
+<Base title={meta.title} description={meta.description} crumbs={["Case studies", p.title]}>
 <main id="main" style={`--f:var(--f${p.hue})`}>
   <header class="in">
     <a class="back" href="/case-studies/">All five projects</a>

@@ -4,7 +4,12 @@ import Nav from "../components/Nav.astro";
 // Imported as URLs, so each build gives them a hashed name under /_astro/, which caches for a year.
 import siteJs from "../scripts/site.js?url";
 
-const { title, description, schema, home = false, plain = false } = Astro.props;
+// graph: the page's structured data nodes. crumbs: the page's own trail after Home, one name per folder of its address.
+const { title, description, graph = [], crumbs, home = false, plain = false } = Astro.props;
+const folders = Astro.url.pathname.split("/").filter(Boolean);
+const trail = crumbs && [["Home", "/"], ...crumbs.map((name, i) => [name, `/${folders.slice(0, i + 1).join("/")}/`])];
+const nodes = trail ? [{ "@type": "BreadcrumbList", "itemListElement": trail.map(([name, path], i) => ({ "@type": "ListItem", "position": i + 1, "name": name, "item": new URL(path, Astro.site).href })) }, ...graph] : graph;
+const data = nodes.length > 0 && { "@context": "https://schema.org", "@graph": nodes };
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const share = new URL("/images/share-stack.jpg", Astro.site).href;
 ---
@@ -38,7 +43,7 @@ const share = new URL("/images/share-stack.jpg", Astro.site).href;
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
   </>}
-  {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)}></script>}
+  {data && <script is:inline type="application/ld+json" set:html={JSON.stringify(data)}></script>}
   {/* Chrome and Edge get the next page ready as a link is pressed, so it opens at once. Others ignore this. Static, so scripts/csp.mjs can hash it. */}
   <script is:inline type="speculationrules" set:html={JSON.stringify({ prerender: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] })}></script>
   <script is:inline>

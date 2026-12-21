@@ -1,10 +1,8 @@
 ---
 import Contact from "../components/Contact.astro";
 import Base from "../layouts/Base.astro";
-
-const schema = {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abhizbankar.com/"}, {"@type": "ListItem", "position": 2, "name": "How I work", "item": "https://abhizbankar.com/how-i-work/"}]}]};
 ---
-<Base title="How I Work: Six Steps for Every Project | Abhinav Bankar" description="A website, an app, an automation or an AI agent: the same six steps, from your first message to after launch. By Abhinav Bankar, Pune." schema={schema}>
+<Base title="How I Work: Six Steps for Every Project | Abhinav Bankar" description="A website, an app, an automation or an AI agent: the same six steps, from your first message to after launch. By Abhinav Bankar, Pune." crumbs={["How I work"]}>
 <main id="main">
 <header class="in pr"><div><p class="crumb"><a href="/">Home</a><span aria-hidden="true">/</span>How I work</p><h1>How I work. <em>One flow for every project.</em></h1></div><div><p class="lede">A website, an app, an automation or an AI agent: the same six steps, from your first message to after launch.</p><a class="btn" href="#contact">Tell me what you need</a></div></header>
 <section class="in sec">

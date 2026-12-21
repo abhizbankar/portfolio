@@ -3,41 +3,13 @@ import Build from "../components/Build.astro";
 import Contact from "../components/Contact.astro";
 import Hero from "../components/Hero.astro";
 import Base from "../layouts/Base.astro";
+import { person } from "../person.js";
 
-const person = {
-  "@type": "Person",
-  "@id": "https://abhizbankar.com/#person",
-  "name": "Abhinav Bankar",
-  "url": "https://abhizbankar.com/",
-  "jobTitle": "Freelance Full Stack Developer",
-  "description": "Freelance full stack developer in Pune, working with clients anywhere, building websites, web apps, Android apps, workflow automation and AI agents.",
-  "email": "mailto:hello@abhizbankar.com",
-  "image": "https://abhizbankar.com/images/photo.jpg",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Pune",
-    "addressRegion": "Maharashtra",
-    "addressCountry": "IN"
-  },
-  "knowsAbout": [
-    "Web development",
-    "Full stack development",
-    "Web apps",
-    "Android app development",
-    "React Native",
-    "Business automation",
-    "AI agents"
-  ],
-  "sameAs": [
-    "https://linkedin.com/in/abhinav-bankar",
-    "https://github.com/abhizbankar"
-  ]
-};
 // WebSite gives Google the name to show above the site's links.
-const schema = { "@context": "https://schema.org", "@graph": [{ "@type": "WebSite", "name": "Abhinav Bankar", "url": "https://abhizbankar.com/", "publisher": { "@id": person["@id"] } }, person] };
+const graph = [{ "@type": "WebSite", "name": "Abhinav Bankar", "url": "https://abhizbankar.com/", "publisher": { "@id": person["@id"] } }, person];
 
 ---
-<Base title="Freelance Full Stack Developer in Pune | Abhinav Bankar" description="Freelance full stack developer in Pune. Websites, web apps, Android apps, automation and AI agents for students and businesses, anywhere." schema={schema} home>
+<Base title="Freelance Full Stack Developer in Pune | Abhinav Bankar" description="Freelance full stack developer in Pune. Websites, web apps, Android apps, automation and AI agents for businesses and students, anywhere." graph={graph} home>
 <main id="main">
   <Hero />
   <Build />
