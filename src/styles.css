@@ -98,7 +98,7 @@ h1 { font-size:clamp(2.2rem,4.5vw,3.7rem); line-height:1.03 }
 .areas [data-area] { position:relative; padding-left:34px }
 .areas [data-area]::before { content:""; position:absolute; left:12px; top:17px; width:12px; height:12px; border-radius:3px; background:var(--s) }
 .sec { padding-top:clamp(84px,11vw,160px) }
-.sec>h2,.lead h2 { font-size:min(clamp(1.9rem,3.6vw,3rem),13vw); line-height:1.08; max-width:18em }
+.sec>h2 { font-size:min(clamp(1.9rem,3.6vw,3rem),13vw); line-height:1.08; max-width:18em }
 .sub { color:var(--soft); margin-top:12px; max-width:58ch }
 .jobs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:56px 28px; margin-top:clamp(30px,4vw,52px) }
 .jobs a { display:block; text-decoration:none }
