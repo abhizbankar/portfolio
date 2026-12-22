@@ -6,7 +6,7 @@ The whole site is in the "Stack" design (see `docs/decisions/0005-stack-redesign
 
 ## Later on 2026-12-22
 
-- The contact section is a list: the ask beside WhatsApp, Email, LinkedIn and GitHub rows with each brand's logo, short on 320px phones. Every page but the 404 ends with a "Designed and built with ♥ by Abhinav" band. The chat card is gone.
+- The contact section is a list: the ask beside WhatsApp, Email, LinkedIn and GitHub rows with each brand's logo, short on 320px phones. The chat card is gone, and so is the "Designed and built with ♥ by Abhinav" credit band, his call: every page ends with the contact card, and back to top lines up with the card's right edge.
 - `npm run lint` (Biome) runs locally and in CI.
 - Each example under a kind of work on home is a panel with Example, the status and an arrow on top; Experience's three case study links use the same panel. Vivah Spot reads "Website live" until the app is on the Play Store.
 - Hero boxes show their number on the back only; Experience's role boxes count 1 to 4 down the page. Pressing either kind of box shows an outline and no longer shrinks it (the shake).
@@ -27,7 +27,7 @@ The whole site is in the "Stack" design (see `docs/decisions/0005-stack-redesign
 Done and checked locally (`npm run build`, then `npm run check` passes, including the regression tests):
 
 - Home (the flip-box hero, What should we build?, About, the contact list), How I work, Experience for hiring teams, the case studies list, the five case studies and the 404 page, in light and night.
-- A full-screen menu on phones and tablets, a press effect on every link and button, a contact list with each brand's logo and a credit band on every page, and bright card colours at night.
+- A full-screen menu on phones and tablets, a press effect on every link and button, a contact list with each brand's logo as the last thing on every page, and bright card colours at night.
 - The old service pages are gone, and `/services/*` 301 to `/how-i-work/`. Old `case-studies.html?project=` links still work.
 - Chrome 79 support (flex gap fallbacks, no `?.` in scripts), the strict CSP with hashed inline scripts, no outside requests, 320px up to 3840px with a 24 to 28px root font, and no JavaScript needed to read any page.
 - Lighthouse against the local build on 2026-12-21: home and Experience score 100 on desktop, and all nine pages score 98 to 99 on phone (home 98, LCP 2.3 s, on simulated slow 4G, because the stack picture shares the first requests with two preloaded fonts). Accessibility, best practices and SEO are 100 everywhere except the 404 page's SEO, 54 on purpose since it is `noindex`. On a throttled phone profile (150 ms RTT, 1.6 Mbps, 4x CPU) home's LCP was 988 ms with no layout shift, and the first screen weighs 118 KB.
