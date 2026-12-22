@@ -2,7 +2,7 @@
 
 Where it stands (2026-12-22)
 
-The whole site is in the "Stack" design (see `docs/decisions/0005-stack-redesign.md`) and is **live** at `https://abhizbankar.com/`, last released from `1b15846` on 2026-12-22 as Cloudflare version `523987b7` (`npx wrangler@4.152.0 deployments list` shows any smaller deploys since). Every `docs/DEPLOY.md` live check passed, and the live `site.js` matches the repo. The contact address `hello@abhizbankar.com` forwards to his Gmail through Cloudflare.
+The whole site is in the "Stack" design (see `docs/decisions/0005-stack-redesign.md`) and is **live** at `https://abhizbankar.com/`, last released from `81004eb` on 2026-12-22 as Cloudflare version `a117cdce` (`npx wrangler@4.152.0 deployments list` shows any smaller deploys since). Every `docs/DEPLOY.md` live check passed, and the live `site.js` matches the repo. The contact address `hello@abhizbankar.com` forwards to his Gmail through Cloudflare.
 
 ## Later on 2026-12-22
 
