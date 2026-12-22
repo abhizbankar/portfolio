@@ -2,6 +2,7 @@
 
 Things learned the hard way in this repo. One line each, newest first: `- YYYY-MM-DD: what to do or avoid, and why`.
 Keep it under ~50 lines; merge or remove lines that no longer apply.
+- 2026-12-22: Work from another page landed 26px short on phones, then glided into place: the early `#work` jump ran while the fonts were loading, the hero's intro rewrapped from 3 to 4 lines when Geist landed, and Chrome's own fragment scroll corrected it smoothly. No stand-in font matches every line at every width, so the jump turns scroll anchoring on (html has `overflow-anchor: none` for Back) until the fonts are in.
 - 2026-12-22: Biome reads only the frontmatter of `.astro` files by default, so every import the markup uses looked unused (26 false warnings). Its unused-import and unused-variable rules are off for `.astro` in `biome.json`; don't delete an import Biome flags there without grepping the markup.
 - 2026-12-22: Experience's role boxes shook on every tap: the press style shrank them (`scale:.985`, no transition), and they snapped back on release just before turning or dropping open. Home's hero boxes had the same press. On anything that animates when tapped, show the press without changing size (an outline); `regressions.mjs` presses both kinds of box and checks their width.
 - 2026-12-21: A class renamed to dodge one clash (`.art`) hit another: How I work's `.art` rule gave the new boxes rounded corners and padding. Grep `styles.css` for every new class name, renames included, before using it.

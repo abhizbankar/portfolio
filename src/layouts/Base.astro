@@ -81,7 +81,13 @@ const share = new URL("/images/share-card.jpg", Astro.site).href;
     // Chrome scrolls to a link's #section only after the page scripts below load, so /#work first drew the top of home. Jump there now; a refresh or Back keeps its own scroll.
     {
     const spot = location.hash && document.getElementById(location.hash.slice(1));
-    if (spot && (performance.getEntriesByType("navigation")[0] || {}).type === "navigate") spot.scrollIntoView({ behavior: "instant" });
+    if (spot && (performance.getEntriesByType("navigation")[0] || {}).type === "navigate") {
+      // The fonts may still be loading, and a line above that rewraps when they land would push the section down, then Chrome glides back to it. Scroll anchoring holds it still until they're in; then it goes off again for Back (overflow-anchor in styles.css).
+      const html = document.documentElement;
+      html.style.overflowAnchor = "auto";
+      spot.scrollIntoView({ behavior: "instant" });
+      addEventListener("load", () => document.fonts.ready.then(() => requestAnimationFrame(() => { html.style.overflowAnchor = ""; })));
+    }
     }
   </script>
   <slot name="scripts" />
