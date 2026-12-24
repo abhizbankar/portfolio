@@ -19,8 +19,9 @@ It is live at `https://abhizbankar.com/` on Cloudflare, in the "Stack" design la
 - **Contact:** WhatsApp, email, LinkedIn and GitHub, with no form to fill in
 - **Menu:** on phones and tablets the links open full screen, one layer of the stack each
 - **Touch:** every link and button reacts the moment it is pressed
-- **Share preview:** links shared on WhatsApp, LinkedIn and others show a card with the headline and the stack
-- **Night mode:** opens in day mode, has a switch, and remembers the choice
+- **Share preview:** links shared on WhatsApp, LinkedIn and others show a card with the headline, my name and role, and the four layer colours
+- **Night mode:** opens in day mode, has a switch, remembers the choice, and changes in every open tab at once
+- **Readable screens:** on phones, case studies show close-ups of each screen, so the text can be read
 - **Look:** the "Stack" design: Mona Sans Expanded, Geist and Geist Mono, four layer colours, and light and night looks from the same tokens
 - **Instant pages:** Chrome and Edge get the next page ready as a link is hovered, and a refresh or Back shows the page as it was left
 - **Light hero:** the hero's boxes are plain HTML and CSS, the same on every device, with nothing heavy to download; they stay still with reduced motion and have a Pause button

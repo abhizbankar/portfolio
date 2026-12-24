@@ -1,10 +1,10 @@
 # Status
 
-Where it stands (2026-12-22)
+Where it stands (2026-12-24)
 
-The whole site is in the "Stack" design (see `docs/decisions/0005-stack-redesign.md`) and is **live** at `https://abhizbankar.com/`, last released from `81004eb` on 2026-12-22 as Cloudflare version `a117cdce` (`npx wrangler@4.152.0 deployments list` shows any smaller deploys since). Every `docs/DEPLOY.md` live check passed, and the live `site.js` matches the repo. The contact address `hello@abhizbankar.com` forwards to his Gmail through Cloudflare.
+The whole site is in the "Stack" design (see `docs/decisions/0005-stack-redesign.md`) and is **live** at `https://abhizbankar.com/`, last released from `9e29024` on 2026-12-24 as Cloudflare version `7c3ec8f7` (`npx wrangler@4.152.0 deployments list` shows any smaller deploys since). Every `docs/DEPLOY.md` live check passed, and the live `site.js` matches the repo. The contact address `hello@abhizbankar.com` forwards to his Gmail through Cloudflare.
 
-## Not released yet (2026-12-24)
+## In the 2026-12-24 release
 
 - The looping pictures on home and Experience look the same but use about a fifth of the processor time while on screen; `regressions.mjs` guards it.
 - Night mode switches in every open tab at once.

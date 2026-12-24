@@ -20,4 +20,3 @@ Home's hero was a still picture of four stacked layers, swapped for a three.js s
 - No WebGL download, and no still pictures to keep in step with a scene.
 - The Software screen is now the hero's large picture, so it loads eager with `fetchpriority="high"`. Run Lighthouse on home again after changing it.
 - The boxes animate on their own, so the Pause button and the reduced-motion guard must stay; the check tests both.
-- The link preview card still shows the old stack. Redraw it when the card is next changed.
