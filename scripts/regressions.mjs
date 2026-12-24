@@ -424,6 +424,59 @@ export async function tallScreens(browser, BASE, problems) {
     if (await page.locator(".going").count()) problems.push("a pressed link stayed pressed after Back");
     await page.close();
   }
+
+  // Switching night mode in one tab reaches the site's other open tabs. They kept the old theme.
+  {
+    const context = await browser.newContext();
+    const [first, second] = [await context.newPage(), await context.newPage()];
+    await first.goto(BASE, { waitUntil: "load" });
+    await second.goto(`${BASE}experience/`, { waitUntil: "load" });
+    await first.click("#theme");
+    await second.waitForFunction(() => document.documentElement.dataset.theme === "dark" && document.getElementById("theme").getAttribute("aria-checked") === "true", null, { timeout: 3000 }).catch(() => problems.push("night mode: another open tab kept the old theme"));
+    await context.close();
+  }
+
+  // Small pictures and labels fit their boxes: on 320px phones SysAdmin broke across lines and the arrow beside a role ran off its bar,
+  // and from 601 to 740px the AI agents chat cut off its first message.
+  {
+    const page = await browser.newPage({ reducedMotion: "reduce" });
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto(`${BASE}experience/`, { waitUntil: "load" });
+    const tight = await page.evaluate(() => {
+      const lines = (el) => { const range = document.createRange(); range.selectNodeContents(el); return range.getClientRects().length; };
+      return [
+        ...[...document.querySelectorAll(".hb .cap")].filter((el) => el.getBoundingClientRect().right - el.querySelector(".chev").getBoundingClientRect().right < 6).map((el) => `the arrow beside ${el.querySelector("h3").textContent}`),
+        ...[...document.querySelectorAll(".roles span")].filter((el) => lines(el) > el.textContent.split(" ").length).map((el) => `${el.textContent} broken mid-word`),
+      ];
+    });
+    if (tight.length) problems.push(`experience at 320px: ${tight.join(", ")}`);
+    await page.goto(BASE, { waitUntil: "load" });
+    for (const width of [601, 680, 768, 769, 820]) {
+      await page.setViewportSize({ width, height: 800 });
+      const cut = await page.$eval(".chat .msgs", (el) => { const box = el.getBoundingClientRect(); return [...el.children].some((p) => { const b = p.getBoundingClientRect(); return b.top < box.top || b.bottom > box.bottom; }); });
+      if (cut) problems.push(`home at ${width}px: the AI agents chat cuts off a message`);
+    }
+    await page.close();
+  }
+
+  // The looping pictures don't restyle the page on every frame: colours, shadows and strokes animated without end did, 60 times a second, and cost phones battery.
+  {
+    const page = await browser.newPage(phone);
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("Performance.enable");
+    const restyles = async () => (await cdp.send("Performance.getMetrics")).metrics.find((m) => m.name === "RecalcStyleCount").value;
+    for (const [path, list] of [["", ".hs-boxes"], ["experience/", ".hb"], ["experience/", ".flow-steps"]]) {
+      await page.goto(`${BASE}${path}`, { waitUntil: "load" });
+      await page.locator(list).evaluate((el) => el.scrollIntoView({ behavior: "instant", block: "center" }));
+      // Experience's role cards act once on a first visit, for about 4.6 s: count after that.
+      await page.waitForTimeout(6000);
+      const before = await restyles();
+      await page.waitForTimeout(4000);
+      const rate = Math.round((await restyles() - before) / 4);
+      if (rate > 30) problems.push(`phone /${path} ${list}: ${rate} style updates a second with nobody touching the page`);
+    }
+    await page.close();
+  }
 }
 
 // Run alone: node scripts/regressions.mjs

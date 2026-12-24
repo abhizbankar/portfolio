@@ -20,12 +20,14 @@ function showTheme() {
 }
 
 showTheme();
-// A page restored from the back/forward cache keeps the theme it had, so take up one chosen on another page since.
-addEventListener("pageshow", (e) => {
-  if (!e.persisted) return;
+// A page restored from the back/forward cache, open in another tab, or loaded ahead by Chrome keeps the theme it had, so take up one chosen elsewhere since.
+const takeTheme = () => {
   try { root.dataset.theme = localStorage.getItem("theme") || root.dataset.theme; } catch {}
   showTheme();
-});
+};
+addEventListener("pageshow", (e) => { if (e.persisted) takeTheme(); });
+addEventListener("storage", takeTheme);
+document.addEventListener("prerenderingchange", takeTheme);
 // The whole page switches in one frame. `.theme-swap` turns off transitions while the new colours are worked out,
 // so no element fades on its own, and reading offsetHeight applies them before the class comes off again.
 if (themeButton) themeButton.addEventListener("click", () => {

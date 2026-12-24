@@ -32,7 +32,7 @@ const types = [
           <p>Portals, dashboards and tools for your team.</p>
           {["helpdesk", "it-service-desk"].map((slug) => <Made p={by(slug)} />)}
         </div>
-        <a class="floor" href={href("helpdesk")} tabindex="-1" aria-hidden="true"><Screen name="helpdesk-dashboard" alt="" sizes="(max-width: 62.5em) calc(100vw - 80px), 730px" data-screen /></a>
+        <a class="floor" href={href("helpdesk")} tabindex="-1" aria-hidden="true"><Screen name="helpdesk-activity" alt="" sizes="(max-width: 62.5em) calc(100vw - 80px), 730px" data-screen /></a>
       </div>
     </li>
     {types.map(([hue, heading, icon, text, slug, shot]) => (
@@ -60,7 +60,7 @@ const types = [
       </div>
       <h3><svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons.ai} />AI agents</h3>
       <p>Assistants that answer from your documents, sort email and update your tools.</p>
-      <div class="made"><b>Not sure you need one?</b><span>Tell me the task. If a simpler fix will do, I'll say&nbsp;so.</span></div>
+      <div class="made"><b>Manual work eating your time?</b><span>Tell me the task. An AI agent can take it off your&nbsp;hands.</span></div>
     </li>
   </ul>
   <a class="howbtn" href="/how-i-work/">How I work, step by step <span aria-hidden="true">&rarr;</span></a>

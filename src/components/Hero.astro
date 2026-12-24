@@ -15,7 +15,7 @@ const boxes = [
     <p>I'm Abhinav. I build websites, apps and automation. I also know what keeps them running, and what makes them worth building.</p>
     <div class="ways" role="group" aria-labelledby="ways">
       <p id="ways">What brings you here?</p>
-      <a class="ask" href="#contact">I want something built</a>
+      <a class="ask" href="#work">I want something built</a>
       <a class="ask alt" href="/experience/">I'm hiring</a>
     </div>
   </div>
@@ -26,7 +26,7 @@ const boxes = [
           <div class="hs-fc hs-act">
             {i === 0 && <div class="hs-lp hs-steps" aria-hidden="true"><span>Enquiry</span><span>Quote</span><span>Paid</span></div>}
             {i === 1 && <div class="hs-lp hs-racks" aria-hidden="true"><i></i><i></i><i></i></div>}
-            {i === 2 && <div class="hs-lp hs-trace" aria-hidden="true"><svg viewBox="0 0 400 120"><polyline class="bad" points="16,60 60,60 74,14 94,108 110,40 124,76 140,60" /><line class="dash" x1="156" y1="60" x2="252" y2="60" /><line class="ok" x1="268" y1="60" x2="384" y2="60" /></svg></div>}
+            {i === 2 && <div class="hs-lp hs-trace" aria-hidden="true"><svg viewBox="0 0 400 120"><polyline class="bad" points="16,60 60,60 74,14 94,108 110,40 124,76 140,60" /><rect x="8" y="8" width="140" height="106" /><line class="dash" x1="156" y1="60" x2="245" y2="60" /><line class="ok" x1="268" y1="60" x2="384" y2="60" /><rect x="264" y="50" width="126" height="20" /></svg></div>}
             {i === 3 && <div class="hs-lp hs-app" aria-hidden="true"><Screen name="helpdesk-dashboard" alt="" lazy={false} high sizes="(max-width: 37.5em) calc(100vw - 40px), (max-width: 62.5em) 34rem, 544px" draggable="false" /><i class="hs-cur"></i></div>}
           </div>
           <div class="hs-fc hs-info"><b><i class="hs-n" aria-hidden="true">{i + 1}</i>{name}</b><span>{text}</span></div>
@@ -96,9 +96,15 @@ const boxes = [
           pause.classList.toggle("paused", paused);
           run();
         });
-        let next = 0;
+        let next = 0, step = 0;
+        // Business: the lit step moves on with each turn.
+        const steps = [...lay.querySelectorAll(".hs-steps span")];
+        const light = () => steps.forEach((el, i) => { el.classList.toggle("now", i === step); el.classList.toggle("done", i < step); });
+        light();
         setInterval(() => {
           if (!lay.classList.contains("run") || document.hidden) return;
+          step = (step + 1) % steps.length;
+          light();
           boxes[next].turn();
           next = (next + 1) % boxes.length;
         }, 2000);

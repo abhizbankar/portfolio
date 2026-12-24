@@ -4,6 +4,15 @@ Where it stands (2026-12-22)
 
 The whole site is in the "Stack" design (see `docs/decisions/0005-stack-redesign.md`) and is **live** at `https://abhizbankar.com/`, last released from `81004eb` on 2026-12-22 as Cloudflare version `a117cdce` (`npx wrangler@4.152.0 deployments list` shows any smaller deploys since). Every `docs/DEPLOY.md` live check passed, and the live `site.js` matches the repo. The contact address `hello@abhizbankar.com` forwards to his Gmail through Cloudflare.
 
+## Not released yet (2026-12-24)
+
+- The looping pictures on home and Experience look the same but use about a fifth of the processor time while on screen; `regressions.mjs` guards it.
+- Night mode switches in every open tab at once.
+- On phones, case study screens are close-ups you can read. The Web apps card shows Helpdesk's activity feed, so the hero's dashboard no longer repeats right under it.
+- "I want something built" goes to "What should we build?", and the AI agents card has new words.
+- Layout fixes from a look at every page from 320 to 3840px: the role bars and SysAdmin fit on 320px phones, the AI agents chat no longer cuts off a message from 601 to 740px, the Web apps icon shows at night, and Take-off's title sits by its text beside the AI card.
+- Search: About says "freelance full stack developer in Pune", case pages carry `Article` data naming him as author, and Google may show large pictures.
+
 ## Later on 2026-12-22
 
 - The contact section is a list: the ask beside WhatsApp, Email, LinkedIn and GitHub rows with each brand's logo, short on 320px phones. The chat card is gone, and so is the "Designed and built with ♥ by Abhinav" credit band, his call: every page ends with the contact card, and back to top lines up with the card's right edge.
@@ -40,7 +49,7 @@ Not tested: a real phone (an iPhone above all), the real LG TV and a real Chrome
 Copy to approve (it came from the mockups, so he has not seen all of it on the real pages):
 
 - The six How I work steps' copy.
-- "Not sure you need one? Tell me the task. If a simpler fix will do, I'll say so." on the AI agents card, and the HR assistant chat example around it.
+- "Manual work eating your time? Tell me the task. An AI agent can take it off your hands." on the AI agents card, and the HR assistant chat example around it.
 - "Tell me what you want built. I'll reply with my questions, then a quote." in the contact section.
 - "Four are live, and one is in progress." on the case studies list.
 - The case pages now use the mockups' wording, including the Medhrix and Support Take-off text restored from the live pages. Read each case page once.

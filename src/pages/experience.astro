@@ -143,7 +143,7 @@ const work = [
         <div class="fc fr">
           <div class="look" aria-hidden="true">
             {art === "app" && <div class="lp app"><Screen name="helpdesk-dashboard" alt="" sizes="(max-width: 40em) 100vw, 640px" draggable="false" /><i class="cur"></i></div>}
-            {art === "trace" && <div class="lp trace"><svg viewBox="0 0 400 120"><polyline class="bad" points="16,60 60,60 74,14 94,108 110,40 124,76 140,60" /><line class="dash" x1="156" y1="60" x2="252" y2="60" /><line class="ok" x1="268" y1="60" x2="384" y2="60" /></svg></div>}
+            {art === "trace" && <div class="lp trace"><svg viewBox="0 0 400 120"><polyline class="bad" points="16,60 60,60 74,14 94,108 110,40 124,76 140,60" /><rect x="8" y="8" width="140" height="106" /><line class="dash" x1="156" y1="60" x2="245" y2="60" /><line class="ok" x1="268" y1="60" x2="384" y2="60" /><rect x="264" y="50" width="126" height="20" /></svg></div>}
             {art === "racks" && <div class="lp racks"><i></i><i></i><i></i></div>}
             {art === "roles" && <div class="lp roles"><span>SysAdmin</span><span>DevOps</span><span>SRE</span><span>Cloud Admin</span></div>}
           </div>
@@ -162,7 +162,7 @@ const work = [
 
 <section class="in sec">
   <div class="gate">
-    <div><h2>Fast with AI tools. Strict about what ships.</h2><p>Before AI writes a line, I decide the direction, the stack and how it gets built. Then AI does the work, and the final call stays mine.</p><ol class="flow-steps" aria-label="How a change ships">{steps.map(([step, who], i) => <li style={`--d:${i}`}>{step}<small data-who={who}>{who}</small></li>)}</ol></div>
+    <div><h2>Fast with AI tools. Strict about what ships.</h2><p>Before AI writes a line, I decide the direction, the stack and how it gets built. Then AI does the work, and the final call stays mine.</p><ol class="flow-steps" aria-label="How a change ships">{steps.map(([step, who]) => <li>{step}<small data-who={who}>{who}</small></li>)}</ol></div>
     <ul>{gates.map(([what, proof]) => <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.500l3.400 3.400L15 7" /></svg><div><h3>{what}</h3><p>{proof}</p></div></li>)}</ul>
   </div>
 </section>
@@ -196,6 +196,18 @@ const work = [
       pause.textContent = paused ? "Play motion" : "Pause motion";
       pause.classList.toggle("paused", paused);
       run();
+    });
+    // The lit role and the lit step move on one at a time, only while their list plays.
+    [[loops[0], ".roles span", 2000], [loops[1], "li", 1200]].forEach(function (set) {
+      const items = set[0].querySelectorAll(set[1]);
+      let now = 0;
+      items[0].classList.add("now");
+      setInterval(function () {
+        if (!set[0].classList.contains("run") || document.hidden) return;
+        items[now].classList.remove("now");
+        now = (now + 1) % items.length;
+        items[now].classList.add("now");
+      }, set[2]);
     });
   }
   }

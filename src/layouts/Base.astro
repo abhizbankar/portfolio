@@ -27,6 +27,8 @@ const share = new URL("/images/share-card.jpg", Astro.site).href;
   <title>{title}</title>
   {description && <meta name="description" content={description}>}
   {!plain && <link rel="canonical" href={canonical}>}
+  {/* Lets Google show a large picture beside the result instead of a thumbnail. */}
+  {!plain && <meta name="robots" content="max-image-preview:large">}
   {/* Google Search wants a raster icon of at least 48px, and many crawlers ask for /favicon.ico. */}
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">

@@ -41,8 +41,6 @@ nav span { display:flex; align-items:center; gap:clamp(14px,2.2vw,32px) }
 nav a { display:inline-flex; align-items:center; min-height:44px; text-decoration:none }
 .theme { all:unset; box-sizing:border-box; width:44px; height:44px; display:grid; place-items:center; cursor:pointer; margin-right:-11px }
 .theme:focus-visible { outline:2px solid; border-radius:50% }
-.links { display:flex; flex-wrap:wrap; gap:4px 28px }
-.links a { display:inline-flex; align-items:center; min-height:44px }
 .ask { display:inline-flex; align-items:center; min-height:44px; font-weight:600 }
 @media(hover:hover) {
   nav span a:hover { text-decoration:underline }
@@ -98,7 +96,7 @@ h1 { font-size:clamp(2.2rem,4.5vw,3.7rem); line-height:1.03 }
 .first .floor img { object-position:left top; border-radius:10px 0 0 0; aspect-ratio:16/10.4 }
 .end { background:#2d48b8; color:#fff; border-radius:22px; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); align-items:center; gap:20px; margin-top:clamp(84px,11vw,160px); margin-bottom:calc(76px + env(safe-area-inset-bottom)); padding:clamp(28px,5vw,72px) }
 @media(hover:hover) {
-  .jobs a:hover h3,.jobs a:hover h2 { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em }
+  .jobs a:hover h2 { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em }
   .floor img { transition:transform .28s }
   .jobs a:hover .floor img { transform:translateY(-6px) }
 }
@@ -120,7 +118,6 @@ h1 { font-size:clamp(2.2rem,4.5vw,3.7rem); line-height:1.03 }
   .first p { color:var(--soft) }
   .first .floor,.floor { padding:20px 20px 0; border-radius:16px }
   .first .floor img { border-radius:10px 10px 0 0; aspect-ratio:16/10 }
-  .links { gap:4px 24px }
 }
 /* landing: the text, and the four boxes beside it (or under it on tablets and phones) */
 .hero { grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:0 20px }
@@ -148,7 +145,7 @@ h1 { font-size:clamp(2.2rem,4.5vw,3.7rem); line-height:1.03 }
 .made span { font-size:1rem }
 .types .floor { display:block }
 .made small { display:block; font-size:0.9375rem; color:var(--soft); margin-top:5px }
-/* A project shown as an example (and the AI card's "Not sure you need one?" note, as a panel without the top row) (under a kind of work on home, and in Experience's three) is its own panel in the card's colour, so it reads as an example to open, not more description.
+/* A project shown as an example (and the AI card's "Manual work eating your time?" note, as a panel without the top row) (under a kind of work on home, and in Experience's three) is its own panel in the card's colour, so it reads as an example to open, not more description.
    Its top row holds Example, the status and an arrow. */
 .jobs .made,.three a.made { display:block; margin-top:18px; padding:14px 18px 16px; border:0; border-radius:14px; background:var(--card); background:color-mix(in srgb,var(--f) 38%,var(--card)) }
 .jobs a.made+a.made { margin-top:10px!important }
@@ -186,7 +183,7 @@ h1 { font-size:clamp(2.2rem,4.5vw,3.7rem); line-height:1.03 }
 .types .ic { flex:none; width:44px; height:44px; padding:9px; border-radius:12px; background:var(--f) }
 .types .first .ic { background:#fff; color:#151c2b }
 @media(max-width:62.5em) {
-  .types .first .ic { background:var(--f); color:inherit }
+  .types .first .ic { background:var(--f) }
 }
 /* motion: each one shows what its words say. Hidden states exist only under .anim, which the script adds when motion is allowed */
 .types .floor { position:relative }
@@ -466,6 +463,8 @@ body { zoom:var(--z) }
 .chat .src svg { flex:none }
 .chat .inp { display:flex; align-items:center; justify-content:space-between; margin:.6em 1em; padding:.5em .8em; border:1px solid #dfe3ee; border-radius:999px; color:#5b6577 }
 .chat .inp i { width:1.5em; height:1.5em; border-radius:50%; background:#2d48b8 }
+/* Two small cards a row: the frame is too short for the messages and the box to type in, which cut the first message off. */
+@media(min-width:37.5625em) and (max-width:48em) { .chat .win .inp { display:none } .chat .msgs p { max-width:100%!important } }
 @media(max-width:62.5em) {
   .types .first .floor { padding:clamp(16px,2.4vw,30px) clamp(16px,2.4vw,30px) 0!important; border-radius:16px }
   .types .first .floor img { aspect-ratio:16/10; border-radius:10px 10px 0 0; object-position:top }
@@ -506,12 +505,15 @@ body { zoom:var(--z) }
 .hs-trace { background:#2b120a }
 .hs-trace svg { position:absolute; inset:8% 6%; width:88%; height:84% }
 .hs-trace polyline,.hs-trace line { fill:none; stroke-width:7; stroke-linecap:round; stroke-linejoin:round }
-.hs-trace .bad { stroke:#ff9c79; stroke-dasharray:320; animation:hs-draw 5s linear infinite }
-.hs-trace .dash { stroke:#ffc2a8; stroke-dasharray:1 14; animation:hs-march 1s linear infinite }
-.hs-trace .ok { stroke:#3ddc84; stroke-dasharray:120; animation:hs-ok 5s linear infinite }
-@keyframes hs-draw { 0% { stroke-dashoffset:320 } 35%,100% { stroke-dashoffset:0 } }
-@keyframes hs-march { to { stroke-dashoffset:-15 } }
-@keyframes hs-ok { 0%,60% { stroke-dashoffset:120 } 90%,100% { stroke-dashoffset:0 } }
+.hs-trace .bad,.hb .trace .bad { stroke:#ff9c79 }
+.hs-trace .dash,.hb .trace .dash { stroke:#ffc2a8; stroke-dasharray:1 14; animation:hs-march 1s linear infinite }
+.hs-trace .ok,.hb .trace .ok { stroke:#3ddc84 }
+/* Each line draws as a cover in the background colour shrinks off it: animating the stroke itself restyled the page 60 times a second. */
+.hs-trace rect,.hb .trace rect { fill:#2b120a; transform:scaleX(0); transform-box:fill-box; transform-origin:100% 50%; animation:hs-draw 5s linear infinite }
+.hs-trace .ok+rect,.hb .trace .ok+rect { animation-name:hs-ok }
+@keyframes hs-draw { 0% { transform:none } 35%,100% { transform:scaleX(0) } }
+@keyframes hs-march { to { transform:translateX(15px) } }
+@keyframes hs-ok { 0%,60% { transform:none } 90%,100% { transform:scaleX(0) } }
 /* Infrastructure: servers, each light to its own beat */
 .hs-racks { display:flex; justify-content:center; gap:5%; padding:5% 0 }
 .hs-racks i { flex:0 0 11%; border-radius:7px; background:#12444e; background-image:repeating-linear-gradient(to bottom,transparent 0 14%,#e4f6f8 14% 22%,transparent 22% 30%); background-size:55% 100%; background-repeat:no-repeat; background-position:18% 3%; position:relative }
@@ -519,19 +521,14 @@ body { zoom:var(--z) }
 .hs-racks i:nth-child(2)::after { animation-duration:2.1s }
 .hs-racks i:nth-child(3)::after { animation-duration:1.3s }
 @keyframes hs-blink { 50% { opacity:.35 } }
-/* Business: the job moves along; a light on each step, grey waiting, amber in hand, green done */
+/* Business: the job moves along (.now, .done from Hero.astro); a light on each step, grey waiting, amber in hand, green done or paid */
 .hs-steps { display:flex; align-items:center; justify-content:center; gap:4%; padding:0 18% }
-.hs-steps span { position:relative; flex:1; display:grid; place-items:center; height:56%; border-radius:10px; border:1.5px solid var(--c); background:var(--card); color:var(--ink); font:600 .9rem/1 Geist,GeistF,sans-serif; font-size:min(clamp(.72rem,2.5cqi,1.05rem),4.8cqi); animation:hs-step 6s infinite }
-.hs-steps span:nth-child(2) { animation-delay:2s }
-.hs-steps span:nth-child(3) { animation-delay:4s }
-@keyframes hs-step { 0%,30% { background:var(--ink); color:var(--card); border-color:var(--ink); transform:translateY(-3px); box-shadow:0 8px 16px -8px rgba(21,28,43,.5) } 34%,100% { background:var(--card); color:var(--ink); transform:none; box-shadow:none } }
+.hs-steps span { position:relative; flex:1; display:grid; place-items:center; height:56%; border-radius:10px; border:1.5px solid var(--c); background:var(--card); color:var(--ink); font:600 .9rem/1 Geist,GeistF,sans-serif; font-size:min(clamp(.72rem,2.5cqi,1.05rem),4.8cqi) }
+.hs-steps .now,.hb .roles .now { background:var(--ink); color:var(--card); border-color:var(--ink); transform:translateY(-3px); box-shadow:0 8px 16px -8px rgba(21,28,43,.5) }
+@media(prefers-reduced-motion:no-preference) { .hs-steps span,.hb .roles span,.flow-steps li::before { transition:background-color .24s,color .24s,border-color .24s,transform .24s,box-shadow .24s } }
 .hs-steps span::before { content:""; position:absolute; top:6px; right:6px; width:8px; height:8px; border-radius:50%; background:#c9ced6 }
-.hs-steps span:nth-child(1)::before { animation:hs-s1 6s infinite }
-.hs-steps span:nth-child(2)::before { animation:hs-s2 6s infinite }
-.hs-steps span:nth-child(3)::before { animation:hs-s3 6s infinite }
-@keyframes hs-s1 { 0%,32% { background:#ffb020 } 33%,96% { background:#3ddc84 } 97%,100% { background:#c9ced6 } }
-@keyframes hs-s2 { 0%,32% { background:#c9ced6 } 33%,65% { background:#ffb020 } 66%,96% { background:#3ddc84 } 97%,100% { background:#c9ced6 } }
-@keyframes hs-s3 { 0%,65% { background:#c9ced6 } 66%,80% { background:#ffb020 } 81%,96% { background:#3ddc84 } 97%,100% { background:#c9ced6 } }
+.hs-steps .now::before { background:#ffb020 }
+.hs-steps .done::before,.hs-steps .now:last-child::before { background:#3ddc84 }
 .no-fgap .hs-racks i+i { margin-left:5% }
 .no-fgap .hs-steps span+span { margin-left:4% }
 /* Only animate what's on screen and not paused (.run, from Hero.astro), and nothing with reduced motion. */
@@ -573,6 +570,8 @@ body { zoom:var(--z) }
     .types>li:not(.first) { display:grid; grid-row:span 6; grid-template-rows:subgrid; row-gap:0; align-content:start }
     .types>li:not(.first)>p { min-height:0 }
     .types>li:not(.first)>.made { grid-row:span 3; display:grid; grid-template-rows:subgrid; align-content:start }
+    /* The AI card's note has no Example row, so on shared rows its text stretched its neighbour's title away from its text. */
+    .types>li:not(.first)>div.made { grid-template-rows:auto auto }
   }
 }
 
@@ -625,7 +624,7 @@ main .nums li { flex:0 1 calc((100% - (var(--k) - 1)*12px)/var(--k)); min-width:
 }
 /* Stacked layouts (SITE-RULES 40): headings, buttons and short standalone items centred; lists and body text stay left. */
 @media(max-width:62.5em) {
-  main .sec>h2,main .list>h2,main .list>h1 { margin-left:auto; margin-right:auto; text-align:center; text-wrap:balance }
+  main .sec>h2,main .list>h1 { margin-left:auto; margin-right:auto; text-align:center; text-wrap:balance }
   /* A paragraph kept to reading width sits centred under its centred heading; its lines still start at the left. */
   main .sec>h2+p { margin-left:auto; margin-right:auto }
   main .list>.sub { text-align:center; margin-left:auto; margin-right:auto }
@@ -756,7 +755,6 @@ html { overflow-anchor: none }
 :root:not(.moved) .up { transition: none }
 /* Chrome 79 (2021 smart TVs) ignores gap in flex rows. Base's head script sets .no-fgap there; margins stand in for gap. */
 .no-fgap nav span > * + * { margin-left: clamp(14px, 2.2vw, 32px) }
-.no-fgap .links > * + * { margin-left: 28px }
 .no-fgap .pills > * + * { margin-left: 6px }
 .no-fgap .pill::before { margin-right: 7px }
 .no-fgap .chat .bar > * + :not(small) { margin-left: 8px }
@@ -829,7 +827,7 @@ html { overflow-anchor: none }
 .hb .n { flex:none; display:grid; place-items:center; width:30px; height:30px; border-radius:9px; background:var(--f); color:#0b1220; font:600 .95rem/1 GMono,GMonoF,ui-monospace,monospace; font-style:normal }
 .hb h3,.hb .hd b { font-size:min(clamp(1.1rem,1.6vw,1.3rem),5.8vw); line-height:1.2 }
 .hb .hd b { font-family:Mona,MonaF,Geist,GeistF,sans-serif; font-stretch:125%; font-weight:700; letter-spacing:-.03em }
-.hb .tip { margin-left:auto; align-items:center; gap:6px; font:500 .72rem/1 GMono,GMonoF,ui-monospace,monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--soft); white-space:nowrap }
+.hb .tip { flex:none; margin-left:auto; align-items:center; gap:6px; font:500 .72rem/1 GMono,GMonoF,ui-monospace,monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--soft); white-space:nowrap }
 .hb .tip svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
 .hb .hd,.hb .tip,.hb .chev,.hb .sh,.hb .go { display:none }
 .js .hb .tip { display:flex }
@@ -881,37 +879,28 @@ html { overflow-anchor: none }
 }
 @media(max-width:25em) { .hb .lg { display:none } .hb .sh { display:inline } }
 @media(max-width:24em) { .hb dd span { white-space:normal } }
+/* The narrowest phones: room for SysAdmin on one line, and for the arrow beside a two-line role. */
+@media(max-width:22em) { .hb .cap { padding-left:10px; padding-right:10px } }
 /* The pictures: full stack is the real screen with a cursor clicking about, */
 .hb .lp { position:absolute; top:0; right:0; bottom:0; left:0; background:var(--f) }
 .hb .app img { position:absolute; top:0; left:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:left top }
-.hb .cur { position:absolute; left:0; top:0; width:15px; height:18px; background:#151c2b; clip-path:polygon(0 0,0 100%,30% 72%,52% 100%,68% 92%,48% 64%,85% 62%); animation:hb-cur 6s ease-in-out infinite }
-@keyframes hb-cur { 0%,100% { transform:translate(900%,120%) } 30% { transform:translate(1900%,400%) } 36% { transform:translate(1900%,400%) scale(.85) } 40% { transform:translate(1900%,400%) } 70% { transform:translate(1300%,700%) } 76% { transform:translate(1300%,700%) scale(.85) } 80% { transform:translate(1300%,700%) } }
+.hb .cur { position:absolute; left:0; top:0; width:15px; height:18px; background:#151c2b; clip-path:polygon(0 0,0 100%,30% 72%,52% 100%,68% 92%,48% 64%,85% 62%); animation:hs-cur 6s ease-in-out infinite }
 /* app support is a trace that draws itself, then runs green, */
 .hb .trace { background:#2b120a }
 .hb .trace svg { position:absolute; top:8%; left:6%; width:88%; height:84% }
 .hb .trace polyline,.hb .trace line { fill:none; stroke-width:7; stroke-linecap:round; stroke-linejoin:round }
-.hb .trace .bad { stroke:#ff9c79; stroke-dasharray:320; animation:hb-draw 5s linear infinite }
-.hb .trace .dash { stroke:#ffc2a8; stroke-dasharray:1 14; animation:hb-march 1s linear infinite }
-.hb .trace .ok { stroke:#3ddc84; stroke-dasharray:120; animation:hb-ok 5s linear infinite }
-@keyframes hb-draw { 0% { stroke-dashoffset:320 } 35%,100% { stroke-dashoffset:0 } }
-@keyframes hb-march { to { stroke-dashoffset:-15 } }
-@keyframes hb-ok { 0%,60% { stroke-dashoffset:120 } 90%,100% { stroke-dashoffset:0 } }
 /* TechOps is servers, each light to its own beat, */
 .hb .racks { display:flex; justify-content:center; align-items:center; gap:5%; padding:5% 0 }
 .hb .racks i { flex:0 0 11%; height:100%; max-height:9rem; border-radius:7px; background:#12444e; background-image:repeating-linear-gradient(to bottom,transparent 0 14%,#e4f6f8 14% 22%,transparent 22% 30%); background-size:55% 100%; background-repeat:no-repeat; background-position:18% 3%; position:relative }
-.hb .racks i::after { content:""; position:absolute; right:12%; top:3%; bottom:7%; width:10px; background:radial-gradient(circle,#3ddc84 3.5px,transparent 4.5px) center top/10px 33.4% repeat-y; animation:hb-blink 1.6s steps(2) infinite }
+.hb .racks i::after { content:""; position:absolute; right:12%; top:3%; bottom:7%; width:10px; background:radial-gradient(circle,#3ddc84 3.5px,transparent 4.5px) center top/10px 33.4% repeat-y; animation:hs-blink 1.6s steps(2) infinite }
 .hb .racks i:nth-child(2)::after { animation-duration:2.1s }
 .hb .racks i:nth-child(3)::after { animation-duration:1.3s }
-@keyframes hb-blink { 50% { opacity:.35 } }
 /* and the roles he's also open to each take a turn in front. */
 .hb .roles { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-content:center; gap:10px; padding:0 6% }
-.hb .roles span { display:grid; place-items:center; height:4.2rem; overflow-wrap:anywhere; padding:0 6px; text-align:center; border-radius:10px; border:1.5px solid var(--c); background:var(--card); color:var(--ink); font:600 .9rem/1.15 Geist,GeistF,sans-serif; animation:hb-role 8s infinite }
+.hb .roles span { display:grid; place-items:center; height:4.2rem; overflow-wrap:anywhere; padding:0 6px; text-align:center; border-radius:10px; border:1.5px solid var(--c); background:var(--card); color:var(--ink); font:600 .9rem/1.15 Geist,GeistF,sans-serif }
 @supports (width:1cqi) { .hb .roles span { font-size:clamp(.72rem,3.4cqi,.95rem) } }
-.hb .roles span:nth-child(2) { animation-delay:2s }
-.hb .roles span:nth-child(3) { animation-delay:4s }
-.hb .roles span:nth-child(4) { animation-delay:6s }
-@keyframes hb-role { 0%,22% { background:var(--ink); color:var(--card); border-color:var(--ink); transform:translateY(-3px); box-shadow:0 8px 16px -8px rgba(21,28,43,.5) } 26%,100% { background:var(--card); color:var(--ink); transform:none; box-shadow:none } }
 @media(max-width:37.5em) { .hb .roles { gap:6px; padding:0 5% } .hb .roles span { height:3.2rem; padding:0 3px } .hb .racks i { flex-basis:14% } }
+@media(max-width:22em) { .hb .roles { gap:4px; padding:0 2% } .hb .roles span { padding:0 1px } }
 /* They loop, so they only play on screen (the page script sets .run), and not at all with reduced motion. */
 .js .hb:not(.run) *,.js .hb:not(.run) *::before,.js .hb:not(.run) *::after { animation-play-state:paused }
 @media(prefers-reduced-motion:reduce) { .hb .cur { display:none } }
@@ -960,12 +949,11 @@ html { overflow-anchor: none }
 .flow-steps small { padding:2px 7px; justify-self:end; border-radius:6px; background:var(--card); font-size:.6875rem; letter-spacing:.06em; text-transform:uppercase; vertical-align:1px }
 .flow-steps [data-who=AI] { background:var(--ink); color:var(--card) }
 .flow-steps [data-who=Automated] { background:none; box-shadow:inset 0 0 0 1.5px var(--ink); opacity:.75 }
-.flow-steps li::before { content:""; position:absolute; left:0; top:0; width:16px; height:16px; border-radius:50%; background:var(--card); box-shadow:inset 0 0 0 2px var(--ink); animation:flow-dot 8.4s calc(var(--d) * 1.2s) infinite }
+.flow-steps li::before { content:""; position:absolute; left:0; top:0; width:16px; height:16px; border-radius:50%; background:var(--card); box-shadow:inset 0 0 0 2px var(--ink) }
 .flow-steps li:not(:last-child)::after { content:""; position:absolute; left:7px; top:17px; bottom:1px; width:2px; background:var(--ink); opacity:.25 }
-.flow-steps li:last-child::before { animation:none; background:#2fa36b; box-shadow:inset 0 0 0 2px #2fa36b }
+.flow-steps .now::before { background:var(--ink); box-shadow:inset 0 0 0 2px var(--ink),0 0 0 4px rgba(21,28,43,.15) }
+.flow-steps li:last-child::before { background:#2fa36b; box-shadow:inset 0 0 0 2px #2fa36b }
 /* Side by side, the steps stretch so the left column runs as tall as the list. */
-.js .flow-steps:not(.run) li::before { animation-play-state:paused }
-@keyframes flow-dot { 0%,13% { background:var(--ink); box-shadow:inset 0 0 0 2px var(--ink),0 0 0 4px rgba(21,28,43,.15) } 16%,100% { background:var(--card); box-shadow:inset 0 0 0 2px var(--ink) } }
 @media(max-width:62.5em) {
   .gate { grid-template-columns:minmax(0,1fr) }
   .gate h2 { text-align:center }
@@ -1024,3 +1012,7 @@ html { overflow-anchor: none }
 .no-fgap .hero .ways .ask { margin:0 6px 12px }
 @media(max-width:62.5em) { .hero .ways { justify-self:center; justify-content:center; text-align:center } }
 @media(max-width:37.5em) { .hero .ways { margin-top:20px } }
+/* Case study screens on phones: a tall close-up, placed by --x (CaseStudy.astro), because a whole desktop screen is too small to read. */
+@media(max-width:37.5em) { .shot .floor img,.pics .floor img { aspect-ratio:4/5; aspect-ratio:var(--a,.8); object-position:var(--x) 0 } }
+/* Windows high contrast drops backgrounds, which left the main buttons looking like plain text. */
+@media(forced-colors:active) { .btn,.hero .ask,.howbtn { border:1px solid } }
