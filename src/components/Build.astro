@@ -30,7 +30,7 @@ const types = [
         <div class="say">
           <h3><svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons.web} />Web apps</h3>
           <p>Portals, dashboards and tools for your team.</p>
-          {["helpdesk", "it-service-desk"].map((slug) => <Made p={by(slug)} />)}
+          <Made p={by("helpdesk")} />
         </div>
         <a class="floor" href={href("helpdesk")} tabindex="-1" aria-hidden="true"><Screen name="helpdesk-activity" alt="" sizes="(max-width: 62.5em) calc(100vw - 80px), 730px" data-screen /></a>
       </div>

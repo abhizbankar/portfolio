@@ -148,7 +148,6 @@ h1 { font-size:clamp(2.2rem,4.5vw,3.7rem); line-height:1.03 }
 /* A project shown as an example (and the AI card's "Manual work eating your time?" note, as a panel without the top row) (under a kind of work on home, and in Experience's three) is its own panel in the card's colour, so it reads as an example to open, not more description.
    Its top row holds Example, the status and an arrow. */
 .jobs .made,.three a.made { display:block; margin-top:18px; padding:14px 18px 16px; border:0; border-radius:14px; background:var(--card); background:color-mix(in srgb,var(--f) 38%,var(--card)) }
-.jobs a.made+a.made { margin-top:10px!important }
 .jobs .made b { text-decoration:none; font-size:1.15rem }
 @media(hover:hover) { .jobs a.made:hover,.three a.made:hover { background:color-mix(in srgb,var(--f) 62%,var(--card)) } }
 /* At night any mix of the bright tints with the dark card turns muddy, so the panel stays the plain card colour with an outline in the card's own colour. */

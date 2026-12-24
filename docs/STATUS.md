@@ -8,7 +8,7 @@ The whole site is in the "Stack" design (see `docs/decisions/0005-stack-redesign
 
 - The looping pictures on home and Experience look the same but use about a fifth of the processor time while on screen; `regressions.mjs` guards it.
 - Night mode switches in every open tab at once.
-- On phones, case study screens are close-ups you can read. The Web apps card shows Helpdesk's activity feed, so the hero's dashboard no longer repeats right under it.
+- On phones, case study screens are close-ups you can read. The Web apps card shows Helpdesk's activity feed, so the hero's dashboard no longer repeats right under it, and Helpdesk is its only example: IT Service Desk stays on the case studies list.
 - "I want something built" goes to "What should we build?", and the AI agents card has new words.
 - Layout fixes from a look at every page from 320 to 3840px: the role bars and SysAdmin fit on 320px phones, the AI agents chat no longer cuts off a message from 601 to 740px, the Web apps icon shows at night, and Take-off's title sits by its text beside the AI card.
 - Search: About says "freelance full stack developer in Pune", case pages carry `Article` data naming him as author, and Google may show large pictures.
