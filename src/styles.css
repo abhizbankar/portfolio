@@ -1011,7 +1011,5 @@ html { overflow-anchor: none }
 .no-fgap .hero .ways .ask { margin:0 6px 12px }
 @media(max-width:62.5em) { .hero .ways { justify-self:center; justify-content:center; text-align:center } }
 @media(max-width:37.5em) { .hero .ways { margin-top:20px } }
-/* Case study screens on phones: a tall close-up, placed by --x (CaseStudy.astro), because a whole desktop screen is too small to read. */
-@media(max-width:37.5em) { .shot .floor img,.pics .floor img { aspect-ratio:4/5; aspect-ratio:var(--a,.8); object-position:var(--x) 0 } }
 /* Windows high contrast drops backgrounds, which left the main buttons looking like plain text. */
 @media(forced-colors:active) { .btn,.hero .ask,.howbtn { border:1px solid } }

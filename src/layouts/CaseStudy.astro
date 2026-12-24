@@ -11,12 +11,6 @@ const at = projects.findIndex((p) => p.slug === slug);
 const p = projects[at];
 const next = projects[(at + 1) % projects.length];
 const [first, ...inside] = screens;
-// On phones a whole desktop screen is too small to read, so styles.css shows a tall close-up. How far across it sits, for screens
-// whose subject isn't just right of the sidebar (36%):
-const across = { "medhrix-hero": 0, "medhrix-story": 100, "medhrix-waitlist": 90, "service-desk-portal": 14, "service-desk-new-ticket": 55, "take-off-mark-the-sides": 100, "take-off-results": 50, "take-off-review-group": 64, "take-off-start": 50, "vivahspot-landing": 0 };
-// Three phones side by side: a square close-up shows two of them whole, the first two or the last two.
-const trios = { "vivahspot-app": 8, "vivahspot-sign-in": 8, "vivahspot-plan": 92, "vivahspot-vendors": 8, "vivahspot-chat": 8, "vivahspot-themes": 8 };
-const close = (name) => (name in trios ? `--x:${trios[name]}%;--a:1` : `--x:${name in across ? across[name] : 36}%`);
 // Tells Google who made the page and which pictures belong to it.
 const article = { "@type": "Article", "headline": p.title, "description": meta.description, "image": screens.map((s) => new URL(`/images/${s.name}.webp`, Astro.site).href), "author": { "@type": "Person", "@id": person["@id"], "name": person.name, "url": person.url } };
 // Past six features the rest fold under Show more, unless only one would hide: a button for one item isn't worth the tap.
@@ -39,7 +33,7 @@ const more = features.slice(fold);
       </div>
     </div>
     <div class="shot">
-      <figure><span class="floor"><Screen name={first.name} alt={first.alt} sizes="(max-width: 37.5em) calc(168vw - 80px), (max-width: 75em) calc(84vw - 40px), 960px" lazy={false} high style={close(first.name)} /></span><figcaption>{first.caption}</figcaption></figure>
+      <figure><span class="floor"><Screen name={first.name} alt={first.alt} sizes="(max-width: 75em) calc(84vw - 40px), 960px" lazy={false} high /></span><figcaption>{first.caption}</figcaption></figure>
     </div>
   </header>
   <section class="in sec why">
@@ -52,7 +46,7 @@ const more = features.slice(fold);
   </section>
   <section class="in sec">
     <h2>A look inside</h2>
-    <div class="pics">{inside.map((s) => <figure><span class="floor"><Screen name={s.name} alt={s.alt} sizes="(max-width: 37.5em) calc(200vw - 144px), (max-width: 75em) calc(50vw - 74px), 526px" style={close(s.name)} /></span><figcaption>{s.caption}</figcaption></figure>)}</div>
+    <div class="pics">{inside.map((s) => <figure><span class="floor"><Screen name={s.name} alt={s.alt} sizes="(max-width: 37.5em) calc(100vw - 72px), (max-width: 75em) calc(50vw - 74px), 526px" /></span><figcaption>{s.caption}</figcaption></figure>)}</div>
     <p class="note">{note}</p>
   </section>
   <section class="in sec">

@@ -4,11 +4,15 @@ Where it stands (2026-12-24)
 
 The whole site is in the "Stack" design (see `docs/decisions/0005-stack-redesign.md`) and is **live** at `https://abhizbankar.com/`, last released from `9e29024` on 2026-12-24 as Cloudflare version `7c3ec8f7` (`npx wrangler@4.152.0 deployments list` shows any smaller deploys since). Every `docs/DEPLOY.md` live check passed, and the live `site.js` matches the repo. The contact address `hello@abhizbankar.com` forwards to his Gmail through Cloudflare.
 
+## Not released yet
+
+- Case study screens show whole on phones again. The close-ups from the 2026-12-24 release looked odd, his call.
+
 ## In the 2026-12-24 release
 
 - The looping pictures on home and Experience look the same but use about a fifth of the processor time while on screen; `regressions.mjs` guards it.
 - Night mode switches in every open tab at once.
-- On phones, case study screens are close-ups you can read. The Web apps card shows Helpdesk's activity feed, so the hero's dashboard no longer repeats right under it, and Helpdesk is its only example: IT Service Desk stays on the case studies list.
+- The Web apps card shows Helpdesk's activity feed, so the hero's dashboard no longer repeats right under it, and Helpdesk is its only example: IT Service Desk stays on the case studies list.
 - "I want something built" goes to "What should we build?", and the AI agents card has new words.
 - Layout fixes from a look at every page from 320 to 3840px: the role bars and SysAdmin fit on 320px phones, the AI agents chat no longer cuts off a message from 601 to 740px, the Web apps icon shows at night, and Take-off's title sits by its text beside the AI card.
 - Search: About says "freelance full stack developer in Pune", case pages carry `Article` data naming him as author, and Google may show large pictures.
