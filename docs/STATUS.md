@@ -2,11 +2,11 @@
 
 Where it stands (2026-12-24)
 
-The whole site is in the "Stack" design (see `docs/decisions/0005-stack-redesign.md`) and is **live** at `https://abhizbankar.com/`, last released from `9e29024` on 2026-12-24 as Cloudflare version `7c3ec8f7` (`npx wrangler@4.152.0 deployments list` shows any smaller deploys since). Every `docs/DEPLOY.md` live check passed, and the live `site.js` matches the repo. The contact address `hello@abhizbankar.com` forwards to his Gmail through Cloudflare.
+The whole site is in the "Stack" design (see `docs/decisions/0005-stack-redesign.md`) and is **live** at `https://abhizbankar.com/`, last released from `56e1d5c` on 2026-12-24 as Cloudflare version `d2292ffb` (`npx wrangler@4.152.0 deployments list` shows any smaller deploys since). Every `docs/DEPLOY.md` live check passed, and the live `site.js` matches the repo. The contact address `hello@abhizbankar.com` forwards to his Gmail through Cloudflare.
 
-## Not released yet
+## Later on 2026-12-24
 
-- Case study screens show whole on phones again. The close-ups from the 2026-12-24 release looked odd, his call.
+- Case study screens show whole on phones again. The close-ups from the day's first release looked odd, his call.
 
 ## In the 2026-12-24 release
 
